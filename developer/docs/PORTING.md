@@ -270,3 +270,37 @@ are flagged weak (shape is not distinctive) and need a mapped-callee check inste
 Artifacts: `bsim_match.py`, `align_located.py`, `precision_test.py`, `decompile_compare.py`,
 `ghidra/{ExportFuncs2,ExportBSim,ResolveData,DecompileFn}.java`, `g80_candidates.tsv`. The same pipeline serves
 TZ90 (DC2702) and GX7 once their keys are recovered the same way.
+
+
+## G80 port status (2026-12-11) -- CORRECTED denominator
+
+Earlier "92-94%" counted PROGRAM-RANGE refs only (312/336 src-referenced program addrs). The
+mod also references RAM globals and postboot images. Real working-build denominator = 761
+distinct src-referenced firmware addresses:
+
+| Category                        | Resolved | Total | Method / status |
+|---------------------------------|----------|-------|-----------------|
+| Program code (src)              | 312      | 336   | matcher + accessor + decompile; 92% |
+| RAM .data shadow (0x1d2x)       | 0        | ~280  | need G80 startup copy-loop offset -> becomes program-data refs |
+| RAM true/.bss (0x1f6x etc.)     | ~45      | ~87   | literal-pair voting (not yet run); accessor gave 45 solid |
+| postboot1/2/5 (0x9xx-0x1cxx)    | 0        | 58    | G80 images ARE decrypted; rerun matcher on them |
+| **Working-build total**         | **~357** | **761** | **~47%** |
+
+### BOOT GATE (blocks first flash regardless of map)
+- G80 program image ends at 0x8215f7 (GX80 v1.3: 0x7dd3d7; shift +0x44220).
+- NOVA_BASE 0x80c000 and the 0x800000 payload-load region BOTH collide with live G80 firmware.
+  -> G80 NOVA base must move to >= 0x822000 (free 0x822000..0x910000).
+- fwdisp picks NOVA12/13 by GX80 signature; G80 matches neither -> dispatcher is a safe no-op on G80.
+- OPEN: does G80's SD loader use the same copy-to-0x800000 + call-0x800009 mechanism? That is the
+  exploit NOVA rides. Proven iff the G80 RAM dump (key extraction) came through this SD path.
+
+### Field-offset hazard (separate from address map)
+~230 hardcoded `+0xNN` struct-field offsets in src/ are NOT relocated (fwreloc touches addresses
+only). G80 moves some struct layouts (proven: 0x26775c twin, +0x4b0->+0x4cc). Needs an offset-pair
+voter ([rX,#off]<->[rY,#off']) across twin functions; same voter covers true-RAM fields.
+
+### Reusable for TZ90/GF7/GX7
+Resolver toolkit (bsim_match, resolve_data, align_located, decompile_compare, Ghidra exporters) is
+model-agnostic. Per model: extract key + decrypt, Ghidra pass, run pipeline -> <model>_portmap.tsv,
+offset audit, hardware test. fwreloc Reloc is GX80-only -> the G80 build path must be a generic
+RelocPort(portmap, image) so camera 2-4 only swap files.
