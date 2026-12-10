@@ -57,6 +57,29 @@ def resolve(src_f2, src_bsim, tgt_f2, tgt_bsim, refsto, refsfrom):
     return out
 
 
+def base_offset_fill(refs, bases, gap=0x10000):
+    """Resolve a table *entry* with no accessor as base + offset: nearest resolved address at or
+    below it (same contiguous data region, within `gap`) plus the intra-region delta. Data regions
+    move as a block between models, so the delta is constant within a region. Validated v12->v13:
+    100% precise up to gap 0x40000; 0x10000 is the safe default. `bases` is {addr: resolved_addr}
+    from matcher + accessor. Returns {entry: resolved}."""
+    import bisect
+    bl = sorted(bases)
+    out = {}
+    for a in refs:
+        E = a & ~1
+        if E in bases:
+            continue
+        i = bisect.bisect_right(bl, E) - 1
+        if i < 0:
+            continue
+        B = bl[i]
+        if E - B > gap:
+            continue
+        out[a] = bases[B] + (E - B)
+    return out
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 7:
         print(__doc__); raise SystemExit(2)

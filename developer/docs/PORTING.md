@@ -227,11 +227,16 @@ Net **~43% exact addresses**, **54% twin-function known**.
 rewritten code.** Ground-truth analysis (below) shows **198 of the 421 refs are data addresses** (not inside any
 function), so function matching structurally cannot resolve them regardless of model. Of the refs that function matching
 leaves unresolved on a *same-model* v12->v13 run, 158/165 are `table`/`settings` data — only ~16 are code. Cross-model
-adds only ~28 genuinely-divergent code refs on top. The lever for data is the **accessor path** (`resolve_data.py`):
-the table is reached by code that loads its base; map that code site through a matched function and read the target on
-the other model. Combined (function matching for code + accessor for data) resolves **289/421 = 68%** on ground truth
-(precision 289/300 = 96%; the accessor's 11 misses are multi-target sites needing a data-ref filter). The residual ~121
-are table *entries* with no direct code reference (reached by runtime index) — resolvable only as table-base + offset.
+adds only ~28 genuinely-divergent code refs on top. Two data levers in `resolve_data.py` close most of it:
+- **accessor path** — a table is reached by code that loads its base; map that code site through a matched function and
+  read the target on the other model.
+- **base + offset** — a table *entry* with no code reference is the nearest resolved address plus the intra-region
+  delta; data regions move as a block, so the delta is constant within a region.
+
+Scored on v12->v13 ground truth, the three methods together resolve **354/421 = 84% at 100% precision** (matcher 256,
+accessor 37, base+offset 61 — base+offset held 100% up to a 0x40000 gap). Applied cross-model, **GX80->G80 resolves
+345/421 = 81%** (matcher 201, accessor 40, base+offset 104; `g80_portmap.tsv`). 76 refs remain — the ~28 divergent code
+functions plus data in regions with no resolved anchor.
 
 **Manual phase = confirm + extract-diff, not search.** `bsim_match.py --map` emits a ranked G80 candidate for most refs
 (`g80_candidates.tsv`); note this figure counts a nearest-function lead even for data addresses and includes 1.00 ties,
