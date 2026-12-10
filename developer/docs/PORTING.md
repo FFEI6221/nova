@@ -174,8 +174,31 @@ functions match across the two models, but NOVA's hooks cluster in menu / video 
 MC262 and MC361 genuinely diverge. The interior-offset invariant (prefix-alignment of matched pairs) holds for 95.4%,
 so auto-resolved interior refs still need a disasm spot-check (the `layout` tier flags them).
 
-**Implication.** A full G80 port is not autonomously completable by address resolution alone; ~320 references each
-need manual RE (disassemble the GX80 function, find its G80 behavioural equivalent). The ranked worklist is checked in
-at `developer/tools/port13/g80_port_worklist.tsv` (refused refs first, ordered by source-site count = patch priority).
-The decryption toolchain and partial map are the upstreamable head start; this is the collaborative RE phase, same as
-how the G81 CFW was cracked.
+### Ghidra-backed resolver (`ghidra_resolve.py`) — nearly doubles coverage
+
+The lightweight `fwsig` hash sees raw bytes only. Feeding both decrypted programs through **Ghidra 12 headless**
+auto-analysis (raw ARM, base `0x20000`) finds ~45% more functions (19,138 GX80 / 19,735 G80 vs 13,212) and
+disassembles ARM/Thumb cleanly. `ghidra/ExportFuncs.java` dumps per-function `(entry, instr_count, mnemonic_sig,
+callees)`; `ghidra_resolve.py` then matches in two stages:
+
+1. **signature seed** — functions with a mnemonic signature (operands dropped ⇒ relocation-invariant) unique in both.
+2. **callgraph propagation** — an unmatched function whose matched callee-set (and, for the top tier, caller-set)
+   maps to exactly one unmatched target is paired. Both sides agree ⇒ `cg2` (verified); callee-only ⇒ `cg1` (lead).
+
+Result on NOVA's 421 program-range firmware refs:
+
+| tier | count | share |
+|---|---|---|
+| verified (`sig` + `cg2`) | 162 | 38% |
+| speculative (`cg1`, verify by disasm) | 33 | 8% |
+| manual (enclosing function unmatched) | 226 | 54% |
+
+**~46% auto, up from fwsig's 24%.** Cross-validation: where `fwresolve` and `ghidra_resolve` both resolve a ref they
+agree (e.g. `0x2cc70→0x2cf2c`, `0x2e53c→0x2e7f8`) — two independent methods, same G80 address ⇒ high confidence even
+without a v1.2 ground-truth run.
+
+**Implication.** A full G80 port is still not autonomously completable: ~226 refs each need manual RE (disassemble the
+GX80 function, find its G80 behavioural equivalent — now easy in the Ghidra projects already built). The tiered worklist
+is checked in at `developer/tools/port13/g80_port_worklist.tsv` (manual refs first). The decryption toolchain + Ghidra
+resolver + this map are the upstreamable head start; the remaining 54% is the collaborative RE phase, same as the G81
+CFW. The same pipeline applies to TZ90 (DC2702) and GX7 once their keys are recovered the same way.
