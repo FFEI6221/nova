@@ -123,7 +123,12 @@ The RAM-dump path is not theoretical — it is how this whole family has been do
 
 Decisive test, when a G80 key exists: `fwdecrypt.py G80__V16.bin out/ --key <k>` — if `program` begins with an ARM
 reset vector, it is clean like GX80; if it stays high-entropy, MC361 has an extra layer and the port is much harder.
-Until then, G80 decryptability is **claimed-yes by the one person who had the key, unproven by the one who did not.**
+
+**RESOLVED (2026-12): G80/MC361 decrypts to clean ARM.** Key recovered from a live G80's own RAM over the read-only
+service interface (`camgrab.py` dump → `fwkeyfind.py`), found at RAM `0x816cb4` (GX80's analogue was `0x7d2ba8`).
+`fwdecrypt.py G80__V16.bin --key <k>` then yields a clean image: `program` starts `70f09fe5` (ARM reset), all 20
+encrypted components decode coherently. open-camera #5 was right; the "dead-end" claim came only from lacking the key.
+The key is per-body/per-model and copyright-sensitive — recover your own, do not redistribute it.
 
 Note on `fwkeyfind.py` scale: pure-Python AES over a full 471 MiB RAM dump is hours. The entropy pre-filter (only
 key-like 16-byte windows reach AES) cuts that sharply; narrowing the dump to the program `.data` region (GX80 analogue
@@ -134,7 +139,7 @@ around RAM `0x7d2xxx`) makes it seconds. For a one-off, point it at the `.data` 
 | model | code base vs GX80 | firmware file | AES key (gate 1b) | realism |
 |---|---|---|---|---|
 | **GX9** (MC282) | same RTOS/display/Photo-Style (per novax9) | public | — | proven feasible by novax9 |
-| **G80/G81/G85** (MC361) | same ARM generation | public | not published; extract from camera (open-camera-firmware #5 did exactly this, 20/20) | best of the four |
+| **G80/G81/G85** (MC361) | same ARM generation | public | **recovered (own RAM dump); decrypts clean** | key gate cleared; function-port is the remaining work (~24% auto, see below) |
 | **GX7 mk1** | older engine, no 4K | public (`GX7__V13`, verified downloaded) | not published; GX80 key gives noise | partial: open-gate / 4K features N/A |
 | **TZ90** (ZS70) | compact, different sensor/lens | public | not published | unknown |
 | **GF7** | older, no 4K | public | not published | unknown |
@@ -144,8 +149,33 @@ them; those degrade to the look/LUT/menu subset. Function resolution is the same
 
 ## Next steps (code)
 
-- `fwresolve.py`: wrap `fwsig.match` + literal anchoring; emit `targets/<model>/addrs.tsv`; exit non-zero on any
-  unresolved address NOVA actually uses.
 - `targets/` data layout + a loader so `sdk/gx80.h` and `src/` literals come from the per-model table.
 - Validate `fwresolve` end-to-end against the known GX80 v1.2->v1.3 answer key (`addrmap_v12_v13.tsv`, 918 rows):
-  it must reproduce that mapping with zero wrong, as a regression gate before any new model is trusted.
+  needs a decrypted v1.2 image (Panasonic now serves only v1.3; drop `GX80_V12.bin`, trusted sha `6148ec81…`).
+
+## Results: automated GX80 -> G80 function resolution (2026-12)
+
+`fwresolve.py` built: cross-model resolver on `fwsig` unique-hash function pairs (whole-function shape, branch/literal
+masked). Maps an address by locating its enclosing GX80 function, pairing it to the G80 function, and carrying the
+in-function offset (equal normalised hash ⇒ identical instruction layout ⇒ offset maps 1:1). REFUSES unmatched
+functions instead of guessing.
+
+Measured against NOVA's own firmware references (the 421 program-range addresses in `addrmap_v12_v13.tsv`, resolved in
+v1.3 coordinates → G80):
+
+| outcome | count | share |
+|---|---|---|
+| auto-resolved (entry `high` + interior `layout`) | ~86–97 | **~20–24%** |
+| refused (enclosing function not uniquely matched) | ~335 | ~76% |
+
+The ceiling (~24%) was confirmed three independent ways: whole-function hashing, denser all-push-prologue detection,
+and per-function byte-window anchoring — all land near the same number. It is **not** a tooling gap: 44% of *all*
+functions match across the two models, but NOVA's hooks cluster in menu / video / display code, which is exactly where
+MC262 and MC361 genuinely diverge. The interior-offset invariant (prefix-alignment of matched pairs) holds for 95.4%,
+so auto-resolved interior refs still need a disasm spot-check (the `layout` tier flags them).
+
+**Implication.** A full G80 port is not autonomously completable by address resolution alone; ~320 references each
+need manual RE (disassemble the GX80 function, find its G80 behavioural equivalent). The ranked worklist is checked in
+at `developer/tools/port13/g80_port_worklist.tsv` (refused refs first, ordered by source-site count = patch priority).
+The decryption toolchain and partial map are the upstreamable head start; this is the collaborative RE phase, same as
+how the G81 CFW was cracked.
