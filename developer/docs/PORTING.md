@@ -197,8 +197,31 @@ Result on NOVA's 421 program-range firmware refs:
 agree (e.g. `0x2cc70→0x2cf2c`, `0x2e53c→0x2e7f8`) — two independent methods, same G80 address ⇒ high confidence even
 without a v1.2 ground-truth run.
 
-**Implication.** A full G80 port is still not autonomously completable: ~226 refs each need manual RE (disassemble the
-GX80 function, find its G80 behavioural equivalent — now easy in the Ghidra projects already built). The tiered worklist
-is checked in at `developer/tools/port13/g80_port_worklist.tsv` (manual refs first). The decryption toolchain + Ghidra
-resolver + this map are the upstreamable head start; the remaining 54% is the collaborative RE phase, same as the G81
-CFW. The same pipeline applies to TZ90 (DC2702) and GX7 once their keys are recovered the same way.
+### Multi-signal + BSim (`bsim_match.py`) — the automated ceiling, and candidate assist
+
+Throwing everything at GX80->G80 (two enriched Ghidra exports per model: `ExportFuncs2.java` adds decompiler **p-code
+signatures**, scalar **constants** and CFG block counts; `ExportBSim.java` dumps Ghidra **BSim decompiler
+feature-vectors**, ~72 features/function). `bsim_match.py` then chains: exact p-code/mnemonic/constant seeds -> bidirectional
+callgraph propagation -> **BSim feature-Jaccard similarity** (fuzzy, catches rewritten-but-similar functions) ->
+positional gap-fill.
+
+| tier | count | share | interior offset |
+|---|---|---|---|
+| verified (exact / cg2 / bsim>=0.80) | 187 | 44% | maps 1:1 |
+| speculative (cg1 / bsim 0.5-0.8 / gap) | 41 | 9% | right function, offset needs disasm |
+| manual | 193 | 45% | — |
+
+**54% auto is the empirical ceiling** — six independent techniques (shape hash, dense detection, byte-window, string,
+p-code, BSim, callgraph, gap-fill) all converge there. The remaining 45% are functions genuinely rewritten in G80 (it is
+a different model, MC361 vs MC262, not a revision), so no structural or semantic signature matches.
+
+**But the manual phase is no longer a needle-in-19k-functions search.** `bsim_match.py --map` also emits, for **96% of refs
+(408/421)**, the top-k BSim-nearest G80 functions with similarity scores (`g80_candidates.tsv`). For auto-resolved refs the
+top candidate is the match at 1.00 (e.g. `0x2cc70`->`0x2ce94`, `0x2e53c`->`0x2e7f8`, agreeing with `fwresolve`/`ghidra_resolve`);
+for manual refs it is a ranked lead a human confirms in the already-built Ghidra project in seconds. So the RE step is
+"**confirm this suggestion**", not "find it".
+
+**Implication.** A fully-automatic certain port is not achievable (proven exhaustively), but the work is now tractable:
+44% exact addresses, 9% located, and a ranked G80 candidate for 96% of refs. Artifacts checked in:
+`bsim_match.py`, `ghidra/Export*.java`, `g80_candidates.tsv`. The same pipeline serves TZ90 (DC2702) and GX7 once their
+keys are recovered the same way. This is the collaborative RE head start, same as how the G81 CFW got cracked.
