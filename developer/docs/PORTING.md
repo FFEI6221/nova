@@ -223,9 +223,15 @@ global ordinal position, which self-checks showed is unreliable). Of 27 located 
 (ref on an instruction boundary + confirmed anchor); the other 17 are mid-instruction/table bytes needing manual review.
 Net **~43% exact addresses**, **54% twin-function known**.
 
-**This is the empirical ceiling for automated matching.** Eight independent signals converge there. The remaining ~45%
-are functions genuinely rewritten in G80 (different model MC361 vs MC262) or model-specific data tables (e.g.
-`natmenu_table`), so no structural/semantic signature matches and no accessor-code anchor exists.
+**54% is NOT the ceiling — it is the limit of *function matching alone*, and most of what it misses is data, not
+rewritten code.** Ground-truth analysis (below) shows **198 of the 421 refs are data addresses** (not inside any
+function), so function matching structurally cannot resolve them regardless of model. Of the refs that function matching
+leaves unresolved on a *same-model* v12->v13 run, 158/165 are `table`/`settings` data — only ~16 are code. Cross-model
+adds only ~28 genuinely-divergent code refs on top. The lever for data is the **accessor path** (`resolve_data.py`):
+the table is reached by code that loads its base; map that code site through a matched function and read the target on
+the other model. Combined (function matching for code + accessor for data) resolves **289/421 = 68%** on ground truth
+(precision 289/300 = 96%; the accessor's 11 misses are multi-target sites needing a data-ref filter). The residual ~121
+are table *entries* with no direct code reference (reached by runtime index) — resolvable only as table-base + offset.
 
 **Manual phase = confirm + extract-diff, not search.** `bsim_match.py --map` emits a ranked G80 candidate for most refs
 (`g80_candidates.tsv`); note this figure counts a nearest-function lead even for data addresses and includes 1.00 ties,
@@ -243,10 +249,13 @@ map — no circularity). Result over all 421 in-range refs:
 | verified | **222/222 = 100%** | 80/80 correct |
 | speculative | **34/34 = 100%** | — |
 
-Zero false addresses, including the 80 hard interior-offset predictions — the layout guard holds. v12->v13 is a close
-same-model pair (many addresses unchanged), so this proves the *machinery* is sound rather than the cross-model recall;
-but the GX80->G80 `verified` set is produced by this same conservative machinery, so those addresses are trustworthy and
-the 41% is a floor set by real divergence, not false matching.
+Crucially this is **not** just unchanged addresses: of the 256 predictions, **197 refs actually moved (v12 != v13) and
+all 197 were predicted correctly** (pcode 153, gap 32, mnem 9, bsim_hi 3); the 59 unmoved pass trivially. Zero false
+addresses, including the 80 hard interior-offset predictions — the layout guard holds. The GX80->G80 `verified` set is
+147 pcode + 14 mnem + 7 bsim_hi + 6 cg2; the exact-seed tiers (161 refs) are the ones proven at 100% here, so those
+addresses are trustworthy. The fuzzy tiers (`bsim_hi`, `cg2`) carried only 10 moved samples in this run — treat them as
+strong but not independently proven. The 41% `verified` is limited by data refs that function matching cannot reach (see
+above), not by false matching.
 
 **Decompile-compare confirms what BSim under-scores (`decompile_compare.py`).** Decompiling each manual ref's GX80
 function and its top G80 candidate and comparing C structure (call / branch / return counts, constants) confirmed
