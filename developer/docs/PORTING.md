@@ -76,6 +76,55 @@ Tested, not assumed:
 So for the four target bodies the blocker is no longer "find the firmware" — it is **the per-model AES key** (gate 1b),
 and that key is extracted from the camera. This is where the physical cameras are actually needed.
 
+### Key recovery (gate 1b) — the verified method
+
+The key is **not** in the downloadable ciphertext (confirmed: the 16 key bytes do not occur in `GX80_V13.bin`). It is a
+constant in the **program image**, which is in RAM while the camera runs — in GX80 at program offset `0x7b2ba8`, i.e.
+**RAM `0x7d2ba8`**, sitting alone in a `.data` slot (zero padding, then the key, then `FF`s). That is why both the GX80
+and the G80 keys were "recovered read-only from the camera over USB" (open-camera-firmware #5, G80 = MC361): you read
+the camera's program RAM and pick the key out of it.
+
+NOVA already has every piece except the dump itself:
+
+1. Camera in service mode (USB `04da:2370`) — `installer/project/gx80_usb_probe.py` opens it; the service-mode key
+   combo is per model (GX80's is in the install guide; a new model's must be found once).
+2. Read program RAM over USB — `installer/project/gx80_ram_patch.read(usb, addr, n)`. Dump the `.data` region (for a
+   same-gen body, around the GX80 analogue `0x7d2xxx`; when unsure, dump a wide program-RAM window).
+3. `tools/port13/fwkeyfind.py MODEL.bin ram_dump.bin` — finds the key by decrypt-testing every window against the
+   model's own firmware; accepts one only when `program` decrypts to an ARM reset vector. No guessing.
+4. `tools/port13/fwdecrypt.py MODEL.bin out/ --key <found>` — full plaintext workspace.
+
+Only step 1–2 need the camera. `fwkeyfind.py` is proven by recovering the GX80 key from the GX80 program image offline.
+The GX80 key is shared across its MC262 twins (GX80/GX85/GX7 Mk II); G80's is shared across MC361 (G80/G81/G85). GX7
+Mk1 (model `GX7`), TZ90 and GF7 are distinct models — each needs its own dump.
+
+### Prior art, and the decrypt caveat (researched 2026-12-10)
+
+The RAM-dump path is not theoretical — it is how this whole family has been done:
+
+* **flickering-star/lumix-firmware-research** — the proven upstream method on GM1 / GM5 / GX9: the `04da:2370` service
+  transport (bulk OUT 01 / IN 82, interrupt IN 83), read ops `38/70/5c` / `0x9B`, RAM write `0x9C`, plus an emulator.
+  NOVA's own USB layer is the same transport.
+* **A G81 owner** (blog.holmebengt.com, Reddit r/Lumix) dumped **471 MiB of live RAM** from a DMC-G81 (MC361, the G80
+  family) over that exact interface — 1 KiB blocks, SHA-256, resumable — the same shape as `gx80_ram_patch`. So the dump
+  step is demonstrated on a target body. His public bundle is notes/tools, not the raw dump.
+
+**The caveat (unresolved — do not assume):** whether the G80/MC361 `program` fully decrypts is disputed.
+* open-camera-firmware #5 reports G80 decrypts **20/20 partitions with the key** (but the key is withheld).
+* The G81 owner concluded the firmware path was a **dead end** — program at ~8.0-bit entropy, "not disassemblable." But
+  he **never obtained the MC361 key** (he states AES is demonstrated only for GX9/GM1/GM5), so his dead end is "no key,"
+  not "key fails." A separate note that the GM5 program "stayed high-entropy even after the AES key" is a yellow flag
+  that some bodies may carry a second layer.
+* For GX80 there is no such doubt: with the key the `program` decrypts to clean ARM (verified here).
+
+Decisive test, when a G80 key exists: `fwdecrypt.py G80__V16.bin out/ --key <k>` — if `program` begins with an ARM
+reset vector, it is clean like GX80; if it stays high-entropy, MC361 has an extra layer and the port is much harder.
+Until then, G80 decryptability is **claimed-yes by the one person who had the key, unproven by the one who did not.**
+
+Note on `fwkeyfind.py` scale: pure-Python AES over a full 471 MiB RAM dump is hours. The entropy pre-filter (only
+key-like 16-byte windows reach AES) cuts that sharply; narrowing the dump to the program `.data` region (GX80 analogue
+around RAM `0x7d2xxx`) makes it seconds. For a one-off, point it at the `.data` region, not the whole dump.
+
 ## Camera survey (this project's targets)
 
 | model | code base vs GX80 | firmware file | AES key (gate 1b) | realism |
