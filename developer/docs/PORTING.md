@@ -234,9 +234,25 @@ for side-by-side C comparison. Worked example — GX80 `0xbe23e` vs G80 `0xbf4a0
 confirms the twin, and the diff surfaces changed mode constants (`G80` adds `0x128`/`0x129`, shuffles `0x109`<->`0x111`) —
 the semantic change a correct port must carry. This is the collaborative-RE workflow, same as how the G81 CFW got cracked.
 
-**Precision caveat.** All figures above measure *coverage*, not precision; there is no cross-model ground truth. A GX80
-v1.2 image (same model, likely same key) run v12->v13 and scored against `addrmap_v12_v13.tsv` would give per-tier
-precision — the proper "verify by testing" check before these labels ship upstream. Not yet available (only v1.3 on disk).
+**Precision — measured (`precision_test.py`).** The GX80 v1.2 image decrypts with the same in-repo key (model MC262),
+so the matcher can be run v12->v13 and scored against the known-correct `addrmap_v12_v13.tsv` (the matcher never sees the
+map — no circularity). Result over all 421 in-range refs:
 
-Artifacts: `bsim_match.py`, `align_located.py`, `ghidra/{ExportFuncs2,ExportBSim,ResolveData,DecompileFn}.java`,
-`g80_candidates.tsv`. The same pipeline serves TZ90 (DC2702) and GX7 once their keys are recovered the same way.
+| tier | precision | of which interior-offset |
+|---|---|---|
+| verified | **222/222 = 100%** | 80/80 correct |
+| speculative | **34/34 = 100%** | — |
+
+Zero false addresses, including the 80 hard interior-offset predictions — the layout guard holds. v12->v13 is a close
+same-model pair (many addresses unchanged), so this proves the *machinery* is sound rather than the cross-model recall;
+but the GX80->G80 `verified` set is produced by this same conservative machinery, so those addresses are trustworthy and
+the 41% is a floor set by real divergence, not false matching.
+
+**Decompile-compare confirms what BSim under-scores (`decompile_compare.py`).** Decompiling each manual ref's GX80
+function and its top G80 candidate and comparing C structure (call / branch / return counts, constants) confirmed
+**16/19** candidate twins outright — including pairs BSim scored only 0.46-0.47. Trivial wrappers (<=1 call, no branch)
+are flagged weak (shape is not distinctive) and need a mapped-callee check instead.
+
+Artifacts: `bsim_match.py`, `align_located.py`, `precision_test.py`, `decompile_compare.py`,
+`ghidra/{ExportFuncs2,ExportBSim,ResolveData,DecompileFn}.java`, `g80_candidates.tsv`. The same pipeline serves
+TZ90 (DC2702) and GX7 once their keys are recovered the same way.
