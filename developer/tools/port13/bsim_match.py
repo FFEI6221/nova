@@ -171,10 +171,23 @@ class BSimMatcher:
     def resolve(self, addr):
         s = self.enclosing(addr)
         if s is None or s not in self.pairs:
-            return dict(new=None, tier="manual", enclosing=s)
-        tier = "verified" if self.conf[s] in VERIFIED else "speculative"
-        return dict(new=self.pairs[s] + ((addr & ~1) - s) + (addr & 1), tier=tier,
-                    enclosing=s, how=self.conf[s])
+            return dict(new=None, tier="manual", enclosing=s, exact=False)
+        t = self.pairs[s]
+        off = (addr & ~1) - s
+        # Function IDENTITY (twin found) is given by any tier. LAYOUT identity (interior
+        # offset maps 1:1) needs an identical mnemonic sequence, else a nonzero offset is
+        # unvalidated. offset-0 refs are exact for any identified twin.
+        same_layout = self.gx[s]["mn"] == self.g8[t]["mn"]
+        exact = (off == 0) or same_layout
+        base_ver = self.conf[s] in VERIFIED
+        if exact:
+            tier = "verified" if base_ver else "speculative"
+            new = t + off + (addr & 1)
+        else:
+            tier = "located"  # twin function known; exact interior address NOT confirmed
+            new = None
+        return dict(new=new, tier=tier, enclosing=s, how=self.conf[s], exact=exact,
+                    twin=t, off=off, same_layout=same_layout)
 
     def candidates(self, srcfn, k=3):
         if srcfn is None:
@@ -214,9 +227,11 @@ def main():
         out.append((v, hex(res["new"]) if res["new"] else "-", res["tier"],
                     res.get("how", ""), r.get("kind", ""), cstr, r.get("users", "")))
     tot = sum(tier.values())
-    for t in ("verified", "speculative", "manual"):
+    for t in ("verified", "located", "speculative", "manual"):
         print(f"  {t:12} {tier[t]:4}  {100 * tier[t] // tot}%")
-    print(f"  auto (verified+speculative): {100 * (tier['verified'] + tier['speculative']) // tot}%")
+    print(f"  exact address (verified): {100 * tier['verified'] // tot}%")
+    print(f"  twin function known (verified+located+speculative): "
+          f"{100 * (tier['verified'] + tier['located'] + tier['speculative']) // tot}%")
     print(f"  refs with a plausible G80 candidate (bsim>=0.30): {have_c}/{tot} = {100 * have_c // tot}%")
     dst = os.path.join(outdir, "g80_candidates.tsv")
     with open(dst, "w", encoding="utf-8") as f:

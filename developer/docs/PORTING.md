@@ -205,23 +205,38 @@ feature-vectors**, ~72 features/function). `bsim_match.py` then chains: exact p-
 callgraph propagation -> **BSim feature-Jaccard similarity** (fuzzy, catches rewritten-but-similar functions) ->
 positional gap-fill.
 
+A **layout guard** separates two different facts that earlier counts conflated: function **identity** (this G80
+function is the twin — any tier gives it) vs **layout identity** (interior offset maps 1:1 — only an identical
+mnemonic sequence gives it). A nonzero offset through an identity-only pair (`const`/`cg2`/`bsim`) is NOT a valid
+address, so it is reported as `located`, not `verified`.
+
 | tier | count | share | interior offset |
 |---|---|---|---|
-| verified (exact / cg2 / bsim>=0.80) | 187 | 44% | maps 1:1 |
-| speculative (cg1 / bsim 0.5-0.8 / gap) | 41 | 9% | right function, offset needs disasm |
-| manual | 193 | 45% | — |
+| verified | 174 | 41% | exact (1:1 layout or offset-0) |
+| located  | 27  | 6%  | twin known; offset needs alignment |
+| speculative | 27 | 6% | identity-only lead |
+| manual | 193 | 45% | no match |
 
-**54% auto is the empirical ceiling** — six independent techniques (shape hash, dense detection, byte-window, string,
-p-code, BSim, callgraph, gap-fill) all converge there. The remaining 45% are functions genuinely rewritten in G80 (it is
-a different model, MC361 vs MC262, not a revision), so no structural or semantic signature matches.
+`align_located.py` then pins the `located` refs inside their rewritten twins using **independent** evidence only —
+a mapped-callee branch target, or bracketing between mapped-callee anchors — and refuses the rest (it does not guess by
+global ordinal position, which self-checks showed is unreliable). Of 27 located refs, **10 pass the mnemonic self-check**
+(ref on an instruction boundary + confirmed anchor); the other 17 are mid-instruction/table bytes needing manual review.
+Net **~43% exact addresses**, **54% twin-function known**.
 
-**But the manual phase is no longer a needle-in-19k-functions search.** `bsim_match.py --map` also emits, for **96% of refs
-(408/421)**, the top-k BSim-nearest G80 functions with similarity scores (`g80_candidates.tsv`). For auto-resolved refs the
-top candidate is the match at 1.00 (e.g. `0x2cc70`->`0x2ce94`, `0x2e53c`->`0x2e7f8`, agreeing with `fwresolve`/`ghidra_resolve`);
-for manual refs it is a ranked lead a human confirms in the already-built Ghidra project in seconds. So the RE step is
-"**confirm this suggestion**", not "find it".
+**This is the empirical ceiling for automated matching.** Eight independent signals converge there. The remaining ~45%
+are functions genuinely rewritten in G80 (different model MC361 vs MC262) or model-specific data tables (e.g.
+`natmenu_table`), so no structural/semantic signature matches and no accessor-code anchor exists.
 
-**Implication.** A fully-automatic certain port is not achievable (proven exhaustively), but the work is now tractable:
-44% exact addresses, 9% located, and a ranked G80 candidate for 96% of refs. Artifacts checked in:
-`bsim_match.py`, `ghidra/Export*.java`, `g80_candidates.tsv`. The same pipeline serves TZ90 (DC2702) and GX7 once their
-keys are recovered the same way. This is the collaborative RE head start, same as how the G81 CFW got cracked.
+**Manual phase = confirm + extract-diff, not search.** `bsim_match.py --map` emits a ranked G80 candidate for most refs
+(`g80_candidates.tsv`); note this figure counts a nearest-function lead even for data addresses and includes 1.00 ties,
+so it is a *starting lead*, not a resolution. `DecompileFn.java` then decompiles the GX80 function and its top candidate
+for side-by-side C comparison. Worked example — GX80 `0xbe23e` vs G80 `0xbf4a0` (BSim 0.81): identical control flow
+confirms the twin, and the diff surfaces changed mode constants (`G80` adds `0x128`/`0x129`, shuffles `0x109`<->`0x111`) —
+the semantic change a correct port must carry. This is the collaborative-RE workflow, same as how the G81 CFW got cracked.
+
+**Precision caveat.** All figures above measure *coverage*, not precision; there is no cross-model ground truth. A GX80
+v1.2 image (same model, likely same key) run v12->v13 and scored against `addrmap_v12_v13.tsv` would give per-tier
+precision — the proper "verify by testing" check before these labels ship upstream. Not yet available (only v1.3 on disk).
+
+Artifacts: `bsim_match.py`, `align_located.py`, `ghidra/{ExportFuncs2,ExportBSim,ResolveData,DecompileFn}.java`,
+`g80_candidates.tsv`. The same pipeline serves TZ90 (DC2702) and GX7 once their keys are recovered the same way.
