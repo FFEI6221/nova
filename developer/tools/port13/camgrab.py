@@ -112,7 +112,16 @@ def dump_ram(cam, start, end, outpath, pause_ms):
     with open(outpath, "ab") as f:
         for i in range(done, total):
             addr = start + i * BLOCK
-            f.write(cam.read_block(addr, pause_ms)); f.flush()
+            for attempt in range(5):
+                try:
+                    blk = cam.read_block(addr, pause_ms)
+                    break
+                except Exception as e:
+                    if attempt == 4:
+                        raise
+                    print(f"  retry {attempt + 1}/4 at {addr:#010x} ({type(e).__name__})", flush=True)
+                    time.sleep(0.5 * (attempt + 1))
+            f.write(blk); f.flush()
             if (i + 1) % 64 == 0 or i + 1 == total:
                 el = time.time() - t0
                 print(f"  {i + 1}/{total} blocks  {addr + BLOCK:#010x}  {el:.0f}s", flush=True)
