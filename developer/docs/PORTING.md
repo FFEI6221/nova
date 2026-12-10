@@ -94,6 +94,10 @@ NOVA already has every piece except the dump itself:
    model's own firmware; accepts one only when `program` decrypts to an ARM reset vector. No guessing.
 4. `tools/port13/fwdecrypt.py MODEL.bin out/ --key <found>` — full plaintext workspace.
 
+`tools/port13/camgrab.py` chains 2–4 into one command (read-only USB dump → `fwkeyfind` → `fwdecrypt`); it implements
+only the read ops (0x9B / 0x5C block), never the write op 0x9C, so it cannot change the camera. Its non-USB half
+(key-find + decrypt) is verified; the USB dump needs the camera + `pyusb`/`libusb-package` + a service-mode body.
+
 Only step 1–2 need the camera. `fwkeyfind.py` is proven by recovering the GX80 key from the GX80 program image offline.
 The GX80 key is shared across its MC262 twins (GX80/GX85/GX7 Mk II); G80's is shared across MC361 (G80/G81/G85). GX7
 Mk1 (model `GX7`), TZ90 and GF7 are distinct models — each needs its own dump.
