@@ -195,7 +195,11 @@ def _fmt(old, new):
 # Full theme2 (120 KiB pool) needs its own FAR home and is deferred until the base build is
 # camera-proven. See g80_aeabi_rt.c, copied into the tree by write_tree().
 G80_LAYOUT = [
-    ("build.sh", ' g9_folder i18n"', ' g9_folder i18n natstub g80_s1orig"', 1),
+    ("build.sh", ' g9_folder i18n"', ' g9_folder i18n g80_s1orig"', 1),
+    # natstub (nm_language) only without S9; with S9=1 natmenu provides it (its firmware calls are behind fw_ok())
+    ("build.sh", 'if [ "$S9" = 1 ]; then LIST="$LIST s9menu natmenu"; fi', 'if [ "$S9" = 1 ]; then LIST="$LIST s9menu natmenu"; else LIST="$LIST natstub"; fi', 1),
+    # the GX80 NOVA.BIN (nova.ld, linked at $BASE) is not used on G80 and overflows its GX80 slot with S9: link it anyway
+    ("build.sh", 'ld.lld -T nova.ld --defsym=NOVA_BASE=$BASE --gc-sections $LU $T/*.o -o $T/nova.elf', 'ld.lld -T nova.ld --defsym=NOVA_BASE=$BASE --gc-sections --noinhibit-exec $LU $T/*.o -o $T/nova.elf 2>/dev/null', 1),
     ("build.sh", '$FWDEF"\n', '$FWDEF -DNOVA_G80"\n', 1),
     ("build.sh", "-O3 ", "-Oz -DT2_POOL_BYTES=16u ", 1),
     ("build.sh", 'LIST="fw ', 'LIST="fw aeabi_rt ', 1),
