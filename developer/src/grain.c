@@ -186,6 +186,13 @@ int grain_set(int strength, int size)
     static const u8 VAR[4] = { 0, 0, 2, 4 };
     u8 b[4];
     if (strength <= GRAIN_OFF) { grain_off(); return 0; }
+#ifdef NOVA_G80
+    /* port13 G80, parked (hardware 12 Dec 2026): hooks at both G80 sites work (0x190162, 0x25d96e) and the native-effect
+     * word is fx+0xd8 (1 with the camera's Rough Monochrome, 0 otherwise). But the pair at fx+0x80/+0x84 is not the
+     * Rough flag/variant on G80: the camera's own Rough Monochrome reads {0, 2}; forcing {1, 4} gave a smeared/hazy JPEG,
+     * {4, 2} a soft glow, no grain. The G80 decides Rough grain elsewhere (probably from fx+0xd8): not ported yet. */
+    g_state |= 0x80000000u; return -4;
+#endif
     if (strength > GRAIN_HIGH) strength = GRAIN_HIGH;
     /* verify everything before changing anything */
     if (!bl_ok(SITE_A, (u32)grain_stub_a) || !bl_ok(SITE_B, (u32)grain_stub_b)) { g_state |= 0x80000000u; return -3; }
