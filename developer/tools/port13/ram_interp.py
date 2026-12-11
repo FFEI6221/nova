@@ -46,28 +46,35 @@ def main():
         lo = i - 1
         if lo < 0:
             return None
-        # exact anchor
         if A[lo] == v13:
-            return v13 + D[lo]
+            return v13 + D[lo]                        # exact anchor
         hi = i
-        below_ok = (v13 - A[lo]) <= BLOCK_WIN
-        if hi < len(A) and D[hi] == D[lo] and (A[hi] - A[lo]) <= BLOCK_WIN:
-            return v13 + D[lo]                       # same delta both sides, tight block
-        if (v13 - A[lo]) <= NEAR:
-            return v13 + D[lo]                        # inside the same struct as the anchor below
+        # STRICT: address strictly between two anchors that carry the SAME delta, within a tight block.
+        # Leave-one-out validated at ~1.6% error; the NEAR-single-anchor fallback was 11% wrong (deltas
+        # change within a struct in the dense settings region) and is dropped.
+        if hi < len(A) and A[lo] < v13 < A[hi] and D[hi] == D[lo] and (A[hi] - A[lo]) <= BLOCK_WIN:
+            return v13 + D[lo]
         return None
 
     R = Reloc()
-    # unresolved RAM refs from the gap (NOVA v12 addresses)
-    need = set()
-    gp = os.path.join(HERE, "g80_gap.tsv")
-    for ln in open(gp).read().splitlines()[1:]:
-        f = ln.split("\t")
-        if len(f) >= 7 and f[4] == "UNRESOLVED" and f[6] in ("ram", "settings_ram"):
+    # existing coverage WITHOUT ram_interp itself (avoid a circular dependency on g80_gap.tsv)
+    have = set()
+    for fn in ("g80_portmap.tsv", "ram_map.tsv", "g80_extra.tsv"):
+        p = os.path.join(HERE, fn)
+        if not os.path.exists(p):
+            continue
+        for ln in open(p).read().splitlines()[1:]:
+            f = ln.split("\t")
             try:
-                need.add(int(f[0], 16))
-            except ValueError:
+                have.add(int(f[0], 16) & ~1)
+            except (ValueError, IndexError):
                 pass
+    # NOVA's own firmware-address references (v12)
+    sys.path.insert(0, HERE)
+    import extract_addrs as X
+    src = os.path.abspath(os.path.join(HERE, "..", ".."))
+    rows, _texts, _files = X.collect(src)
+    need = {r["value"] for r in rows if r["kind"].startswith("addr:")}
 
     out = {}
     for v12 in need:
@@ -75,6 +82,11 @@ def main():
         if rr["new"] is None or rr["conf"] != "high":
             continue
         v13 = rr["new"] & ~1
+        if v13 in have:
+            continue                                 # already resolved elsewhere
+        # RAM-range only
+        if not ((0x40000 <= v13 < 0x56000) or (0x01c00000 <= v13 < 0x08000000)):
+            continue
         g = bracket(v13)
         if g is not None and ((0x40000 <= g < 0x56000) or (0x01c00000 <= g < 0x08000000)):
             out[v13] = g
