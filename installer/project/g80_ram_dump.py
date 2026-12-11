@@ -85,20 +85,23 @@ def service(phys: int) -> int:
 
 
 def cmd_sanity(cam: Camera, image: str) -> int:
-    prog = Path(image).read_bytes()
-    official = prog[PUB - BASE: PUB - BASE + KEYLEN]
-    if len(official) != KEYLEN:
-        raise SystemExit("image too short / wrong base (want G80 program.plaintext.bin, base 0x20000)")
+    img = Path(image).read_bytes()
+    # The pubkey's offset differs between the two reference images: it sits at PUB-BASE in the live-RAM snapshot
+    # (g80_ram.bin, live layout) and at PUB-BASE+0x100 in the decrypted program file (program.plaintext.bin).
+    # Accept either so --image works with whichever reference is passed.
+    refs = {"snapshot (PUB-BASE)": img[PUB - BASE: PUB - BASE + KEYLEN],
+            "program file (PUB-BASE+0x100)": img[PUB - BASE + 0x100: PUB - BASE + 0x100 + KEYLEN]}
     block_start = service(PUB) & ~0x3FF
-    off = (service(PUB)) - block_start
+    off = service(PUB) - block_start
     live = cam.read_block(block_start)[off:off + KEYLEN]
-    ok = live == official
+    match = next((name for name, ref in refs.items() if ref == live and len(ref) == KEYLEN), None)
     print(f"sanity: pubkey block {block_start:#x} off {off:#x}")
-    print(f"  official sha256 {hashlib.sha256(official).hexdigest()}")
-    print(f"  live     sha256 {hashlib.sha256(live).hexdigest()}")
-    print("  RESULT:", "MATCH — transport reads real live content, safe to probe/dump" if ok
+    print(f"  live sha256 {hashlib.sha256(live).hexdigest()}")
+    for name, ref in refs.items():
+        print(f"  ref {name}: {hashlib.sha256(ref).hexdigest()}")
+    print("  RESULT:", f"MATCH ({match}) — transport reads real live content, safe to probe/dump" if match
           else "NO MATCH — wrong address/build or camera not in the expected state; STOP and report")
-    return 0 if ok else 1
+    return 0 if match else 1
 
 
 def cmd_probe(cam: Camera, start: int, count: int) -> int:
