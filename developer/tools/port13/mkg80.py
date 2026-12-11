@@ -145,6 +145,116 @@ def gap_report(src):
     print(f"wrote {out}")
 
 
+import re as _re, shutil as _shutil
+
+
+def _fmt(old, new):
+    m = _re.fullmatch(r'(0[xX])([0-9a-fA-F]+)([uUlL]*)', old)
+    pre, dig, suf = m.groups(); w = len(dig)
+    s = f'{new:0{w}x}'
+    if dig.isupper() or (any(c.isalpha() for c in dig) and dig == dig.upper()):
+        s = s.upper()
+    return pre + s + suf
+
+
+# G80 memory layout (free region 0x822000..0x910000; image ends 0x82160c). These replace GX80's
+# image-size-dependent constants. Provisional until a real build + camera test tunes them.
+G80_LAYOUT = [
+    ("nova.ld", ".far 0x7dd300 ", ".far 0x822000 ", 1),
+    ("nova_payload.ld", ".far 0x7dd300 ", ".far 0x822000 ", 1),
+    ("src/plat.h", "(0x7dd300..0x800000", "(0x822000..0x910000", None),
+]
+
+
+def write_tree(src, dst, force=False):
+    pr = PortReloc()
+    rows, texts, files = X.collect(src)
+    enc = X.find_encodings([r for r in rows if not r["file"].endswith(".py")], texts, pr)
+    encpos = {(e["file"], e["start"]) for e in enc}
+    edits = {}; log = []; errors = []
+    for r in rows:
+        if (r["file"], r["start"]) in encpos and r["kind"] != "addr:patch":
+            continue
+        k = r["kind"]
+        if k == "noaddr" or not k.startswith("addr:"):
+            if k == "UNDECIDED":
+                errors.append(f"UNDECIDED {r['text']} {r['file']}:{r['line']}")
+            continue
+        rr = pr.reloc(r["value"])
+        if rr["new"] is None or rr["conf"] != "high":
+            errors.append(f"{rr['conf']} {r['text']} {r['file']}:{r['line']} ({k}): {rr['evidence']}")
+            continue
+        if rr["new"] != r["value"]:
+            new = _fmt(r["text"], rr["new"])
+            edits.setdefault(r["file"], []).append((r["start"], r["end"], new))
+            log.append((r["file"], r["line"], r["text"], new, k, rr["conf"], rr["evidence"]))
+    for e in enc:
+        rr = pr.reloc(e["site"])
+        if rr["new"] is None:
+            errors.append(f"enc {e['file']}:{e['line']} site {e['site']:#x} not relocatable"); continue
+        if e["width"] == "bytes":
+            b_src = bytes.fromhex(e["value"]); b_tgt = pr.bytes13(rr["new"], len(b_src))
+            if b_tgt is None or b_tgt == b_src:
+                continue
+            body = texts[e["file"]][e["start"]:e["end"]]
+            hexstyle = "0x" in body; sep = ", " if ", " in body else ","
+            lead = body[:len(body) - len(body.lstrip())]; trail = body[len(body.rstrip()):]
+            new = sep.join((f"0x{x:02x}" if hexstyle else str(x)) for x in b_tgt)
+            edits.setdefault(e["file"], []).append((e["start"], e["end"], lead + new + trail))
+            log.append((e["file"], e["line"], " ".join(body.split()), new, f"enc:bytes@{e['site']:#x}", "g80 bytes", f"{b_src.hex()}->{b_tgt.hex()}"))
+        else:
+            w = e["width"]; b = pr.bytes13(rr["new"], w)
+            if b is None:
+                continue
+            v = int.from_bytes(b, "little")
+            if v == e["value"]:
+                continue
+            new = _fmt(e["text"], v)
+            edits.setdefault(e["file"], []).append((e["start"], e["end"], new))
+            log.append((e["file"], e["line"], e["text"], new, f"enc:{w}@{e['site']:#x}", "g80 bytes", f"word at {rr['new']:#x}"))
+
+    if errors and not force:
+        for x in errors[:40]:
+            print("ERROR " + x, file=sys.stderr)
+        print(f"{len(errors)} unresolved literal(s): refusing (use --force to write the resolved ones and list the rest)", file=sys.stderr)
+        return 2
+
+    if os.path.exists(dst):
+        _shutil.rmtree(dst)
+    _shutil.copytree(src, dst, ignore=_shutil.ignore_patterns("out", "tmp.*", "__pycache__"))
+    os.makedirs(os.path.join(dst, "sdk_g80"), exist_ok=True)
+    for path, rel in files:
+        t = texts[rel]
+        for s, e, new in sorted(edits.get(rel, []), key=lambda x: -x[0]):
+            t = t[:s] + new + t[e:]
+        out = os.path.join(dst, "sdk_g80", "gx80.h") if rel == "sdk/gx80.h" else os.path.join(dst, rel)
+        if rel in edits or rel == "sdk/gx80.h":
+            open(out, "w").write(t)
+    for rel, old, newt, want in G80_LAYOUT:
+        p = os.path.join(dst, rel)
+        if not os.path.exists(p):
+            continue
+        t = open(p).read(); c = t.count(old)
+        if want is not None and c != want:
+            print(f"WARN layout pattern {old!r} x{c} in {rel} (expected {want})", file=sys.stderr)
+        if c:
+            open(p, "w").write(t.replace(old, newt))
+            log.append((rel, "", old, newt, "layout", "g80 image size", "G80 free 0x822000.."))
+    with open(os.path.join(dst, "G80_REWRITE.tsv"), "w") as fh:
+        fh.write("file\tline\told\tnew\tkind\tconf\tevidence\n")
+        for l in log:
+            fh.write("\t".join(str(x) for x in l) + "\n")
+        for x in errors:
+            fh.write("UNRESOLVED\t\t\t\t\t\t" + x + "\n")
+    na = sum(1 for l in log if l[4].startswith("addr"))
+    ne = sum(1 for l in log if l[4].startswith("enc"))
+    print(f"mkg80 --write: {na} address literals, {ne} encodings rewritten in {len(edits)} files; "
+          f"{len(errors)} UNRESOLVED{' (left unchanged: --force)' if force else ''} -> {dst}")
+    print(f"log: {os.path.join(dst, 'G80_REWRITE.tsv')}  "
+          f"(build with SDK=sdk_g80, NOVA_BASE in the free region 0x822000..0x910000, e.g. ./build.sh 0x840000)")
+    return 0 if not errors else (0 if force else 2)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src", nargs="?", default=os.path.abspath(os.path.join(HERE, "..", "..")))
@@ -152,9 +262,7 @@ def main():
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
     if a.write:
-        print("tree rewrite not needed for the gap report and useless without the armv7a toolchain; "
-              "run without --write. (The PortReloc engine is ready to drive it when clang/lld are present.)")
-        return 2
+        return write_tree(a.src, os.path.abspath(a.write), a.force)
     gap_report(a.src)
     return 0
 
