@@ -162,6 +162,12 @@ int grain_set(int strength, int size)
     static const u8 VAR[4] = { 0, 0, 2, 4 };
     u8 b[4];
     if (strength <= GRAIN_OFF) { grain_off(); return 0; }
+#ifdef NOVA_G80
+    /* port13 G80: SITE_B relocated to 0x24b4de (movs r0,#1; b) instead of the ldrd twin 0x25d96e, and the effect struct
+     * moved unevenly (+0x78 -> +0x80, +0xe8 -> +0xec): the stubs' fx offsets are not ported yet. Hooking crashed the
+     * camera on "No look" (hardware, 11 Dec 2026). Off until ported. */
+    g_state |= 0x80000000u; return -4;
+#endif
     if (strength > GRAIN_HIGH) strength = GRAIN_HIGH;
     /* verify everything before changing anything */
     if (!bl_ok(SITE_A, (u32)grain_stub_a) || !bl_ok(SITE_B, (u32)grain_stub_b)) { g_state |= 0x80000000u; return -3; }
