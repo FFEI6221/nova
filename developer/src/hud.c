@@ -303,7 +303,11 @@ int hud_style(void)
     if (m == 10) return 0;                                               /* monitor-info black screen: no live view */
     u8 mode = p_peek8(S2_BASE + 0x348);
     if (mode == 0x27 || mode == 0x34 || mode == 0x49) st |= HUD_ST_MOVIE;
+#ifdef NOVA_G80
+    if (p_peek8(S2_BASE + 0x449) || p_peek8(S2_BASE + 0x973)) st |= HUD_ST_REC;   /* port13 G80: fields moved (gx80_state.h ST_S2_REC) */
+#else
     if (p_peek8(S2_BASE + 0x3d1) || p_peek8(S2_BASE + 0x8f7)) st |= HUD_ST_REC;
+#endif
     if (p_peek8(S2_BASE + 0x24)) st |= HUD_ST_LVF;
     if (p_peek8(S_BASE + ((st & HUD_ST_LVF) ? 0x1c1 : 0x1c2)) == 0) st |= HUD_ST_VF_STYLE;
     return st;

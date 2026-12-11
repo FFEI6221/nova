@@ -112,7 +112,17 @@ static inline int st_selftimer_raw(void)  { return ST_R8(ST_S + 0x160); }
 static inline int st_cam_mode(void)      { return ST_R32(0x01d78cd0u) ? 6 : (int)ST_R32(0x01d78cb0u); }
 /* Movie recording in progress: S2+0x3d1 (normal movie) or S2+0x8f7 (4K-Photo/Post-Focus burst recording).
  * CERTAIN (set 1 by rec start 0x29470a, cleared by 0x294e06; same test as firmware 0x294b0e(0)). */
-static inline int st_recording(void)     { return ST_R8(ST_S2 + 0x3d1) != 0 || ST_R8(ST_S2 + 0x8f7) != 0; }
+#ifdef NOVA_G80
+/* port13 G80: same getters (v1.2 0x294afe/0x294aee <-> G80 0x2a424e/0x2a423e, identical code), fields moved */
+#define ST_S2_REC     0x449
+#define ST_S2_REC_BST 0x973
+#define ST_S2_SDBUSY  0x4ec          /* twin of v1.2 0x295dd6/0x295df4: G80 0x2a55da/0x2a55f8 */
+#else
+#define ST_S2_REC     0x3d1
+#define ST_S2_REC_BST 0x8f7
+#define ST_S2_SDBUSY  0x474
+#endif
+static inline int st_recording(void)     { return ST_R8(ST_S2 + ST_S2_REC) != 0 || ST_R8(ST_S2 + ST_S2_REC_BST) != 0; }
 /* Elapsed recording time, s32 seconds (S2+0x3c8; -1 right after start). CERTAIN storage, LIKELY units. */
 static inline int st_rec_seconds(void)   { int s = ST_RS32(ST_S2 + 0x3c8); return s < 0 ? 0 : s; }
 /* Remaining movie time, seconds (S2+0x3b4; firmware switches to S2+0x3c0 in some 4K-photo states,
@@ -127,7 +137,7 @@ static inline int st_shots_left(void)    { return ST_RS32(ST_S2 + (ST_R8(0x1f607
 static inline int st_card_state_raw(void)  { return ST_R8(0x01d78682u); }          /* 0 = no card */
 static inline int st_card_present(void)    { return st_card_state_raw() != 0; }
 static inline int st_card_protected(void)  { return ST_R8(0x01d78681u) == 1; }
-static inline int st_card_busy(void)       { return ST_R8(ST_S2 + 0x474) != 0; }   /* Wi-Fi sd_access, LIKELY */
+static inline int st_card_busy(void)       { return ST_R8(ST_S2 + ST_S2_SDBUSY) != 0; }   /* Wi-Fi sd_access, LIKELY */
 static inline st_u32 st_card_free_clusters(void) { return ST_R32(0x01d78698u); }
 static inline st_u32 st_card_cluster_bytes(void) { return ST_R32(0x01d786a0u); }
 static inline st_u32 st_card_free_mb(void) {

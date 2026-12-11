@@ -16,3 +16,5 @@ gx80_v13	g80	source
 0x97264e	0x943500	disp caller id: return address after bl 0x972e5a <-> bl 0x9440f6, same order and shape
 0x97269a	0x943532	disp caller id: return address after bl 0x972e5a <-> bl 0x9440f6, same order and shape
 0x970f78	0x942114	SRC_SITE0: BL to SET_SRC 0xf61ae (twin of v12 bl 0xd027a); live bytes b4f74bd8
+0x1d78686	0x1d98cc6	card state: v1.2 0x1d786bc-0x3a; card getters twin v1.2 0x2b4954 <-> G80 0x2c4c90 (40 insns): base 0x1d98d00
+0x1d78685	0x1d98cc5	card write-protect: base-0x3b, same twin
