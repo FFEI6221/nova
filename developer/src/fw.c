@@ -312,6 +312,10 @@ int p_ui_call(u32 fn, u32 a0, u32 a1, u32 a2, u32 a3) { if (ui_hook_enable() < 0
 static void sleep_ms(u32 ms) { S.heartbeat = 0; disp_alive(); dly_tsk(ms ? ms : 1); }   /* also declared above p_block_flip */
 int p_cinelike(int on)
 {
+#ifdef NOVA_G80
+    if (on) return -1;    /* port13 G80: cinelike_enable's cleanup rewrites every pointer in 0x7d0000..0x920000 (G80 firmware data
+                           * up to 0x8215f6 lies there) and uses unresolved v1.2 RAM tables (MENU_REF_DATA): off until ported */
+#endif
     if (on) { if (ui_hook_enable() < 0) return -1; return cinelike_enable() < 0 ? -2 : 1; }
     if (cinelike_active()) { int t = cinelike_disable(0); (void)t; (void)sleep_ms; }
     return 0;
