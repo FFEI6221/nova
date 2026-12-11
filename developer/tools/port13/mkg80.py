@@ -50,10 +50,14 @@ class PortReloc:
     def __init__(self, portmap=None):
         self.R = Reloc()
         self.pm = portmap if portmap is not None else load_portmap()
-        # RAM map (v13->g80) from literal-pair voting, merged on top of the program portmap
-        ramp = os.path.join(HERE, "ram_map.tsv")
-        if os.path.exists(ramp):
-            for ln in open(ramp).read().splitlines()[1:]:
+        # supplementary v13->g80 maps merged on top of the program portmap:
+        #   ram_map.tsv   RAM addresses from literal-pair voting
+        #   g80_extra.tsv program refs from the full BSim matcher (resolve_more.py)
+        for fn in ("ram_map.tsv", "g80_extra.tsv"):
+            p = os.path.join(HERE, fn)
+            if not os.path.exists(p):
+                continue
+            for ln in open(p).read().splitlines()[1:]:
                 f = ln.split("\t")
                 if len(f) >= 2:
                     try:

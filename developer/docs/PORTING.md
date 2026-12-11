@@ -381,3 +381,17 @@ supplied by the field-offset layer (offset_votes.tsv). Full .data-shadow coverag
 exact G80 startup copy-loop src->dst, not interpolation: the shadow delta is base +0x20000 but with
 per-struct local shifts (0x1fdf4..0x20640), so interpolating across a struct boundary would mis-map a
 field. That copy-loop RE is the next RAM lever.
+
+## Expanded matcher pass (full twin set)
+
+The portmap's 394 twins are the NOVA-referenced subset. Running the whole BSim match (`bsim_match.py` on
+the committed Ghidra exports) yields 11160 verified + same-layout twin pairs (`twins_expanded.tsv`). Feeding
+that set to the literal voter resolves 4138 firmware addresses (RAM + program pointers) into `ram_map.tsv`,
+and `resolve_more.py` adds 33 program refs the matcher reaches directly (`g80_extra.tsv`). `mkg80.py` merges
+both on top of the portmap.
+
+Result (1011 distinct firmware addresses NOVA references): 506 resolved. program_code 618/643 (96%),
+program_data 138/223, settings 57/61. Remaining walls: ram 164/699 (interiors = base[ram_map] + offset
+[offset_votes], a synthesis the gap counter does not credit), postboot 0/205 (no Ghidra export of the
+postboot images yet), program_data 85 (table bases reached only by the accessor path, needs Ghidra refsto/
+refsfrom). None are address-resolution dead ends; they need offset synthesis or a Ghidra pass, not guesses.

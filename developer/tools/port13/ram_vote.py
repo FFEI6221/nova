@@ -42,9 +42,10 @@ PORTMAP = os.path.join(HERE, "g80_portmap.tsv")
 md = capstone.Cs(capstone.CS_ARCH_ARM, capstone.CS_MODE_THUMB)
 md.detail = True
 
-# RAM address ranges NOVA uses (from fwreloc + gap report): settings and the big RAM window.
+# Literal targets we vote on: settings + the big RAM window, and program data/code (0x20000..0x920000).
+# A literal pool entry that is a firmware pointer maps the same way its twin's slot does.
 def is_ram(v):
-    return (0x40000 <= v < 0x56000) or (0x01c00000 <= v < 0x08000000)
+    return (0x20000 <= v < 0x920000) or (0x01c00000 <= v < 0x08000000)
 
 _BR = {"b", "bl", "bx", "blx", "cbz", "cbnz"}
 def _mkey(ins):
@@ -79,9 +80,9 @@ def literal(img, ins):
                 return struct.unpack_from("<I", img, off)[0]
     return None
 
-def load_pairs():
+def load_pairs(path=None):
     pairs = []
-    for ln in open(PORTMAP).read().splitlines()[1:]:
+    for ln in open(path or PORTMAP).read().splitlines()[1:]:
         f = ln.split("\t")
         if len(f) < 2:
             continue
@@ -92,7 +93,8 @@ def load_pairs():
     return pairs
 
 def main():
-    pairs = load_pairs()
+    twins = sys.argv[1] if len(sys.argv) > 1 else None
+    pairs = load_pairs(twins)
     votes = defaultdict(Counter)
     nsites = 0
     for gx, g8 in pairs:
