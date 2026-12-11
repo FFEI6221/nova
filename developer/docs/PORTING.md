@@ -342,3 +342,26 @@ still-open RAM-data (0x1d2x/.data shadow) resolution: NOVA's struct *bases* (e.g
 `0x03dc3058`) live in that unresolved space. So this layer is engine-complete and triaged; full
 closure rides on RAM-data resolution plus the camera as oracle (proof-of-life proved live offset
 tests are cheap and reversible).
+
+## Generic model relocator and the G80 gap
+
+`mkg80.py` is the generic "RelocPort": a `PortReloc` class, interface-compatible with `fwreloc.Reloc`,
+that maps a NOVA (GX80 v1.2) firmware address to G80 by composing two legs in one `reloc()` call:
+
+    v12 addr --[fwreloc, must be 'high']--> v13 addr --[g80_portmap.tsv]--> g80 addr
+
+An address is resolved iff both legs succeed. Cameras 2-4 reuse the engine and only swap the portmap
+and the per-model images. Requires the decrypted GX80 v1.2 and v1.3 workspaces (fwreloc model) plus the
+decrypted G80 program image (enc byte replacement); build with `GX80_ROOT` pointing at them.
+
+Running `mkg80.py` (no toolchain needed -- source analysis only) writes `g80_gap.tsv` and reports the
+exact remaining work for a buildable G80 NOVA.BIN. Current state (1011 distinct firmware addresses NOVA
+references): program_code 570/643 resolved (89%), program_data 134/223, settings_ram 56/61, and the two
+walls at 0% -- **ram (699 occurrences)** and **postboot1/2/5 (205)**. Every unresolved address fails at
+the v13->g80 leg: fwreloc (the GX80-internal v12->v13 map) is complete, so the whole gap is G80 portmap
+coverage. RAM is NOVA's runtime struct bases (e.g. `SHADOW_D`, `SCR_LCD`) -- the same unresolved .data
+shadow the field-offset layer depends on. Postboot G80 images are decrypted but have no Ghidra export yet.
+
+Remaining blockers for a flashable build, in order: (1) resolve RAM + postboot addresses (RE, offline-
+capable: extend resolve_data / rerun the matcher on postboot once its Ghidra export exists); (2) the
+armv7a clang+lld+llvm toolchain to compile; (3) the camera for the flash/test.
