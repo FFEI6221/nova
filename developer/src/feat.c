@@ -428,13 +428,21 @@ static void c24_apply(void)
  * prime suspect: the genuine 200 Mbps FHD entries keep w17 = 2). Until that is understood the option is hidden and forced
  * to "Camera"; br_experimental (USB / emulator only) keeps the old path testable. Stock reference = the firmware's own .data
  * initialiser in the program image (scatter-load table 0x3c518: 0x7706ec -> 0x1d20000, copied at every boot). */
-volatile u32 br_experimental = 1;               /* 1.0: shipped as "4K bitrate (experimental)": row visible, Camera at every start */
+#ifdef NOVA_G80
+volatile u32 br_experimental = 0;               /* port13 G80: the encoder-table code (mode_entry/rc/r12, DATA_INIT stock image) is
+                                                   GX80 layout: the relocated calls are not twins (audit_calls 0/8) -> row hidden, never run */
+#else
+volatile u32 br_experimental = 1;
+#endif               /* 1.0: shipped as "4K bitrate (experimental)": row visible, Camera at every start */
 #define DATA_RAM  0x01d20000u
 #define DATA_INIT 0x007706ecu
 static u32 stock32(u32 a) { return p_peek32(a - DATA_RAM + DATA_INIT); }
 int br_restore_count, br_check_runs;
 static int br_stock_restore(void)            /* every location the bitrate code can write, compared with stock; repairs */
 {
+#ifdef NOVA_G80
+    return 0;                                   /* port13 G80: see br_experimental */
+#endif
     u32 (*const mode_entry)(u32) = (u32 (*)(u32))(0x341302u | 1), (*const mode_rc)(u32) = (u32 (*)(u32))(0x33c83au | 1),
         (*const mode_r12)(u32) = (u32 (*)(u32))(0x33dca8u | 1);
     int n = 0; br_check_runs++;
@@ -450,6 +458,9 @@ static int br_stock_restore(void)            /* every location the bitrate code 
 }
 static void br_apply(void)
 {
+#ifdef NOVA_G80
+    cfg.br4k = 0; return;                       /* port13 G80: see br_experimental */
+#endif
     if (!br_experimental) cfg.br4k = 0;
     if (cfg.br4k == 0) { if (!p_recording()) br_dbg[0] = -br_stock_restore(); return; }
     u32 (*const mode_entry)(u32) = (u32 (*)(u32))(0x341302u | 1), (*const mode_rc)(u32) = (u32 (*)(u32))(0x33c83au | 1),
