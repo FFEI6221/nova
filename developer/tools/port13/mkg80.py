@@ -165,20 +165,29 @@ def _fmt(old, new):
 # journal + dispatcher stub lift from 0x90a800/0x90ff00 to 0x918000/0x91d700 (still in the gap) so the
 # main image keeps ~58K of growth room below them. Camera flash + theme2+shoot test is the final
 # confirmation of the FAR band; everything else is static/service-mode evidence.
+# Initial-test G80 layout: theme2 image pool is switched off (T2_POOL_BYTES=16u) so .far
+# shrinks to ~17 KiB. The whole image then fits the only provably-free normal-mode region,
+# the low gap 0x822000..0x920000 (below postboot1): main .text, then .far just under the
+# journal at 0x913000, then the journal/stub at 0x918000 — all below 0x920000. -Oz plus the
+# injected aeabi_rt.c (EABI helpers the -Oz codegen needs) give the size headroom.
+# NOTE: high-RAM FAR (0xc90000 etc.) is UNSAFE — it is live postboot1 image in normal mode.
+# Full theme2 (120 KiB pool) needs its own FAR home and is deferred until the base build is
+# camera-proven. See g80_aeabi_rt.c, copied into the tree by write_tree().
 G80_LAYOUT = [
-    ("build.sh", "-O3 ", "-Os ", 1),
-    ("nova.ld", ".far 0x7dd300 ", ".far 0xc90000 ", 1),
-    ("nova.ld", "__far_end <= 0x800000", "__far_end <= 0xce0000", 1),
+    ("build.sh", "-O3 ", "-Oz -DT2_POOL_BYTES=16u ", 1),
+    ("build.sh", 'LIST="fw ', 'LIST="fw aeabi_rt ', 1),
+    ("nova.ld", ".far 0x7dd300 ", ".far 0x913000 ", 1),
+    ("nova.ld", "__far_end <= 0x800000", "__far_end <= 0x918000", 1),
     ("nova.ld", "_end <= 0x910000", "_end <= 0x920000", 1),
     ("nova.ld", "_end <= 0x90a800", "_end <= 0x918000", 1),
-    ("nova_payload.ld", ".far 0x7dd300 ", ".far 0xc90000 ", 1),
-    ("nova_payload.ld", "__far_end <= 0x800000", "__far_end <= 0xce0000", 1),
+    ("nova_payload.ld", ".far 0x7dd300 ", ".far 0x913000 ", 1),
+    ("nova_payload.ld", "__far_end <= 0x800000", "__far_end <= 0x918000", 1),
     ("nova_payload.ld", "_end <= 0x90a800", "_end <= 0x918000", 1),
     ("nova_payload.ld", "_end <= 0x90ff00", "_end <= 0x91d700", 1),
     ("src/unhook.h", "0x0090a800u", "0x00918000u", 1),
     ("src/unhook.h", "0x0090ff00u", "0x0091d700u", 1),
     ("src/fwdisp.c", "0x0090ff00u", "0x0091d700u", 1),
-    ("src/plat.h", "(0x7dd300..0x800000", "(0xc90000..0xce0000", None),
+    ("src/plat.h", "(0x7dd300..0x800000", "(0x913000..0x918000", None),
 ]
 
 
@@ -239,6 +248,8 @@ def write_tree(src, dst, force=False):
         _shutil.rmtree(dst)
     _shutil.copytree(src, dst, ignore=_shutil.ignore_patterns("out", "tmp.*", "__pycache__"))
     os.makedirs(os.path.join(dst, "sdk_g80"), exist_ok=True)
+    # EABI runtime helpers the -Oz codegen emits out-of-line (freestanding build has no libgcc)
+    _shutil.copy(os.path.join(HERE, "g80_aeabi_rt.c"), os.path.join(dst, "src", "aeabi_rt.c"))
     for path, rel in files:
         t = texts[rel]
         for s, e, new in sorted(edits.get(rel, []), key=lambda x: -x[0]):
