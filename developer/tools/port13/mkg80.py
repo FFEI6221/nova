@@ -50,6 +50,16 @@ class PortReloc:
     def __init__(self, portmap=None):
         self.R = Reloc()
         self.pm = portmap if portmap is not None else load_portmap()
+        # RAM map (v13->g80) from literal-pair voting, merged on top of the program portmap
+        ramp = os.path.join(HERE, "ram_map.tsv")
+        if os.path.exists(ramp):
+            for ln in open(ramp).read().splitlines()[1:]:
+                f = ln.split("\t")
+                if len(f) >= 2:
+                    try:
+                        self.pm.setdefault(int(f[0], 16) & ~1, int(f[1], 16))
+                    except ValueError:
+                        pass
         # G80 program image, for enc (original-byte) replacement at the g80-relocated site
         import glob
         g80 = None

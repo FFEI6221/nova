@@ -365,3 +365,19 @@ shadow the field-offset layer depends on. Postboot G80 images are decrypted but 
 Remaining blockers for a flashable build, in order: (1) resolve RAM + postboot addresses (RE, offline-
 capable: extend resolve_data / rerun the matcher on postboot once its Ghidra export exists); (2) the
 armv7a clang+lld+llvm toolchain to compile; (3) the camera for the flash/test.
+
+## RAM resolution by literal-pair voting
+
+`ram_vote.py` closes part of the RAM gap without Ghidra. A RAM address is loaded in code as a
+PC-relative literal (`ldr rX,[pc,#imm]`). In a twin pair with an identical instruction stream, the
+literal at slot k on GX80 v1.3 maps to the literal at slot k on G80. Voting across the 394 twins
+resolves 186 distinct v1.3 RAM addresses (178 shifted, 8 identity) -> `ram_map.tsv`, which `mkg80.py`
+merges on top of the portmap. Covers struct bases in the .data shadow (0x1d2xxxx), .bss (0x1f6xxxx)
+and settings (0x4xxxx).
+
+Limit: the voter resolves RAM *bases* that appear as bare literals in twin code. NOVA often uses
+`base + offset` interiors, so only ~70 of its RAM occurrences coincide directly; the `+offset` part is
+supplied by the field-offset layer (offset_votes.tsv). Full .data-shadow coverage (306 refs) needs the
+exact G80 startup copy-loop src->dst, not interpolation: the shadow delta is base +0x20000 but with
+per-struct local shifts (0x1fdf4..0x20640), so interpolating across a struct boundary would mis-map a
+field. That copy-loop RE is the next RAM lever.
