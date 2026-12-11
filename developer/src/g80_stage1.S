@@ -72,7 +72,7 @@ s1_fail:
 @ shows it as breadcrumb [6]); the journal stays valid (NOVA's own replay then finds nothing left to do).
     .thumb_func
 s1_unhook:
-    push {r4, r5, r6, r7, r8, r9, r10, r11, lr}
+    push {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}   @ 10 words: 8-byte aligned stack for the firmware calls
     ldr r4, =0x918000               @ nj_hdr
     movs r9, #0                     @ restored
     ldr r0, [r4]
@@ -144,8 +144,8 @@ s1u_wr:
     mov r0, r11
     ldr r3, =0x3202c                @ ARM: interrupts back (G80 twin of v1.2 0x31d60)
     blx r3
-    mov r0, r7
-    mov r1, r8
+    bic r0, r7, #63                 @ whole lines: 0x45300c steps 64 from r0 and would miss the second line of a
+    movs r1, #128                   @ site that straddles one
     ldr r3, =0x45300c               @ ARM: D-cache clean over (r0, r1)
     blx r3
     adds r9, #1
@@ -157,7 +157,7 @@ s1u_done:
     blx r3
 s1u_out:
     str r9, [r4, #28]               @ hdr.rsv = restored (0 if no valid journal)
-    pop {r4, r5, r6, r7, r8, r9, r10, r11, pc}
+    pop {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
     .ltorg
     .align 2
 s1_path:

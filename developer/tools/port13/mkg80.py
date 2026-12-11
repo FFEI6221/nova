@@ -281,7 +281,7 @@ def write_tree(src, dst, force=False):
     img = os.path.join(pr.R_root(), "firmware", "preserved", "g80_decrypted", "program.plaintext.bin")
     if os.path.exists(img):
         import subprocess
-        subprocess.check_call([sys.executable, os.path.join(HERE, "mk_s1orig.py"), img, os.path.join(dst, "src", "g80_s1orig.c"), "0x100"])
+        subprocess.check_call([sys.executable, os.path.join(HERE, "mk_s1orig.py"), img, os.path.join(dst, "src", "g80_s1orig.c"), "0x190"])   # = mk_stage1.sh S1_MAX: stage 1 is 0x184 bytes
     else:
         print("WARN no G80 image: src/g80_s1orig.c not generated (the build will fail at link)", file=sys.stderr)
     for path, rel in files:
