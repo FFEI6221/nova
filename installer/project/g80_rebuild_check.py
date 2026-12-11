@@ -26,8 +26,8 @@ def main():
     fw_path, model_s, key_hex = sys.argv[1], sys.argv[2], sys.argv[3]
     model = model_s.encode("ascii")
     key = bytes.fromhex(key_hex)
-    rebuild.KEY = key
-    rebuild.MODEL = model
+    # rebuild.records() takes expected_model explicitly and the round-trip below calls aes5.cbc with `key`
+    # directly, so no module-global monkeypatch is needed; rebuild.rebuild() now also takes key/model as args.
 
     data = open(fw_path, "rb").read()
     got_model = data[12:28].split(b"\0")[0]
