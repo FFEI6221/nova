@@ -317,6 +317,10 @@ static void vq_trace_tick(u32 now)
 static int qv_on; static void qv_restore_stock(void);
 void feat_vq_boot_check(void)                    /* b27: a hidden id saved by the camera while NOVA's override is off -> a listed one */
 {
+#ifdef NOVA_G80
+    return;   /* port13 G80: settings offsets (S+0x1db/0x15c) and validator sites unverified; qv_restore_stock's "NOVA range"
+                 0x7d0000..0x920000 covers G80 program data (to 0x8215f6): it could patch real data. Off until ported */
+#endif
     if (!qv_on) qv_restore_stock();                                    /* b31: validator patches left by an earlier instance */
     u32 cur = p_peek8(S_BASE + 0x1db);
     if (!cfg.vq && vq_is_hidden(cur) && p_peek8(S_BASE + 0x15c) == 5) { p_ui_call(QL_SET | 1, vq_stock_fallback(), 0, 0, 0); vq_dbg[5]++; }
