@@ -136,7 +136,9 @@ void g9_fnx_key_filter(u32 *ks, u32 hold_mask)    /* key task, right after the f
         if (cfg.lock_dial)   drop |= K_DIAL;
         if (cfg.lock_disp)   drop |= K_DISP;
         ks[0] &= ~drop; ks[1] &= ~drop;
-#ifndef NOVA_G80                                                       /* port13 G80: dial fields differ: lock_dial not available yet */
+#ifdef NOVA_G80
+        if (cfg.lock_dial) { *(volatile i16 *)((u8 *)ks + 0x28) = 0; *(volatile i16 *)((u8 *)ks + 0x2c) = 0; }   /* port13 G80 deltas */
+#else
         if (cfg.lock_dial) { *(volatile i16 *)((u8 *)ks + 0x26) = 0; *(volatile i16 *)((u8 *)ks + 0x2a) = 0; }
 #endif
     }

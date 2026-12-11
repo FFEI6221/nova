@@ -223,7 +223,11 @@ void key_after(u32 *ks)
         if (pressed) { q_push(pressed); rep_scans = 0; }
         else if (raw & (K_UP | K_DOWN | K_LEFT | K_RIGHT)) { if (++rep_scans > 40 && (rep_scans % 9) == 0) q_push(raw & (K_UP | K_DOWN | K_LEFT | K_RIGHT)); }
         else rep_scans = 0;
-#ifndef NOVA_G80                                                       /* port13 G80: dial fields differ (gx80_state.h): no dial in the menu yet */
+#ifdef NOVA_G80
+        { int d = -(*(volatile i16 *)((u8 *)ks + 0x28)) - *(volatile i16 *)((u8 *)ks + 0x2c);   /* port13 G80: rear + front deltas, + = right */
+          if (d) q_push(menu_compact() ? (d > 0 ? K_RIGHT : K_LEFT) : (d > 0 ? K_DOWN : K_UP));
+          *(volatile i16 *)((u8 *)ks + 0x28) = 0; *(volatile i16 *)((u8 *)ks + 0x2c) = 0; }
+#else
         { int d = *(volatile i16 *)((u8 *)ks + 0x26) + *(volatile i16 *)((u8 *)ks + 0x2a);                 /* dials scroll the menu and are hidden from the camera */
           if (d) q_push(menu_compact() ? (d > 0 ? K_RIGHT : K_LEFT) : (d > 0 ? K_DOWN : K_UP));   /* peek: the dial changes the value (Synchro Scan etc.) */
           *(volatile i16 *)((u8 *)ks + 0x26) = 0; *(volatile i16 *)((u8 *)ks + 0x2a) = 0; }

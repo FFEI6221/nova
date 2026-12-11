@@ -214,12 +214,13 @@ static inline int st_touch_lcd_x(int x)  { return x + (x >> 3); }   /* *9/8 with
  * 5. Dials (raw key-scan struct, valid right after 0x164f82 returns, i.e. inside the 0x1651da hook)
  * ================================================================================================ */
 #ifdef NOVA_G80
-/* port13 G80: +0x26 is not a dial here (flips 0<->2 with no input: phantom menu scrolling) and the dials are
- * position counters, not per-scan deltas (live 11 Dec 2026: rear +0x28 (mirror +0x32), front +0x2e, -1 per click
- * right). Zeroing positions could shift camera settings: no dial input to NOVA until G80's key scan is decoded. */
-static inline int st_dial_a_delta(void)  { return 0; }
-static inline int st_dial_b_delta(void)  { return 0; }
-static inline void st_dial_swallow(void) { }
+/* port13 G80 (key scan 0x1dede2, hardware 11 Dec 2026): per-scan dial DELTAS are computed by the firmware from the
+ * position words 0x1d9b5a4+0xe (rear) / +0xc (front): ks+0x28 = rear delta (previous position at +0x2a, mirror
+ * +0x30/+0x32), ks+0x2c = front delta (previous at +0x2e). One click right = -1. Zeroing the DELTA fields after the scan
+ * hides the turn from the camera; the previous-position fields keep tracking, so nothing jumps later. */
+static inline int st_dial_a_delta(void)  { return -ST_RS16(ST_KS + 0x28); }   /* rear, + = right */
+static inline int st_dial_b_delta(void)  { return -ST_RS16(ST_KS + 0x2c); }   /* front, + = right */
+static inline void st_dial_swallow(void) { *(volatile st_s16 *)(ST_KS + 0x28) = 0; *(volatile st_s16 *)(ST_KS + 0x2c) = 0; }
 #else
 static inline int st_dial_a_delta(void)  { return ST_RS16(ST_KS + 0x26); }   /* encoder-ISR dial, CERTAIN */
 static inline int st_dial_b_delta(void)  { return ST_RS16(ST_KS + 0x2a); }   /* second counter, CERTAIN field */
