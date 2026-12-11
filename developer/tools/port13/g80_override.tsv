@@ -5,3 +5,13 @@ gx80_v13	g80	source
 0x59d0d00	0x594ed00	OSD plane 1: screen record [0x3dcb4b8+0x10] live; planes 1024x768, 0x300000 apart
 0x3dc3058	0x3dcb568	SCR_LCD: pbtwin 40 votes; live entry holds 720x480 / 1024x768 and +0x2c -> record 0x3dcb4b8
 0x3dc3090	0x3dcb5a0	SCR_TV: SCR_LCD + 0x38 as on v1.2 (pbtwin 40 votes)
+0x3c05bf0	0x3c05bb0	SWAP_LIT: G80 funnel 0x932850 ldr r2,[pc,#0x100] literal (pbtwin 68 votes, 0 conflicts)
+0x97249c	0x943372	SRC_SITE1: 2nd BL caller of SET_SRC 0xf61ae in G80 pb1 (v12 callers 0x970f78/0x97249c <-> 0x942114/0x943372)
+0xd027a	0xf61ae	SET_SRC: identical prologue to v12 0xd027a; portmap 0xd15dc was mid-instruction
+0x2b582c	0x2c5b88	LOCK13_ACQ: token twin; v12 pair 0x2b5780/0x2b5ba0 <-> G80 0x2c5b88/0x2c5fa8, neighbours shift +0x10408; portmap 0x2c5ad2 wrong
+0x9721dc	0x9430c4	disp caller id: return address after bl 0x972e5a <-> bl 0x9440f6, same order and shape
+0x9721f0	0x9430d8	disp caller id: return address after bl 0x972e5a <-> bl 0x9440f6, same order and shape
+0x972532	0x943408	disp caller id: return address after bl 0x972e5a <-> bl 0x9440f6, same order and shape
+0x972546	0x94341c	disp caller id: return address after bl 0x972e5a <-> bl 0x9440f6, same order and shape
+0x97264e	0x943500	disp caller id: return address after bl 0x972e5a <-> bl 0x9440f6, same order and shape
+0x97269a	0x943532	disp caller id: return address after bl 0x972e5a <-> bl 0x9440f6, same order and shape
