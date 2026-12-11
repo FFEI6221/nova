@@ -157,12 +157,28 @@ def _fmt(old, new):
     return pre + s + suf
 
 
-# G80 memory layout (free region 0x822000..0x910000; image ends 0x82160c). These replace GX80's
-# image-size-dependent constants. Provisional until a real build + camera test tunes them.
+# G80 memory layout (image ends 0x82160c). Build the main image at BASE 0x822000 with -Os
+# (NOVA has its own memcpy; -Oz would need __aeabi_* helpers): main(948K)+journal+stub fit the
+# trusted free gap 0x822000..0x920000 (verified free in service mode AND the GX80-equivalent region).
+# FAR (theme2's 137K NOLOAD pool) moves to 0xc90000..0xce0000: a 320K band with ZERO references in
+# the 9MB program (Ghidra dump_ramconsts) and empty in a live service-mode RAM sweep. The warm-restart
+# journal + dispatcher stub lift from 0x90a800/0x90ff00 to 0x918000/0x91d700 (still in the gap) so the
+# main image keeps ~58K of growth room below them. Camera flash + theme2+shoot test is the final
+# confirmation of the FAR band; everything else is static/service-mode evidence.
 G80_LAYOUT = [
-    ("nova.ld", ".far 0x7dd300 ", ".far 0x822000 ", 1),
-    ("nova_payload.ld", ".far 0x7dd300 ", ".far 0x822000 ", 1),
-    ("src/plat.h", "(0x7dd300..0x800000", "(0x822000..0x910000", None),
+    ("build.sh", "-O3 ", "-Os ", 1),
+    ("nova.ld", ".far 0x7dd300 ", ".far 0xc90000 ", 1),
+    ("nova.ld", "__far_end <= 0x800000", "__far_end <= 0xce0000", 1),
+    ("nova.ld", "_end <= 0x910000", "_end <= 0x920000", 1),
+    ("nova.ld", "_end <= 0x90a800", "_end <= 0x918000", 1),
+    ("nova_payload.ld", ".far 0x7dd300 ", ".far 0xc90000 ", 1),
+    ("nova_payload.ld", "__far_end <= 0x800000", "__far_end <= 0xce0000", 1),
+    ("nova_payload.ld", "_end <= 0x90a800", "_end <= 0x918000", 1),
+    ("nova_payload.ld", "_end <= 0x90ff00", "_end <= 0x91d700", 1),
+    ("src/unhook.h", "0x0090a800u", "0x00918000u", 1),
+    ("src/unhook.h", "0x0090ff00u", "0x0091d700u", 1),
+    ("src/fwdisp.c", "0x0090ff00u", "0x0091d700u", 1),
+    ("src/plat.h", "(0x7dd300..0x800000", "(0xc90000..0xce0000", None),
 ]
 
 
