@@ -503,7 +503,10 @@ static void nova_bringup(int first)
 {
     nova_boot.stage = NB_INIT; nova_boot.t_init = sys_ticks(); boot_led(NB_INIT);
 #ifdef NOVA_G80
-    { extern int nova_unhooked; bc_put(5, (u32)nova_unhooked); }                                  /* journal entries undone at this entry (uh_run) */
+    { extern int nova_unhooked; bc_put(5, (u32)nova_unhooked); }
+#ifdef NOVA_G80
+    { extern u32 nova_s1_unhooked; bc_put(6, nova_s1_unhooked); }                                 /* restored by the stage 1 before the load */
+#endif                                  /* journal entries undone at this entry (uh_run) */
 #endif
     bc_step(1); if (first) { g_init(band); bc_step(2); g_band(band, 0, BAND_H); bc_step(3); feat_init(); bc_step(4); pages_init(); } bc_step(5);
     boot_progress(1); bc_step(6); boot_pump(); bc_step(7);                                       /* the start-up chip appears (settings are known now) */
@@ -636,6 +639,7 @@ static int task_alive(void)
 }
 /* a word inside the loaded file: it reads 'LOAD' only right after the loader (or the PC) copied the file into RAM */
 __attribute__((section(".loadmark"), used)) volatile u32 nova_loadmark = 0x44414f4cu;
+u32 nova_s1_unhooked;                       /* port13 G80: journal sites the stage 1 restored before loading this build (-1: no valid journal) */
 int nova_unhooked;                         /* b18: sites restored by uh_run() at this entry (-1: a journalled NOVA was alive) */
 __attribute__((section(".text.entry"))) int nova_entry(void *arg)
 {
@@ -659,6 +663,9 @@ __attribute__((section(".text.entry"))) int nova_entry(void *arg)
      * firmware back before anything else (unhook.h): with the card dispatcher this already happened before the load;
      * as a direct GX80LDR.BIN payload (or PC load) the loader's copy may already have overwritten the old code that the
      * firmware's tasks still branch into (that window cannot be closed here: use the dispatcher card). */
+#ifdef NOVA_G80
+    u32 s1u = uh_journal_valid((volatile nj_hdr *)NJ_AT, NJ_CAP) ? ((volatile nj_hdr *)NJ_AT)->rsv : 0xffffffffu;   /* sites the stage 1 restored before the load */
+#endif
     int uh = fw == NOVA_FW ? uh_run(fw) : 0;
     if (first) {
         extern u32 __bss_start[], __bss_end[], __data_start[], __data_end[], __data_load[];
@@ -670,13 +677,16 @@ __attribute__((section(".text.entry"))) int nova_entry(void *arg)
     }
     nova_boot.magic = 0x544f4f42u; nova_boot.stage = NB_ENTRY; nova_boot.t_entry = sys_ticks();
     nova_unhooked = uh;
+#ifdef NOVA_G80
+    { extern u32 nova_s1_unhooked; nova_s1_unhooked = s1u; }
+#endif
     nova_boot.flags = (nova_boot.flags & ~0xff00u) | ((u32)fw << 8);
     ck.tskatr = TA_ACT; ck.exinf = (u32)first; ck.task = nova_task; ck.itskpri = 150; ck.stksz = sizeof nova_stack; ck.stk = nova_stack;
     if (fw != NOVA_FW) { nova_boot.stage = NB_WRONGFW; nova_boot.why = 0x46570000u | (u32)fw; ck.task = nova_inert_task; }
     int id = acre_tsk(&ck); S.task_id = (u32)id;
     if (fw == NOVA_FW && id > 0 && id <= 219 && !G80_NOJOURNAL) {                         /* b18: a new journal, owned by this task */
         volatile nj_hdr *j = (volatile nj_hdr *)NJ_AT;
-        j->n = 0; j->overflow = 0; j->gen++; j->tcb = 0x01d004b4u + ((u32)id - 1) * 0x144u; j->task_fn = (u32)nova_task;
+        j->n = 0; j->overflow = 0; j->rsv = 0; j->gen++; j->tcb = 0x01d004b4u + ((u32)id - 1) * 0x144u; j->task_fn = (u32)nova_task;
         j->inv = ~NJ_MAGIC; j->magic = NJ_MAGIC; nj_on = 1;
     }
     return id;                                                          /* nothing else here: no hook, no file, no patch */

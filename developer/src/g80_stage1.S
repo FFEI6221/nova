@@ -20,6 +20,7 @@ s1_entry:                           @ 0x800008 (called at 0x800009)
     push {r4, r5, r6, lr}
     sub sp, #0x20                   @ fs_file (0x20 bytes)
     mov r4, r0                      @ the loader's status block, passed on to NOVA
+    bl s1_unhook                    @ first undo the previous NOVA build's patches (RAM survives the power switch)
     mov r0, sp
     adr r1, s1_path
     movs r2, #2                     @ read
@@ -63,6 +64,101 @@ s1_fail:
     rsbs r0, r0, #0
     add sp, #0x20
     pop {r4, r5, r6, pc}
+@ s1_unhook: replay NOVA's run-time journal (unhook.h: nj_hdr at NJ_AT 0x918000, 926 entries of 24 bytes) BEFORE the
+@ load. The power switch keeps RAM, so the previous build's hooks (touch poll every ~10 ms, keys, display, LUT) still
+@ branch into its layout; while fs_read copies the new build over it they ran half-loaded code: frozen live view on the
+@ first start after an update (hardware, 11 Dec 2026). Same rules as uh_replay: newest first, only sites outside NOVA,
+@ only where the bytes are still NOVA's, interrupts off around each write. The number restored goes to hdr.rsv (NOVA
+@ shows it as breadcrumb [6]); the journal stays valid (NOVA's own replay then finds nothing left to do).
+    .thumb_func
+s1_unhook:
+    push {r4, r5, r6, r7, r8, r9, r10, r11, lr}
+    ldr r4, =0x918000               @ nj_hdr
+    movs r9, #0                     @ restored
+    ldr r0, [r4]
+    ldr r1, =0x314a564e             @ 'NVJ1'
+    cmp r0, r1
+    bne s1u_out
+    ldr r0, [r4, #4]
+    mvns r0, r0
+    cmp r0, r1
+    bne s1u_out
+    ldr r5, [r4, #8]                @ n
+    movw r0, #926
+    cmp r5, r0
+    bhi s1u_out
+s1u_next:
+    subs r5, #1
+    bmi s1u_done
+    movs r0, #24
+    mul r6, r5, r0
+    add r6, r4
+    adds r6, #32                    @ e = &hdr.e[i]
+    ldr r7, [r6]                    @ addr
+    ldrb r8, [r6, #4]               @ len
+    cmp r8, #0
+    beq s1u_next
+    cmp r8, #8
+    bhi s1u_next
+    cmp r7, #0x20000
+    blo s1u_next
+    add r0, r7, r8                  @ end
+    cmp r0, #0x08000000
+    bhi s1u_next
+    ldr r1, =0x822000               @ NOVA on G80: 0x822000..0x920000
+    cmp r0, r1
+    bls s1u_range
+    ldr r1, =0x920000
+    cmp r7, r1
+    blo s1u_next                    @ never into NOVA
+s1u_range:
+    movs r10, #0                    @ k
+    movs r11, #0                    @ orig differs from mine
+s1u_cmp:
+    ldrb r0, [r7, r10]
+    add r1, r6, #16
+    ldrb r1, [r1, r10]              @ mine[k]
+    cmp r0, r1
+    bne s1u_next                    @ not NOVA's bytes any more: leave it
+    add r2, r6, #8
+    ldrb r2, [r2, r10]              @ orig[k]
+    cmp r2, r1
+    it ne
+    movne r11, #1
+    add r10, #1
+    cmp r10, r8
+    blo s1u_cmp
+    cmp r11, #0
+    beq s1u_next
+    ldr r3, =0x31f98                @ ARM: interrupts off -> state (G80 twin of v1.2 0x31ccc)
+    blx r3
+    mov r11, r0
+    movs r10, #0
+s1u_wr:
+    add r2, r6, #8
+    ldrb r2, [r2, r10]
+    strb r2, [r7, r10]
+    add r10, #1
+    cmp r10, r8
+    blo s1u_wr
+    mov r0, r11
+    ldr r3, =0x3202c                @ ARM: interrupts back (G80 twin of v1.2 0x31d60)
+    blx r3
+    mov r0, r7
+    mov r1, r8
+    ldr r3, =0x45300c               @ ARM: D-cache clean over (r0, r1)
+    blx r3
+    adds r9, #1
+    b s1u_next
+s1u_done:
+    cmp r9, #0
+    beq s1u_out
+    ldr r3, =0x453120               @ ARM: I-cache invalidate
+    blx r3
+s1u_out:
+    str r9, [r4, #28]               @ hdr.rsv = restored (0 if no valid journal)
+    pop {r4, r5, r6, r7, r8, r9, r10, r11, pc}
+    .ltorg
     .align 2
 s1_path:
     .asciz "a:\\NOVAG80.BIN"
