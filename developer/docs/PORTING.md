@@ -304,3 +304,41 @@ Resolver toolkit (bsim_match, resolve_data, align_located, decompile_compare, Gh
 model-agnostic. Per model: extract key + decrypt, Ghidra pass, run pipeline -> <model>_portmap.tsv,
 offset audit, hardware test. fwreloc Reloc is GX80-only -> the G80 build path must be a generic
 RelocPort(portmap, image) so camera 2-4 only swap files.
+
+## Field-offset layer (struct offsets, separate from the address map)
+
+The address resolver relocates firmware *addresses*. It does not touch the hardcoded `+0xNN`
+struct field offsets in `developer/src/*.c`. When G80 changes a struct's layout those offsets
+move (proven: fn `0x26775c`, field `+0x4b0 -> +0x4cc`). A wrong offset makes NOVA read/write the
+wrong field, so this is a correctness layer that must land before a real payload.
+
+### Voter
+
+`offset_vote.py` disassembles each twin pair from `g80_portmap.tsv` (Capstone, Thumb) and walks
+them in lockstep. While the mnemonic sequence stays identical (layout-guard), every `ldr/str
+[base,#imm]` yields a vote `gx80_off -> g80_off`. Diverging mnemonics stop the pair, so offsets are
+never trusted past a layout change. Branch condition codes are treated as one family for alignment
+only (offsets are never read from branches).
+
+Outputs (in `developer/tools/port13/`):
+- `offset_votes.tsv` — every aligned ld/st offset pair with its firmware function and instruction
+  address. 7912 votes across 394 twins. This is the per-site ground-truth lookup table.
+- `offset_map.tsv` — per gx80 offset value: dominant g80 value, agreement, verdict.
+- `src_offset_triage.tsv` — every `+0xNN` site in `src/` cross-referenced to the global verdict.
+
+Self-check: the voter reproduces the hand-verified `0x26775c 0x4b0 -> 0x4cc`.
+
+### What this resolves, and what it does not
+
+A *global* offset map is unsafe: the same small offset (`0x10`, `0x14`, `0xc`) is **ambiguous** —
+it names different fields in different structs and maps different ways (119 of 389 distinct offsets).
+Correction is therefore **per-site**, read from `offset_votes.tsv` by firmware function.
+
+Src triage (271 offset sites, 79 distinct): ~169 globally stable (low risk), ~41 likely shifted,
+~34 ambiguous, ~27 never seen in a twin. The verdict is a **risk prior for prioritising hardware
+tests, not a proof** — a "stable" site can still be wrong if its particular struct moved without a
+twin exercising that value. Exact per-site correction needs struct identity, which is coupled to the
+still-open RAM-data (0x1d2x/.data shadow) resolution: NOVA's struct *bases* (e.g. `SCR_LCD`
+`0x03dc3058`) live in that unresolved space. So this layer is engine-complete and triaged; full
+closure rides on RAM-data resolution plus the camera as oracle (proof-of-life proved live offset
+tests are cheap and reversible).
