@@ -104,6 +104,11 @@ static int enc_b(u32 at, u32 to, int link, u8 out[4])     /* Thumb-2 b.w (link 0
     out[0] = (u8)h1; out[1] = (u8)(h1 >> 8); out[2] = (u8)h2; out[3] = (u8)(h2 >> 8);
     return 0;
 }
+#ifdef NOVA_G80
+#define STALE_OWN(a) p_stale_own(a)     /* port13 G80: a patch left by an earlier NOVA build (RAM kept over power-off) */
+#else
+#define STALE_OWN(a) 0
+#endif
 static int same4(u32 a, const u8 *b) { for (int i = 0; i < 4; i++) if (p_peek8(a + (u32)i) != b[i]) return 0; return 1; }
 static u32 rec_of(u32 scr)
 {
@@ -327,10 +332,14 @@ int disp_install(void)
     if (enc_b(SWAP_SITE, (u32)&disp_swap_tramp, 0, b0) || enc_b(VIS_SITE, (u32)&disp_vis_hook, 1, b1) ||
         enc_b(SRC_SITE0, (u32)&disp_src_tramp0, 1, b2) || enc_b(SRC_SITE1, (u32)&disp_src_tramp1, 1, b3)) return -7;
     /* each site must hold the original bytes, or exactly our own patch (warm restart that kept part of the image) */
-    if (!(same4(SWAP_SITE, SWAP_ORIG) || same4(SWAP_SITE, b0)) || p_peek32(SWAP_SITE + 0x104) != SWAP_LIT) return -1;  /* ldr r2,[pc,#0x100] -> 0x96450c */
-    if (!(same4(VIS_SITE, VIS_ORIG) || same4(VIS_SITE, b1))) return -2;
-    if (!(same4(SRC_SITE0, SRC_ORIG0) || same4(SRC_SITE0, b2)) || !(same4(SRC_SITE1, SRC_ORIG1) || same4(SRC_SITE1, b3))) return -3;
-    if (p_peek16(0x972e68) != 0xf7f1 || p_peek16(0x972e6a) != 0xface || p_peek16(0x972e5a) != 0xb538) return -4;   /* bl 0x964408; push {r3,r4,r5,lr} */
+    if (!(same4(SWAP_SITE, SWAP_ORIG) || same4(SWAP_SITE, b0) || STALE_OWN(SWAP_SITE)) || p_peek32(SWAP_SITE + 0x104) != SWAP_LIT) return -1;  /* ldr r2,[pc,#0x100] -> 0x96450c */
+    if (!(same4(VIS_SITE, VIS_ORIG) || same4(VIS_SITE, b1) || STALE_OWN(VIS_SITE))) return -2;
+    if (!(same4(SRC_SITE0, SRC_ORIG0) || same4(SRC_SITE0, b2) || STALE_OWN(SRC_SITE0)) || !(same4(SRC_SITE1, SRC_ORIG1) || same4(SRC_SITE1, b3) || STALE_OWN(SRC_SITE1))) return -3;
+#ifdef NOVA_G80
+    if (p_thumb_b_target(0x972e68) != SWAP_SITE || p_peek16(0x972e5a) != 0xb538) return -4;   /* port13 G80: the funnel call checked by its target, not v1.2 bytes */
+#else
+    if (p_peek16(0x972e68) != 0xf7f1 || p_peek16(0x972e6a) != 0xface || p_peek16(0x972e5a) != 0xb538) return -4;
+#endif   /* bl 0x964408; push {r3,r4,r5,lr} */
     if ((p_peek32(0x98b31e) & 0xffff) != 0xb570) return -5;                                    /* eglWaitClient */
     if (!rec_of(SCR_LCD)) return -6;
     state = DISP_STOCK; rel_req = 0; F = 0; dead = 0; DS.magic = 0x50534944u;

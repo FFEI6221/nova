@@ -15,3 +15,4 @@ gx80_v13	g80	source
 0x972546	0x94341c	disp caller id: return address after bl 0x972e5a <-> bl 0x9440f6, same order and shape
 0x97264e	0x943500	disp caller id: return address after bl 0x972e5a <-> bl 0x9440f6, same order and shape
 0x97269a	0x943532	disp caller id: return address after bl 0x972e5a <-> bl 0x9440f6, same order and shape
+0x970f78	0x942114	SRC_SITE0: BL to SET_SRC 0xf61ae (twin of v12 bl 0xd027a); live bytes b4f74bd8

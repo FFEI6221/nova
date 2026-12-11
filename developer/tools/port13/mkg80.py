@@ -66,13 +66,13 @@ class PortReloc:
                         pass
         # g80_override.tsv: hand-verified v13->g80 entries that REPLACE a wrong portmap/extra entry (setdefault above
         # never overrides). Each row is proven on hardware or by an exact structural twin; source column says which.
-        p = os.path.join(HERE, "g80_override.tsv")
+        p = os.path.join(HERE, "g80_override.tsv"); self.verified = set()
         if os.path.exists(p):
             for ln in open(p).read().splitlines()[1:]:
                 f = ln.split("\t")
                 if len(f) >= 2:
                     try:
-                        self.pm[int(f[0], 16) & ~1] = int(f[1], 16)
+                        self.pm[int(f[0], 16) & ~1] = int(f[1], 16); self.verified.add(int(f[1], 16) & ~1)
                     except ValueError:
                         pass
         # G80 program image, for enc (original-byte) replacement at the g80-relocated site
@@ -84,6 +84,10 @@ class PortReloc:
                 g80 = open(p, "rb").read(); break
         self.g80img = g80
         self.BASE = 0x20000
+        # postboot1 RAM dump (based 0x920000): postboot code is not in the program image, so its original bytes come from here
+        pb = os.path.join(self.R_root(), "firmware", "preserved", "g80_postboot_ram.bin")
+        self.g80pb = open(pb, "rb").read() if os.path.exists(pb) else None
+        self.PB_BASE = 0x920000
 
     def R_root(self):
         return os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -108,9 +112,15 @@ class PortReloc:
 
     def bytes13(self, g80addr, n):
         """bytes at the g80-relocated site (enc replacement). g80addr is already a G80 address."""
-        if self.g80img is None:
+        a = g80addr & ~1
+        # Only for VERIFIED (override) sites: guard bytes taken at an unverified site would make the guard pass at the
+        # wrong address and the patch land there. A wrong site keeps its v1.2 bytes, so the guard refuses.
+        if a >= self.PB_BASE and self.g80pb is not None and a in self.verified:
+            o = a - self.PB_BASE
+            return self.g80pb[o:o + n] if o + n <= len(self.g80pb) else None
+        if a >= self.PB_BASE or self.g80img is None:
             return None
-        o = (g80addr & ~1) - self.BASE
+        o = a - self.BASE
         if o < 0 or o + n > len(self.g80img):
             return None
         return self.g80img[o:o + n]
@@ -185,6 +195,8 @@ def _fmt(old, new):
 # Full theme2 (120 KiB pool) needs its own FAR home and is deferred until the base build is
 # camera-proven. See g80_aeabi_rt.c, copied into the tree by write_tree().
 G80_LAYOUT = [
+    ("build.sh", ' g9_folder i18n"', ' g9_folder i18n natstub g80_s1orig"', 1),
+    ("build.sh", '$FWDEF"\n', '$FWDEF -DNOVA_G80"\n', 1),
     ("build.sh", "-O3 ", "-Oz -DT2_POOL_BYTES=16u ", 1),
     ("build.sh", 'LIST="fw ', 'LIST="fw aeabi_rt ', 1),
     ("nova.ld", ".far 0x7dd300 ", ".far 0x913000 ", 1),
@@ -261,6 +273,17 @@ def write_tree(src, dst, force=False):
     os.makedirs(os.path.join(dst, "sdk_g80"), exist_ok=True)
     # EABI runtime helpers the -Oz codegen emits out-of-line (freestanding build has no libgcc)
     _shutil.copy(os.path.join(HERE, "g80_aeabi_rt.c"), os.path.join(dst, "src", "aeabi_rt.c"))
+    # G80 SD boot (11 Dec 2026): payload linked at 0x822000 behind the 148-byte stage 1 (src/g80_stage1.S); S9=0 stub;
+    # g80_s1orig.c (the G80 program bytes stage 1 overwrites at 0x800000, restored by nova_entry) is generated from the
+    # image and never committed
+    _shutil.copy(os.path.join(HERE, "g80_payload.ld"), os.path.join(dst, "nova_payload.ld"))
+    _shutil.copy(os.path.join(HERE, "g80_natstub.c"), os.path.join(dst, "src", "natstub.c"))
+    img = os.path.join(pr.R_root(), "firmware", "preserved", "g80_decrypted", "program.plaintext.bin")
+    if os.path.exists(img):
+        import subprocess
+        subprocess.check_call([sys.executable, os.path.join(HERE, "mk_s1orig.py"), img, os.path.join(dst, "src", "g80_s1orig.c"), "0x100"])
+    else:
+        print("WARN no G80 image: src/g80_s1orig.c not generated (the build will fail at link)", file=sys.stderr)
     for path, rel in files:
         t = texts[rel]
         for s, e, new in sorted(edits.get(rel, []), key=lambda x: -x[0]):
