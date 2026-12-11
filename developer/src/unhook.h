@@ -93,6 +93,14 @@ __attribute__((noinline)) static int uh_replay(volatile nj_hdr *j, unsigned int 
 }
 __attribute__((noinline)) static int uh_run(int fw)
 {
+#ifdef NOVA_G80
+    /* port13 G80: nothing to undo, and nothing here is safe to run. The static table holds v1.2 sites and v1.2 original
+     * words; fwid_detect returns NOVA_FW (12) on G80, so the loop below took the v1.2 path and wrote v1.2 bytes over 60
+     * G80 program sites on a cold boot (each G80 word != the v1.2 original -> "restore"), before live view: boot loop,
+     * screen never on (hardware, 11 Dec 2026). uh_write also calls the v1.2 irq save/restore 0x31f98/0x3202c. No pre-journal
+     * NOVA ever ran on G80; the warm-restart journal replay needs G80 irq calls first (TODO). */
+    (void)fw; return 0;
+#endif
     int cnt = uh_replay((volatile nj_hdr *)NJ_AT, NJ_CAP);
     if (cnt < 0) return -1;
     static const unsigned int OLD[4] = { NJ_AT_B24, 0x00906000u, 0x00904000u, NJ_AT_B18 };   /* b24, b21-b23, b20, b18/b19 journals

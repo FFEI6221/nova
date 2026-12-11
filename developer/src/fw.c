@@ -446,21 +446,41 @@ static int key_hook_site_ok(void) { return p_peek32(KEY_SITE) == 0xfed2f7ffu; } 
 int nova_running(void) { return nova_boot.stage >= NB_RUNNING && nova_boot.stage < NB_SKIPPED; }
 int feat_boot_chip_pending(void);
 static void boot_pump(void) { if (feat_boot_chip_pending()) {   /* b19: also before the HUD composes (installs it) */ for (int i = 0; i < 3; i++) { ovl_tick(sys_ticks()); boot_led_tick(sys_ticks()); dly_tsk(30); } } }   /* let the GUI task present a frame of the chip */
+#ifdef NOVA_G80
+/* port13 G80 bring-up breadcrumbs (debug): fixed RAM outside the image and the BSS (0x90fe00: above _end, below the
+ * journal; never loaded, never cleared), cache-cleaned per write, so a power-switch restart after a crash keeps them and
+ * the next (skipped) start's mailbox lets the PC read where the crashed start stopped.
+ * [0] 'BCRB' [1] last step [2] ticks at it [3] WAIT polls [4] starts counted; [8..15] the previous start's [0..7]. */
+#define BC ((volatile u32 *)0x0090fe00u)
+static void bc_put(int i, u32 v) { BC[i] = v; __asm__ volatile("mcr p15, 0, %0, c7, c10, 1\n dsb" :: "r"((u32)&BC[i] & ~31u) : "memory"); }
+static void bc_step(u32 s) { bc_put(2, sys_ticks()); bc_put(1, s); }
+static void bc_entry(void)
+{
+    u32 n = BC[0] == 0x42524342u ? BC[4] + 1 : 1;
+    for (int i = 0; i < 8; i++) bc_put(8 + i, BC[i]);
+    for (int i = 0; i < 8; i++) bc_put(i, 0);
+    bc_put(0, 0x42524342u); bc_put(4, n);
+}
+#else
+#define bc_put(i, v) ((void)0)
+#define bc_step(s) ((void)0)
+#define bc_entry() ((void)0)
+#endif
 static void nova_bringup(int first)
 {
     nova_boot.stage = NB_INIT; nova_boot.t_init = sys_ticks(); boot_led(NB_INIT);
-    if (first) { g_init(band); g_band(band, 0, BAND_H); feat_init(); pages_init(); }
-    boot_progress(1); boot_pump();                                       /* the start-up chip appears (settings are known now) */
-    q_head = q_tail = 0; S.open = 0; S.heartbeat = 0; menu_close();
+    bc_step(1); if (first) { g_init(band); bc_step(2); g_band(band, 0, BAND_H); bc_step(3); feat_init(); bc_step(4); pages_init(); } bc_step(5);
+    boot_progress(1); bc_step(6); boot_pump(); bc_step(7);                                       /* the start-up chip appears (settings are known now) */
+    q_head = q_tail = 0; S.open = 0; S.heartbeat = 0; menu_close(); bc_step(8);
     nova_block_flip = 0; inject_mask = 0; wait_release = 0; hold_scans = 0; replay_scans = 0; combo_fired = 0;   /* nothing stale after a warm restart */
-    hud_suspend(0); hud_recheck(); disp_reset();                        /* night 4: a warm restart never leaves the screen frozen */
+    hud_suspend(0); bc_step(9); hud_recheck(); bc_step(10); disp_reset(); bc_step(11);                        /* night 4: a warm restart never leaves the screen frozen */
     if (!first) { extern void can_lease_forget(void); lease_forget(); can_lease_forget(); }
-    if (key_hook_site_ok()) S.hook_ok = (u32)install_key_hook();        /* original bytes checked (also after a warm restart) */
+    bc_step(12); if (key_hook_site_ok()) { bc_step(13); S.hook_ok = (u32)install_key_hook(); }        /* original bytes checked (also after a warm restart) */
     else if (!first && (p_peek16(KEY_SITE) & 0xf800) == 0xf000) S.hook_ok = 1;   /* our own bl survived a warm restart */
-    boot_progress(2); boot_pump();
+    bc_step(14); boot_progress(2); boot_pump(); bc_step(15);
     nova_boot.stage = NB_RUNNING; nova_boot.t_running = sys_ticks();
-    if (first) feat_boot_apply();                                        /* settings from NOVA.CFG (feat.c: what is and is not re-applied) */
-    boot_progress(3); boot_led(NB_RUNNING);                             /* done: "NOVA ready" chip, LED on for 0.6 s */
+    if (first) feat_boot_apply(); bc_step(16);                                        /* settings from NOVA.CFG (feat.c: what is and is not re-applied) */
+    boot_progress(3); boot_led(NB_RUNNING); bc_step(17);                             /* done: "NOVA ready" chip, LED on for 0.6 s */
 }
 static void nova_task(u32 exinf)
 {
@@ -468,7 +488,7 @@ static void nova_task(u32 exinf)
     nova_boot.stage = NB_WAIT; nova_boot.t_task = sys_ticks(); boot_led(NB_WAIT);
     u32 stable_since = 0, disp_since = 0;
     for (;;) {                                                           /* 1. wait for the firmware */
-        S.loops++; S.heartbeat = 0; mailbox_service(); nova_boot.polls++;
+        S.loops++; S.heartbeat = 0; mailbox_service(); nova_boot.polls++; bc_put(3, nova_boot.polls);
         u32 t = sys_ticks();
         S.raw_keys_boot = p_peek32(0x01fc88bc);                          /* safe start: DISP. held for 1 s while NOVA waits */
         if (S.raw_keys_boot & K_DISP) { if (!disp_since) disp_since = t ? t : 1; if (t - disp_since >= 1000) { nova_boot.safe = 1; nova_boot.stage = NB_SAFE; boot_led(NB_SAFE); break; } }
@@ -479,12 +499,12 @@ static void nova_task(u32 exinf)
     }
     nova_boot.t_lv = sys_ticks();
     if (nova_boot.stage != NB_SAFE) {
-        int mk = first ? boot_marker() : 0;
+        bc_step(0x20); int mk = first ? boot_marker() : 0; bc_step(0x21);
         if (mk == 1) {                                                   /* 2. the previous start never got to "ready" */
             boot_mark("skipped\n"); nova_boot.skipped = 1; nova_boot.stage = NB_SKIPPED; boot_led(NB_SKIPPED);
         } else {
-            if (first) boot_mark("starting\n");
-            nova_bringup(first);                                        /* 3. */
+            if (first) boot_mark("starting\n"); bc_step(0x22);
+            nova_bringup(first); bc_step(18);                                        /* 3. */
             if (mk == 2) feat_note(tr("NOVA skipped the last start: the one before did not finish"), 9000);
         }
     }
@@ -586,7 +606,7 @@ __attribute__((section(".text.entry"))) int nova_entry(void *arg)
                                                                            live .data / BSS sit outside the file image (nova.ld) */
     if ((*(volatile u32 *)0x01fc88bc) & K_DISP) return -100;            /* safe start: hold DISP. while the card mounts (also checked
                                                                            later, while NOVA waits for the camera: see nova_task) */
-    int first = fresh || S.magic != MAGIC;
+    bc_entry(); int first = fresh || S.magic != MAGIC;
     int fw = fwid_detect();                                             /* port13: built for NOVA_FW; anything else -> inert */
     /* b18: power-switch restart: RAM (and every patch of the previous NOVA instance) survived, its task did not. Put the
      * firmware back before anything else (unhook.h): with the card dispatcher this already happened before the load;

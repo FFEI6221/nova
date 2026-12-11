@@ -45,3 +45,4 @@ gx80_v13	g80	source
 0x7707ec	0x7b43ec	content48
 0x7d010c	0x814320	content48
 0x6ba526	0x6fd0a2	content_local
+0x3c5b1f4	0x3c5b178	memmode_get_twin_live
