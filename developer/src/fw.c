@@ -500,6 +500,9 @@ static void bc_entry(void)
 static void nova_bringup(int first)
 {
     nova_boot.stage = NB_INIT; nova_boot.t_init = sys_ticks(); boot_led(NB_INIT);
+#ifdef NOVA_G80
+    { extern int nova_unhooked; bc_put(5, (u32)nova_unhooked); }                                  /* journal entries undone at this entry (uh_run) */
+#endif
     bc_step(1); if (first) { g_init(band); bc_step(2); g_band(band, 0, BAND_H); bc_step(3); feat_init(); bc_step(4); pages_init(); } bc_step(5);
     boot_progress(1); bc_step(6); boot_pump(); bc_step(7);                                       /* the start-up chip appears (settings are known now) */
     q_head = q_tail = 0; S.open = 0; S.heartbeat = 0; menu_close(); bc_step(8);
