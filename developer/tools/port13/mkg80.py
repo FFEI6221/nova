@@ -229,18 +229,18 @@ def write_tree(src, dst, force=False):
             t = t[:s] + new + t[e:]
         out = os.path.join(dst, "sdk_g80", "gx80.h") if rel == "sdk/gx80.h" else os.path.join(dst, rel)
         if rel in edits or rel == "sdk/gx80.h":
-            open(out, "w").write(t)
+            open(out, "w", encoding="utf-8", newline="").write(t)
     for rel, old, newt, want in G80_LAYOUT:
         p = os.path.join(dst, rel)
         if not os.path.exists(p):
             continue
-        t = open(p).read(); c = t.count(old)
+        t = open(p, encoding="utf-8", errors="replace").read(); c = t.count(old)
         if want is not None and c != want:
             print(f"WARN layout pattern {old!r} x{c} in {rel} (expected {want})", file=sys.stderr)
         if c:
-            open(p, "w").write(t.replace(old, newt))
+            open(p, "w", encoding="utf-8", newline="").write(t.replace(old, newt))
             log.append((rel, "", old, newt, "layout", "g80 image size", "G80 free 0x822000.."))
-    with open(os.path.join(dst, "G80_REWRITE.tsv"), "w") as fh:
+    with open(os.path.join(dst, "G80_REWRITE.tsv"), "w", encoding="utf-8", newline="") as fh:
         fh.write("file\tline\told\tnew\tkind\tconf\tevidence\n")
         for l in log:
             fh.write("\t".join(str(x) for x in l) + "\n")
