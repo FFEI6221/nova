@@ -36,14 +36,12 @@ static u32 g_state = 0;
 /* Stubs (Thumb). A: fx in r7, outputs r1 (flag) r2 (variant).  B: fx in r8, outputs r1 (flag) r0 (variant). */
 #ifdef NOVA_G80
 /* port13 G80: the builders load the Rough flag/variant from fx+0x80/+0x84 (0x190162 ldrd r1, r2, [r7, #0x80];
- * 0x25d96e ldrd r1, r0, [r8, #0x80]). The native-effect word (v1.2 fx+0xd0) moved by +4 or +8 (fields before it moved
- * +8, fields after it +4): both candidates must be 0 for NOVA's grain to apply (a wrong guess only means no grain). */
+ * 0x25d96e ldrd r1, r0, [r8, #0x80]). The native-effect word (v1.2 fx+0xd0) is fx+0xd8 on G80, +8 like its neighbours
+ * (hardware 11 Dec 2026, plain shot: +0xd4 = 2, +0xd8 = 0, +0xd0 = 0; +0xd4 is the v1.2 +0xcc field). */
 #define FXF "0x80"
 #define FXV "0x84"
-#define FXN_CHECK(r, cfgl) "  ldr  r3, 9f\n  ldr  ip, [" r ", #0xd4]\n  str  ip, [r3]\n  ldr  ip, [" r ", #0xd8]\n  str  ip, [r3, #4]\n" \
-    "  ldr  ip, [" r ", #0xd0]\n  str  ip, [r3, #8]\n  ldr  ip, [r3]\n  ldr  r3, [r3, #4]\n  orr  ip, ip, r3\n  ldr  r3, " cfgl "\n  ldr  r3, [r3]\n"
-#define FXN_POOL "9: .word grain_dbg\n"
-volatile u32 grain_dbg[3];                 /* port13 G80: fx+0xd4, +0xd8, +0xd0 at the last NOVA-enabled still (offset finding) */
+#define FXN_CHECK(r, cfgl) "  ldr  ip, [" r ", #0xd8]\n"
+#define FXN_POOL ""
 #else
 #define FXF "0x78"
 #define FXV "0x7c"
