@@ -20,3 +20,4 @@ gx80_v13	g80	source
 0x1d78685	0x1d98cc5	card write-protect: base-0x3b, same twin
 0x1fc3bcc	0x2025e6c	touch record: literal of the touch poll call at the hook site (v1.2 0x182406 ldr =0x1fc3bcc <-> G80 0x179040 ldr =0x2025e6c); live: same layout, x 0..639 y 0..479, st 1/3/2
 0x3c0543c	0x3c05400	TV/HDMI screen id (-1 = none): field_twin 10 votes, v1.2 [0x3c05420+0x1c] <-> G80 [0x3c053e0+0x20] (postboot1 0x9718ca->0x9428c4 ...); live -1 without HDMI
+0x24a3a8	0x25d96e	grain SITE_B: v1.2 0x24a324 ldrd r1, r0, [r8, #0x78] (builder 0x249e88) <-> G80 0x25d96e ldrd r1, r0, [r8, #0x80] (builder twin, r8 offsets 0x6c..0x78 +8, 0xe8.. +4); the auto map 0x24b4de was `movs r0,#1; b` (crash on No look)

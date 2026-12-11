@@ -34,17 +34,30 @@ volatile u32 grain_req = 0;
 static u32 g_state = 0;
 
 /* Stubs (Thumb). A: fx in r7, outputs r1 (flag) r2 (variant).  B: fx in r8, outputs r1 (flag) r0 (variant). */
+#ifdef NOVA_G80
+/* port13 G80: the builders load the Rough flag/variant from fx+0x80/+0x84 (0x190162 ldrd r1, r2, [r7, #0x80];
+ * 0x25d96e ldrd r1, r0, [r8, #0x80]). The native-effect word (v1.2 fx+0xd0) moved by +4 or +8 (fields before it moved
+ * +8, fields after it +4): both candidates must be 0 for NOVA's grain to apply (a wrong guess only means no grain). */
+#define FXF "0x80"
+#define FXV "0x84"
+#define FXN_CHECK(r, cfgl) "  ldr  ip, [" r ", #0xd4]\n  ldr  r3, [" r ", #0xd8]\n  orr  ip, ip, r3\n  ldr  r3, " cfgl "\n  ldr  r3, [r3]\n"
+#else
+#define FXF "0x78"
+#define FXV "0x7c"
+#define FXN_CHECK(r, cfgl) "  ldr  ip, [" r ", #0xd0]\n"
+#endif
 __asm__(
 "  .text\n  .thumb\n  .syntax unified\n  .p2align 2\n"
 "  .global grain_stub_a\n  .type grain_stub_a, %function\n  .thumb_func\n"
 "grain_stub_a:\n"
-"  ldr  r1, [r7, #0x78]\n"
-"  ldr  r2, [r7, #0x7c]\n"
+"  ldr  r1, [r7, #" FXF "]\n"
+"  ldr  r2, [r7, #" FXV "]\n"
 "  ldr  r3, 1f\n"
 "  ldr  r3, [r3]\n"
 "  cmp  r3, #0\n"
 "  beq  2f\n"
-"  ldr  ip, [r7, #0xd0]\n"
+ FXN_CHECK("r7", "1f")
+
 "  cmp  ip, #0\n"
 "  bne  5f\n"
 "  movs r1, #1\n"
@@ -66,13 +79,14 @@ __asm__(
 "6: .word grain_req\n"
 "  .global grain_stub_b\n  .type grain_stub_b, %function\n  .thumb_func\n"
 "grain_stub_b:\n"
-"  ldr  r1, [r8, #0x78]\n"
-"  ldr  r0, [r8, #0x7c]\n"
+"  ldr  r1, [r8, #" FXF "]\n"
+"  ldr  r0, [r8, #" FXV "]\n"
 "  ldr  r3, 3f\n"
 "  ldr  r3, [r3]\n"
 "  cmp  r3, #0\n"
 "  beq  4f\n"
-"  ldr  ip, [r8, #0xd0]\n"
+ FXN_CHECK("r8", "3f")
+
 "  cmp  ip, #0\n"
 "  bne  7f\n"
 "  movs r1, #1\n"
@@ -162,12 +176,6 @@ int grain_set(int strength, int size)
     static const u8 VAR[4] = { 0, 0, 2, 4 };
     u8 b[4];
     if (strength <= GRAIN_OFF) { grain_off(); return 0; }
-#ifdef NOVA_G80
-    /* port13 G80: SITE_B relocated to 0x24b4de (movs r0,#1; b) instead of the ldrd twin 0x25d96e, and the effect struct
-     * moved unevenly (+0x78 -> +0x80, +0xe8 -> +0xec): the stubs' fx offsets are not ported yet. Hooking crashed the
-     * camera on "No look" (hardware, 11 Dec 2026). Off until ported. */
-    g_state |= 0x80000000u; return -4;
-#endif
     if (strength > GRAIN_HIGH) strength = GRAIN_HIGH;
     /* verify everything before changing anything */
     if (!bl_ok(SITE_A, (u32)grain_stub_a) || !bl_ok(SITE_B, (u32)grain_stub_b)) { g_state |= 0x80000000u; return -3; }
