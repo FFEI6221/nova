@@ -26,6 +26,13 @@ void *p_lease(u32 size); void p_unlease(void *p);
 u32   p_peek32(u32 addr); u16 p_peek16(u32 addr); u8 p_peek8(u32 addr);
 void  p_poke32(u32 addr, u32 v); void p_poke16(u32 addr, u16 v); void p_poke8(u32 addr, u8 v);
 void  p_code_patch(u32 addr, const u8 *bytes, u32 n);        /* write to the firmware image + cache flush */
+
+#ifdef NOVA_G80
+/* port13 G80: the power switch keeps RAM, so a site can still hold a B.W/BL from an EARLIER NOVA build, into code that has
+ * moved since. Such a patch counts as ours (to be re-patched or restored), never as foreign code. */
+u32 p_thumb_b_target(u32 a);     /* target of the B.W/BL at a, 0 if none */
+int p_stale_own(u32 a);          /* a holds a B.W/BL into NOVA's load range */
+#endif
 u32   p_call(u32 fn, u32 a0, u32 a1, u32 a2, u32 a3);        /* call a firmware function (bit 0 = Thumb) */
 int   p_ui_call(u32 fn, u32 a0, u32 a1, u32 a2, u32 a3);     /* queue a call for the camera's UI task (setters must run there); <0 = unavailable */
 int   p_cinelike(int on);                                    /* Cinelike D / V in the native Photo Style menu; returns state or <0 */

@@ -83,6 +83,18 @@ void p_poke8(u32 a, u8 v) { if (nj_on) nj_note(a, &v, 1, 0); *(volatile u8 *)a =
  * a 4-byte patch is written as one store when aligned (two halfword stores otherwise), the caller keeps every patch inside one 64-byte
  * cache line, and the instruction caches of all cores are invalidated with the inner-shareable operation. */
 extern void nv_store32(u32 addr, u32 value); extern void nv_icache_all(void);
+#ifdef NOVA_G80
+u32 p_thumb_b_target(u32 a)
+{
+    u32 h1 = p_peek16(a), h2 = p_peek16(a + 2);
+    if ((h1 & 0xf800) != 0xf000 || (h2 & 0x9000) != 0x9000) return 0;     /* BL (11x1) or B.W T4 (10x1) */
+    u32 s = (h1 >> 10) & 1, j1 = (h2 >> 13) & 1, j2 = (h2 >> 11) & 1, i1 = 1 ^ (j1 ^ s), i2 = 1 ^ (j2 ^ s);
+    u32 off = (s << 24) | (i1 << 23) | (i2 << 22) | ((h1 & 0x3ff) << 12) | ((h2 & 0x7ff) << 1);
+    if (s) off |= 0xfe000000u;
+    return a + 4 + off;
+}
+int p_stale_own(u32 a) { u32 t = p_thumb_b_target(a); return t >= 0x822000u && t < 0x91f000u; }
+#endif
 void p_code_patch(u32 addr, const u8 *b, u32 n)
 {
     nj_note(addr, b, n, 1);                                               /* b18: journal first (warm restart) */
@@ -321,6 +333,8 @@ int p_touch_enable(int on)
 {
     static const u8 ORIG[4] = {0xed, 0xf1, 0x75, 0xfe};                 /* bl 0x3700f6 */
 #ifdef NOVA_G80
+    if (p_stale_own(0x182408)) { p_code_patch(0x182408, ORIG, 4); }   /* an earlier build's touch hook: restore the original bl */
+    touch_hooked = 0;
     if (on) return -1;    /* port13 G80: the touch record differs (live: phantom scrolling, no real touch): off until decoded */
 #endif
     if (on && !touch_hooked) {
@@ -451,7 +465,11 @@ static int fw_ready(void)
     return sw == 0xb5704a40u || (sw & 0xd000f800u) == 0x9000f000u;   /* b18: B.W (T4) identity bits only: J1/J2 (hw2 bits 13/11) are
                                                                                  offset bits, a backward b.w (S=1, J1=J2=1) reads 0xb8xx */
 }
+#ifdef NOVA_G80
+static int key_hook_site_ok(void) { return p_stale_own(KEY_SITE) || p_peek32(KEY_SITE) == 0xfed2f7ffu; }   /* bl 0x164f82, original */
+#else
 static int key_hook_site_ok(void) { return p_peek32(KEY_SITE) == 0xfed2f7ffu; }   /* bl 0x164f82, original */
+#endif
 int nova_running(void) { return nova_boot.stage >= NB_RUNNING && nova_boot.stage < NB_SKIPPED; }
 int feat_boot_chip_pending(void);
 static void boot_pump(void) { if (feat_boot_chip_pending()) {   /* b19: also before the HUD composes (installs it) */ for (int i = 0; i < 3; i++) { ovl_tick(sys_ticks()); boot_led_tick(sys_ticks()); dly_tsk(30); } } }   /* let the GUI task present a frame of the chip */
@@ -489,6 +507,9 @@ static void nova_bringup(int first)
     if (!first) { extern void can_lease_forget(void); lease_forget(); can_lease_forget(); }
     bc_step(12); if (key_hook_site_ok()) { bc_step(13); S.hook_ok = (u32)install_key_hook(); }        /* original bytes checked (also after a warm restart) */
     else if (!first && (p_peek16(KEY_SITE) & 0xf800) == 0xf000) S.hook_ok = 1;   /* our own bl survived a warm restart */
+#ifdef NOVA_G80
+    p_touch_enable(0);                                                   /* restores a stale touch hook (RAM kept over power-off) */
+#endif
     bc_step(14); boot_progress(2); boot_pump(); bc_step(15);
     nova_boot.stage = NB_RUNNING; nova_boot.t_running = sys_ticks();
     if (first) feat_boot_apply(); bc_step(16);                                        /* settings from NOVA.CFG (feat.c: what is and is not re-applied) */
