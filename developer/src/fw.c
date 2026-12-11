@@ -337,9 +337,7 @@ int p_touch_enable(int on)
 {
     static const u8 ORIG[4] = {0xed, 0xf1, 0x75, 0xfe};                 /* bl 0x3700f6 */
 #ifdef NOVA_G80
-    if (p_stale_own(0x182408)) { p_code_patch(0x182408, ORIG, 4); }   /* an earlier build's touch hook: restore the original bl */
-    touch_hooked = 0;
-    if (on) return -1;    /* port13 G80: the touch record differs (live: phantom scrolling, no real touch): off until decoded */
+    if (!touch_hooked && p_stale_own(0x182408)) p_code_patch(0x182408, ORIG, 4);   /* an earlier build's touch hook: restore the bl */
 #endif
     if (on && !touch_hooked) {
         if (p_peek32(0x182408) != 0xfe75f1edu) return -1;
