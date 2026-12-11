@@ -211,9 +211,11 @@ void key_after(u32 *ks)
         if (pressed) { q_push(pressed); rep_scans = 0; }
         else if (raw & (K_UP | K_DOWN | K_LEFT | K_RIGHT)) { if (++rep_scans > 40 && (rep_scans % 9) == 0) q_push(raw & (K_UP | K_DOWN | K_LEFT | K_RIGHT)); }
         else rep_scans = 0;
+#ifndef NOVA_G80                                                       /* port13 G80: dial fields differ (gx80_state.h): no dial in the menu yet */
         { int d = *(volatile i16 *)((u8 *)ks + 0x26) + *(volatile i16 *)((u8 *)ks + 0x2a);                 /* dials scroll the menu and are hidden from the camera */
           if (d) q_push(menu_compact() ? (d > 0 ? K_RIGHT : K_LEFT) : (d > 0 ? K_DOWN : K_UP));   /* peek: the dial changes the value (Synchro Scan etc.) */
           *(volatile i16 *)((u8 *)ks + 0x26) = 0; *(volatile i16 *)((u8 *)ks + 0x2a) = 0; }
+#endif
         prev_raw = raw; ks[0] = 0; ks[1] = 0;                           /* the camera sees no buttons while the menu is open */
         replay_scans = 0; hold_scans = 0; combo_fired = 0;              /* natm2: a replay still pending from before NOVA opened is stale: it must
                                                                            never reach the camera later (it confirmed the next S9 hand-over screen) */
@@ -318,6 +320,9 @@ int touch_after(int r)
 int p_touch_enable(int on)
 {
     static const u8 ORIG[4] = {0xed, 0xf1, 0x75, 0xfe};                 /* bl 0x3700f6 */
+#ifdef NOVA_G80
+    if (on) return -1;    /* port13 G80: the touch record differs (live: phantom scrolling, no real touch): off until decoded */
+#endif
     if (on && !touch_hooked) {
         if (p_peek32(0x182408) != 0xfe75f1edu) return -1;
         u32 dst = (u32)&touch_tramp & ~1u, off = dst - (0x182408 + 4);

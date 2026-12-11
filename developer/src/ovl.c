@@ -107,7 +107,12 @@ int ovl_ready(void) { return ready; }
 /* install the present hook (once) and register the elements; 0 = HUD not available (overlays stay off) */
 int ovl_init(void)
 {
+#ifdef NOVA_G80
+    if (refused && refused != -4 && refused != -5 && refused != -6) return 0;   /* port13 G80: those three mean 'postboot1 /
+                                                                  the screen record not there yet' (first call runs during bring-up): retry */
+#else
     if (refused) return 0;
+#endif
     if (!hud_installed()) { int r = hud_install(); if (r < 0) { refused = r; return 0; } ovl_counts[0]++; }
     if (!ready) { setup(); ready = 1; }
     return 1;

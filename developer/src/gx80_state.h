@@ -203,11 +203,20 @@ static inline int st_touch_lcd_x(int x)  { return x + (x >> 3); }   /* *9/8 with
 /* ================================================================================================
  * 5. Dials (raw key-scan struct, valid right after 0x164f82 returns, i.e. inside the 0x1651da hook)
  * ================================================================================================ */
+#ifdef NOVA_G80
+/* port13 G80: +0x26 is not a dial here (flips 0<->2 with no input: phantom menu scrolling) and the dials are
+ * position counters, not per-scan deltas (live 11 Dec 2026: rear +0x28 (mirror +0x32), front +0x2e, -1 per click
+ * right). Zeroing positions could shift camera settings: no dial input to NOVA until G80's key scan is decoded. */
+static inline int st_dial_a_delta(void)  { return 0; }
+static inline int st_dial_b_delta(void)  { return 0; }
+static inline void st_dial_swallow(void) { }
+#else
 static inline int st_dial_a_delta(void)  { return ST_RS16(ST_KS + 0x26); }   /* encoder-ISR dial, CERTAIN */
 static inline int st_dial_b_delta(void)  { return ST_RS16(ST_KS + 0x2a); }   /* second counter, CERTAIN field */
 /* Swallow both dials for this scan (call in the key-scan hook after the original 0x164f82). CERTAIN that
  * the event builder 0x1648fc derives the dial bits from these two fields only. */
 static inline void st_dial_swallow(void) { *(volatile st_s16 *)(ST_KS + 0x26) = 0; *(volatile st_s16 *)(ST_KS + 0x2a) = 0; }
+#endif
 
 /* ================================================================================================
  * 6. String helpers (no libc, no floats, no division)
