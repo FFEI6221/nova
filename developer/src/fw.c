@@ -454,8 +454,10 @@ static void boot_pump(void) { if (feat_boot_chip_pending()) {   /* b19: also bef
 /* port13 G80 bring-up breadcrumbs (debug): fixed RAM outside the image and the BSS (0x90fe00: above _end, below the
  * journal; never loaded, never cleared), cache-cleaned per write, so a power-switch restart after a crash keeps them and
  * the next (skipped) start's mailbox lets the PC read where the crashed start stopped.
- * [0] 'BCRB' [1] last step [2] ticks at it [3] WAIT polls [4] starts counted; [8..15] the previous start's [0..7]. */
-#define BC ((volatile u32 *)0x0090fe00u)
+ * [0] 'BCRB' [1] last step [2] ticks at it [3] WAIT polls [4] starts counted; [8..15] the previous start's [0..7].
+ * (G80 RAM does not survive the power switch: [8..15] only helps across a card re-mount.) */
+#define G80_NOJOURNAL 1                  /* the journal only serves uh_run (off on G80) and 0x90a800 is inside relocated NOVA */
+#define BC ((volatile u32 *)0x0091f000u)   /* above relocated NOVA (_end <= 0x91f000) */
 static void bc_put(int i, u32 v) { BC[i] = v; __asm__ volatile("mcr p15, 0, %0, c7, c10, 1\n dsb" :: "r"((u32)&BC[i] & ~31u) : "memory"); }
 static void bc_step(u32 s) { bc_put(2, sys_ticks()); bc_put(1, s); }
 static void bc_entry(void)
@@ -469,6 +471,7 @@ static void bc_entry(void)
 #define bc_put(i, v) ((void)0)
 #define bc_step(s) ((void)0)
 #define bc_entry() ((void)0)
+#define G80_NOJOURNAL 0
 #endif
 static void nova_bringup(int first)
 {
@@ -605,6 +608,14 @@ int nova_unhooked;                         /* b18: sites restored by uh_run() at
 __attribute__((section(".text.entry"))) int nova_entry(void *arg)
 {
     (void)arg;
+#ifdef NOVA_G80
+    {   /* port13 G80: put back the firmware program data that the stage 1 (src/g80_stage1.S, at 0x800000) overwrote */
+        extern const unsigned char g80_s1_orig[]; extern const unsigned int g80_s1_len;
+        for (unsigned int i = 0; i < g80_s1_len; i++) ((volatile unsigned char *)0x800000u)[i] = g80_s1_orig[i];
+        for (unsigned int p = 0x800000u; p < 0x800000u + g80_s1_len; p += 32) __asm__ volatile("mcr p15, 0, %0, c7, c10, 1" :: "r"(p) : "memory");
+        __asm__ volatile("dsb" ::: "memory");
+    }
+#endif
     int fresh = nova_loadmark == 0x44414f4cu; nova_loadmark = 0;
     if (task_alive()) return 1;                                         /* card re-inserted: the loader copied the file again;
                                                                            live .data / BSS sit outside the file image (nova.ld) */
@@ -631,7 +642,7 @@ __attribute__((section(".text.entry"))) int nova_entry(void *arg)
     ck.tskatr = TA_ACT; ck.exinf = (u32)first; ck.task = nova_task; ck.itskpri = 150; ck.stksz = sizeof nova_stack; ck.stk = nova_stack;
     if (fw != NOVA_FW) { nova_boot.stage = NB_WRONGFW; nova_boot.why = 0x46570000u | (u32)fw; ck.task = nova_inert_task; }
     int id = acre_tsk(&ck); S.task_id = (u32)id;
-    if (fw == NOVA_FW && id > 0 && id <= 219) {                         /* b18: a new journal, owned by this task */
+    if (fw == NOVA_FW && id > 0 && id <= 219 && !G80_NOJOURNAL) {                         /* b18: a new journal, owned by this task */
         volatile nj_hdr *j = (volatile nj_hdr *)NJ_AT;
         j->n = 0; j->overflow = 0; j->gen++; j->tcb = 0x01d004b4u + ((u32)id - 1) * 0x144u; j->task_fn = (u32)nova_task;
         j->inv = ~NJ_MAGIC; j->magic = NJ_MAGIC; nj_on = 1;

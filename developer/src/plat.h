@@ -17,7 +17,7 @@ int   p_file_remove(const char *path);                       /* 0 = removed (fs_
  * never referenced by the firmware, NOLOAD: not part of NOVA.BIN, contents undefined at start); p_lease = a block of
  * the firmware's variable memory pool 3 while NOVA's menu is open (refused while recording or when the pool would keep
  * less than 128 KiB free); give it back with p_unlease before the menu closes. */
-#ifdef __arm__
+#if defined(__arm__) && !defined(NOVA_G80)      /* port13 G80: GX80's FAR tail is G80 program data: FAR objects go to BSS */
 #define FAR __attribute__((section(".far")))
 #else
 #define FAR
