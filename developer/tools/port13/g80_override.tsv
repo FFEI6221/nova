@@ -19,3 +19,4 @@ gx80_v13	g80	source
 0x1d78686	0x1d98cc6	card state: v1.2 0x1d786bc-0x3a; card getters twin v1.2 0x2b4954 <-> G80 0x2c4c90 (40 insns): base 0x1d98d00
 0x1d78685	0x1d98cc5	card write-protect: base-0x3b, same twin
 0x1fc3bcc	0x2025e6c	touch record: literal of the touch poll call at the hook site (v1.2 0x182406 ldr =0x1fc3bcc <-> G80 0x179040 ldr =0x2025e6c); live: same layout, x 0..639 y 0..479, st 1/3/2
+0x3c0543c	0x3c05400	TV/HDMI screen id (-1 = none): field_twin 10 votes, v1.2 [0x3c05420+0x1c] <-> G80 [0x3c053e0+0x20] (postboot1 0x9718ca->0x9428c4 ...); live -1 without HDMI

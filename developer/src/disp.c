@@ -121,11 +121,7 @@ static u32 rec_of(u32 scr)
 static u32 front_of(u32 rec, u32 idx) { return (idx == 1 ? p_peek32(rec + 0x10) : p_peek32(rec + 0x14)) & ~0x10000000u; }   /* 0x972e30 */
 static u32 back_of(u32 rec, u32 idx)  { return (idx == 1 ? p_peek32(rec + 0x14) : p_peek32(rec + 0x10)) & ~0x10000000u; }
 static u32 lcd_front(void) { u32 r = rec_of(SCR_LCD); return r ? front_of(r, p_peek16(r + 0xe)) : 0; }
-#ifdef NOVA_G80
-static int tv_on(void) { return 0; }  /* port13 G80: the TV/HDMI flag moved inside its struct and is not resolved yet: LCD only */
-#else
-static int tv_on(void) { return (int)p_peek32(TVSCREEN) != -1; }
-#endif
+static int tv_on(void) { return (int)p_peek32(TVSCREEN) != -1; }   /* port13 G80: TVSCREEN = 0x3c05400 (g80_override.tsv) */
 static int site_of(u32 lr)
 {
     switch (lr & ~1u) {
