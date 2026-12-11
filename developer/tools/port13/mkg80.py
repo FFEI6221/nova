@@ -305,6 +305,9 @@ def write_tree(src, dst, force=False):
         if c:
             open(p, "w", encoding="utf-8", newline="").write(t.replace(old, newt))
             log.append((rel, "", old, newt, "layout", "g80 image size", "G80 free 0x822000.."))
+    nsid = g80_natmenu_sids(dst, log)
+    if nsid is not None:
+        print(f"natmenu_table.inc: {nsid} firmware string ids -> G80 (sid_twin)")
     with open(os.path.join(dst, "G80_REWRITE.tsv"), "w", encoding="utf-8", newline="") as fh:
         fh.write("file\tline\told\tnew\tkind\tconf\tevidence\n")
         for l in log:
@@ -318,6 +321,33 @@ def write_tree(src, dst, force=False):
     print(f"log: {os.path.join(dst, 'G80_REWRITE.tsv')}  "
           f"(build with SDK=sdk_g80, NOVA_BASE in the free region 0x822000..0x910000, e.g. ./build.sh 0x840000)")
     return 0 if not errors else (0 if force else 2)
+
+
+def g80_natmenu_sids(dst, log):
+    """natmenu_table.inc names firmware strings by v1.2 string id (item title/help, value label/help); the G80 inserted
+    ids (0x2063 vs 0x1fd7), so map each through sid_twin (text alignment of the two osdover string arrays). An id
+    without a G80 twin becomes 0xffff (none). The value glyph (first code of the label) is the same in every mapped
+    label (checked 12 Dec 2026)."""
+    import re as _re
+    p = os.path.join(dst, "src", "natmenu_table.inc")
+    if not os.path.exists(p):
+        return None
+    sys.path.insert(0, HERE)
+    import sid_twin
+    m = sid_twin.sid_map()[0]
+    def tw(h):
+        x = int(h, 16)
+        return "0x%04x" % (0xffff if x == 0xffff else m.get(x, 0xffff))
+    t = open(p, encoding="utf-8").read(); n = [0]
+    def item(mo):
+        n[0] += 2; return f"{mo.group(1)}{tw(mo.group(2))}, {tw(mo.group(3))},"
+    t = _re.sub(r"(\{0x[0-9a-f]{3}, NM_K_\w+, NM_C_\w+, 0x[0-9a-f]+, NM_G_\w+, \d, )0x([0-9a-f]{4}), 0x([0-9a-f]{4}),", item, t)
+    def val(mo):
+        n[0] += 2; return f"{{0x{mo.group(1)}, {tw(mo.group(2))}, 0x{mo.group(3)}, {tw(mo.group(4))}, "
+    t = _re.sub(r"\{0x([0-9a-f]{4}), 0x([0-9a-f]{4}), 0x([0-9a-f]{4}), 0x([0-9a-f]{4}), (?=0x[0-9a-f]{4}, )", val, t)
+    open(p, "w", encoding="utf-8", newline="").write(t)
+    log.append(("src/natmenu_table.inc", "", "v1.2 string ids", "G80 string ids", "sid", "sid_twin", f"{n[0]} ids"))
+    return n[0]
 
 
 def main():

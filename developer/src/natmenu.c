@@ -18,6 +18,13 @@
 #define G_TBL          (G_BLOCK + 0xc)
 #define G_SAVE         0x28u          /* bytes saved/restored (= what 0x215e8e saves) */
 
+#ifdef NOVA_G80
+/* port13: G80 menu tables are .data at RAM 0x1d40000..0x1d50000 (menu_twin); an address outside is a v1.2 row with no
+ * G80 twin (mkg80 leaves it unchanged) and is never read. Written as a shift so mkg80 does not treat it as an address. */
+#define G80_ROW_OK(a) ((a) >= (0x1d4u << 16) && (a) < (0x1d5u << 16))
+#else
+#define G80_ROW_OK(a) 1
+#endif
 static u32 page_table(int pidx)
 {
     switch (pidx) { case 0: return 0x01d20ab4u; case 9: return 0x01d21f84u; case 1: return 0x01d23ad4u;
@@ -57,10 +64,16 @@ static int refuse(int op, int item, int value, int reason, int err, u32 fwret, i
  * firmware's MenuRefreshStates 0x2152cc rewrites at every menu open: Playback row 0 (2D/3D, id 0x15) goes 4 -> 1 (hidden,
  * no 3D lens), Photo Style goes 4 -> 2 in modes that lock it. The dumps hold the never-refreshed .data state, so the
  * check passed in emulation and failed on the camera as soon as its menu had been opened once (map/natmenu-fix.md). */
+#ifdef NOVA_G80
+/* port13 G80: only the read path is live (str_ptr, checked against live RAM 12 Dec 2026: movw r1,#0x2062); the page
+ * handlers, MenuRefreshStates, the value getter and the close path are not ported and nm_set/open/refresh/close refuse */
+static const u32 nm_sig[][2] = { {FW_STR_PTR, 0x0162f242u} };
+#else
 static const u32 nm_sig[][2] = {
     {0x00231660u, 0x5ff0e92du}, {0x00230edeu, 0xe92d4872u}, {0x00230cd0u, 0xb570480bu}, {0x00231444u, 0xb5104898u},
     {0x002329d2u, 0x41f0e92du}, {0x002322e8u, 0xf642480eu}, {0x0023200cu, 0xe92d49c5u}, {0x0023265au, 0x4c8ab570u},
     {0x002152ccu, 0xf7f1b570u}, {0x00a3c380u, 0x71d6f641u}, {0x00a578e4u, 0xf64f4602u}, {0x003cf4e4u, 0xb57048fdu}};
+#endif
 static const struct { u32 row; u16 id; u8 type; u32 sub; } nm_rowsig[] = {
     {0x01d20ab4u, 0x032, 1, 0}, {0x01d21f84u, 0x032, 1, 0}, {0x01d23ad4u, 0x0d3, 1, 0x01d23c6cu},
     {0x01d22fa4u, 0x0cf, 1, 0}, {0x01d22c74u, 0x015, 1, 0}};
@@ -129,13 +142,14 @@ int nm_help(int i, char *b, int max) { if (i < 0 || i >= NM_ITEM_COUNT) return N
 int nm_available(int i, int which)
 {
     if (i < 0 || i >= NM_ITEM_COUNT || which < 0 || which > 1 || !nm_items[i].entry[which]) return -1;
+    if (!G80_ROW_OK(nm_items[i].entry[which])) return 0;          /* port13: row not mapped to G80: "removed" */
     return p_peek8(nm_items[i].entry[which] + 2);
 }
 int nm_value_available(int i, u16 v)
 {
     if (i < 0 || i >= NM_ITEM_COUNT) return -1;
     u32 a = nm_items[i].sub[0];
-    if (!a) return -1;
+    if (!a || !G80_ROW_OK(a)) return -1;
     for (int k = 0; k < 64; k++, a += 8) {
         u16 x = p_peek16(a);
         if (x == 0xffff) break;
@@ -159,6 +173,9 @@ int nm_get(int i)
 {
     if (i < 0 || i >= NM_ITEM_COUNT) return -1;
     const nm_item *it = &nm_items[i];
+#ifdef NOVA_G80
+    (void)it; return -1;                 /* port13: G80 settings mirror / pb1 getter kinds not verified yet */
+#endif
     if (it->get_mode == NM_G_FIELD) return (p_peek8(it->get_addr) & it->get_mask) >> it->get_shift;
     if (it->get_mode == NM_G_MAP) {
         u32 raw = p_peek8(it->get_addr) & it->get_mask;
@@ -269,6 +286,9 @@ int nm_set(int i, u16 v)
     int vs = nm_value_available(i, v);
     if (vs >= 0 && vs != NM_ST_ENABLED) return refuse(NM_OP_SET, i, v, NM_R_VSTATE, NM_E_UNAVAIL, 0, vs);
     if (p_recording()) return refuse(NM_OP_SET, i, v, NM_R_REC, NM_E_BUSY, 0, 0);
+#ifdef NOVA_G80
+    return refuse(NM_OP_SET, i, v, NM_R_SIG, NM_E_UI, 0, 0x80);   /* port13: G80 write path (menu globals, page handlers) not ported */
+#endif
     if (!fw_ok()) return refuse(NM_OP_SET, i, v, NM_R_SIG, NM_E_UI, 0, 0);
     u32 seq = ++pend_seq; if (!seq) seq = ++pend_seq;
     pend.state = PD_IDLE; pend.seq = seq; pend.item = i; pend.value = v; pend.opens = (u8)nm_value_opens_screen(i, v); pend.t0 = p_ticks();
@@ -302,6 +322,9 @@ int nm_open_native(int i)
     int st = nm_available(i, 0);
     if (st != NM_ST_ENABLED) return refuse(NM_OP_OPEN, i, 0, NM_R_ROW, NM_E_UNAVAIL, 0, st);
     if (p_recording()) return refuse(NM_OP_OPEN, i, 0, NM_R_REC, NM_E_BUSY, 0, 0);
+#ifdef NOVA_G80
+    return refuse(NM_OP_OPEN, i, 0, NM_R_SIG, NM_E_UI, 0, 0x80);   /* port13: G80 write path (menu globals, page handlers) not ported */
+#endif
     if (!fw_ok()) return refuse(NM_OP_OPEN, i, 0, NM_R_SIG, NM_E_UI, 0, 0);
     int t = queue(NM_OP_OPEN, i, 0, (u32)nm__job | 1, JOB_OPEN, (u32)i, 0, 0);
     if (t >= 0) nm_note(NM_OP_OPEN, i, 0, 0, (u32)t, st);
@@ -315,17 +338,27 @@ int nm_action(int i)
 }
 int nm_refresh(void)
 {
+#ifdef NOVA_G80
+    return refuse(NM_OP_REFRESH, 0, 0, NM_R_SIG, NM_E_UI, 0, 0x80);   /* port13: G80 write path (menu globals, page handlers) not ported */
+#endif
     if (!fw_ok()) return refuse(NM_OP_REFRESH, 0, 0, NM_R_SIG, NM_E_UI, 0, 0);
     return queue(NM_OP_REFRESH, 0, 0, FW_REFRESH | 1, 0, 0, 0, 0);
 }
 int nm_close_native(void)
 {
+#ifdef NOVA_G80
+    return refuse(NM_OP_CLOSE, 0, 0, NM_R_SIG, NM_E_UI, 0, 0x80);   /* port13: G80 write path (menu globals, page handlers) not ported */
+#endif
     if (!fw_ok()) return refuse(NM_OP_CLOSE, 0, 0, NM_R_SIG, NM_E_UI, 0, 0);
     int t = queue(NM_OP_CLOSE, 0, 0, FW_REC_SCREEN | 1, 0, 0, 0, 0);
     if (t >= 0) nm_note(NM_OP_CLOSE, 0, 0, 0, (u32)t, 0);
     return t;
 }
+#ifdef NOVA_G80
+int nm_native_app(void) { return -1; }        /* port13: FW_APP_ID unresolved on G80 */
+#else
 int nm_native_app(void) { return p_peek16(FW_APP_ID); }
+#endif
 
 /* ---------------- My Menu */
 int nm_my_add(nm_mymenu *m, u16 key)
