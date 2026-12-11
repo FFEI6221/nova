@@ -57,3 +57,14 @@ Needs RE, and only for the **full** install (flash 2, `loader6`), not flash 1:
 - Irreducible risks: **power loss during the write** (require full battery, never interrupt) and the small chance of
   *accepted-but-functionally-broken*. The USB route cannot test the irreversible write itself.
 - A wrong SD **filename** is harmless: the camera simply does not offer the update.
+
+## Instruction-level confirmation of acceptance (2026-12-11)
+
+Disassembled the G80 updater version-check (function entry `0x17ce92`, located via the twin gx80 `0x17cda8` ->
+g80 `0x17cf52`). It reads the **package version as the halfword at header `0x1c`** (`ldrh r0,[r4,#0x1c]`), the
+installed version from a context struct (`ldr r1,[r7,#0x18]`), and rejects when `installed >= package`
+(`cmp r1,r0; bge reject`); a type-3 package (the `.upd` boot path) skips the check (`cmp r0,#3; beq skip`) — exactly
+the §8 behaviour. This confirms the key package's bump target (`0x1c` -> `0x0161`) is the precise field the updater
+compares, so `0x0161 >` any installed `<= 0x0160` is accepted. The installed-version source (`r7+0x18`) is populated
+by the caller, so `version_word_addr` for the Connect-stage display is a separate trace (lower priority; does not
+affect acceptance).
