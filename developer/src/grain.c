@@ -40,11 +40,15 @@ static u32 g_state = 0;
  * +8, fields after it +4): both candidates must be 0 for NOVA's grain to apply (a wrong guess only means no grain). */
 #define FXF "0x80"
 #define FXV "0x84"
-#define FXN_CHECK(r, cfgl) "  ldr  ip, [" r ", #0xd4]\n  ldr  r3, [" r ", #0xd8]\n  orr  ip, ip, r3\n  ldr  r3, " cfgl "\n  ldr  r3, [r3]\n"
+#define FXN_CHECK(r, cfgl) "  ldr  r3, 9f\n  ldr  ip, [" r ", #0xd4]\n  str  ip, [r3]\n  ldr  ip, [" r ", #0xd8]\n  str  ip, [r3, #4]\n" \
+    "  ldr  ip, [" r ", #0xd0]\n  str  ip, [r3, #8]\n  ldr  ip, [r3]\n  ldr  r3, [r3, #4]\n  orr  ip, ip, r3\n  ldr  r3, " cfgl "\n  ldr  r3, [r3]\n"
+#define FXN_POOL "9: .word grain_dbg\n"
+volatile u32 grain_dbg[3];                 /* port13 G80: fx+0xd4, +0xd8, +0xd0 at the last NOVA-enabled still (offset finding) */
 #else
 #define FXF "0x78"
 #define FXV "0x7c"
 #define FXN_CHECK(r, cfgl) "  ldr  ip, [" r ", #0xd0]\n"
+#define FXN_POOL ""
 #endif
 __asm__(
 "  .text\n  .thumb\n  .syntax unified\n  .p2align 2\n"
@@ -76,7 +80,7 @@ __asm__(
 "2: bx   lr\n"
 "  .p2align 2\n"
 "1: .word grain_cfg\n"
-"6: .word grain_req\n"
+"6: .word grain_req\n" FXN_POOL
 "  .global grain_stub_b\n  .type grain_stub_b, %function\n  .thumb_func\n"
 "grain_stub_b:\n"
 "  ldr  r1, [r8, #" FXF "]\n"
@@ -105,7 +109,7 @@ __asm__(
 "4: bx   lr\n"
 "  .p2align 2\n"
 "3: .word grain_cfg\n"
-"8: .word grain_req\n"
+"8: .word grain_req\n" FXN_POOL
 );
 void grain_stub_a(void); void grain_stub_b(void);
 
