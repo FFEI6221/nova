@@ -1,0 +1,7 @@
+gx80_v13	g80	source
+0x1651d2	0x1df20c	key_site: sole BL caller of KEY_SCAN 0x1dede2, context twin of v13 site (portmap had 0x1df03a, not a BL)
+0x1fc88bc	0x202ab54	key struct: ldr r0 literal at the key site twin; ks[0] bits verified live (MENU 0x1000 DISP 0x800 Fn1 0x80000)
+0x564cd00	0x564ed00	OSD plane 0: screen record [0x3dcb4b8+0x14] live (front idx 1 -> +0x10 = plane 1)
+0x59d0d00	0x594ed00	OSD plane 1: screen record [0x3dcb4b8+0x10] live; planes 1024x768, 0x300000 apart
+0x3dc3058	0x3dcb568	SCR_LCD: pbtwin 40 votes; live entry holds 720x480 / 1024x768 and +0x2c -> record 0x3dcb4b8
+0x3dc3090	0x3dcb5a0	SCR_TV: SCR_LCD + 0x38 as on v1.2 (pbtwin 40 votes)

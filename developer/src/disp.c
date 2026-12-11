@@ -28,7 +28,11 @@ static const u8 SRC_ORIG1[4] = { 0x5d, 0xf7, 0xed, 0xde };
 #define DC_CLEAN_INV ((void (*)(void *, u32))0x434028)
 #define OSD0        0x0564cd00u
 #define OSD1        0x059d0d00u
+#ifdef NOVA_G80
+#define OSD_STRIDE  4096u                  /* port13 G80: 1024 px planes */
+#else
 #define OSD_STRIDE  5120u
+#endif
 #define SCR_LCD     0x03dc3058u    /* screen entries: +0x2c -> surface record {+4 EGLSurface, +0xe idx, +0x10, +0x14} */
 #define SCR_TV      0x03dc3090u
 #define TVSCREEN    0x03c0543cu    /* s32: -1 = no TV/HDMI */
@@ -112,7 +116,11 @@ static u32 rec_of(u32 scr)
 static u32 front_of(u32 rec, u32 idx) { return (idx == 1 ? p_peek32(rec + 0x10) : p_peek32(rec + 0x14)) & ~0x10000000u; }   /* 0x972e30 */
 static u32 back_of(u32 rec, u32 idx)  { return (idx == 1 ? p_peek32(rec + 0x14) : p_peek32(rec + 0x10)) & ~0x10000000u; }
 static u32 lcd_front(void) { u32 r = rec_of(SCR_LCD); return r ? front_of(r, p_peek16(r + 0xe)) : 0; }
+#ifdef NOVA_G80
+static int tv_on(void) { return 0; }  /* port13 G80: the TV/HDMI flag moved inside its struct and is not resolved yet: LCD only */
+#else
 static int tv_on(void) { return (int)p_peek32(TVSCREEN) != -1; }
+#endif
 static int site_of(u32 lr)
 {
     switch (lr & ~1u) {

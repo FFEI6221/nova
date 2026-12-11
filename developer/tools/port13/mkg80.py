@@ -64,6 +64,17 @@ class PortReloc:
                         self.pm.setdefault(int(f[0], 16) & ~1, int(f[1], 16))
                     except ValueError:
                         pass
+        # g80_override.tsv: hand-verified v13->g80 entries that REPLACE a wrong portmap/extra entry (setdefault above
+        # never overrides). Each row is proven on hardware or by an exact structural twin; source column says which.
+        p = os.path.join(HERE, "g80_override.tsv")
+        if os.path.exists(p):
+            for ln in open(p).read().splitlines()[1:]:
+                f = ln.split("\t")
+                if len(f) >= 2:
+                    try:
+                        self.pm[int(f[0], 16) & ~1] = int(f[1], 16)
+                    except ValueError:
+                        pass
         # G80 program image, for enc (original-byte) replacement at the g80-relocated site
         import glob
         g80 = None

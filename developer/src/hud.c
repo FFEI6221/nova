@@ -14,7 +14,11 @@
  * now carries the HUD composition. */
 #define OSD0        0x0564cd00u
 #define OSD1        0x059d0d00u
+#ifdef NOVA_G80
+#define OSD_STRIDE  4096u          /* port13 G80: bytes (1024 px) */
+#else
 #define OSD_STRIDE  5120u          /* bytes (1280 px) */
+#endif
 #define SCRTAB      0x03dc3058u    /* LCD screen entry; +0x2c -> screen-surface record */
 #define SHADOW_D    0x01d93640u    /* register shadow: UI-plane source address (bus handle) */
 #define TVSCREEN    0x03c0543cu    /* s32 [0x3c05420+0x1c]: -1 = no TV/HDMI output */
@@ -98,7 +102,10 @@ static int hidden_reason_now(void)
 {
     if (suspended) return HUD_HIDE_OFF;
     if (disp_owned()) return HUD_HIDE_MENU;                              /* NOVA's own menu owns the whole screen */
-    if ((int)p_peek32(TVSCREEN) != -1) return HUD_HIDE_TV;             /* HDMI/TV: different raster, not handled */
+#ifndef NOVA_G80                                                      /* port13 G80: TV flag unresolved, LCD only */
+    if ((int)p_peek32(TVSCREEN) != -1) return HUD_HIDE_TV;
+#endif
+                /* HDMI/TV: different raster, not handled */
     if (p_peek32(UI_APP) != 1) return HUD_HIDE_APP;                      /* menu, Q.MENU, playback, popups */
     u16 scr = p_peek16(UI_SCREEN);
     if (scr != 0x1001) return HUD_HIDE_SCREEN;

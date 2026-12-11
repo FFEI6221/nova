@@ -20,7 +20,11 @@ int ovl_init(void); void ovl_tick(u32 now); void ovl_menu(int open); void ovl_ba
 void pages_init(void);
 #define OSD0 0x0564cd00u
 #define OSD1 0x059d0d00u
+#ifdef NOVA_G80
+#define OSD_STRIDE 4096                     /* port13 G80: OSD planes are 1024 x 768 (screen struct 0x400 x 0x300, buffers 0x300000 apart) */
+#else
 #define OSD_STRIDE 5120
+#endif
 #define BAND_H 48
 #define KEY_SITE 0x1651da
 #define FW_REDRAW 0x002bd114u                  /* night 4: UI redraw request (menu handler tail), used at the hand-back */
