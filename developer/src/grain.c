@@ -44,6 +44,9 @@ static u32 g_state = 0;
 /* diag: every still, before NOVA decides: grain_dbg = {flag, variant, fx+0xd8, count} (the camera's own encoding) */
 #define FXREC(r, f, v) "  ldr  r3, 9f\n  str  " f ", [r3]\n  str  " v ", [r3, #4]\n  ldr  ip, [" r ", #0xd8]\n  str  ip, [r3, #8]\n  ldr  ip, [r3, #12]\n  add  ip, ip, #1\n  str  ip, [r3, #12]\n"
 #define FXN_POOL "9: .word grain_dbg\n"
+/* G80 pair = {variant, effect type}: the camera's own Rough Monochrome reads {0, 2} (hardware 12 Dec 2026); NOVA's v1.2
+ * {flag 1, variant 4} selected effect type 4 on G80 (soft, smeared JPEG). */
+#define FORCE(second) "  uxtb r1, r3\n  movs " second ", #2\n"
 volatile u32 grain_dbg[4];
 #else
 #define FXF "0x78"
@@ -51,6 +54,7 @@ volatile u32 grain_dbg[4];
 #define FXN_CHECK(r, cfgl) "  ldr  ip, [" r ", #0xd0]\n"
 #define FXN_POOL ""
 #define FXREC(r, f, v) ""
+#define FORCE(second) "  movs r1, #1\n  uxtb " second ", r3\n"
 #endif
 __asm__(
 "  .text\n  .thumb\n  .syntax unified\n  .p2align 2\n"
@@ -67,8 +71,7 @@ __asm__(
 
 "  cmp  ip, #0\n"
 "  bne  5f\n"
-"  movs r1, #1\n"
-"  uxtb r2, r3\n"
+ FORCE("r2")
 "  ldr  r3, 6f\n"                         /* G9G: grain_req = (count + 1) << 1 | forced */
 "  ldr  ip, [r3]\n"
 "  orr  ip, ip, #1\n"
@@ -97,8 +100,7 @@ __asm__(
 
 "  cmp  ip, #0\n"
 "  bne  7f\n"
-"  movs r1, #1\n"
-"  uxtb r0, r3\n"
+ FORCE("r0")
 "  ldr  r3, 8f\n"                         /* G9G: as stub A */
 "  ldr  ip, [r3]\n"
 "  orr  ip, ip, #1\n"
