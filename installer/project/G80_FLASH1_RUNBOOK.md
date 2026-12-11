@@ -59,3 +59,24 @@ which also skips the version check). A wrong name never harms the camera.
 - Small chance of accepted-but-broken (very low for a 64-byte key-only delta). Recovery is Remove-NOVA, only if the
   camera still boots.
 - Everything before step 6 is read-only or RAM-only (reversible by a battery pull).
+
+---
+
+# Flash 2 (`loader6`) — after flash 1 succeeds
+
+Flashes official firmware + project key + the SD-loader hook. After this, the camera runs `a:\GX80LDR.BIN` from the
+card at boot (that file is the NOVA payload). **Same brick-risk as flash 1: full battery, never interrupt the write.**
+
+Prepared artifact: `firmware/preserved/sdcard-loader6/G80__V16.bin` (sha256 `7e8b37ef00949e8ade983d9608b412704300a9e773c0f8dc5afffe1a11b9f09c`).
+
+Simpler than flash 1 — **no RAM key needed** (the project key is already in flash from flash 1), so no USB step during the flash.
+
+1. Copy the **loader6** `G80__V16.bin` (the artifact above) to the root of a camera-formatted SD card.
+2. Card in camera, full battery. Power on, press **PLAYBACK** -> "update firmware?".
+3. (Optional read-only check that the camera is keyed: the `--inspect` from flash-1 step 4 should read `custom`.)
+4. Choose **Yes**. Wait for the full restart. **Do not interrupt power.**
+
+After it restarts, the camera will try to load `a:\GX80LDR.BIN` at boot. With no (or a bad) `GX80LDR.BIN` on the card,
+the loader falls through to normal boot (the blob tail-calls the original function) — so the camera still boots without
+NOVA. The NOVA payload itself (`GX80LDR.BIN` built for G80) can then be iterated on the card safely: a bad payload
+never bricks, just pull the card.
