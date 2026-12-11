@@ -479,7 +479,8 @@ static void boot_pump(void) { if (feat_boot_chip_pending()) {   /* b19: also bef
  * the next (skipped) start's mailbox lets the PC read where the crashed start stopped.
  * [0] 'BCRB' [1] last step [2] ticks at it [3] WAIT polls [4] starts counted; [8..15] the previous start's [0..7].
  * (G80 RAM does not survive the power switch: [8..15] only helps across a card re-mount.) */
-#define G80_NOJOURNAL 1                  /* the journal only serves uh_run (off on G80) and 0x90a800 is inside relocated NOVA */
+#define G80_NOJOURNAL 0                  /* port13 G80: journal on (mkg80 moves NJ_AT to 0x918000, above NOVA's _end, below the
+                                            breadcrumbs 0x91f000); uh_run replays it at the next entry */
 #define BC ((volatile u32 *)0x0091f000u)   /* above relocated NOVA (_end <= 0x91f000) */
 static void bc_put(int i, u32 v) { BC[i] = v; __asm__ volatile("mcr p15, 0, %0, c7, c10, 1\n dsb" :: "r"((u32)&BC[i] & ~31u) : "memory"); }
 static void bc_step(u32 s) { bc_put(2, sys_ticks()); bc_put(1, s); }

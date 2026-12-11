@@ -94,12 +94,11 @@ __attribute__((noinline)) static int uh_replay(volatile nj_hdr *j, unsigned int 
 __attribute__((noinline)) static int uh_run(int fw)
 {
 #ifdef NOVA_G80
-    /* port13 G80: nothing to undo, and nothing here is safe to run. The static table holds v1.2 sites and v1.2 original
-     * words; fwid_detect returns NOVA_FW (12) on G80, so the loop below took the v1.2 path and wrote v1.2 bytes over 60
-     * G80 program sites on a cold boot (each G80 word != the v1.2 original -> "restore"), before live view: boot loop,
-     * screen never on (hardware, 11 Dec 2026). uh_write also calls the v1.2 irq save/restore 0x31f98/0x3202c. No pre-journal
-     * NOVA ever ran on G80; the warm-restart journal replay needs G80 irq calls first (TODO). */
-    (void)fw; return 0;
+    /* port13 G80: replay ONLY this build line's run-time journal (NJ_AT, recorded with G80 sites and G80 original bytes).
+     * The power switch keeps RAM: the previous NOVA build's patches (LUT, look, display, key) still branch into its old
+     * layout, and the first start after every rebuild crashed (hardware, 11 Dec 2026). Never the static table (v1.2 sites
+     * and v1.2 words: it wrote v1.2 bytes over 60 G80 sites -> boot loop) and never the older GX80 journal locations. */
+    (void)fw; return uh_replay((volatile nj_hdr *)NJ_AT, NJ_CAP);
 #endif
     int cnt = uh_replay((volatile nj_hdr *)NJ_AT, NJ_CAP);
     if (cnt < 0) return -1;
