@@ -395,3 +395,16 @@ program_data 138/223, settings 57/61. Remaining walls: ram 164/699 (interiors = 
 [offset_votes], a synthesis the gap counter does not credit), postboot 0/205 (no Ghidra export of the
 postboot images yet), program_data 85 (table bases reached only by the accessor path, needs Ghidra refsto/
 refsfrom). None are address-resolution dead ends; they need offset synthesis or a Ghidra pass, not guesses.
+
+## RAM interiors by safe same-delta bracketing
+
+`ram_interp.py` resolves the `base+offset` RAM interiors that never appear as a literal. Over the dense
+anchor set (ram_map.tsv), an interior is resolved only when the nearest anchor below and above carry the
+SAME delta within a tight window (0x2000) -- one linear block, no struct boundary crossed. If the brackets
+disagree, it REFUSES (interpolating across a boundary would mis-map the field). Resolves 265 of NOVA's
+unresolved RAM refs into ram_interp.tsv (merged by mkg80).
+
+Cumulative G80 resolution: 783/1011 distinct firmware addresses (77%). settings 100%, program_code 96%,
+ram 500/699 (72%). Remaining: postboot 205 (Ghidra), program_data 85 (accessor path, Ghidra), ram 199
+(not in a safe block -- copy-loop RE or struct model), program_code 25. All bracket results are exact-method
+leads to confirm on the camera, which proof-of-life made cheap and reversible.

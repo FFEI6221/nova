@@ -14,7 +14,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x2b5781	addr:call	disp.c	23	resolved	0x2c5ad3	program_code	ok	v12 0x2b5781 -> v13 0x2b582d -> g80 0x2c5ad2
 0x2b5b21	addr:call	disp.c	24	resolved	0x2c5f29	program_code	ok	v12 0x2b5b21 -> v13 0x2b5bcd -> g80 0x2c5f28
 0x2b57bb	addr:call	disp.c	25	resolved	0x2c5bc3	program_code	ok	v12 0x2b57bb -> v13 0x2b5867 -> g80 0x2c5bc2
-0x1d761dc	addr:ram	disp.c	26	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d761dc
+0x1d761dc	addr:ram	disp.c	26	resolved	0x1d96548	ram	ok	v12 0x1d761dc -> v13 0x1d761dc -> g80 0x1d96548
 0x98b31f	addr:call	disp.c	27	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x98b31f
 0x434028	addr:call	disp.c	28	resolved	0x452ef8	program_code	ok	v12 0x434028 -> v13 0x434128 -> g80 0x452ef8
 0x564cd00	addr:ram	disp.c	29	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x564cd00
@@ -22,8 +22,8 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x3dc3058	addr:ram	disp.c	32	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3dc3058
 0x3dc3090	addr:ram	disp.c	33	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3dc3090
 0x3c0543c	addr:ram	disp.c	34	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c0543c
-0x1d93640	addr:ram	disp.c	35	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d93650
-0x1d6dbd4	addr:ram	disp.c	36	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbd4
+0x1d93640	addr:ram	disp.c	35	resolved	0x1db3d98	ram	ok	v12 0x1d93640 -> v13 0x1d93650 -> g80 0x1db3d98
+0x1d6dbd4	addr:ram	disp.c	36	resolved	0x1d8dd9c	ram	ok	v12 0x1d6dbd4 -> v13 0x1d6dbd4 -> g80 0x1d8dd9c
 0x3c05bf0	addr:ram	disp.c	82	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c05bf0
 0x96440d	addr:call	disp.c	83	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x96440d
 0x3c00000	addr:ram	disp.c	107	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c00000
@@ -88,7 +88,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0xbe240	addr:patch	feat.c	199	resolved	0xbf4a2	program_code	ok	v12 0xbe240 -> v13 0xbe240 -> g80 0xbf4a2
 0xbe240	addr:patch	feat.c	200	resolved	0xbf4a2	program_code	ok	v12 0xbe240 -> v13 0xbe240 -> g80 0xbf4a2
 0x1f600c8	addr:ram	feat.c	206	resolved	0x1f8af28	ram	ok	v12 0x1f600c8 -> v13 0x1f600c8 -> g80 0x1f8af28
-0x1d2100c	addr:ram	feat.c	223	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2100c
+0x1d2100c	addr:ram	feat.c	223	resolved	0x1d40fe8	ram	ok	v12 0x1d2100c -> v13 0x1d2100c -> g80 0x1d40fe8
 0x36c134	addr:ref	feat.c	224	resolved	0x334ad8	program_code	ok	v12 0x36c134 -> v13 0x36c214 -> g80 0x334ad8
 0x209fa0	addr:table	feat.c	225	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x20a020
 0x20a3a8	addr:table	feat.c	225	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x20a428
@@ -96,18 +96,18 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x232db4	addr:table	feat.c	225	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x232e34
 0x3a1404	addr:table	feat.c	225	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x3a1500
 0x3bc074	addr:table	feat.c	225	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x3bc170
-0x1d24320	addr:ram	feat.c	226	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d24320
-0x1d24440	addr:ram	feat.c	226	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d24440
-0x1d24538	addr:ram	feat.c	226	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d24538
-0x1d245b0	addr:ram	feat.c	226	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d245b0
-0x1d28440	addr:ram	feat.c	226	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d28440
+0x1d24320	addr:ram	feat.c	226	resolved	0x1d442f4	ram	ok	v12 0x1d24320 -> v13 0x1d24320 -> g80 0x1d442f4
+0x1d24440	addr:ram	feat.c	226	resolved	0x1d4441c	ram	ok	v12 0x1d24440 -> v13 0x1d24440 -> g80 0x1d4441c
+0x1d24538	addr:ram	feat.c	226	resolved	0x1d44514	ram	ok	v12 0x1d24538 -> v13 0x1d24538 -> g80 0x1d44514
+0x1d245b0	addr:ram	feat.c	226	resolved	0x1d44594	ram	ok	v12 0x1d245b0 -> v13 0x1d245b0 -> g80 0x1d44594
+0x1d28440	addr:ram	feat.c	226	resolved	0x1d485a4	ram	ok	v12 0x1d28440 -> v13 0x1d28440 -> g80 0x1d485a4
 0x7d0000	addr:patch	feat.c	245	UNRESOLVED	-	program_data	v13->g80	no g80 portmap entry for v13 0x7d010c
 0x920000	addr:patch	feat.c	245	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x920000
 0x7d0000	addr:patch	feat.c	246	UNRESOLVED	-	program_data	v13->g80	no g80 portmap entry for v13 0x7d010c
 0x920000	addr:patch	feat.c	246	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x920000
 0x1f5d0c8	addr:ram	feat.c	279	resolved	0x1f87f28	ram	ok	v12 0x1f5d0c8 -> v13 0x1f5d0c8 -> g80 0x1f87f28
 0x1f56a58	addr:ram	feat.c	280	resolved	0x1f81858	ram	ok	v12 0x1f56a58 -> v13 0x1f56a58 -> g80 0x1f81858
-0x400f3	addr:settings	feat.c	284	UNRESOLVED	-	settings_ram	v13->g80	no g80 portmap entry for v13 0x400f3
+0x400f3	addr:settings	feat.c	284	resolved	0x40101	settings_ram	ok	v12 0x400f3 -> v13 0x400f3 -> g80 0x40101
 0x2bd114	addr:call	feat.c	299	resolved	0x1f67fc	program_code	ok	v12 0x2bd114 -> v13 0x2bd1c0 -> g80 0x1f67fc
 0x3677f0	addr:ref	feat.c	332	resolved	0x2e414c	program_code	ok	v12 0x3677f0 -> v13 0x3678d0 -> g80 0x2e414c
 0x367b78	addr:ref	feat.c	333	resolved	0x2e44f8	program_code	ok	v12 0x367b78 -> v13 0x367c58 -> g80 0x2e44f8
@@ -133,8 +133,8 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x1d7ce21	addr:ram	feat.c	986	resolved	0x1d9d469	ram	ok	v12 0x1d7ce21 -> v13 0x1d7ce29 -> g80 0x1d9d468
 0x243c2e	addr:call	feat.c	987	resolved	0x25ba22	program_code	ok	v12 0x243c2e -> v13 0x243cae -> g80 0x25ba22
 0x243c2e	addr:call	feat.c	989	resolved	0x25ba22	program_code	ok	v12 0x243c2e -> v13 0x243cae -> g80 0x25ba22
-0x1d6dbd4	addr:ram	feat.c	1203	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbd4
-0x1d78682	addr:ram	feat.c	1378	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d78686
+0x1d6dbd4	addr:ram	feat.c	1203	resolved	0x1d8dd9c	ram	ok	v12 0x1d6dbd4 -> v13 0x1d6dbd4 -> g80 0x1d8dd9c
+0x1d78682	addr:ram	feat.c	1378	resolved	0x1d98cc2	ram	ok	v12 0x1d78682 -> v13 0x1d78686 -> g80 0x1d98cc2
 0x599e1c	addr:call	feat.h	84	resolved	0x5bb9b0	program_data	ok	v12 0x599e1c -> v13 0x599f1c -> g80 0x5bb9b0
 0x59a254	addr:call	feat.h	85	resolved	0x5bbde8	program_data	ok	v12 0x59a254 -> v13 0x59a354 -> g80 0x5bbde8
 0x20709b8	addr:ram	feat.h	87	resolved	0x20bd468	ram	ok	v12 0x20709b8 -> v13 0x20709b8 -> g80 0x20bd468
@@ -184,7 +184,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x294b0e	addr:call	g9_afscope.c	12	resolved	0x2a425e	program_code	ok	v12 0x294b0e -> v13 0x294bba -> g80 0x2a425e
 0x1d78c68	addr:ram	g9_afscope.c	13	resolved	0x1d992e4	ram	ok	v12 0x1d78c68 -> v13 0x1d78c70 -> g80 0x1d992e4
 0x1f600c8	addr:ram	g9_afscope.c	14	resolved	0x1f8af28	ram	ok	v12 0x1f600c8 -> v13 0x1f600c8 -> g80 0x1f8af28
-0x1f607e5	addr:ram	g9_afscope.c	19	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f607e5
+0x1f607e5	addr:ram	g9_afscope.c	19	resolved	0x1f8b69d	ram	ok	v12 0x1f607e5 -> v13 0x1f607e5 -> g80 0x1f8b69c
 0xc2978	addr:call	g9_camset.c	6	resolved	0xc3cdc	program_code	ok	v12 0xc2978 -> v13 0xc2978 -> g80 0xc3cdc
 0xc2bd2	addr:call	g9_camset.c	7	resolved	0xc3f34	program_code	ok	v12 0xc2bd2 -> v13 0xc2bd2 -> g80 0xc3f34
 0x364860	addr:call	g9_camset.c	8	resolved	0x2e0964	program_code	ok	v12 0x364860 -> v13 0x364940 -> g80 0x2e0964
@@ -235,7 +235,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0xed9086	addr:call	g9_folder.c	10	UNRESOLVED	-	postboot2	v13->g80	no g80 portmap entry for v13 0xed9086
 0xed9188	addr:call	g9_folder.c	11	UNRESOLVED	-	postboot2	v13->g80	no g80 portmap entry for v13 0xed9188
 0x1d75f3c	addr:ram	g9_night.c	17	resolved	0x1d962a8	ram	ok	v12 0x1d75f3c -> v13 0x1d75f3c -> g80 0x1d962a8
-0x1d75f44	addr:ram	g9_night.c	18	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d75f44
+0x1d75f44	addr:ram	g9_night.c	18	resolved	0x1d962b0	ram	ok	v12 0x1d75f44 -> v13 0x1d75f44 -> g80 0x1d962b0
 0x1d766c4	addr:ram	g9_night.c	20	resolved	0x1d96a34	ram	ok	v12 0x1d766c4 -> v13 0x1d766c4 -> g80 0x1d96a34
 0x31ccc	addr:call	g9_night.c	24	resolved	0x31f98	program_code	ok	v12 0x31ccc -> v13 0x31ccc -> g80 0x31f98
 0x31d60	addr:call	g9_night.c	25	resolved	0x3202c	program_code	ok	v12 0x31d60 -> v13 0x31d60 -> g80 0x3202c
@@ -267,7 +267,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x325e9	addr:call	g9grain.c	126	resolved	0x328b5	program_code	ok	v12 0x325e9 -> v13 0x325e9 -> g80 0x328b4
 0xe3b52	addr:patch	g9grain.c	127	resolved	0x1126d6	program_code	ok	v12 0xe3b52 -> v13 0xe3b52 -> g80 0x1126d6
 0xe31d2	addr:ref	g9grain.h	7	resolved	0x111d56	program_code	ok	v12 0xe31d2 -> v13 0xe31d2 -> g80 0x111d56
-0x1f6028f	addr:ram	g9menu.c	108	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6028f
+0x1f6028f	addr:ram	g9menu.c	108	resolved	0x1f8b189	ram	ok	v12 0x1f6028f -> v13 0x1f6028f -> g80 0x1f8b189
 0x126694	addr:ref	grain.c	21	resolved	0x190162	program_code	ok	v12 0x126694 -> v13 0x12668c -> g80 0x190162
 0x24a324	addr:ref	grain.c	22	resolved	0x24b4de	program_code	ok	v12 0x24a324 -> v13 0x24a3a8 -> g80 0x24b4de
 0xe3762	addr:ref	grain.c	23	resolved	0x1122e6	program_code	ok	v12 0xe3762 -> v13 0xe3762 -> g80 0x1122e6
@@ -278,15 +278,15 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x2783a0	addr:call	gx80_state.h	50	resolved	0x286a7a	program_code	ok	v12 0x2783a0 -> v13 0x278424 -> g80 0x286a7a
 0x2783d0	addr:call	gx80_state.h	51	resolved	0x286a44	program_code	ok	v12 0x2783d0 -> v13 0x278454 -> g80 0x286a44
 0x1f607e0	addr:ram	gx80_state.h	88	resolved	0x1f8b698	ram	ok	v12 0x1f607e0 -> v13 0x1f607e0 -> g80 0x1f8b698
-0x1d78cd0	addr:ram	gx80_state.h	112	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d78cd8
-0x1d78cb0	addr:ram	gx80_state.h	112	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d78cb8
-0x1f607e9	addr:ram	gx80_state.h	123	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f607e9
-0x1d78682	addr:ram	gx80_state.h	127	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d78686
-0x1d78681	addr:ram	gx80_state.h	129	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d78685
-0x1d78698	addr:ram	gx80_state.h	131	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d7869c
-0x1d786a0	addr:ram	gx80_state.h	132	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d786a4
+0x1d78cd0	addr:ram	gx80_state.h	112	resolved	0x1d9934c	ram	ok	v12 0x1d78cd0 -> v13 0x1d78cd8 -> g80 0x1d9934c
+0x1d78cb0	addr:ram	gx80_state.h	112	resolved	0x1d9932c	ram	ok	v12 0x1d78cb0 -> v13 0x1d78cb8 -> g80 0x1d9932c
+0x1f607e9	addr:ram	gx80_state.h	123	resolved	0x1f8b6a1	ram	ok	v12 0x1f607e9 -> v13 0x1f607e9 -> g80 0x1f8b6a0
+0x1d78682	addr:ram	gx80_state.h	127	resolved	0x1d98cc2	ram	ok	v12 0x1d78682 -> v13 0x1d78686 -> g80 0x1d98cc2
+0x1d78681	addr:ram	gx80_state.h	129	resolved	0x1d98cc1	ram	ok	v12 0x1d78681 -> v13 0x1d78685 -> g80 0x1d98cc0
+0x1d78698	addr:ram	gx80_state.h	131	resolved	0x1d98cdc	ram	ok	v12 0x1d78698 -> v13 0x1d7869c -> g80 0x1d98cdc
+0x1d786a0	addr:ram	gx80_state.h	132	resolved	0x1d98ce4	ram	ok	v12 0x1d786a0 -> v13 0x1d786a4 -> g80 0x1d98ce4
 0x1d7866c	addr:ram	gx80_state.h	142	resolved	0x1d98cac	ram	ok	v12 0x1d7866c -> v13 0x1d78670 -> g80 0x1d98cac
-0x1d76ba4	addr:ram	gx80_state.h	149	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d76ba4
+0x1d76ba4	addr:ram	gx80_state.h	149	resolved	0x1d96f24	ram	ok	v12 0x1d76ba4 -> v13 0x1d76ba4 -> g80 0x1d96f24
 0x40a26	addr:settings	gx80_state.h	152	resolved	0x40a26	settings_ram	ok	v12 0x40a26 -> v13 0x40a26 -> g80 0x40a26
 0x40a22	addr:settings	gx80_state.h	153	resolved	0x40a22	settings_ram	ok	v12 0x40a22 -> v13 0x40a22 -> g80 0x40a22
 0x1d78bf4	addr:ram	gx80_state.h	156	resolved	0x1d99258	ram	ok	v12 0x1d78bf4 -> v13 0x1d78bfc -> g80 0x1d99258
@@ -295,18 +295,18 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x1fc8dd4	addr:ram	gx80_state.h	159	resolved	0x202bb6c	ram	ok	v12 0x1fc8dd4 -> v13 0x1fc8dd4 -> g80 0x202bb6c
 0x206e264	addr:ram	gx80_state.h	161	resolved	0x20babbc	ram	ok	v12 0x206e264 -> v13 0x206e264 -> g80 0x20babbc
 0x2b7ec8	addr:call	gx80_state.h	166	resolved	0x2c852e	program_code	ok	v12 0x2b7ec8 -> v13 0x2b7f74 -> g80 0x2c852e
-0x1d6dbd4	addr:ram	gx80_state.h	175	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbd4
+0x1d6dbd4	addr:ram	gx80_state.h	175	resolved	0x1d8dd9c	ram	ok	v12 0x1d6dbd4 -> v13 0x1d6dbd4 -> g80 0x1d8dd9c
 0x1d6dba0	addr:ram	gx80_state.h	176	resolved	0x1d8dd68	ram	ok	v12 0x1d6dba0 -> v13 0x1d6dba0 -> g80 0x1d8dd68
 0x1f5fd8a	addr:ram	gx80_state.h	177	resolved	0x1f8ac72	ram	ok	v12 0x1f5fd8a -> v13 0x1f5fd8a -> g80 0x1f8ac72
-0x1fc3bcc	addr:ram	gx80_state.h	196	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1fc3bcc
+0x1fc3bcc	addr:ram	gx80_state.h	196	resolved	0x2025e64	ram	ok	v12 0x1fc3bcc -> v13 0x1fc3bcc -> g80 0x2025e64
 0x564cd00	addr:ram	hud.c	15	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x564cd00
 0x59d0d00	addr:ram	hud.c	16	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x59d0d00
 0x3dc3058	addr:ram	hud.c	18	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3dc3058
-0x1d93640	addr:ram	hud.c	19	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d93650
+0x1d93640	addr:ram	hud.c	19	resolved	0x1db3d98	ram	ok	v12 0x1d93640 -> v13 0x1d93650 -> g80 0x1db3d98
 0x3c0543c	addr:ram	hud.c	20	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c0543c
-0x1d6dbd4	addr:ram	hud.c	21	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbd4
+0x1d6dbd4	addr:ram	hud.c	21	resolved	0x1d8dd9c	ram	ok	v12 0x1d6dbd4 -> v13 0x1d6dbd4 -> g80 0x1d8dd9c
 0x1d6dba0	addr:ram	hud.c	22	resolved	0x1d8dd68	ram	ok	v12 0x1d6dba0 -> v13 0x1d6dba0 -> g80 0x1d8dd68
-0x1d6dbaa	addr:ram	hud.c	23	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbaa
+0x1d6dbaa	addr:ram	hud.c	23	resolved	0x1d8dd72	ram	ok	v12 0x1d6dbaa -> v13 0x1d6dbaa -> g80 0x1d8dd72
 0x98b31f	addr:call	hud.c	24	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x98b31f
 0x434028	addr:call	hud.c	25	resolved	0x452ef8	program_code	ok	v12 0x434028 -> v13 0x434128 -> g80 0x452ef8
 0x3e035f0	addr:ram	hud.c	26	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3e035f0
@@ -325,8 +325,8 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0xd2003	addr:call	native.c	131	resolved	0xfef5f	program_code	ok	v12 0xd2003 -> v13 0xd2003 -> g80 0xfef5e
 0x61fb3a	addr:patch	native.c	138	resolved	0x66238a	program_data	ok	v12 0x61fb3a -> v13 0x61fc3a -> g80 0x66238a
 0x1f56a58	addr:ram	native.c	139	resolved	0x1f81858	ram	ok	v12 0x1f56a58 -> v13 0x1f56a58 -> g80 0x1f81858
-0x1d22594	addr:ram	native.c	140	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22594
-0x1f60229	addr:ram	native.c	141	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60229
+0x1d22594	addr:ram	native.c	140	resolved	0x1d42458	ram	ok	v12 0x1d22594 -> v13 0x1d22594 -> g80 0x1d42458
+0x1f60229	addr:ram	native.c	141	resolved	0x1f8b125	ram	ok	v12 0x1f60229 -> v13 0x1f60229 -> g80 0x1f8b124
 0x392078	addr:call	native.c	142	resolved	0x36bef6	program_code	ok	v12 0x392078 -> v13 0x392174 -> g80 0x36bef6
 0x61b888	addr:table	native.c	145	resolved	0x65e0e4	program_data	ok	v12 0x61b888 -> v13 0x61b988 -> g80 0x65e0e4
 0x61b9d0	addr:table	native.c	145	resolved	0x65e22c	program_data	ok	v12 0x61b9d0 -> v13 0x61bad0 -> g80 0x65e22c
@@ -376,11 +376,11 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x3a1a44	addr:table	native.c	150	resolved	0x38defa	program_code	ok	v12 0x3a1a44 -> v13 0x3a1b40 -> g80 0x38defa
 0x3bc064	addr:table	native.c	150	resolved	0x3cb458	program_code	ok	v12 0x3bc064 -> v13 0x3bc160 -> g80 0x3cb458
 0x3c4480	addr:table	native.c	150	resolved	0x3d6e3e	program_code	ok	v12 0x3c4480 -> v13 0x3c457c -> g80 0x3d6e3e
-0x1d22580	addr:ram	native.c	152	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22580
-0x1d24288	addr:ram	native.c	152	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d24288
-0x1d24428	addr:ram	native.c	152	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d24428
-0x1d24558	addr:ram	native.c	152	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d24558
-0x1d245c8	addr:ram	native.c	152	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d245c8
+0x1d22580	addr:ram	native.c	152	resolved	0x1d42444	ram	ok	v12 0x1d22580 -> v13 0x1d22580 -> g80 0x1d42444
+0x1d24288	addr:ram	native.c	152	resolved	0x1d4425c	ram	ok	v12 0x1d24288 -> v13 0x1d24288 -> g80 0x1d4425c
+0x1d24428	addr:ram	native.c	152	resolved	0x1d44404	ram	ok	v12 0x1d24428 -> v13 0x1d24428 -> g80 0x1d44404
+0x1d24558	addr:ram	native.c	152	resolved	0x1d44534	ram	ok	v12 0x1d24558 -> v13 0x1d24558 -> g80 0x1d44534
+0x1d245c8	addr:ram	native.c	152	resolved	0x1d445ac	ram	ok	v12 0x1d245c8 -> v13 0x1d245c8 -> g80 0x1d445ac
 0x7d0000	addr:patch	native.c	167	UNRESOLVED	-	program_data	v13->g80	no g80 portmap entry for v13 0x7d010c
 0x920000	addr:patch	native.c	167	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x920000
 0x7d0000	addr:patch	native.c	168	UNRESOLVED	-	program_data	v13->g80	no g80 portmap entry for v13 0x7d010c
@@ -391,7 +391,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x920000	addr:patch	native.c	170	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x920000
 0x217e3a	addr:patch	native.c	224	resolved	0x22c99a	program_code	ok	v12 0x217e3a -> v13 0x217eba -> g80 0x22c99a
 0x217e3f	addr:call	native.c	225	resolved	0x22c99f	program_code	ok	v12 0x217e3f -> v13 0x217ebf -> g80 0x22c99e
-0x1f6028f	addr:ram	native.c	226	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6028f
+0x1f6028f	addr:ram	native.c	226	resolved	0x1f8b189	ram	ok	v12 0x1f6028f -> v13 0x1f6028f -> g80 0x1f8b189
 0x400df	addr:settings	native.c	227	resolved	0x400a5	settings_ram	ok	v12 0x400df -> v13 0x400df -> g80 0x400a4
 0x232082	addr:patch	native.c	315	resolved	0x23e082	program_code	ok	v12 0x232082 -> v13 0x232102 -> g80 0x23e082
 0x3b81aa	addr:ref	native.c	316	resolved	0x3c759e	program_code	ok	v12 0x3b81aa -> v13 0x3b82a6 -> g80 0x3c759e
@@ -400,7 +400,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0xa578e4	addr:call	natmenu.c	9	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0xa578e4
 0x2152cc	addr:call	natmenu.c	10	resolved	0x229f18	program_code	ok	v12 0x2152cc -> v13 0x21534c -> g80 0x229f18
 0x3cf4e4	addr:call	natmenu.c	11	resolved	0x3f8c1c	program_code	ok	v12 0x3cf4e4 -> v13 0x3cf5e0 -> g80 0x3f8c1c
-0x1d6dbd4	addr:ram	natmenu.c	12	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbd4
+0x1d6dbd4	addr:ram	natmenu.c	12	resolved	0x1d8dd9c	ram	ok	v12 0x1d6dbd4 -> v13 0x1d6dbd4 -> g80 0x1d8dd9c
 0x1f5fd80	addr:ram	natmenu.c	13	resolved	0x1f8ac68	ram	ok	v12 0x1f5fd80 -> v13 0x1f5fd80 -> g80 0x1f8ac68
 0x1d20ab4	addr:ram	natmenu.c	23	resolved	0x1d40aa0	ram	ok	v12 0x1d20ab4 -> v13 0x1d20ab4 -> g80 0x1d40aa0
 0x1d21f84	addr:ram	natmenu.c	23	resolved	0x1d41de0	ram	ok	v12 0x1d21f84 -> v13 0x1d21f84 -> g80 0x1d41de0
@@ -415,7 +415,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x230ede	addr:ref	natmenu.c	33	resolved	0x23cede	program_code	ok	v12 0x230ede -> v13 0x230f5e -> g80 0x23cede
 0x230cd0	addr:ref	natmenu.c	33	resolved	0x23ccd0	program_code	ok	v12 0x230cd0 -> v13 0x230d50 -> g80 0x23ccd0
 0x231444	addr:ref	natmenu.c	34	resolved	0x23d444	program_code	ok	v12 0x231444 -> v13 0x2314c4 -> g80 0x23d444
-0x1d6dbd4	addr:ram	natmenu.c	44	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbd4
+0x1d6dbd4	addr:ram	natmenu.c	44	resolved	0x1d8dd9c	ram	ok	v12 0x1d6dbd4 -> v13 0x1d6dbd4 -> g80 0x1d8dd9c
 0x231660	addr:ref	natmenu.c	61	resolved	0x23d660	program_code	ok	v12 0x231660 -> v13 0x2316e0 -> g80 0x23d660
 0x230ede	addr:ref	natmenu.c	61	resolved	0x23cede	program_code	ok	v12 0x230ede -> v13 0x230f5e -> g80 0x23cede
 0x230cd0	addr:ref	natmenu.c	61	resolved	0x23ccd0	program_code	ok	v12 0x230cd0 -> v13 0x230d50 -> g80 0x23ccd0
@@ -431,318 +431,318 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x1d20ab4	addr:ram	natmenu.c	65	resolved	0x1d40aa0	ram	ok	v12 0x1d20ab4 -> v13 0x1d20ab4 -> g80 0x1d40aa0
 0x1d21f84	addr:ram	natmenu.c	65	resolved	0x1d41de0	ram	ok	v12 0x1d21f84 -> v13 0x1d21f84 -> g80 0x1d41de0
 0x1d23ad4	addr:ram	natmenu.c	65	resolved	0x1d43a20	ram	ok	v12 0x1d23ad4 -> v13 0x1d23ad4 -> g80 0x1d43a20
-0x1d23c6c	addr:ram	natmenu.c	65	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23c6c
+0x1d23c6c	addr:ram	natmenu.c	65	resolved	0x1d43bd8	ram	ok	v12 0x1d23c6c -> v13 0x1d23c6c -> g80 0x1d43bd8
 0x1d22fa4	addr:ram	natmenu.c	66	resolved	0x1d42e80	ram	ok	v12 0x1d22fa4 -> v13 0x1d22fa4 -> g80 0x1d42e80
 0x1d22c74	addr:ram	natmenu.c	66	resolved	0x1d42b48	ram	ok	v12 0x1d22c74 -> v13 0x1d22c74 -> g80 0x1d42b48
 0x51dcd00	addr:ram	natmenu.c	111	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x51dcd00
 0x5204d00	addr:ram	natmenu.c	111	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x5204d00
 0x2b903e	addr:patch	natmenu.h	35	resolved	0x2cafea	program_code	ok	v12 0x2b903e -> v13 0x2b90ea -> g80 0x2cafea
-0x1d20acc	addr:table	natmenu_table.inc	428	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20acc
+0x1d20acc	addr:table	natmenu_table.inc	428	resolved	0x1d40ab8	ram	ok	v12 0x1d20acc -> v13 0x1d20acc -> g80 0x1d40ab8
 0x3a4058	addr:fninfo	natmenu_table.inc	428	resolved	0x3a0938	program_code	ok	v12 0x3a4058 -> v13 0x3a4154 -> g80 0x3a0938
-0x1f60217	addr:table	natmenu_table.inc	429	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60217
-0x1d20ad4	addr:table	natmenu_table.inc	429	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20ad4
+0x1f60217	addr:table	natmenu_table.inc	429	resolved	0x1f8b113	ram	ok	v12 0x1f60217 -> v13 0x1f60217 -> g80 0x1f8b112
+0x1d20ad4	addr:table	natmenu_table.inc	429	resolved	0x1d40ac0	ram	ok	v12 0x1d20ad4 -> v13 0x1d20ad4 -> g80 0x1d40ac0
 0x1d20fb4	addr:table	natmenu_table.inc	429	resolved	0x1d40f90	ram	ok	v12 0x1d20fb4 -> v13 0x1d20fb4 -> g80 0x1d40f90
 0x4006b	addr:table	natmenu_table.inc	430	resolved	0x40077	settings_ram	ok	v12 0x4006b -> v13 0x4006b -> g80 0x40076
 0x1d20bbc	addr:table	natmenu_table.inc	430	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20bbc
-0x1d22004	addr:table	natmenu_table.inc	430	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22004
+0x1d22004	addr:table	natmenu_table.inc	430	resolved	0x1d41e60	ram	ok	v12 0x1d22004 -> v13 0x1d22004 -> g80 0x1d41e60
 0x1d219d4	addr:table	natmenu_table.inc	430	resolved	0x1d41840	ram	ok	v12 0x1d219d4 -> v13 0x1d219d4 -> g80 0x1d41840
 0x1d219d4	addr:table	natmenu_table.inc	430	resolved	0x1d41840	ram	ok	v12 0x1d219d4 -> v13 0x1d219d4 -> g80 0x1d41840
 0x1d20bcc	addr:table	natmenu_table.inc	431	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20bcc
-0x1d2200c	addr:table	natmenu_table.inc	431	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2200c
-0x1d21a14	addr:table	natmenu_table.inc	431	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21a14
-0x1d21a14	addr:table	natmenu_table.inc	431	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21a14
+0x1d2200c	addr:table	natmenu_table.inc	431	resolved	0x1d41e68	ram	ok	v12 0x1d2200c -> v13 0x1d2200c -> g80 0x1d41e68
+0x1d21a14	addr:table	natmenu_table.inc	431	resolved	0x1d41880	ram	ok	v12 0x1d21a14 -> v13 0x1d21a14 -> g80 0x1d41880
+0x1d21a14	addr:table	natmenu_table.inc	431	resolved	0x1d41880	ram	ok	v12 0x1d21a14 -> v13 0x1d21a14 -> g80 0x1d41880
 0x3bd8f0	addr:fninfo	natmenu_table.inc	431	resolved	0x3c0cb0	program_code	ok	v12 0x3bd8f0 -> v13 0x3bd9ec -> g80 0x3c0cb0
-0x1d21fac	addr:table	natmenu_table.inc	432	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21fac
+0x1d21fac	addr:table	natmenu_table.inc	432	resolved	0x1d41e08	ram	ok	v12 0x1d21fac -> v13 0x1d21fac -> g80 0x1d41e08
 0x211872	addr:fninfo	natmenu_table.inc	432	resolved	0x216372	program_code	ok	v12 0x211872 -> v13 0x2118f2 -> g80 0x216372
-0x1f601c4	addr:table	natmenu_table.inc	433	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f601c4
-0x1d20aec	addr:table	natmenu_table.inc	433	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20aec
+0x1f601c4	addr:table	natmenu_table.inc	433	resolved	0x1f8b0b4	ram	ok	v12 0x1f601c4 -> v13 0x1f601c4 -> g80 0x1f8b0b4
+0x1d20aec	addr:table	natmenu_table.inc	433	resolved	0x1d40ad8	ram	ok	v12 0x1d20aec -> v13 0x1d20aec -> g80 0x1d40ad8
 0x1d21ac4	addr:table	natmenu_table.inc	433	resolved	0x1d41938	ram	ok	v12 0x1d21ac4 -> v13 0x1d21ac4 -> g80 0x1d41938
-0x1f60220	addr:table	natmenu_table.inc	434	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60220
-0x1d20ae4	addr:table	natmenu_table.inc	434	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20ae4
-0x1d21fd4	addr:table	natmenu_table.inc	434	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21fd4
+0x1f60220	addr:table	natmenu_table.inc	434	resolved	0x1f8b11c	ram	ok	v12 0x1f60220 -> v13 0x1f60220 -> g80 0x1f8b11c
+0x1d20ae4	addr:table	natmenu_table.inc	434	resolved	0x1d40ad0	ram	ok	v12 0x1d20ae4 -> v13 0x1d20ae4 -> g80 0x1d40ad0
+0x1d21fd4	addr:table	natmenu_table.inc	434	resolved	0x1d41e30	ram	ok	v12 0x1d21fd4 -> v13 0x1d21fd4 -> g80 0x1d41e30
 0x1d21884	addr:table	natmenu_table.inc	434	resolved	0x1d416f0	ram	ok	v12 0x1d21884 -> v13 0x1d21884 -> g80 0x1d416f0
 0x1d21884	addr:table	natmenu_table.inc	434	resolved	0x1d416f0	ram	ok	v12 0x1d21884 -> v13 0x1d21884 -> g80 0x1d416f0
-0x1f60223	addr:table	natmenu_table.inc	435	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60223
-0x1d20ac4	addr:table	natmenu_table.inc	435	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20ac4
-0x1d20d9c	addr:table	natmenu_table.inc	435	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20d9c
+0x1f60223	addr:table	natmenu_table.inc	435	resolved	0x1f8b11f	ram	ok	v12 0x1f60223 -> v13 0x1f60223 -> g80 0x1f8b11e
+0x1d20ac4	addr:table	natmenu_table.inc	435	resolved	0x1d40ab0	ram	ok	v12 0x1d20ac4 -> v13 0x1d20ac4 -> g80 0x1d40ab0
+0x1d20d9c	addr:table	natmenu_table.inc	435	resolved	0x1d40d78	ram	ok	v12 0x1d20d9c -> v13 0x1d20d9c -> g80 0x1d40d78
 0x40037	addr:table	natmenu_table.inc	436	resolved	0x4003f	settings_ram	ok	v12 0x40037 -> v13 0x40037 -> g80 0x4003e
-0x1d20bb4	addr:table	natmenu_table.inc	436	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20bb4
-0x1d21a8c	addr:table	natmenu_table.inc	436	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21a8c
-0x1f60228	addr:table	natmenu_table.inc	437	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60228
-0x1d20b04	addr:table	natmenu_table.inc	437	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b04
+0x1d20bb4	addr:table	natmenu_table.inc	436	resolved	0x1d40ba0	ram	ok	v12 0x1d20bb4 -> v13 0x1d20bb4 -> g80 0x1d40ba0
+0x1d21a8c	addr:table	natmenu_table.inc	436	resolved	0x1d418f8	ram	ok	v12 0x1d21a8c -> v13 0x1d21a8c -> g80 0x1d418f8
+0x1f60228	addr:table	natmenu_table.inc	437	resolved	0x1f8b124	ram	ok	v12 0x1f60228 -> v13 0x1f60228 -> g80 0x1f8b124
+0x1d20b04	addr:table	natmenu_table.inc	437	resolved	0x1d40af0	ram	ok	v12 0x1d20b04 -> v13 0x1d20b04 -> g80 0x1d40af0
 0x1d21b04	addr:table	natmenu_table.inc	437	resolved	0x1d41978	ram	ok	v12 0x1d21b04 -> v13 0x1d21b04 -> g80 0x1d41978
-0x1d20b44	addr:table	natmenu_table.inc	438	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b44
+0x1d20b44	addr:table	natmenu_table.inc	438	resolved	0x1d40b30	ram	ok	v12 0x1d20b44 -> v13 0x1d20b44 -> g80 0x1d40b30
 0x3863d0	addr:fninfo	natmenu_table.inc	438	resolved	0x33381c	program_code	ok	v12 0x3863d0 -> v13 0x3864cc -> g80 0x33381c
-0x1f60243	addr:table	natmenu_table.inc	439	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60243
+0x1f60243	addr:table	natmenu_table.inc	439	resolved	0x1f8b13f	ram	ok	v12 0x1f60243 -> v13 0x1f60243 -> g80 0x1f8b13e
 0x1d20bc4	addr:table	natmenu_table.inc	439	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20bc4
 0x1d23e44	addr:table	natmenu_table.inc	439	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23e44
 0x1f60231	addr:table	natmenu_table.inc	440	resolved	0x1f8b12d	ram	ok	v12 0x1f60231 -> v13 0x1f60231 -> g80 0x1f8b12c
-0x1d20b9c	addr:table	natmenu_table.inc	440	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b9c
+0x1d20b9c	addr:table	natmenu_table.inc	440	resolved	0x1d40b88	ram	ok	v12 0x1d20b9c -> v13 0x1d20b9c -> g80 0x1d40b88
 0x1d23e5c	addr:table	natmenu_table.inc	440	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23e5c
 0x1f60231	addr:table	natmenu_table.inc	441	resolved	0x1f8b12d	ram	ok	v12 0x1f60231 -> v13 0x1f60231 -> g80 0x1f8b12c
-0x1d20b7c	addr:table	natmenu_table.inc	441	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b7c
-0x1d21aac	addr:table	natmenu_table.inc	441	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21aac
-0x1f6025e	addr:table	natmenu_table.inc	442	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6025e
-0x1d20b14	addr:table	natmenu_table.inc	442	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b14
-0x1d21fe4	addr:table	natmenu_table.inc	442	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21fe4
+0x1d20b7c	addr:table	natmenu_table.inc	441	resolved	0x1d40b68	ram	ok	v12 0x1d20b7c -> v13 0x1d20b7c -> g80 0x1d40b68
+0x1d21aac	addr:table	natmenu_table.inc	441	resolved	0x1d41918	ram	ok	v12 0x1d21aac -> v13 0x1d21aac -> g80 0x1d41918
+0x1f6025e	addr:table	natmenu_table.inc	442	resolved	0x1f8b15a	ram	ok	v12 0x1f6025e -> v13 0x1f6025e -> g80 0x1f8b15a
+0x1d20b14	addr:table	natmenu_table.inc	442	resolved	0x1d40b00	ram	ok	v12 0x1d20b14 -> v13 0x1d20b14 -> g80 0x1d40b00
+0x1d21fe4	addr:table	natmenu_table.inc	442	resolved	0x1d41e40	ram	ok	v12 0x1d21fe4 -> v13 0x1d21fe4 -> g80 0x1d41e40
 0x1d2470c	addr:table	natmenu_table.inc	442	resolved	0x1d446e8	ram	ok	v12 0x1d2470c -> v13 0x1d2470c -> g80 0x1d446e8
 0x1d2470c	addr:table	natmenu_table.inc	442	resolved	0x1d446e8	ram	ok	v12 0x1d2470c -> v13 0x1d2470c -> g80 0x1d446e8
-0x1f60218	addr:table	natmenu_table.inc	443	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60218
-0x1d20b84	addr:table	natmenu_table.inc	443	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b84
+0x1f60218	addr:table	natmenu_table.inc	443	resolved	0x1f8b114	ram	ok	v12 0x1f60218 -> v13 0x1f60218 -> g80 0x1f8b114
+0x1d20b84	addr:table	natmenu_table.inc	443	resolved	0x1d40b70	ram	ok	v12 0x1d20b84 -> v13 0x1d20b84 -> g80 0x1d40b70
 0x1d20d54	addr:table	natmenu_table.inc	443	resolved	0x1d40d30	ram	ok	v12 0x1d20d54 -> v13 0x1d20d54 -> g80 0x1d40d30
-0x1d20abc	addr:table	natmenu_table.inc	444	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20abc
-0x1d21f8c	addr:table	natmenu_table.inc	444	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21f8c
+0x1d20abc	addr:table	natmenu_table.inc	444	resolved	0x1d40aa8	ram	ok	v12 0x1d20abc -> v13 0x1d20abc -> g80 0x1d40aa8
+0x1d21f8c	addr:table	natmenu_table.inc	444	resolved	0x1d41de8	ram	ok	v12 0x1d21f8c -> v13 0x1d21f8c -> g80 0x1d41de8
 0x1d2487c	addr:table	natmenu_table.inc	444	resolved	0x1d44860	ram	ok	v12 0x1d2487c -> v13 0x1d2487c -> g80 0x1d44860
 0x1d2487c	addr:table	natmenu_table.inc	444	resolved	0x1d44860	ram	ok	v12 0x1d2487c -> v13 0x1d2487c -> g80 0x1d44860
 0x20aeb2	addr:fninfo	natmenu_table.inc	444	resolved	0x21d266	program_code	ok	v12 0x20aeb2 -> v13 0x20af32 -> g80 0x21d266
-0x1f6028c	addr:table	natmenu_table.inc	445	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6028c
-0x1d20b8c	addr:table	natmenu_table.inc	445	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b8c
+0x1f6028c	addr:table	natmenu_table.inc	445	resolved	0x1f8b187	ram	ok	v12 0x1f6028c -> v13 0x1f6028c -> g80 0x1f8b187
+0x1d20b8c	addr:table	natmenu_table.inc	445	resolved	0x1d40b78	ram	ok	v12 0x1d20b8c -> v13 0x1d20b8c -> g80 0x1d40b78
 0x1d23de4	addr:table	natmenu_table.inc	445	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23de4
 0x1d20bd4	addr:table	natmenu_table.inc	446	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20bd4
 0x1d22a3c	addr:table	natmenu_table.inc	446	resolved	0x1d42910	ram	ok	v12 0x1d22a3c -> v13 0x1d22a3c -> g80 0x1d42910
-0x1f60245	addr:table	natmenu_table.inc	447	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60245
-0x1d22034	addr:table	natmenu_table.inc	447	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22034
+0x1f60245	addr:table	natmenu_table.inc	447	resolved	0x1f8b141	ram	ok	v12 0x1f60245 -> v13 0x1f60245 -> g80 0x1f8b140
+0x1d22034	addr:table	natmenu_table.inc	447	resolved	0x1d41e90	ram	ok	v12 0x1d22034 -> v13 0x1d22034 -> g80 0x1d41e90
 0x1d22064	addr:table	natmenu_table.inc	447	resolved	0x1d41ee0	ram	ok	v12 0x1d22064 -> v13 0x1d22064 -> g80 0x1d41ee0
-0x1d21fa4	addr:table	natmenu_table.inc	448	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21fa4
-0x1d2204c	addr:table	natmenu_table.inc	448	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2204c
+0x1d21fa4	addr:table	natmenu_table.inc	448	resolved	0x1d41e00	ram	ok	v12 0x1d21fa4 -> v13 0x1d21fa4 -> g80 0x1d41e00
+0x1d2204c	addr:table	natmenu_table.inc	448	resolved	0x1d41ea8	ram	ok	v12 0x1d2204c -> v13 0x1d2204c -> g80 0x1d41ea8
 0x2104ae	addr:fninfo	natmenu_table.inc	448	resolved	0x214fca	program_code	ok	v12 0x2104ae -> v13 0x21052e -> g80 0x214fca
-0x1f6029f	addr:table	natmenu_table.inc	449	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6029f
-0x1d21fb4	addr:table	natmenu_table.inc	449	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21fb4
+0x1f6029f	addr:table	natmenu_table.inc	449	resolved	0x1f8b199	ram	ok	v12 0x1f6029f -> v13 0x1f6029f -> g80 0x1f8b199
+0x1d21fb4	addr:table	natmenu_table.inc	449	resolved	0x1d41e10	ram	ok	v12 0x1d21fb4 -> v13 0x1d21fb4 -> g80 0x1d41e10
 0x1d220d4	addr:table	natmenu_table.inc	449	resolved	0x1d41f68	ram	ok	v12 0x1d220d4 -> v13 0x1d220d4 -> g80 0x1d41f68
-0x1f60236	addr:table	natmenu_table.inc	450	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60236
-0x1d21fcc	addr:table	natmenu_table.inc	450	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21fcc
-0x1d21694	addr:table	natmenu_table.inc	450	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21694
-0x1f60237	addr:table	natmenu_table.inc	451	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60237
-0x1d22024	addr:table	natmenu_table.inc	451	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22024
-0x1d216ac	addr:table	natmenu_table.inc	451	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d216ac
-0x1d2202c	addr:table	natmenu_table.inc	452	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2202c
+0x1f60236	addr:table	natmenu_table.inc	450	resolved	0x1f8b132	ram	ok	v12 0x1f60236 -> v13 0x1f60236 -> g80 0x1f8b132
+0x1d21fcc	addr:table	natmenu_table.inc	450	resolved	0x1d41e28	ram	ok	v12 0x1d21fcc -> v13 0x1d21fcc -> g80 0x1d41e28
+0x1d21694	addr:table	natmenu_table.inc	450	resolved	0x1d41488	ram	ok	v12 0x1d21694 -> v13 0x1d21694 -> g80 0x1d41488
+0x1f60237	addr:table	natmenu_table.inc	451	resolved	0x1f8b133	ram	ok	v12 0x1f60237 -> v13 0x1f60237 -> g80 0x1f8b132
+0x1d22024	addr:table	natmenu_table.inc	451	resolved	0x1d41e80	ram	ok	v12 0x1d22024 -> v13 0x1d22024 -> g80 0x1d41e80
+0x1d216ac	addr:table	natmenu_table.inc	451	resolved	0x1d414a0	ram	ok	v12 0x1d216ac -> v13 0x1d216ac -> g80 0x1d414a0
+0x1d2202c	addr:table	natmenu_table.inc	452	resolved	0x1d41e88	ram	ok	v12 0x1d2202c -> v13 0x1d2202c -> g80 0x1d41e88
 0x3bed24	addr:fninfo	natmenu_table.inc	452	resolved	0x3c2eb8	program_code	ok	v12 0x3bed24 -> v13 0x3bee20 -> g80 0x3c2eb8
-0x1f60248	addr:table	natmenu_table.inc	453	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60248
-0x1d20b1c	addr:table	natmenu_table.inc	453	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b1c
-0x1d21fec	addr:table	natmenu_table.inc	453	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21fec
-0x1d22b3c	addr:table	natmenu_table.inc	453	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22b3c
-0x1d22b3c	addr:table	natmenu_table.inc	453	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22b3c
-0x1f60237	addr:table	natmenu_table.inc	454	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60237
-0x1d21ffc	addr:table	natmenu_table.inc	454	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21ffc
-0x1d220fc	addr:table	natmenu_table.inc	454	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d220fc
-0x1f60236	addr:table	natmenu_table.inc	455	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60236
-0x1d21fc4	addr:table	natmenu_table.inc	455	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21fc4
-0x1d2167c	addr:table	natmenu_table.inc	455	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2167c
-0x1f60380	addr:table	natmenu_table.inc	456	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60380
-0x1d20adc	addr:table	natmenu_table.inc	456	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20adc
-0x1d21fbc	addr:table	natmenu_table.inc	456	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21fbc
+0x1f60248	addr:table	natmenu_table.inc	453	resolved	0x1f8b144	ram	ok	v12 0x1f60248 -> v13 0x1f60248 -> g80 0x1f8b144
+0x1d20b1c	addr:table	natmenu_table.inc	453	resolved	0x1d40b08	ram	ok	v12 0x1d20b1c -> v13 0x1d20b1c -> g80 0x1d40b08
+0x1d21fec	addr:table	natmenu_table.inc	453	resolved	0x1d41e48	ram	ok	v12 0x1d21fec -> v13 0x1d21fec -> g80 0x1d41e48
+0x1d22b3c	addr:table	natmenu_table.inc	453	resolved	0x1d42a10	ram	ok	v12 0x1d22b3c -> v13 0x1d22b3c -> g80 0x1d42a10
+0x1d22b3c	addr:table	natmenu_table.inc	453	resolved	0x1d42a10	ram	ok	v12 0x1d22b3c -> v13 0x1d22b3c -> g80 0x1d42a10
+0x1f60237	addr:table	natmenu_table.inc	454	resolved	0x1f8b133	ram	ok	v12 0x1f60237 -> v13 0x1f60237 -> g80 0x1f8b132
+0x1d21ffc	addr:table	natmenu_table.inc	454	resolved	0x1d41e58	ram	ok	v12 0x1d21ffc -> v13 0x1d21ffc -> g80 0x1d41e58
+0x1d220fc	addr:table	natmenu_table.inc	454	resolved	0x1d41f90	ram	ok	v12 0x1d220fc -> v13 0x1d220fc -> g80 0x1d41f90
+0x1f60236	addr:table	natmenu_table.inc	455	resolved	0x1f8b132	ram	ok	v12 0x1f60236 -> v13 0x1f60236 -> g80 0x1f8b132
+0x1d21fc4	addr:table	natmenu_table.inc	455	resolved	0x1d41e20	ram	ok	v12 0x1d21fc4 -> v13 0x1d21fc4 -> g80 0x1d41e20
+0x1d2167c	addr:table	natmenu_table.inc	455	resolved	0x1d41470	ram	ok	v12 0x1d2167c -> v13 0x1d2167c -> g80 0x1d41470
+0x1f60380	addr:table	natmenu_table.inc	456	resolved	0x1f8b272	ram	ok	v12 0x1f60380 -> v13 0x1f60380 -> g80 0x1f8b272
+0x1d20adc	addr:table	natmenu_table.inc	456	resolved	0x1d40ac8	ram	ok	v12 0x1d20adc -> v13 0x1d20adc -> g80 0x1d40ac8
+0x1d21fbc	addr:table	natmenu_table.inc	456	resolved	0x1d41e18	ram	ok	v12 0x1d21fbc -> v13 0x1d21fbc -> g80 0x1d41e18
 0x1d247fc	addr:table	natmenu_table.inc	456	resolved	0x1d447d8	ram	ok	v12 0x1d247fc -> v13 0x1d247fc -> g80 0x1d447d8
 0x1d247fc	addr:table	natmenu_table.inc	456	resolved	0x1d447d8	ram	ok	v12 0x1d247fc -> v13 0x1d247fc -> g80 0x1d447d8
 0x1d20ab4	addr:table	natmenu_table.inc	457	resolved	0x1d40aa0	ram	ok	v12 0x1d20ab4 -> v13 0x1d20ab4 -> g80 0x1d40aa0
 0x1d21f84	addr:table	natmenu_table.inc	457	resolved	0x1d41de0	ram	ok	v12 0x1d21f84 -> v13 0x1d21f84 -> g80 0x1d41de0
 0x3c41c0	addr:fninfo	natmenu_table.inc	457	resolved	0x3d6b7e	program_code	ok	v12 0x3c41c0 -> v13 0x3c42bc -> g80 0x3d6b7e
-0x1f602a6	addr:table	natmenu_table.inc	458	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f602a6
-0x1d22014	addr:table	natmenu_table.inc	458	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22014
-0x1d2174c	addr:table	natmenu_table.inc	458	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2174c
-0x1f60238	addr:table	natmenu_table.inc	459	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60238
-0x1d20ba4	addr:table	natmenu_table.inc	459	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20ba4
-0x1d229c4	addr:table	natmenu_table.inc	459	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d229c4
+0x1f602a6	addr:table	natmenu_table.inc	458	resolved	0x1f8b1a1	ram	ok	v12 0x1f602a6 -> v13 0x1f602a6 -> g80 0x1f8b1a1
+0x1d22014	addr:table	natmenu_table.inc	458	resolved	0x1d41e70	ram	ok	v12 0x1d22014 -> v13 0x1d22014 -> g80 0x1d41e70
+0x1d2174c	addr:table	natmenu_table.inc	458	resolved	0x1d41540	ram	ok	v12 0x1d2174c -> v13 0x1d2174c -> g80 0x1d41540
+0x1f60238	addr:table	natmenu_table.inc	459	resolved	0x1f8b134	ram	ok	v12 0x1f60238 -> v13 0x1f60238 -> g80 0x1f8b134
+0x1d20ba4	addr:table	natmenu_table.inc	459	resolved	0x1d40b90	ram	ok	v12 0x1d20ba4 -> v13 0x1d20ba4 -> g80 0x1d40b90
+0x1d229c4	addr:table	natmenu_table.inc	459	resolved	0x1d428a0	ram	ok	v12 0x1d229c4 -> v13 0x1d229c4 -> g80 0x1d428a0
 0x1d20bdc	addr:table	natmenu_table.inc	460	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20bdc
-0x1d21bac	addr:table	natmenu_table.inc	460	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21bac
-0x1f60239	addr:table	natmenu_table.inc	461	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60239
-0x1d20b94	addr:table	natmenu_table.inc	461	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b94
-0x1d22b74	addr:table	natmenu_table.inc	461	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22b74
-0x1f602eb	addr:table	natmenu_table.inc	462	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f602eb
-0x1d20b64	addr:table	natmenu_table.inc	462	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b64
+0x1d21bac	addr:table	natmenu_table.inc	460	resolved	0x1d41a20	ram	ok	v12 0x1d21bac -> v13 0x1d21bac -> g80 0x1d41a20
+0x1f60239	addr:table	natmenu_table.inc	461	resolved	0x1f8b135	ram	ok	v12 0x1f60239 -> v13 0x1f60239 -> g80 0x1f8b134
+0x1d20b94	addr:table	natmenu_table.inc	461	resolved	0x1d40b80	ram	ok	v12 0x1d20b94 -> v13 0x1d20b94 -> g80 0x1d40b80
+0x1d22b74	addr:table	natmenu_table.inc	461	resolved	0x1d42a48	ram	ok	v12 0x1d22b74 -> v13 0x1d22b74 -> g80 0x1d42a48
+0x1f602eb	addr:table	natmenu_table.inc	462	resolved	0x1f8b1e5	ram	ok	v12 0x1f602eb -> v13 0x1f602eb -> g80 0x1f8b1e5
+0x1d20b64	addr:table	natmenu_table.inc	462	resolved	0x1d40b50	ram	ok	v12 0x1d20b64 -> v13 0x1d20b64 -> g80 0x1d40b50
 0x1d219f4	addr:table	natmenu_table.inc	462	resolved	0x1d41860	ram	ok	v12 0x1d219f4 -> v13 0x1d219f4 -> g80 0x1d41860
 0x4013c	addr:table	natmenu_table.inc	463	resolved	0x40144	settings_ram	ok	v12 0x4013c -> v13 0x4013c -> g80 0x40144
-0x1d20b3c	addr:table	natmenu_table.inc	463	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b3c
+0x1d20b3c	addr:table	natmenu_table.inc	463	resolved	0x1d40b28	ram	ok	v12 0x1d20b3c -> v13 0x1d20b3c -> g80 0x1d40b28
 0x1d2476c	addr:table	natmenu_table.inc	463	resolved	0x1d44748	ram	ok	v12 0x1d2476c -> v13 0x1d2476c -> g80 0x1d44748
-0x1d20b74	addr:table	natmenu_table.inc	464	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b74
+0x1d20b74	addr:table	natmenu_table.inc	464	resolved	0x1d40b60	ram	ok	v12 0x1d20b74 -> v13 0x1d20b74 -> g80 0x1d40b60
 0x3cec7a	addr:fninfo	natmenu_table.inc	464	resolved	0x3e5b26	program_code	ok	v12 0x3cec7a -> v13 0x3ced76 -> g80 0x3e5b26
-0x1d20b4c	addr:table	natmenu_table.inc	465	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b4c
+0x1d20b4c	addr:table	natmenu_table.inc	465	resolved	0x1d40b38	ram	ok	v12 0x1d20b4c -> v13 0x1d20b4c -> g80 0x1d40b38
 0x36d7a8	addr:fninfo	natmenu_table.inc	465	resolved	0x2a80fe	program_code	ok	v12 0x36d7a8 -> v13 0x36d888 -> g80 0x2a80fe
 0x1f60234	addr:table	natmenu_table.inc	466	resolved	0x1f8b130	ram	ok	v12 0x1f60234 -> v13 0x1f60234 -> g80 0x1f8b130
-0x1d2201c	addr:table	natmenu_table.inc	466	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2201c
-0x1d217ec	addr:table	natmenu_table.inc	466	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d217ec
-0x1f6030b	addr:table	natmenu_table.inc	467	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6030b
-0x1d20b6c	addr:table	natmenu_table.inc	467	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b6c
-0x1d21d9c	addr:table	natmenu_table.inc	467	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21d9c
-0x1d20b5c	addr:table	natmenu_table.inc	468	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b5c
+0x1d2201c	addr:table	natmenu_table.inc	466	resolved	0x1d41e78	ram	ok	v12 0x1d2201c -> v13 0x1d2201c -> g80 0x1d41e78
+0x1d217ec	addr:table	natmenu_table.inc	466	resolved	0x1d41658	ram	ok	v12 0x1d217ec -> v13 0x1d217ec -> g80 0x1d41658
+0x1f6030b	addr:table	natmenu_table.inc	467	resolved	0x1f8b205	ram	ok	v12 0x1f6030b -> v13 0x1f6030b -> g80 0x1f8b205
+0x1d20b6c	addr:table	natmenu_table.inc	467	resolved	0x1d40b58	ram	ok	v12 0x1d20b6c -> v13 0x1d20b6c -> g80 0x1d40b58
+0x1d21d9c	addr:table	natmenu_table.inc	467	resolved	0x1d41c10	ram	ok	v12 0x1d21d9c -> v13 0x1d21d9c -> g80 0x1d41c10
+0x1d20b5c	addr:table	natmenu_table.inc	468	resolved	0x1d40b48	ram	ok	v12 0x1d20b5c -> v13 0x1d20b5c -> g80 0x1d40b48
 0x3a4058	addr:fninfo	natmenu_table.inc	468	resolved	0x3a0938	program_code	ok	v12 0x3a4058 -> v13 0x3a4154 -> g80 0x3a0938
-0x1d20b54	addr:table	natmenu_table.inc	469	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b54
+0x1d20b54	addr:table	natmenu_table.inc	469	resolved	0x1d40b40	ram	ok	v12 0x1d20b54 -> v13 0x1d20b54 -> g80 0x1d40b40
 0x2b453c	addr:fninfo	natmenu_table.inc	469	resolved	0x2c4870	program_code	ok	v12 0x2b453c -> v13 0x2b45e8 -> g80 0x2c4870
-0x1d20b0c	addr:table	natmenu_table.inc	470	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b0c
-0x1d21fdc	addr:table	natmenu_table.inc	470	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21fdc
+0x1d20b0c	addr:table	natmenu_table.inc	470	resolved	0x1d40af8	ram	ok	v12 0x1d20b0c -> v13 0x1d20b0c -> g80 0x1d40af8
+0x1d21fdc	addr:table	natmenu_table.inc	470	resolved	0x1d41e38	ram	ok	v12 0x1d21fdc -> v13 0x1d21fdc -> g80 0x1d41e38
 0x3a8224	addr:fninfo	natmenu_table.inc	470	resolved	0x3b3d3c	program_code	ok	v12 0x3a8224 -> v13 0x3a8320 -> g80 0x3b3d3c
 0x40084	addr:table	natmenu_table.inc	471	resolved	0x40090	settings_ram	ok	v12 0x40084 -> v13 0x40084 -> g80 0x40090
-0x1d20b2c	addr:table	natmenu_table.inc	471	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b2c
-0x1d24754	addr:table	natmenu_table.inc	471	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d24754
+0x1d20b2c	addr:table	natmenu_table.inc	471	resolved	0x1d40b18	ram	ok	v12 0x1d20b2c -> v13 0x1d20b2c -> g80 0x1d40b18
+0x1d24754	addr:table	natmenu_table.inc	471	resolved	0x1d44730	ram	ok	v12 0x1d24754 -> v13 0x1d24754 -> g80 0x1d44730
 0x40084	addr:table	natmenu_table.inc	472	resolved	0x40090	settings_ram	ok	v12 0x40084 -> v13 0x40084 -> g80 0x40090
-0x1d20b34	addr:table	natmenu_table.inc	472	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b34
-0x1d2473c	addr:table	natmenu_table.inc	472	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2473c
-0x1f6036a	addr:table	natmenu_table.inc	473	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6036a
-0x1d21f9c	addr:table	natmenu_table.inc	473	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21f9c
-0x1d21dec	addr:table	natmenu_table.inc	473	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21dec
-0x1d20af4	addr:table	natmenu_table.inc	474	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20af4
+0x1d20b34	addr:table	natmenu_table.inc	472	resolved	0x1d40b20	ram	ok	v12 0x1d20b34 -> v13 0x1d20b34 -> g80 0x1d40b20
+0x1d2473c	addr:table	natmenu_table.inc	472	resolved	0x1d44718	ram	ok	v12 0x1d2473c -> v13 0x1d2473c -> g80 0x1d44718
+0x1f6036a	addr:table	natmenu_table.inc	473	resolved	0x1f8b25c	ram	ok	v12 0x1f6036a -> v13 0x1f6036a -> g80 0x1f8b25c
+0x1d21f9c	addr:table	natmenu_table.inc	473	resolved	0x1d41df8	ram	ok	v12 0x1d21f9c -> v13 0x1d21f9c -> g80 0x1d41df8
+0x1d21dec	addr:table	natmenu_table.inc	473	resolved	0x1d41c60	ram	ok	v12 0x1d21dec -> v13 0x1d21dec -> g80 0x1d41c60
+0x1d20af4	addr:table	natmenu_table.inc	474	resolved	0x1d40ae0	ram	ok	v12 0x1d20af4 -> v13 0x1d20af4 -> g80 0x1d40ae0
 0x3c1a48	addr:fninfo	natmenu_table.inc	474	resolved	0x3d4dfc	program_code	ok	v12 0x3c1a48 -> v13 0x3c1b44 -> g80 0x3d4dfc
-0x1f6023b	addr:table	natmenu_table.inc	475	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6023b
-0x1d20bac	addr:table	natmenu_table.inc	475	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20bac
-0x1d21ff4	addr:table	natmenu_table.inc	475	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21ff4
-0x1d229dc	addr:table	natmenu_table.inc	475	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d229dc
-0x1d229dc	addr:table	natmenu_table.inc	475	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d229dc
-0x1f60376	addr:table	natmenu_table.inc	476	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60376
-0x1d2203c	addr:table	natmenu_table.inc	476	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2203c
-0x1d22094	addr:table	natmenu_table.inc	476	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22094
+0x1f6023b	addr:table	natmenu_table.inc	475	resolved	0x1f8b137	ram	ok	v12 0x1f6023b -> v13 0x1f6023b -> g80 0x1f8b136
+0x1d20bac	addr:table	natmenu_table.inc	475	resolved	0x1d40b98	ram	ok	v12 0x1d20bac -> v13 0x1d20bac -> g80 0x1d40b98
+0x1d21ff4	addr:table	natmenu_table.inc	475	resolved	0x1d41e50	ram	ok	v12 0x1d21ff4 -> v13 0x1d21ff4 -> g80 0x1d41e50
+0x1d229dc	addr:table	natmenu_table.inc	475	resolved	0x1d428b8	ram	ok	v12 0x1d229dc -> v13 0x1d229dc -> g80 0x1d428b8
+0x1d229dc	addr:table	natmenu_table.inc	475	resolved	0x1d428b8	ram	ok	v12 0x1d229dc -> v13 0x1d229dc -> g80 0x1d428b8
+0x1f60376	addr:table	natmenu_table.inc	476	resolved	0x1f8b268	ram	ok	v12 0x1f60376 -> v13 0x1f60376 -> g80 0x1f8b268
+0x1d2203c	addr:table	natmenu_table.inc	476	resolved	0x1d41e98	ram	ok	v12 0x1d2203c -> v13 0x1d2203c -> g80 0x1d41e98
+0x1d22094	addr:table	natmenu_table.inc	476	resolved	0x1d41f10	ram	ok	v12 0x1d22094 -> v13 0x1d22094 -> g80 0x1d41f10
 0x401e6	addr:table	natmenu_table.inc	477	resolved	0x401d6	settings_ram	ok	v12 0x401e6 -> v13 0x401e6 -> g80 0x401d6
-0x1d21f94	addr:table	natmenu_table.inc	477	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21f94
-0x1d21dcc	addr:table	natmenu_table.inc	477	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21dcc
-0x1f60232	addr:table	natmenu_table.inc	478	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60232
-0x1d20b24	addr:table	natmenu_table.inc	478	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20b24
-0x1d21f54	addr:table	natmenu_table.inc	478	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d21f54
-0x1d20afc	addr:table	natmenu_table.inc	479	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d20afc
+0x1d21f94	addr:table	natmenu_table.inc	477	resolved	0x1d41df0	ram	ok	v12 0x1d21f94 -> v13 0x1d21f94 -> g80 0x1d41df0
+0x1d21dcc	addr:table	natmenu_table.inc	477	resolved	0x1d41c40	ram	ok	v12 0x1d21dcc -> v13 0x1d21dcc -> g80 0x1d41c40
+0x1f60232	addr:table	natmenu_table.inc	478	resolved	0x1f8b12e	ram	ok	v12 0x1f60232 -> v13 0x1f60232 -> g80 0x1f8b12e
+0x1d20b24	addr:table	natmenu_table.inc	478	resolved	0x1d40b10	ram	ok	v12 0x1d20b24 -> v13 0x1d20b24 -> g80 0x1d40b10
+0x1d21f54	addr:table	natmenu_table.inc	478	resolved	0x1d41dc8	ram	ok	v12 0x1d21f54 -> v13 0x1d21f54 -> g80 0x1d41dc8
+0x1d20afc	addr:table	natmenu_table.inc	479	resolved	0x1d40ae8	ram	ok	v12 0x1d20afc -> v13 0x1d20afc -> g80 0x1d40ae8
 0x3cd232	addr:fninfo	natmenu_table.inc	479	resolved	0x3d53ea	program_code	ok	v12 0x3cd232 -> v13 0x3cd32e -> g80 0x3d53ea
-0x1d22fdc	addr:table	natmenu_table.inc	480	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22fdc
-0x1d23104	addr:table	natmenu_table.inc	480	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23104
+0x1d22fdc	addr:table	natmenu_table.inc	480	resolved	0x1d42eb8	ram	ok	v12 0x1d22fdc -> v13 0x1d22fdc -> g80 0x1d42eb8
+0x1d23104	addr:table	natmenu_table.inc	480	resolved	0x1d42fe0	ram	ok	v12 0x1d23104 -> v13 0x1d23104 -> g80 0x1d42fe0
 0x3b1fba	addr:fninfo	natmenu_table.inc	480	resolved	0x3c360a	program_code	ok	v12 0x3b1fba -> v13 0x3b20b6 -> g80 0x3c360a
-0x1d22fcc	addr:table	natmenu_table.inc	481	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22fcc
+0x1d22fcc	addr:table	natmenu_table.inc	481	resolved	0x1d42ea8	ram	ok	v12 0x1d22fcc -> v13 0x1d22fcc -> g80 0x1d42ea8
 0x3aad2c	addr:fninfo	natmenu_table.inc	481	resolved	0x3bd0b8	program_code	ok	v12 0x3aad2c -> v13 0x3aae28 -> g80 0x3bd0b8
-0x1d22ff4	addr:table	natmenu_table.inc	482	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22ff4
+0x1d22ff4	addr:table	natmenu_table.inc	482	resolved	0x1d42ed0	ram	ok	v12 0x1d22ff4 -> v13 0x1d22ff4 -> g80 0x1d42ed0
 0x3858cc	addr:fninfo	natmenu_table.inc	482	resolved	0x332b3c	program_code	ok	v12 0x3858cc -> v13 0x3859c8 -> g80 0x332b3c
-0x1d23044	addr:table	natmenu_table.inc	483	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23044
+0x1d23044	addr:table	natmenu_table.inc	483	resolved	0x1d42f20	ram	ok	v12 0x1d23044 -> v13 0x1d23044 -> g80 0x1d42f20
 0x3b33d0	addr:fninfo	natmenu_table.inc	483	resolved	0x3c41c8	program_code	ok	v12 0x3b33d0 -> v13 0x3b34cc -> g80 0x3c41c8
-0x1d2304c	addr:table	natmenu_table.inc	484	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2304c
+0x1d2304c	addr:table	natmenu_table.inc	484	resolved	0x1d42f28	ram	ok	v12 0x1d2304c -> v13 0x1d2304c -> g80 0x1d42f28
 0x3a8b54	addr:fninfo	natmenu_table.inc	484	resolved	0x3b466c	program_code	ok	v12 0x3a8b54 -> v13 0x3a8c50 -> g80 0x3b466c
-0x1d22ffc	addr:table	natmenu_table.inc	485	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22ffc
+0x1d22ffc	addr:table	natmenu_table.inc	485	resolved	0x1d42ed8	ram	ok	v12 0x1d22ffc -> v13 0x1d22ffc -> g80 0x1d42ed8
 0x3a4058	addr:fninfo	natmenu_table.inc	485	resolved	0x3a0938	program_code	ok	v12 0x3a4058 -> v13 0x3a4154 -> g80 0x3a0938
-0x1d22fac	addr:table	natmenu_table.inc	486	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22fac
+0x1d22fac	addr:table	natmenu_table.inc	486	resolved	0x1d42e88	ram	ok	v12 0x1d22fac -> v13 0x1d22fac -> g80 0x1d42e88
 0x3c20e2	addr:fninfo	natmenu_table.inc	486	resolved	0x3e3bd6	program_code	ok	v12 0x3c20e2 -> v13 0x3c21de -> g80 0x3e3bd6
-0x1d23024	addr:table	natmenu_table.inc	487	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23024
+0x1d23024	addr:table	natmenu_table.inc	487	resolved	0x1d42f00	ram	ok	v12 0x1d23024 -> v13 0x1d23024 -> g80 0x1d42f00
 0x3a5070	addr:fninfo	natmenu_table.inc	487	resolved	0x3a1a88	program_code	ok	v12 0x3a5070 -> v13 0x3a516c -> g80 0x3a1a88
-0x1d22fe4	addr:table	natmenu_table.inc	488	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22fe4
-0x1d23104	addr:table	natmenu_table.inc	488	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23104
+0x1d22fe4	addr:table	natmenu_table.inc	488	resolved	0x1d42ec0	ram	ok	v12 0x1d22fe4 -> v13 0x1d22fe4 -> g80 0x1d42ec0
+0x1d23104	addr:table	natmenu_table.inc	488	resolved	0x1d42fe0	ram	ok	v12 0x1d23104 -> v13 0x1d23104 -> g80 0x1d42fe0
 0x3b1fba	addr:fninfo	natmenu_table.inc	488	resolved	0x3c360a	program_code	ok	v12 0x3b1fba -> v13 0x3b20b6 -> g80 0x3c360a
-0x1d22fbc	addr:table	natmenu_table.inc	489	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22fbc
+0x1d22fbc	addr:table	natmenu_table.inc	489	resolved	0x1d42e98	ram	ok	v12 0x1d22fbc -> v13 0x1d22fbc -> g80 0x1d42e98
 0x1d239d4	addr:table	natmenu_table.inc	489	resolved	0x1d43908	ram	ok	v12 0x1d239d4 -> v13 0x1d239d4 -> g80 0x1d43908
 0x3dfcfe	addr:fninfo	natmenu_table.inc	489	resolved	0x3f72ca	program_code	ok	v12 0x3dfcfe -> v13 0x3dfdfa -> g80 0x3f72ca
-0x1d22fb4	addr:table	natmenu_table.inc	490	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22fb4
+0x1d22fb4	addr:table	natmenu_table.inc	490	resolved	0x1d42e90	ram	ok	v12 0x1d22fb4 -> v13 0x1d22fb4 -> g80 0x1d42e90
 0x39dd80	addr:fninfo	natmenu_table.inc	490	resolved	0x3b7802	program_code	ok	v12 0x39dd80 -> v13 0x39de7c -> g80 0x3b7802
-0x1d2302c	addr:table	natmenu_table.inc	491	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2302c
+0x1d2302c	addr:table	natmenu_table.inc	491	resolved	0x1d42f08	ram	ok	v12 0x1d2302c -> v13 0x1d2302c -> g80 0x1d42f08
 0x3a46d2	addr:fninfo	natmenu_table.inc	491	resolved	0x3a1082	program_code	ok	v12 0x3a46d2 -> v13 0x3a47ce -> g80 0x3a1082
-0x1d23084	addr:table	natmenu_table.inc	492	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23084
+0x1d23084	addr:table	natmenu_table.inc	492	resolved	0x1d42f60	ram	ok	v12 0x1d23084 -> v13 0x1d23084 -> g80 0x1d42f60
 0x3acfd8	addr:fninfo	natmenu_table.inc	492	resolved	0x3befac	program_code	ok	v12 0x3acfd8 -> v13 0x3ad0d4 -> g80 0x3befac
-0x1f603c3	addr:table	natmenu_table.inc	493	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f603c3
-0x1d22fec	addr:table	natmenu_table.inc	493	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22fec
+0x1f603c3	addr:table	natmenu_table.inc	493	resolved	0x1f8b2ab	ram	ok	v12 0x1f603c3 -> v13 0x1f603c3 -> g80 0x1f8b2aa
+0x1d22fec	addr:table	natmenu_table.inc	493	resolved	0x1d42ec8	ram	ok	v12 0x1d22fec -> v13 0x1d22fec -> g80 0x1d42ec8
 0x1d23224	addr:table	natmenu_table.inc	493	resolved	0x1d43100	ram	ok	v12 0x1d23224 -> v13 0x1d23224 -> g80 0x1d43100
-0x1d23074	addr:table	natmenu_table.inc	494	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23074
+0x1d23074	addr:table	natmenu_table.inc	494	resolved	0x1d42f50	ram	ok	v12 0x1d23074 -> v13 0x1d23074 -> g80 0x1d42f50
 0x3b5240	addr:fninfo	natmenu_table.inc	494	resolved	0x3c5dcc	program_code	ok	v12 0x3b5240 -> v13 0x3b533c -> g80 0x3c5dcc
-0x1f60424	addr:table	natmenu_table.inc	495	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60424
-0x1d23014	addr:table	natmenu_table.inc	495	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23014
-0x1d250d4	addr:table	natmenu_table.inc	495	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d250d4
-0x1d23004	addr:table	natmenu_table.inc	496	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23004
+0x1f60424	addr:table	natmenu_table.inc	495	resolved	0x1f8b30c	ram	ok	v12 0x1f60424 -> v13 0x1f60424 -> g80 0x1f8b30c
+0x1d23014	addr:table	natmenu_table.inc	495	resolved	0x1d42ef0	ram	ok	v12 0x1d23014 -> v13 0x1d23014 -> g80 0x1d42ef0
+0x1d250d4	addr:table	natmenu_table.inc	495	resolved	0x1d450b0	ram	ok	v12 0x1d250d4 -> v13 0x1d250d4 -> g80 0x1d450b0
+0x1d23004	addr:table	natmenu_table.inc	496	resolved	0x1d42ee0	ram	ok	v12 0x1d23004 -> v13 0x1d23004 -> g80 0x1d42ee0
 0x1d2328c	addr:table	natmenu_table.inc	496	resolved	0x1d43168	ram	ok	v12 0x1d2328c -> v13 0x1d2328c -> g80 0x1d43168
 0x3b0428	addr:fninfo	natmenu_table.inc	496	resolved	0x3c1510	program_code	ok	v12 0x3b0428 -> v13 0x3b0524 -> g80 0x3c1510
-0x1d23064	addr:table	natmenu_table.inc	497	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23064
+0x1d23064	addr:table	natmenu_table.inc	497	resolved	0x1d42f40	ram	ok	v12 0x1d23064 -> v13 0x1d23064 -> g80 0x1d42f40
 0x3b47d8	addr:fninfo	natmenu_table.inc	497	resolved	0x3c55d0	program_code	ok	v12 0x3b47d8 -> v13 0x3b48d4 -> g80 0x3c55d0
-0x1d2305c	addr:table	natmenu_table.inc	498	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2305c
+0x1d2305c	addr:table	natmenu_table.inc	498	resolved	0x1d42f38	ram	ok	v12 0x1d2305c -> v13 0x1d2305c -> g80 0x1d42f38
 0x3b47a0	addr:fninfo	natmenu_table.inc	498	resolved	0x3c5598	program_code	ok	v12 0x3b47a0 -> v13 0x3b489c -> g80 0x3c5598
-0x1f60431	addr:table	natmenu_table.inc	499	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60431
-0x1d2300c	addr:table	natmenu_table.inc	499	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2300c
+0x1f60431	addr:table	natmenu_table.inc	499	resolved	0x1f8b319	ram	ok	v12 0x1f60431 -> v13 0x1f60431 -> g80 0x1f8b318
+0x1d2300c	addr:table	natmenu_table.inc	499	resolved	0x1d42ee8	ram	ok	v12 0x1d2300c -> v13 0x1d2300c -> g80 0x1d42ee8
 0x1d23eec	addr:table	natmenu_table.inc	499	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23eec
-0x1f60432	addr:table	natmenu_table.inc	500	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60432
-0x1d2301c	addr:table	natmenu_table.inc	500	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2301c
-0x1d250fc	addr:table	natmenu_table.inc	500	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d250fc
-0x1d22fc4	addr:table	natmenu_table.inc	501	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22fc4
+0x1f60432	addr:table	natmenu_table.inc	500	resolved	0x1f8b31a	ram	ok	v12 0x1f60432 -> v13 0x1f60432 -> g80 0x1f8b31a
+0x1d2301c	addr:table	natmenu_table.inc	500	resolved	0x1d42ef8	ram	ok	v12 0x1d2301c -> v13 0x1d2301c -> g80 0x1d42ef8
+0x1d250fc	addr:table	natmenu_table.inc	500	resolved	0x1d450d8	ram	ok	v12 0x1d250fc -> v13 0x1d250fc -> g80 0x1d450d8
+0x1d22fc4	addr:table	natmenu_table.inc	501	resolved	0x1d42ea0	ram	ok	v12 0x1d22fc4 -> v13 0x1d22fc4 -> g80 0x1d42ea0
 0x247058	addr:fninfo	natmenu_table.inc	501	resolved	0x24820e	program_code	ok	v12 0x247058 -> v13 0x2470d8 -> g80 0x24820e
-0x1d23054	addr:table	natmenu_table.inc	502	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23054
+0x1d23054	addr:table	natmenu_table.inc	502	resolved	0x1d42f30	ram	ok	v12 0x1d23054 -> v13 0x1d23054 -> g80 0x1d42f30
 0x3d8a40	addr:fninfo	natmenu_table.inc	502	resolved	0x3f363c	program_code	ok	v12 0x3d8a40 -> v13 0x3d8b3c -> g80 0x3f363c
-0x1f6046b	addr:table	natmenu_table.inc	503	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6046b
-0x1d23034	addr:table	natmenu_table.inc	503	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23034
+0x1f6046b	addr:table	natmenu_table.inc	503	resolved	0x1f8b359	ram	ok	v12 0x1f6046b -> v13 0x1f6046b -> g80 0x1f8b359
+0x1d23034	addr:table	natmenu_table.inc	503	resolved	0x1d42f10	ram	ok	v12 0x1d23034 -> v13 0x1d23034 -> g80 0x1d42f10
 0x1d24024	addr:table	natmenu_table.inc	503	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d24024
-0x1f6046a	addr:table	natmenu_table.inc	504	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6046a
-0x1d2303c	addr:table	natmenu_table.inc	504	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2303c
-0x1d241bc	addr:table	natmenu_table.inc	504	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d241bc
-0x1f603c9	addr:table	natmenu_table.inc	505	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f603c9
-0x1d22fd4	addr:table	natmenu_table.inc	505	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22fd4
-0x1d2387c	addr:table	natmenu_table.inc	505	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2387c
-0x1f6049a	addr:table	natmenu_table.inc	506	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6049a
-0x1d2307c	addr:table	natmenu_table.inc	506	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2307c
-0x1d23abc	addr:table	natmenu_table.inc	506	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23abc
+0x1f6046a	addr:table	natmenu_table.inc	504	resolved	0x1f8b359	ram	ok	v12 0x1f6046a -> v13 0x1f6046a -> g80 0x1f8b359
+0x1d2303c	addr:table	natmenu_table.inc	504	resolved	0x1d42f18	ram	ok	v12 0x1d2303c -> v13 0x1d2303c -> g80 0x1d42f18
+0x1d241bc	addr:table	natmenu_table.inc	504	resolved	0x1d44178	ram	ok	v12 0x1d241bc -> v13 0x1d241bc -> g80 0x1d44178
+0x1f603c9	addr:table	natmenu_table.inc	505	resolved	0x1f8b2b1	ram	ok	v12 0x1f603c9 -> v13 0x1f603c9 -> g80 0x1f8b2b0
+0x1d22fd4	addr:table	natmenu_table.inc	505	resolved	0x1d42eb0	ram	ok	v12 0x1d22fd4 -> v13 0x1d22fd4 -> g80 0x1d42eb0
+0x1d2387c	addr:table	natmenu_table.inc	505	resolved	0x1d43780	ram	ok	v12 0x1d2387c -> v13 0x1d2387c -> g80 0x1d43780
+0x1f6049a	addr:table	natmenu_table.inc	506	resolved	0x1f8b389	ram	ok	v12 0x1f6049a -> v13 0x1f6049a -> g80 0x1f8b389
+0x1d2307c	addr:table	natmenu_table.inc	506	resolved	0x1d42f58	ram	ok	v12 0x1d2307c -> v13 0x1d2307c -> g80 0x1d42f58
+0x1d23abc	addr:table	natmenu_table.inc	506	resolved	0x1d439f0	ram	ok	v12 0x1d23abc -> v13 0x1d23abc -> g80 0x1d439f0
 0x1d22fa4	addr:table	natmenu_table.inc	507	resolved	0x1d42e80	ram	ok	v12 0x1d22fa4 -> v13 0x1d22fa4 -> g80 0x1d42e80
 0x3b81aa	addr:fninfo	natmenu_table.inc	507	resolved	0x3c759e	program_code	ok	v12 0x3b81aa -> v13 0x3b82a6 -> g80 0x3c759e
-0x1d2306c	addr:table	natmenu_table.inc	508	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2306c
+0x1d2306c	addr:table	natmenu_table.inc	508	resolved	0x1d42f48	ram	ok	v12 0x1d2306c -> v13 0x1d2306c -> g80 0x1d42f48
 0x3b0dc4	addr:fninfo	natmenu_table.inc	508	resolved	0x3c2024	program_code	ok	v12 0x3b0dc4 -> v13 0x3b0ec0 -> g80 0x3c2024
 0x1d23ad4	addr:table	natmenu_table.inc	509	resolved	0x1d43a20	ram	ok	v12 0x1d23ad4 -> v13 0x1d23ad4 -> g80 0x1d43a20
-0x1d23c6c	addr:table	natmenu_table.inc	509	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23c6c
-0x1f60238	addr:table	natmenu_table.inc	510	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60238
-0x1d23b3c	addr:table	natmenu_table.inc	510	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b3c
+0x1d23c6c	addr:table	natmenu_table.inc	509	resolved	0x1d43bd8	ram	ok	v12 0x1d23c6c -> v13 0x1d23c6c -> g80 0x1d43bd8
+0x1f60238	addr:table	natmenu_table.inc	510	resolved	0x1f8b134	ram	ok	v12 0x1f60238 -> v13 0x1f60238 -> g80 0x1f8b134
+0x1d23b3c	addr:table	natmenu_table.inc	510	resolved	0x1d43a88	ram	ok	v12 0x1d23b3c -> v13 0x1d23b3c -> g80 0x1d43a88
 0x1d23dfc	addr:table	natmenu_table.inc	510	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23dfc
-0x1f60239	addr:table	natmenu_table.inc	511	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60239
-0x1d23aec	addr:table	natmenu_table.inc	511	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23aec
+0x1f60239	addr:table	natmenu_table.inc	511	resolved	0x1f8b135	ram	ok	v12 0x1f60239 -> v13 0x1f60239 -> g80 0x1f8b134
+0x1d23aec	addr:table	natmenu_table.inc	511	resolved	0x1d43a38	ram	ok	v12 0x1d23aec -> v13 0x1d23aec -> g80 0x1d43a38
 0x1d23e14	addr:table	natmenu_table.inc	511	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23e14
-0x1f60239	addr:table	natmenu_table.inc	512	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60239
-0x1d23b34	addr:table	natmenu_table.inc	512	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b34
+0x1f60239	addr:table	natmenu_table.inc	512	resolved	0x1f8b135	ram	ok	v12 0x1f60239 -> v13 0x1f60239 -> g80 0x1f8b134
+0x1d23b34	addr:table	natmenu_table.inc	512	resolved	0x1d43a80	ram	ok	v12 0x1d23b34 -> v13 0x1d23b34 -> g80 0x1d43a80
 0x1d23e2c	addr:table	natmenu_table.inc	512	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23e2c
 0x1f60231	addr:table	natmenu_table.inc	513	resolved	0x1f8b12d	ram	ok	v12 0x1f60231 -> v13 0x1f60231 -> g80 0x1f8b12c
 0x1d23c1c	addr:table	natmenu_table.inc	513	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23c1c
 0x1d23e8c	addr:table	natmenu_table.inc	513	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23e8c
-0x1f60261	addr:table	natmenu_table.inc	514	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60261
-0x1d23ae4	addr:table	natmenu_table.inc	514	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23ae4
-0x1d2197c	addr:table	natmenu_table.inc	514	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2197c
+0x1f60261	addr:table	natmenu_table.inc	514	resolved	0x1f8b15d	ram	ok	v12 0x1f60261 -> v13 0x1f60261 -> g80 0x1f8b15c
+0x1d23ae4	addr:table	natmenu_table.inc	514	resolved	0x1d43a30	ram	ok	v12 0x1d23ae4 -> v13 0x1d23ae4 -> g80 0x1d43a30
+0x1d2197c	addr:table	natmenu_table.inc	514	resolved	0x1d417e8	ram	ok	v12 0x1d2197c -> v13 0x1d2197c -> g80 0x1d417e8
 0x1f60231	addr:table	natmenu_table.inc	515	resolved	0x1f8b12d	ram	ok	v12 0x1f60231 -> v13 0x1f60231 -> g80 0x1f8b12c
-0x1d23b24	addr:table	natmenu_table.inc	515	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b24
-0x1d219a4	addr:table	natmenu_table.inc	515	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d219a4
-0x1f60288	addr:table	natmenu_table.inc	516	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60288
-0x1d23b04	addr:table	natmenu_table.inc	516	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b04
-0x1d23c8c	addr:table	natmenu_table.inc	516	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23c8c
-0x1f60289	addr:table	natmenu_table.inc	517	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60289
-0x1d23ba4	addr:table	natmenu_table.inc	517	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23ba4
-0x1d23cc4	addr:table	natmenu_table.inc	517	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23cc4
-0x1f6028a	addr:table	natmenu_table.inc	518	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6028a
-0x1d23bac	addr:table	natmenu_table.inc	518	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23bac
-0x1d23cdc	addr:table	natmenu_table.inc	518	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23cdc
-0x1f6028b	addr:table	natmenu_table.inc	519	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6028b
-0x1d23bb4	addr:table	natmenu_table.inc	519	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23bb4
-0x1d23cf4	addr:table	natmenu_table.inc	519	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23cf4
-0x1d23b64	addr:table	natmenu_table.inc	520	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b64
+0x1d23b24	addr:table	natmenu_table.inc	515	resolved	0x1d43a70	ram	ok	v12 0x1d23b24 -> v13 0x1d23b24 -> g80 0x1d43a70
+0x1d219a4	addr:table	natmenu_table.inc	515	resolved	0x1d41810	ram	ok	v12 0x1d219a4 -> v13 0x1d219a4 -> g80 0x1d41810
+0x1f60288	addr:table	natmenu_table.inc	516	resolved	0x1f8b183	ram	ok	v12 0x1f60288 -> v13 0x1f60288 -> g80 0x1f8b183
+0x1d23b04	addr:table	natmenu_table.inc	516	resolved	0x1d43a50	ram	ok	v12 0x1d23b04 -> v13 0x1d23b04 -> g80 0x1d43a50
+0x1d23c8c	addr:table	natmenu_table.inc	516	resolved	0x1d43bf8	ram	ok	v12 0x1d23c8c -> v13 0x1d23c8c -> g80 0x1d43bf8
+0x1f60289	addr:table	natmenu_table.inc	517	resolved	0x1f8b183	ram	ok	v12 0x1f60289 -> v13 0x1f60289 -> g80 0x1f8b183
+0x1d23ba4	addr:table	natmenu_table.inc	517	resolved	0x1d43af0	ram	ok	v12 0x1d23ba4 -> v13 0x1d23ba4 -> g80 0x1d43af0
+0x1d23cc4	addr:table	natmenu_table.inc	517	resolved	0x1d43c30	ram	ok	v12 0x1d23cc4 -> v13 0x1d23cc4 -> g80 0x1d43c30
+0x1f6028a	addr:table	natmenu_table.inc	518	resolved	0x1f8b185	ram	ok	v12 0x1f6028a -> v13 0x1f6028a -> g80 0x1f8b185
+0x1d23bac	addr:table	natmenu_table.inc	518	resolved	0x1d43af8	ram	ok	v12 0x1d23bac -> v13 0x1d23bac -> g80 0x1d43af8
+0x1d23cdc	addr:table	natmenu_table.inc	518	resolved	0x1d43c48	ram	ok	v12 0x1d23cdc -> v13 0x1d23cdc -> g80 0x1d43c48
+0x1f6028b	addr:table	natmenu_table.inc	519	resolved	0x1f8b185	ram	ok	v12 0x1f6028b -> v13 0x1f6028b -> g80 0x1f8b185
+0x1d23bb4	addr:table	natmenu_table.inc	519	resolved	0x1d43b00	ram	ok	v12 0x1d23bb4 -> v13 0x1d23bb4 -> g80 0x1d43b00
+0x1d23cf4	addr:table	natmenu_table.inc	519	resolved	0x1d43c60	ram	ok	v12 0x1d23cf4 -> v13 0x1d23cf4 -> g80 0x1d43c60
+0x1d23b64	addr:table	natmenu_table.inc	520	resolved	0x1d43ab0	ram	ok	v12 0x1d23b64 -> v13 0x1d23b64 -> g80 0x1d43ab0
 0x1d23d44	addr:table	natmenu_table.inc	520	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23d44
-0x1f60244	addr:table	natmenu_table.inc	521	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60244
-0x1d23b6c	addr:table	natmenu_table.inc	521	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b6c
+0x1f60244	addr:table	natmenu_table.inc	521	resolved	0x1f8b140	ram	ok	v12 0x1f60244 -> v13 0x1f60244 -> g80 0x1f8b140
+0x1d23b6c	addr:table	natmenu_table.inc	521	resolved	0x1d43ab8	ram	ok	v12 0x1d23b6c -> v13 0x1d23b6c -> g80 0x1d43ab8
 0x1d23d74	addr:table	natmenu_table.inc	521	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23d74
-0x1f6028e	addr:table	natmenu_table.inc	522	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6028e
-0x1d23b44	addr:table	natmenu_table.inc	522	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b44
+0x1f6028e	addr:table	natmenu_table.inc	522	resolved	0x1f8b189	ram	ok	v12 0x1f6028e -> v13 0x1f6028e -> g80 0x1f8b189
+0x1d23b44	addr:table	natmenu_table.inc	522	resolved	0x1d43a90	ram	ok	v12 0x1d23b44 -> v13 0x1d23b44 -> g80 0x1d43a90
 0x1d23d9c	addr:table	natmenu_table.inc	522	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23d9c
 0x1d23bfc	addr:table	natmenu_table.inc	523	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23bfc
 0x3b137c	addr:fninfo	natmenu_table.inc	523	resolved	0x3c25dc	program_code	ok	v12 0x3b137c -> v13 0x3b1478 -> g80 0x3c25dc
-0x1f60232	addr:table	natmenu_table.inc	524	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60232
-0x1d23b2c	addr:table	natmenu_table.inc	524	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b2c
+0x1f60232	addr:table	natmenu_table.inc	524	resolved	0x1f8b12e	ram	ok	v12 0x1f60232 -> v13 0x1f60232 -> g80 0x1f8b12e
+0x1d23b2c	addr:table	natmenu_table.inc	524	resolved	0x1d43a78	ram	ok	v12 0x1d23b2c -> v13 0x1d23b2c -> g80 0x1d43a78
 0x1d23f1c	addr:table	natmenu_table.inc	524	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23f1c
-0x1f60232	addr:table	natmenu_table.inc	525	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60232
-0x1d23b9c	addr:table	natmenu_table.inc	525	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b9c
+0x1f60232	addr:table	natmenu_table.inc	525	resolved	0x1f8b12e	ram	ok	v12 0x1f60232 -> v13 0x1f60232 -> g80 0x1f8b12e
+0x1d23b9c	addr:table	natmenu_table.inc	525	resolved	0x1d43ae8	ram	ok	v12 0x1d23b9c -> v13 0x1d23b9c -> g80 0x1d43ae8
 0x1d23f34	addr:table	natmenu_table.inc	525	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23f34
-0x1f60246	addr:table	natmenu_table.inc	526	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60246
-0x1d23bbc	addr:table	natmenu_table.inc	526	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23bbc
+0x1f60246	addr:table	natmenu_table.inc	526	resolved	0x1f8b142	ram	ok	v12 0x1f60246 -> v13 0x1f60246 -> g80 0x1f8b142
+0x1d23bbc	addr:table	natmenu_table.inc	526	resolved	0x1d43b08	ram	ok	v12 0x1d23bbc -> v13 0x1d23bbc -> g80 0x1d43b08
 0x1d23f64	addr:table	natmenu_table.inc	526	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23f64
-0x1f60247	addr:table	natmenu_table.inc	527	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60247
-0x1d23bc4	addr:table	natmenu_table.inc	527	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23bc4
+0x1f60247	addr:table	natmenu_table.inc	527	resolved	0x1f8b143	ram	ok	v12 0x1f60247 -> v13 0x1f60247 -> g80 0x1f8b142
+0x1d23bc4	addr:table	natmenu_table.inc	527	resolved	0x1d43b10	ram	ok	v12 0x1d23bc4 -> v13 0x1d23bc4 -> g80 0x1d43b10
 0x1d23f4c	addr:table	natmenu_table.inc	527	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23f4c
-0x1f60236	addr:table	natmenu_table.inc	528	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60236
+0x1f60236	addr:table	natmenu_table.inc	528	resolved	0x1f8b132	ram	ok	v12 0x1f60236 -> v13 0x1f60236 -> g80 0x1f8b132
 0x1d23bec	addr:table	natmenu_table.inc	528	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23bec
 0x1d23f7c	addr:table	natmenu_table.inc	528	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23f7c
-0x1f60236	addr:table	natmenu_table.inc	529	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60236
-0x1d23b94	addr:table	natmenu_table.inc	529	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b94
+0x1f60236	addr:table	natmenu_table.inc	529	resolved	0x1f8b132	ram	ok	v12 0x1f60236 -> v13 0x1f60236 -> g80 0x1f8b132
+0x1d23b94	addr:table	natmenu_table.inc	529	resolved	0x1d43ae0	ram	ok	v12 0x1d23b94 -> v13 0x1d23b94 -> g80 0x1d43ae0
 0x1d2403c	addr:table	natmenu_table.inc	529	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2403c
-0x1f60233	addr:table	natmenu_table.inc	530	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60233
-0x1d23b54	addr:table	natmenu_table.inc	530	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b54
+0x1f60233	addr:table	natmenu_table.inc	530	resolved	0x1f8b12f	ram	ok	v12 0x1f60233 -> v13 0x1f60233 -> g80 0x1f8b12e
+0x1d23b54	addr:table	natmenu_table.inc	530	resolved	0x1d43aa0	ram	ok	v12 0x1d23b54 -> v13 0x1d23b54 -> g80 0x1d43aa0
 0x1d24054	addr:table	natmenu_table.inc	530	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d24054
-0x1f60232	addr:table	natmenu_table.inc	531	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60232
-0x1d23b74	addr:table	natmenu_table.inc	531	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b74
-0x1d2370c	addr:table	natmenu_table.inc	531	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2370c
-0x1d23bd4	addr:table	natmenu_table.inc	532	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23bd4
+0x1f60232	addr:table	natmenu_table.inc	531	resolved	0x1f8b12e	ram	ok	v12 0x1f60232 -> v13 0x1f60232 -> g80 0x1f8b12e
+0x1d23b74	addr:table	natmenu_table.inc	531	resolved	0x1d43ac0	ram	ok	v12 0x1d23b74 -> v13 0x1d23b74 -> g80 0x1d43ac0
+0x1d2370c	addr:table	natmenu_table.inc	531	resolved	0x1d43610	ram	ok	v12 0x1d2370c -> v13 0x1d2370c -> g80 0x1d43610
+0x1d23bd4	addr:table	natmenu_table.inc	532	resolved	0x1d43b20	ram	ok	v12 0x1d23bd4 -> v13 0x1d23bd4 -> g80 0x1d43b20
 0x3a5d84	addr:fninfo	natmenu_table.inc	532	resolved	0x369e58	program_code	ok	v12 0x3a5d84 -> v13 0x3a5e80 -> g80 0x369e58
-0x1f60499	addr:table	natmenu_table.inc	533	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60499
+0x1f60499	addr:table	natmenu_table.inc	533	resolved	0x1f8b387	ram	ok	v12 0x1f60499 -> v13 0x1f60499 -> g80 0x1f8b387
 0x1d23c0c	addr:table	natmenu_table.inc	533	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23c0c
 0x1d240d4	addr:table	natmenu_table.inc	533	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d240d4
 0x1f60231	addr:table	natmenu_table.inc	534	resolved	0x1f8b12d	ram	ok	v12 0x1f60231 -> v13 0x1f60231 -> g80 0x1f8b12c
-0x1d23b8c	addr:table	natmenu_table.inc	534	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b8c
+0x1d23b8c	addr:table	natmenu_table.inc	534	resolved	0x1d43ad8	ram	ok	v12 0x1d23b8c -> v13 0x1d23b8c -> g80 0x1d43ad8
 0x1d23ebc	addr:table	natmenu_table.inc	534	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23ebc
-0x1f60236	addr:table	natmenu_table.inc	535	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60236
-0x1d23af4	addr:table	natmenu_table.inc	535	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23af4
+0x1f60236	addr:table	natmenu_table.inc	535	resolved	0x1f8b132	ram	ok	v12 0x1f60236 -> v13 0x1f60236 -> g80 0x1f8b132
+0x1d23af4	addr:table	natmenu_table.inc	535	resolved	0x1d43a40	ram	ok	v12 0x1d23af4 -> v13 0x1d23af4 -> g80 0x1d43a40
 0x1d240ec	addr:table	natmenu_table.inc	535	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d240ec
 0x1d23c04	addr:table	natmenu_table.inc	536	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23c04
 0x3b7428	addr:fninfo	natmenu_table.inc	536	resolved	0x3c6b78	program_code	ok	v12 0x3b7428 -> v13 0x3b7524 -> g80 0x3c6b78
@@ -751,94 +751,94 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x3a4058	addr:fninfo	natmenu_table.inc	537	resolved	0x3a0938	program_code	ok	v12 0x3a4058 -> v13 0x3a4154 -> g80 0x3a0938
 0x1d23bf4	addr:table	natmenu_table.inc	538	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23bf4
 0x3a50b2	addr:fninfo	natmenu_table.inc	538	resolved	0x3a1aca	program_code	ok	v12 0x3a50b2 -> v13 0x3a51ae -> g80 0x3a1aca
-0x1f602c5	addr:table	natmenu_table.inc	539	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f602c5
-0x1d23b14	addr:table	natmenu_table.inc	539	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b14
+0x1f602c5	addr:table	natmenu_table.inc	539	resolved	0x1f8b1bf	ram	ok	v12 0x1f602c5 -> v13 0x1f602c5 -> g80 0x1f8b1bf
+0x1d23b14	addr:table	natmenu_table.inc	539	resolved	0x1d43a60	ram	ok	v12 0x1d23b14 -> v13 0x1d23b14 -> g80 0x1d43a60
 0x1d2411c	addr:table	natmenu_table.inc	539	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2411c
-0x1d23bcc	addr:table	natmenu_table.inc	540	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23bcc
+0x1d23bcc	addr:table	natmenu_table.inc	540	resolved	0x1d43b18	ram	ok	v12 0x1d23bcc -> v13 0x1d23bcc -> g80 0x1d43b18
 0x3aaac0	addr:fninfo	natmenu_table.inc	540	resolved	0x3bce4c	program_code	ok	v12 0x3aaac0 -> v13 0x3aabbc -> g80 0x3bce4c
-0x1f603c2	addr:table	natmenu_table.inc	541	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f603c2
+0x1f603c2	addr:table	natmenu_table.inc	541	resolved	0x1f8b2aa	ram	ok	v12 0x1f603c2 -> v13 0x1f603c2 -> g80 0x1f8b2aa
 0x1d23c14	addr:table	natmenu_table.inc	541	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23c14
-0x1d233ec	addr:table	natmenu_table.inc	541	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d233ec
+0x1d233ec	addr:table	natmenu_table.inc	541	resolved	0x1d432c0	ram	ok	v12 0x1d233ec -> v13 0x1d233ec -> g80 0x1d432c0
 0x1f60234	addr:table	natmenu_table.inc	542	resolved	0x1f8b130	ram	ok	v12 0x1f60234 -> v13 0x1f60234 -> g80 0x1f8b130
-0x1d23b0c	addr:table	natmenu_table.inc	542	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b0c
-0x1d23cac	addr:table	natmenu_table.inc	542	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23cac
-0x1f60304	addr:table	natmenu_table.inc	543	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60304
+0x1d23b0c	addr:table	natmenu_table.inc	542	resolved	0x1d43a58	ram	ok	v12 0x1d23b0c -> v13 0x1d23b0c -> g80 0x1d43a58
+0x1d23cac	addr:table	natmenu_table.inc	542	resolved	0x1d43c18	ram	ok	v12 0x1d23cac -> v13 0x1d23cac -> g80 0x1d43c18
+0x1f60304	addr:table	natmenu_table.inc	543	resolved	0x1f8b1ff	ram	ok	v12 0x1f60304 -> v13 0x1f60304 -> g80 0x1f8b1ff
 0x1d23bdc	addr:table	natmenu_table.inc	543	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23bdc
 0x1d23d5c	addr:table	natmenu_table.inc	543	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23d5c
 0x1f60234	addr:table	natmenu_table.inc	544	resolved	0x1f8b130	ram	ok	v12 0x1f60234 -> v13 0x1f60234 -> g80 0x1f8b130
-0x1d23afc	addr:table	natmenu_table.inc	544	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23afc
+0x1d23afc	addr:table	natmenu_table.inc	544	resolved	0x1d43a48	ram	ok	v12 0x1d23afc -> v13 0x1d23afc -> g80 0x1d43a48
 0x1d24104	addr:table	natmenu_table.inc	544	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d24104
-0x1f60339	addr:table	natmenu_table.inc	545	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60339
-0x1d23b5c	addr:table	natmenu_table.inc	545	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b5c
+0x1f60339	addr:table	natmenu_table.inc	545	resolved	0x1f8b22b	ram	ok	v12 0x1f60339 -> v13 0x1f60339 -> g80 0x1f8b22a
+0x1d23b5c	addr:table	natmenu_table.inc	545	resolved	0x1d43aa8	ram	ok	v12 0x1d23b5c -> v13 0x1d23b5c -> g80 0x1d43aa8
 0x1d2406c	addr:table	natmenu_table.inc	545	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2406c
-0x1f60242	addr:table	natmenu_table.inc	546	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60242
-0x1d23b4c	addr:table	natmenu_table.inc	546	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b4c
+0x1f60242	addr:table	natmenu_table.inc	546	resolved	0x1f8b13e	ram	ok	v12 0x1f60242 -> v13 0x1f60242 -> g80 0x1f8b13e
+0x1d23b4c	addr:table	natmenu_table.inc	546	resolved	0x1d43a98	ram	ok	v12 0x1d23b4c -> v13 0x1d23b4c -> g80 0x1d43a98
 0x1d23dcc	addr:table	natmenu_table.inc	546	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23dcc
 0x1f60235	addr:table	natmenu_table.inc	547	resolved	0x1f8b131	ram	ok	v12 0x1f60235 -> v13 0x1f60235 -> g80 0x1f8b130
-0x1d23adc	addr:table	natmenu_table.inc	547	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23adc
-0x1d23a8c	addr:table	natmenu_table.inc	547	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23a8c
-0x1f60276	addr:table	natmenu_table.inc	548	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60276
-0x1d23b1c	addr:table	natmenu_table.inc	548	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b1c
+0x1d23adc	addr:table	natmenu_table.inc	547	resolved	0x1d43a28	ram	ok	v12 0x1d23adc -> v13 0x1d23adc -> g80 0x1d43a28
+0x1d23a8c	addr:table	natmenu_table.inc	547	resolved	0x1d439c0	ram	ok	v12 0x1d23a8c -> v13 0x1d23a8c -> g80 0x1d439c0
+0x1f60276	addr:table	natmenu_table.inc	548	resolved	0x1f8b171	ram	ok	v12 0x1f60276 -> v13 0x1f60276 -> g80 0x1f8b171
+0x1d23b1c	addr:table	natmenu_table.inc	548	resolved	0x1d43a68	ram	ok	v12 0x1d23b1c -> v13 0x1d23b1c -> g80 0x1d43a68
 0x1d2413c	addr:table	natmenu_table.inc	548	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d2413c
-0x1d23b7c	addr:table	natmenu_table.inc	549	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b7c
+0x1d23b7c	addr:table	natmenu_table.inc	549	resolved	0x1d43ac8	ram	ok	v12 0x1d23b7c -> v13 0x1d23b7c -> g80 0x1d43ac8
 0x1d23814	addr:table	natmenu_table.inc	549	resolved	0x1d43718	ram	ok	v12 0x1d23814 -> v13 0x1d23814 -> g80 0x1d43718
 0x1f60235	addr:table	natmenu_table.inc	550	resolved	0x1f8b131	ram	ok	v12 0x1f60235 -> v13 0x1f60235 -> g80 0x1f8b130
-0x1d23b84	addr:table	natmenu_table.inc	550	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23b84
+0x1d23b84	addr:table	natmenu_table.inc	550	resolved	0x1d43ad0	ram	ok	v12 0x1d23b84 -> v13 0x1d23b84 -> g80 0x1d43ad0
 0x1d23ea4	addr:table	natmenu_table.inc	550	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d23ea4
-0x1d22d04	addr:table	natmenu_table.inc	551	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22d04
+0x1d22d04	addr:table	natmenu_table.inc	551	resolved	0x1d42bd8	ram	ok	v12 0x1d22d04 -> v13 0x1d22d04 -> g80 0x1d42bd8
 0x1d22ecc	addr:table	natmenu_table.inc	551	resolved	0x1d42da8	ram	ok	v12 0x1d22ecc -> v13 0x1d22ecc -> g80 0x1d42da8
 0x2171ac	addr:fninfo	natmenu_table.inc	551	resolved	0x22bca4	program_code	ok	v12 0x2171ac -> v13 0x21722c -> g80 0x22bca4
-0x1d22cfc	addr:table	natmenu_table.inc	552	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22cfc
+0x1d22cfc	addr:table	natmenu_table.inc	552	resolved	0x1d42bd0	ram	ok	v12 0x1d22cfc -> v13 0x1d22cfc -> g80 0x1d42bd0
 0x1d22f04	addr:table	natmenu_table.inc	552	resolved	0x1d42de0	ram	ok	v12 0x1d22f04 -> v13 0x1d22f04 -> g80 0x1d42de0
 0x23502e	addr:fninfo	natmenu_table.inc	552	resolved	0x2425b6	program_code	ok	v12 0x23502e -> v13 0x2350ae -> g80 0x2425b6
-0x1d22c7c	addr:table	natmenu_table.inc	553	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22c7c
+0x1d22c7c	addr:table	natmenu_table.inc	553	resolved	0x1d42b50	ram	ok	v12 0x1d22c7c -> v13 0x1d22c7c -> g80 0x1d42b50
 0x1d22d6c	addr:table	natmenu_table.inc	553	resolved	0x1d42c48	ram	ok	v12 0x1d22d6c -> v13 0x1d22d6c -> g80 0x1d42c48
 0x2174ea	addr:fninfo	natmenu_table.inc	553	resolved	0x22bfe2	program_code	ok	v12 0x2174ea -> v13 0x21756a -> g80 0x22bfe2
-0x1d22cd4	addr:table	natmenu_table.inc	554	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22cd4
+0x1d22cd4	addr:table	natmenu_table.inc	554	resolved	0x1d42ba8	ram	ok	v12 0x1d22cd4 -> v13 0x1d22cd4 -> g80 0x1d42ba8
 0x1d24e5c	addr:table	natmenu_table.inc	554	resolved	0x1d44e40	ram	ok	v12 0x1d24e5c -> v13 0x1d24e5c -> g80 0x1d44e40
 0x2171ac	addr:fninfo	natmenu_table.inc	554	resolved	0x22bca4	program_code	ok	v12 0x2171ac -> v13 0x21722c -> g80 0x22bca4
-0x1d22cdc	addr:table	natmenu_table.inc	555	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22cdc
+0x1d22cdc	addr:table	natmenu_table.inc	555	resolved	0x1d42bb0	ram	ok	v12 0x1d22cdc -> v13 0x1d22cdc -> g80 0x1d42bb0
 0x2171ac	addr:fninfo	natmenu_table.inc	555	resolved	0x22bca4	program_code	ok	v12 0x2171ac -> v13 0x21722c -> g80 0x22bca4
-0x1d22ce4	addr:table	natmenu_table.inc	556	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22ce4
+0x1d22ce4	addr:table	natmenu_table.inc	556	resolved	0x1d42bb8	ram	ok	v12 0x1d22ce4 -> v13 0x1d22ce4 -> g80 0x1d42bb8
 0x2171ac	addr:fninfo	natmenu_table.inc	556	resolved	0x22bca4	program_code	ok	v12 0x2171ac -> v13 0x21722c -> g80 0x22bca4
-0x1f603cd	addr:table	natmenu_table.inc	557	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f603cd
-0x1d22cec	addr:table	natmenu_table.inc	557	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22cec
-0x1d22eb4	addr:table	natmenu_table.inc	557	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22eb4
-0x1d22cf4	addr:table	natmenu_table.inc	558	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22cf4
+0x1f603cd	addr:table	natmenu_table.inc	557	resolved	0x1f8b2b5	ram	ok	v12 0x1f603cd -> v13 0x1f603cd -> g80 0x1f8b2b4
+0x1d22cec	addr:table	natmenu_table.inc	557	resolved	0x1d42bc0	ram	ok	v12 0x1d22cec -> v13 0x1d22cec -> g80 0x1d42bc0
+0x1d22eb4	addr:table	natmenu_table.inc	557	resolved	0x1d42d90	ram	ok	v12 0x1d22eb4 -> v13 0x1d22eb4 -> g80 0x1d42d90
+0x1d22cf4	addr:table	natmenu_table.inc	558	resolved	0x1d42bc8	ram	ok	v12 0x1d22cf4 -> v13 0x1d22cf4 -> g80 0x1d42bc8
 0x1d22d4c	addr:table	natmenu_table.inc	558	resolved	0x1d42c28	ram	ok	v12 0x1d22d4c -> v13 0x1d22d4c -> g80 0x1d42c28
 0x2171ac	addr:fninfo	natmenu_table.inc	558	resolved	0x22bca4	program_code	ok	v12 0x2171ac -> v13 0x21722c -> g80 0x22bca4
-0x1d22cac	addr:table	natmenu_table.inc	559	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22cac
+0x1d22cac	addr:table	natmenu_table.inc	559	resolved	0x1d42b80	ram	ok	v12 0x1d22cac -> v13 0x1d22cac -> g80 0x1d42b80
 0x1d24eac	addr:table	natmenu_table.inc	559	resolved	0x1d44e90	ram	ok	v12 0x1d24eac -> v13 0x1d24eac -> g80 0x1d44e90
 0x2328d2	addr:fninfo	natmenu_table.inc	559	resolved	0x23ea1c	program_code	ok	v12 0x2328d2 -> v13 0x232952 -> g80 0x23ea1c
-0x1d22cb4	addr:table	natmenu_table.inc	560	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22cb4
+0x1d22cb4	addr:table	natmenu_table.inc	560	resolved	0x1d42b88	ram	ok	v12 0x1d22cb4 -> v13 0x1d22cb4 -> g80 0x1d42b88
 0x1d24ec4	addr:table	natmenu_table.inc	560	resolved	0x1d44ea8	ram	ok	v12 0x1d24ec4 -> v13 0x1d24ec4 -> g80 0x1d44ea8
 0x2328d2	addr:fninfo	natmenu_table.inc	560	resolved	0x23ea1c	program_code	ok	v12 0x2328d2 -> v13 0x232952 -> g80 0x23ea1c
-0x1d22c84	addr:table	natmenu_table.inc	561	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22c84
+0x1d22c84	addr:table	natmenu_table.inc	561	resolved	0x1d42b58	ram	ok	v12 0x1d22c84 -> v13 0x1d22c84 -> g80 0x1d42b58
 0x1d22f5c	addr:table	natmenu_table.inc	561	resolved	0x1d42e38	ram	ok	v12 0x1d22f5c -> v13 0x1d22f5c -> g80 0x1d42e38
 0x2174ea	addr:fninfo	natmenu_table.inc	561	resolved	0x22bfe2	program_code	ok	v12 0x2174ea -> v13 0x21756a -> g80 0x22bfe2
-0x1d22d0c	addr:table	natmenu_table.inc	562	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22d0c
-0x1d22eec	addr:table	natmenu_table.inc	562	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22eec
+0x1d22d0c	addr:table	natmenu_table.inc	562	resolved	0x1d42be0	ram	ok	v12 0x1d22d0c -> v13 0x1d22d0c -> g80 0x1d42be0
+0x1d22eec	addr:table	natmenu_table.inc	562	resolved	0x1d42dc8	ram	ok	v12 0x1d22eec -> v13 0x1d22eec -> g80 0x1d42dc8
 0x2171ac	addr:fninfo	natmenu_table.inc	562	resolved	0x22bca4	program_code	ok	v12 0x2171ac -> v13 0x21722c -> g80 0x22bca4
-0x1d22cbc	addr:table	natmenu_table.inc	563	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22cbc
+0x1d22cbc	addr:table	natmenu_table.inc	563	resolved	0x1d42b90	ram	ok	v12 0x1d22cbc -> v13 0x1d22cbc -> g80 0x1d42b90
 0x2171ac	addr:fninfo	natmenu_table.inc	563	resolved	0x22bca4	program_code	ok	v12 0x2171ac -> v13 0x21722c -> g80 0x22bca4
 0x1d22c74	addr:table	natmenu_table.inc	564	resolved	0x1d42b48	ram	ok	v12 0x1d22c74 -> v13 0x1d22c74 -> g80 0x1d42b48
 0x2325fe	addr:fninfo	natmenu_table.inc	564	resolved	0x23e748	program_code	ok	v12 0x2325fe -> v13 0x23267e -> g80 0x23e748
-0x1d22c8c	addr:table	natmenu_table.inc	565	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22c8c
+0x1d22c8c	addr:table	natmenu_table.inc	565	resolved	0x1d42b60	ram	ok	v12 0x1d22c8c -> v13 0x1d22c8c -> g80 0x1d42b60
 0x3af4b8	addr:fninfo	natmenu_table.inc	565	resolved	0x3c148c	program_code	ok	v12 0x3af4b8 -> v13 0x3af5b4 -> g80 0x3c148c
-0x1d22ccc	addr:table	natmenu_table.inc	566	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22ccc
+0x1d22ccc	addr:table	natmenu_table.inc	566	resolved	0x1d42ba0	ram	ok	v12 0x1d22ccc -> v13 0x1d22ccc -> g80 0x1d42ba0
 0x2325d4	addr:fninfo	natmenu_table.inc	566	resolved	0x23e71e	program_code	ok	v12 0x2325d4 -> v13 0x232654 -> g80 0x23e71e
-0x1d22cc4	addr:table	natmenu_table.inc	567	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22cc4
+0x1d22cc4	addr:table	natmenu_table.inc	567	resolved	0x1d42b98	ram	ok	v12 0x1d22cc4 -> v13 0x1d22cc4 -> g80 0x1d42b98
 0x2325d4	addr:fninfo	natmenu_table.inc	567	resolved	0x23e71e	program_code	ok	v12 0x2325d4 -> v13 0x232654 -> g80 0x23e71e
-0x1d22ca4	addr:table	natmenu_table.inc	568	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22ca4
+0x1d22ca4	addr:table	natmenu_table.inc	568	resolved	0x1d42b78	ram	ok	v12 0x1d22ca4 -> v13 0x1d22ca4 -> g80 0x1d42b78
 0x2171ac	addr:fninfo	natmenu_table.inc	568	resolved	0x22bca4	program_code	ok	v12 0x2171ac -> v13 0x21722c -> g80 0x22bca4
-0x1d22d1c	addr:table	natmenu_table.inc	569	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22d1c
+0x1d22d1c	addr:table	natmenu_table.inc	569	resolved	0x1d42bf0	ram	ok	v12 0x1d22d1c -> v13 0x1d22d1c -> g80 0x1d42bf0
 0x3a4058	addr:fninfo	natmenu_table.inc	569	resolved	0x3a0938	program_code	ok	v12 0x3a4058 -> v13 0x3a4154 -> g80 0x3a0938
-0x1d22c94	addr:table	natmenu_table.inc	570	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22c94
+0x1d22c94	addr:table	natmenu_table.inc	570	resolved	0x1d42b68	ram	ok	v12 0x1d22c94 -> v13 0x1d22c94 -> g80 0x1d42b68
 0x2171ac	addr:fninfo	natmenu_table.inc	570	resolved	0x22bca4	program_code	ok	v12 0x2171ac -> v13 0x21722c -> g80 0x22bca4
-0x1f6046f	addr:table	natmenu_table.inc	571	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6046f
-0x1d22d14	addr:table	natmenu_table.inc	571	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22d14
-0x1d22f44	addr:table	natmenu_table.inc	571	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22f44
-0x1d22c9c	addr:table	natmenu_table.inc	572	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22c9c
+0x1f6046f	addr:table	natmenu_table.inc	571	resolved	0x1f8b35d	ram	ok	v12 0x1f6046f -> v13 0x1f6046f -> g80 0x1f8b35d
+0x1d22d14	addr:table	natmenu_table.inc	571	resolved	0x1d42be8	ram	ok	v12 0x1d22d14 -> v13 0x1d22d14 -> g80 0x1d42be8
+0x1d22f44	addr:table	natmenu_table.inc	571	resolved	0x1d42e20	ram	ok	v12 0x1d22f44 -> v13 0x1d22f44 -> g80 0x1d42e20
+0x1d22c9c	addr:table	natmenu_table.inc	572	resolved	0x1d42b70	ram	ok	v12 0x1d22c9c -> v13 0x1d22c9c -> g80 0x1d42b70
 0x2325d4	addr:fninfo	natmenu_table.inc	572	resolved	0x23e71e	program_code	ok	v12 0x2325d4 -> v13 0x232654 -> g80 0x23e71e
 0x32b508	addr:ref	opengate.c	30	resolved	0x32c2d4	program_code	ok	v12 0x32b508 -> v13 0x32b5e8 -> g80 0x32c2d4
 0x36bc7a	addr:ref	opengate.c	31	resolved	0x33461a	program_code	ok	v12 0x36bc7a -> v13 0x36bd5a -> g80 0x33461a
@@ -1010,7 +1010,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x7d0000	addr:table	unhook.h	55	UNRESOLVED	-	program_data	v13->g80	no g80 portmap entry for v13 0x7d010c
 0x920000	addr:ref	unhook.h	55	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x920000
 0x1c00000	addr:ram	unhook.h	70	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1c00000
-0x2000000	addr:ram	unhook.h	70	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x2000000
+0x2000000	addr:ram	unhook.h	70	resolved	0x2000000	ram	ok	v12 0x2000000 -> v13 0x2000000 -> g80 0x2000000
 0x7d0000	addr:table	unhook.h	83	UNRESOLVED	-	program_data	v13->g80	no g80 portmap entry for v13 0x7d010c
 0x920000	addr:ref	unhook.h	83	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x920000
 0x920000	addr:ref	unhook.h	108	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x920000
@@ -1019,14 +1019,14 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x7d0000	addr:table	unhook.h	108	UNRESOLVED	-	program_data	v13->g80	no g80 portmap entry for v13 0x7d010c
 0x150000	addr:ref	unhook.h	108	resolved	0x168eec	program_code	ok	v12 0x150000 -> v13 0x14fff8 -> g80 0x168eec
 0xcef8b0	addr:patch	unhook_tab.inc	9	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0xcef8b0
-0x1d22594	addr:ram	unhook_tab.inc	9	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22594
-0x1d22594	addr:ram	unhook_tab.inc	9	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22594
-0x1d22594	addr:ram	unhook_tab.inc	9	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22594
-0x1d22594	addr:ram	unhook_tab.inc	9	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22594
-0x1d22594	addr:ram	unhook_tab.inc	9	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22594
-0x1d22594	addr:ram	unhook_tab.inc	9	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22594
-0x1d22594	addr:ram	unhook_tab.inc	9	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22594
-0x1d22594	addr:ram	unhook_tab.inc	9	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d22594
+0x1d22594	addr:ram	unhook_tab.inc	9	resolved	0x1d42458	ram	ok	v12 0x1d22594 -> v13 0x1d22594 -> g80 0x1d42458
+0x1d22594	addr:ram	unhook_tab.inc	9	resolved	0x1d42458	ram	ok	v12 0x1d22594 -> v13 0x1d22594 -> g80 0x1d42458
+0x1d22594	addr:ram	unhook_tab.inc	9	resolved	0x1d42458	ram	ok	v12 0x1d22594 -> v13 0x1d22594 -> g80 0x1d42458
+0x1d22594	addr:ram	unhook_tab.inc	9	resolved	0x1d42458	ram	ok	v12 0x1d22594 -> v13 0x1d22594 -> g80 0x1d42458
+0x1d22594	addr:ram	unhook_tab.inc	9	resolved	0x1d42458	ram	ok	v12 0x1d22594 -> v13 0x1d22594 -> g80 0x1d42458
+0x1d22594	addr:ram	unhook_tab.inc	9	resolved	0x1d42458	ram	ok	v12 0x1d22594 -> v13 0x1d22594 -> g80 0x1d42458
+0x1d22594	addr:ram	unhook_tab.inc	9	resolved	0x1d42458	ram	ok	v12 0x1d22594 -> v13 0x1d22594 -> g80 0x1d42458
+0x1d22594	addr:ram	unhook_tab.inc	9	resolved	0x1d42458	ram	ok	v12 0x1d22594 -> v13 0x1d22594 -> g80 0x1d42458
 0x1000600	addr:patch	unhook_tab.inc	9	UNRESOLVED	-	postboot2	v13->g80	no g80 portmap entry for v13 0x1000600
 0x1000600	addr:patch	unhook_tab.inc	9	UNRESOLVED	-	postboot2	v13->g80	no g80 portmap entry for v13 0x1000600
 0x1000600	addr:patch	unhook_tab.inc	9	UNRESOLVED	-	postboot2	v13->g80	no g80 portmap entry for v13 0x1000600
@@ -1052,7 +1052,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x2df13b	addr:call	usbcam.h	203	resolved	0x1e74b7	program_code	ok	v12 0x2df13b -> v13 0x2df1e7 -> g80 0x1e74b7
 0x2fb81c	addr:ref	usbcam.h	205	resolved	0x2e9408	program_code	ok	v12 0x2fb81c -> v13 0x2fb8c8 -> g80 0x2e9408
 0x2fb77e	addr:ref	usbcam.h	206	resolved	0x2e936a	program_code	ok	v12 0x2fb77e -> v13 0x2fb82a -> g80 0x2e936a
-0x2012ff4	addr:ram	usbcam.h	210	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x2012ff4
+0x2012ff4	addr:ram	usbcam.h	210	resolved	0x205db6c	ram	ok	v12 0x2012ff4 -> v13 0x2012ff4 -> g80 0x205db6c
 0x6b73fc	addr:table	usbcam.h	213	UNRESOLVED	-	program_data	v13->g80	no g80 portmap entry for v13 0x6b74fc
 0x58800	addr:ref	usbcam.h	218	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x58800
 0x519ce00	addr:ram	usbcam.h	220	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x519ce00
@@ -1061,24 +1061,24 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x25fb18	addr:ref	usbcam.h	225	resolved	0x2701e4	program_code	ok	v12 0x25fb18 -> v13 0x25fb9c -> g80 0x2701e4
 0x25fa9a	addr:ref	usbcam.h	226	resolved	0x270166	program_code	ok	v12 0x25fa9a -> v13 0x25fb1e -> g80 0x270166
 0x25f8fa	addr:ref	usbcam.h	227	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x25f97e
-0x1d7ca24	addr:ram	usbcam.h	228	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d7ca2c
+0x1d7ca24	addr:ram	usbcam.h	228	resolved	0x1d9d03c	ram	ok	v12 0x1d7ca24 -> v13 0x1d7ca2c -> g80 0x1d9d03c
 0x3dc3058	addr:ram	usbcam.h	229	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3dc3058
 0x36b1a6	addr:ref	usbcam.h	231	resolved	0x2ec826	program_code	ok	v12 0x36b1a6 -> v13 0x36b286 -> g80 0x2ec826
 0x1f52298	addr:ram	usbcam.h	232	resolved	0x1f734f8	ram	ok	v12 0x1f52298 -> v13 0x1f52298 -> g80 0x1f734f8
-0x1f5631d	addr:ram	usbcam.h	233	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f5631d
+0x1f5631d	addr:ram	usbcam.h	233	resolved	0x1f81129	ram	ok	v12 0x1f5631d -> v13 0x1f5631d -> g80 0x1f81128
 0x21a090	addr:patch	usbcam.h	236	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x21a110
 0x28d418	addr:patch	usbcam.h	240	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x28d4c4
 0x3dc3090	addr:ram	usbcam.h	243	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3dc3090
 0x1d784e4	addr:ram	usbcam.h	244	resolved	0x1d98b14	ram	ok	v12 0x1d784e4 -> v13 0x1d784e4 -> g80 0x1d98b14
 0x2b6bee	addr:ref	usbcam.h	245	resolved	0x2c6fc0	program_code	ok	v12 0x2b6bee -> v13 0x2b6c9a -> g80 0x2c6fc0
 0x1d766c4	addr:ram	usbcam.h	246	resolved	0x1d96a34	ram	ok	v12 0x1d766c4 -> v13 0x1d766c4 -> g80 0x1d96a34
-0x1d76674	addr:ram	usbcam.h	248	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d76674
+0x1d76674	addr:ram	usbcam.h	248	resolved	0x1d969e4	ram	ok	v12 0x1d76674 -> v13 0x1d76674 -> g80 0x1d969e4
 0x2df15e	addr:ref	usbcam.h	257	resolved	0x1e74da	program_code	ok	v12 0x2df15e -> v13 0x2df20a -> g80 0x1e74da
 0x2df304	addr:ref	usbcam.h	258	resolved	0x1e7680	program_code	ok	v12 0x2df304 -> v13 0x2df3b0 -> g80 0x1e7680
 0x2df332	addr:ref	usbcam.h	259	resolved	0x1e76ae	program_code	ok	v12 0x2df332 -> v13 0x2df3de -> g80 0x1e76ae
 0x2fb850	addr:ref	usbcam.h	260	resolved	0x2e943c	program_code	ok	v12 0x2fb850 -> v13 0x2fb8fc -> g80 0x2e943c
 0x2fb866	addr:ref	usbcam.h	261	resolved	0x2e9452	program_code	ok	v12 0x2fb866 -> v13 0x2fb912 -> g80 0x2e9452
-0x1d766ac	addr:ram	usbcam.h	262	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d766ac
+0x1d766ac	addr:ram	usbcam.h	262	resolved	0x1d96a1c	ram	ok	v12 0x1d766ac -> v13 0x1d766ac -> g80 0x1d96a1c
 0x3c5b1f4	addr:ram	usbcam.h	263	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c5b1f4
 0x434028	addr:ref	usbcam.h	264	resolved	0x452ef8	program_code	ok	v12 0x434028 -> v13 0x434128 -> g80 0x452ef8
 0x31777c	addr:call	gx80.h	6	resolved	0x19f970	program_code	ok	v12 0x31777c -> v13 0x317850 -> g80 0x19f970
@@ -1103,7 +1103,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x920000	addr:ref	emu.py	42	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x920000
 0x1f600c8	addr:ram	emu.py	58	resolved	0x1f8af28	ram	ok	v12 0x1f600c8 -> v13 0x1f600c8 -> g80 0x1f8af28
 0x1f5d0c8	addr:ram	emu.py	58	resolved	0x1f87f28	ram	ok	v12 0x1f5d0c8 -> v13 0x1f5d0c8 -> g80 0x1f87f28
-0x1d6dbd4	addr:ram	emu.py	58	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbd4
+0x1d6dbd4	addr:ram	emu.py	58	resolved	0x1d8dd9c	ram	ok	v12 0x1d6dbd4 -> v13 0x1d6dbd4 -> g80 0x1d8dd9c
 0x40426	addr:settings	emu.py	59	resolved	0x40426	settings_ram	ok	v12 0x40426 -> v13 0x40426 -> g80 0x40426
 0x40428	addr:settings	emu.py	59	resolved	0x40428	settings_ram	ok	v12 0x40428 -> v13 0x40428 -> g80 0x40428
 0x1d6dba0	addr:ram	emu.py	59	resolved	0x1d8dd68	ram	ok	v12 0x1d6dba0 -> v13 0x1d6dba0 -> g80 0x1d8dd68
@@ -1116,8 +1116,8 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x564cd00	addr:ram	emu.py	139	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x564cd00
 0x59d0d00	addr:ram	emu.py	139	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x59d0d00
 0x3dc2fa8	addr:ram	emu.py	139	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3dc2fa8
-0x1d93640	addr:ram	emu.py	155	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d93650
-0x1d93640	addr:ram	emu.py	165	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d93650
+0x1d93640	addr:ram	emu.py	155	resolved	0x1db3d98	ram	ok	v12 0x1d93640 -> v13 0x1d93650 -> g80 0x1db3d98
+0x1d93640	addr:ram	emu.py	165	resolved	0x1db3d98	ram	ok	v12 0x1d93640 -> v13 0x1d93650 -> g80 0x1db3d98
 0x31ccc	addr:patch	emu.py	171	resolved	0x31f98	program_code	ok	v12 0x31ccc -> v13 0x31ccc -> g80 0x31f98
 0x31d60	addr:patch	emu.py	171	resolved	0x3202c	program_code	ok	v12 0x31d60 -> v13 0x31d60 -> g80 0x3202c
 0x31777c	addr:patch	emu.py	171	resolved	0x19f970	program_code	ok	v12 0x31777c -> v13 0x317850 -> g80 0x19f970
@@ -1161,7 +1161,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x2fb850	addr:ref	emu.py	182	resolved	0x2e943c	program_code	ok	v12 0x2fb850 -> v13 0x2fb8fc -> g80 0x2e943c
 0x2fb866	addr:ref	emu.py	182	resolved	0x2e9452	program_code	ok	v12 0x2fb866 -> v13 0x2fb912 -> g80 0x2e9452
 0x2df15e	addr:ref	emu.py	182	resolved	0x1e74da	program_code	ok	v12 0x2df15e -> v13 0x2df20a -> g80 0x1e74da
-0x1d00100	addr:ram	emu.py	202	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d00100
+0x1d00100	addr:ram	emu.py	202	resolved	0x1d20100	ram	ok	v12 0x1d00100 -> v13 0x1d00100 -> g80 0x1d20100
 0x3c05428	addr:ram	emu.py	221	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c05428
 0x966d08	addr:call	emu.py	232	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x966d08
 0xa355c	addr:patch	emu.py	234	resolved	0xa1d2c	program_code	ok	v12 0xa355c -> v13 0xa355c -> g80 0xa1d2c
@@ -1176,8 +1176,8 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x2d7404	addr:ref	emu.py	309	resolved	0x33c658	program_code	ok	v12 0x2d7404 -> v13 0x2d74b0 -> g80 0x33c658
 0x36bc7a	addr:ref	emu.py	309	resolved	0x33461a	program_code	ok	v12 0x36bc7a -> v13 0x36bd5a -> g80 0x33461a
 0x36bc7e	addr:ref	emu.py	309	resolved	0x33461e	program_code	ok	v12 0x36bc7e -> v13 0x36bd5e -> g80 0x33461e
-0x1fc3bcc	addr:ram	emu.py	314	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1fc3bcc
-0x1fc3bcc	addr:ram	emu.py	315	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1fc3bcc
+0x1fc3bcc	addr:ram	emu.py	314	resolved	0x2025e64	ram	ok	v12 0x1fc3bcc -> v13 0x1fc3bcc -> g80 0x2025e64
+0x1fc3bcc	addr:ram	emu.py	315	resolved	0x2025e64	ram	ok	v12 0x1fc3bcc -> v13 0x1fc3bcc -> g80 0x2025e64
 0xe6842	addr:patch	emu.py	324	resolved	0x11554e	program_code	ok	v12 0xe6842 -> v13 0xe6842 -> g80 0x11554e
 0x7e00000	addr:ram	emu.py	367	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x7e00000
 0x2b8f1c	addr:ref	emu.py	373	resolved	0x2caec8	program_code	ok	v12 0x2b8f1c -> v13 0x2b8fc8 -> g80 0x2caec8
@@ -1206,7 +1206,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0xa3c17c	addr:call	emu.py	393	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0xa3c17c
 0x3c64e70	addr:ram	emu.py	393	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c64e70
 0xf4d426	addr:ref	emu.py	405	UNRESOLVED	-	postboot2	v13->g80	no g80 portmap entry for v13 0xf4d426
-0x1f601b0	addr:ram	emu.py	429	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f601b0
+0x1f601b0	addr:ram	emu.py	429	resolved	0x1f8b0a0	ram	ok	v12 0x1f601b0 -> v13 0x1f601b0 -> g80 0x1f8b0a0
 0xe3b52	addr:patch	emu.py	479	resolved	0x1126d6	program_code	ok	v12 0xe3b52 -> v13 0xe3b52 -> g80 0x1126d6
 0x126694	addr:patch	emu.py	483	resolved	0x190162	program_code	ok	v12 0x126694 -> v13 0x12668c -> g80 0x190162
 0x126694	addr:patch	emu.py	483	resolved	0x190162	program_code	ok	v12 0x126694 -> v13 0x12668c -> g80 0x190162
@@ -1259,26 +1259,26 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x130906	addr:patch	emu.py	627	resolved	0x154eee	program_code	ok	v12 0x130906 -> v13 0x1308fe -> g80 0x154eee
 0x130904	addr:call	emu.py	630	resolved	0x154eec	program_code	ok	v12 0x130904 -> v13 0x1308fc -> g80 0x154eec
 0x130904	addr:call	emu.py	631	resolved	0x154eec	program_code	ok	v12 0x130904 -> v13 0x1308fc -> g80 0x154eec
-0x1d75f44	addr:ram	emu.py	637	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d75f44
-0x1d75f44	addr:ram	emu.py	638	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d75f44
-0x1d75f5c	addr:ram	emu.py	638	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d75f5c
-0x1d75f9c	addr:ram	emu.py	638	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d75f9c
-0x1d75fb4	addr:ram	emu.py	638	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d75fb4
-0x1d75f60	addr:ram	emu.py	638	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d75f60
+0x1d75f44	addr:ram	emu.py	637	resolved	0x1d962b0	ram	ok	v12 0x1d75f44 -> v13 0x1d75f44 -> g80 0x1d962b0
+0x1d75f44	addr:ram	emu.py	638	resolved	0x1d962b0	ram	ok	v12 0x1d75f44 -> v13 0x1d75f44 -> g80 0x1d962b0
+0x1d75f5c	addr:ram	emu.py	638	resolved	0x1d962c8	ram	ok	v12 0x1d75f5c -> v13 0x1d75f5c -> g80 0x1d962c8
+0x1d75f9c	addr:ram	emu.py	638	resolved	0x1d96308	ram	ok	v12 0x1d75f9c -> v13 0x1d75f9c -> g80 0x1d96308
+0x1d75fb4	addr:ram	emu.py	638	resolved	0x1d96320	ram	ok	v12 0x1d75fb4 -> v13 0x1d75fb4 -> g80 0x1d96320
+0x1d75f60	addr:ram	emu.py	638	resolved	0x1d962cc	ram	ok	v12 0x1d75f60 -> v13 0x1d75f60 -> g80 0x1d962cc
 0x1d75f3c	addr:ram	emu.py	639	resolved	0x1d962a8	ram	ok	v12 0x1d75f3c -> v13 0x1d75f3c -> g80 0x1d962a8
 0x1d75f3c	addr:ram	emu.py	640	resolved	0x1d962a8	ram	ok	v12 0x1d75f3c -> v13 0x1d75f3c -> g80 0x1d962a8
-0x1d75f44	addr:ram	emu.py	644	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d75f44
-0x1f6028f	addr:ram	emu.py	647	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f6028f
+0x1d75f44	addr:ram	emu.py	644	resolved	0x1d962b0	ram	ok	v12 0x1d75f44 -> v13 0x1d75f44 -> g80 0x1d962b0
+0x1f6028f	addr:ram	emu.py	647	resolved	0x1f8b189	ram	ok	v12 0x1f6028f -> v13 0x1f6028f -> g80 0x1f8b189
 0x400df	addr:settings	emu.py	647	resolved	0x400a5	settings_ram	ok	v12 0x400df -> v13 0x400df -> g80 0x400a4
 0x217e3a	addr:ref	emu.py	653	resolved	0x22c99a	program_code	ok	v12 0x217e3a -> v13 0x217eba -> g80 0x22c99a
 0x217e3a	addr:ref	emu.py	653	resolved	0x22c99a	program_code	ok	v12 0x217e3a -> v13 0x217eba -> g80 0x22c99a
 0x212f90	addr:call	emu.py	654	resolved	0x217cca	program_code	ok	v12 0x212f90 -> v13 0x213010 -> g80 0x217cca
-0x1f5d415	addr:ram	emu.py	662	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f5d415
+0x1f5d415	addr:ram	emu.py	662	resolved	0x1f882ed	ram	ok	v12 0x1f5d415 -> v13 0x1f5d415 -> g80 0x1f882ec
 0x40058	addr:settings	emu.py	662	resolved	0x40060	settings_ram	ok	v12 0x40058 -> v13 0x40058 -> g80 0x40060
-0x1f5d415	addr:ram	emu.py	663	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f5d415
-0x1f60208	addr:ram	emu.py	663	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60208
-0x1f5d415	addr:ram	emu.py	663	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f5d415
-0x1f60208	addr:ram	emu.py	663	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f60208
+0x1f5d415	addr:ram	emu.py	663	resolved	0x1f882ed	ram	ok	v12 0x1f5d415 -> v13 0x1f5d415 -> g80 0x1f882ec
+0x1f60208	addr:ram	emu.py	663	resolved	0x1f8b100	ram	ok	v12 0x1f60208 -> v13 0x1f60208 -> g80 0x1f8b100
+0x1f5d415	addr:ram	emu.py	663	resolved	0x1f882ed	ram	ok	v12 0x1f5d415 -> v13 0x1f5d415 -> g80 0x1f882ec
+0x1f60208	addr:ram	emu.py	663	resolved	0x1f8b100	ram	ok	v12 0x1f60208 -> v13 0x1f60208 -> g80 0x1f8b100
 0x40058	addr:settings	emu.py	664	resolved	0x40060	settings_ram	ok	v12 0x40058 -> v13 0x40058 -> g80 0x40060
 0x40010	addr:settings	emu.py	677	resolved	0x40010	settings_ram	ok	v12 0x40010 -> v13 0x40010 -> g80 0x40010
 0x217e3a	addr:ref	emu.py	690	resolved	0x22c99a	program_code	ok	v12 0x217e3a -> v13 0x217eba -> g80 0x22c99a
@@ -1290,7 +1290,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x1651da	addr:ref	emu.py	703	resolved	0x1df03a	program_code	ok	v12 0x1651da -> v13 0x1651d2 -> g80 0x1df03a
 0x964408	addr:ref	emu.py	718	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x964408
 0x966d08	addr:ref	emu.py	718	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x966d08
-0x1d93640	addr:ram	emu.py	736	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d93650
+0x1d93640	addr:ram	emu.py	736	resolved	0x1db3d98	ram	ok	v12 0x1d93640 -> v13 0x1d93650 -> g80 0x1db3d98
 0x126694	addr:table	emu.py	783	resolved	0x190162	program_code	ok	v12 0x126694 -> v13 0x12668c -> g80 0x190162
 0x59963c	addr:table	emu.py	789	resolved	0x5bb1d0	program_data	ok	v12 0x59963c -> v13 0x59973c -> g80 0x5bb1d0
 0x126694	addr:ref	emu.py	791	resolved	0x190162	program_code	ok	v12 0x126694 -> v13 0x12668c -> g80 0x190162
@@ -1307,7 +1307,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x126694	addr:patch	emu.py	815	resolved	0x190162	program_code	ok	v12 0x126694 -> v13 0x12668c -> g80 0x190162
 0x1f5d410	addr:ram	emu.py	830	resolved	0x1f882e8	ram	ok	v12 0x1f5d410 -> v13 0x1f5d410 -> g80 0x1f882e8
 0x1f56a58	addr:ram	emu.py	830	resolved	0x1f81858	ram	ok	v12 0x1f56a58 -> v13 0x1f56a58 -> g80 0x1f81858
-0x1f56a5a	addr:ram	emu.py	830	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f56a5a
+0x1f56a5a	addr:ram	emu.py	830	resolved	0x1f8185a	ram	ok	v12 0x1f56a5a -> v13 0x1f56a5a -> g80 0x1f8185a
 0x28498e	addr:ref	emu.py	832	resolved	0x29b6c6	program_code	ok	v12 0x28498e -> v13 0x284a3a -> g80 0x29b6c6
 0x28498e	addr:ref	emu.py	832	resolved	0x29b6c6	program_code	ok	v12 0x28498e -> v13 0x284a3a -> g80 0x29b6c6
 0x1fc88bc	addr:ram	emu.py	834	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1fc88bc
@@ -1315,10 +1315,10 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x28498e	addr:ref	emu.py	838	resolved	0x29b6c6	program_code	ok	v12 0x28498e -> v13 0x284a3a -> g80 0x29b6c6
 0x1f5d410	addr:ram	emu.py	838	resolved	0x1f882e8	ram	ok	v12 0x1f5d410 -> v13 0x1f5d410 -> g80 0x1f882e8
 0x1f56a58	addr:ram	emu.py	839	resolved	0x1f81858	ram	ok	v12 0x1f56a58 -> v13 0x1f56a58 -> g80 0x1f81858
-0x1f56a5e	addr:ram	emu.py	839	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f56a5e
-0x1f56a5e	addr:ram	emu.py	839	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f56a5e
-0x1f56a5e	addr:ram	emu.py	841	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f56a5e
-0x1f56a5e	addr:ram	emu.py	842	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f56a5e
+0x1f56a5e	addr:ram	emu.py	839	resolved	0x1f8185e	ram	ok	v12 0x1f56a5e -> v13 0x1f56a5e -> g80 0x1f8185e
+0x1f56a5e	addr:ram	emu.py	839	resolved	0x1f8185e	ram	ok	v12 0x1f56a5e -> v13 0x1f56a5e -> g80 0x1f8185e
+0x1f56a5e	addr:ram	emu.py	841	resolved	0x1f8185e	ram	ok	v12 0x1f56a5e -> v13 0x1f56a5e -> g80 0x1f8185e
+0x1f56a5e	addr:ram	emu.py	842	resolved	0x1f8185e	ram	ok	v12 0x1f56a5e -> v13 0x1f56a5e -> g80 0x1f8185e
 0x200d134	addr:ram	emu.py	844	resolved	0x2056b9c	ram	ok	v12 0x200d134 -> v13 0x200d134 -> g80 0x2056b9c
 0x2def05	addr:call	emu.py	844	resolved	0x1c17f5	program_code	ok	v12 0x2def05 -> v13 0x2defb1 -> g80 0x1c17f4
 0x200d134	addr:ram	emu.py	844	resolved	0x2056b9c	ram	ok	v12 0x200d134 -> v13 0x200d134 -> g80 0x2056b9c
@@ -1394,23 +1394,23 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x3c64e70	addr:ram	emu_boot.py	205	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c64e70
 0x1d004b4	addr:ram	emu_cfgrt.py	22	resolved	0x1d204b4	ram	ok	v12 0x1d004b4 -> v13 0x1d004b4 -> g80 0x1d204b4
 0x920000	addr:ref	emu_cfgrt.py	24	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x920000
-0x2000000	addr:ram	emu_cfgrt.py	25	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x2000000
+0x2000000	addr:ram	emu_cfgrt.py	25	resolved	0x2000000	ram	ok	v12 0x2000000 -> v13 0x2000000 -> g80 0x2000000
 0x3c5b1f4	addr:ram	emu_cfgrt.py	26	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c5b1f4
 0xbe240	addr:ref	emu_cfgrt.py	51	resolved	0xbf4a2	program_code	ok	v12 0xbe240 -> v13 0xbe240 -> g80 0xbf4a2
 0x182408	addr:ref	emu_cfgrt.py	52	resolved	0x179042	program_code	ok	v12 0x182408 -> v13 0x182400 -> g80 0x179042
 0x182408	addr:ref	emu_cfgrt.py	52	resolved	0x179042	program_code	ok	v12 0x182408 -> v13 0x182400 -> g80 0x179042
 0x1f56a58	addr:ram	emu_cfgrt.py	56	resolved	0x1f81858	ram	ok	v12 0x1f56a58 -> v13 0x1f56a58 -> g80 0x1f81858
-0x1f56a5e	addr:ram	emu_cfgrt.py	57	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f56a5e
+0x1f56a5e	addr:ram	emu_cfgrt.py	57	resolved	0x1f8185e	ram	ok	v12 0x1f56a5e -> v13 0x1f56a5e -> g80 0x1f8185e
 0x3c5b1f4	addr:ram	emu_fsgate.py	20	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c5b1f4
 0x31777c	addr:ref	emu_fsgate.py	28	resolved	0x19f970	program_code	ok	v12 0x31777c -> v13 0x317850 -> g80 0x19f970
-0x1d78682	addr:ram	emu_fsgate.py	47	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d78686
+0x1d78682	addr:ram	emu_fsgate.py	47	resolved	0x1d98cc2	ram	ok	v12 0x1d78682 -> v13 0x1d78686 -> g80 0x1d98cc2
 0x61b888	addr:table	emu_fsgate.py	83	resolved	0x65e0e4	program_data	ok	v12 0x61b888 -> v13 0x61b988 -> g80 0x65e0e4
 0x61b000	addr:table	emu_fsgate.py	86	UNRESOLVED	-	program_data	v13->g80	no g80 portmap entry for v13 0x61b100
 0x620000	addr:table	emu_fsgate.py	86	UNRESOLVED	-	program_data	v13->g80	no g80 portmap entry for v13 0x620100
 0x61fb3a	addr:table	emu_fsgate.py	86	resolved	0x66238a	program_data	ok	v12 0x61fb3a -> v13 0x61fc3a -> g80 0x66238a
-0x40100	addr:settings	emu_fsgate.py	93	UNRESOLVED	-	settings_ram	v13->g80	no g80 portmap entry for v13 0x40100
-0x40100	addr:settings	emu_fsgate.py	93	UNRESOLVED	-	settings_ram	v13->g80	no g80 portmap entry for v13 0x40100
-0x40100	addr:settings	emu_fsgate.py	96	UNRESOLVED	-	settings_ram	v13->g80	no g80 portmap entry for v13 0x40100
+0x40100	addr:settings	emu_fsgate.py	93	resolved	0x40008	settings_ram	ok	v12 0x40100 -> v13 0x40100 -> g80 0x40008
+0x40100	addr:settings	emu_fsgate.py	93	resolved	0x40008	settings_ram	ok	v12 0x40100 -> v13 0x40100 -> g80 0x40008
+0x40100	addr:settings	emu_fsgate.py	96	resolved	0x40008	settings_ram	ok	v12 0x40100 -> v13 0x40100 -> g80 0x40008
 0x920000	addr:patch	emu_warm.py	26	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x920000
 0x920000	addr:patch	emu_warm.py	26	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x920000
 0x920000	addr:patch	emu_warm.py	26	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x920000
@@ -1472,7 +1472,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x7d0000	addr:table	emu_warm.py	159	UNRESOLVED	-	program_data	v13->g80	no g80 portmap entry for v13 0x7d010c
 0x920000	addr:ref	emu_warm.py	159	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x920000
 0x5000000	addr:ram	emu_warm.py	159	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x5000000
-0x2000000	addr:ram	emu_warm.py	163	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x2000000
+0x2000000	addr:ram	emu_warm.py	163	resolved	0x2000000	ram	ok	v12 0x2000000 -> v13 0x2000000 -> g80 0x2000000
 0x200c4	addr:ref	emu_warm.py	173	resolved	0x200c4	program_code	ok	v12 0x200c4 -> v13 0x200c4 -> g80 0x200c4
 0x200c4	addr:ref	emu_warm.py	177	resolved	0x200c4	program_code	ok	v12 0x200c4 -> v13 0x200c4 -> g80 0x200c4
 0x405080	addr:ref	emu_warm.py	180	resolved	0x424358	program_code	ok	v12 0x405080 -> v13 0x405180 -> g80 0x424358
@@ -1489,7 +1489,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x564cd00	addr:ram	emu_disp.py	53	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x564cd00
 0x59d0d00	addr:ram	emu_disp.py	53	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x59d0d00
 0x3dc2fa8	addr:ram	emu_disp.py	53	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3dc2fa8
-0x1d93640	addr:ram	emu_disp.py	53	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d93650
+0x1d93640	addr:ram	emu_disp.py	53	resolved	0x1db3d98	ram	ok	v12 0x1d93640 -> v13 0x1d93650 -> g80 0x1db3d98
 0x9721dc	addr:ref	emu_disp.py	64	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x9721dc
 0x972532	addr:ref	emu_disp.py	64	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x972532
 0x97264e	addr:ref	emu_disp.py	64	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x97264e
@@ -1523,7 +1523,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x384000	addr:ref	emu_disp.py	130	resolved	0x3377f4	program_code	ok	v12 0x384000 -> v13 0x3840fc -> g80 0x3377f4
 0x3dc3058	addr:ram	emu_disp.py	131	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3dc3058
 0x3c0543c	addr:ram	emu_disp.py	131	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c0543c
-0x1d6dbd4	addr:ram	emu_disp.py	193	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbd4
+0x1d6dbd4	addr:ram	emu_disp.py	193	resolved	0x1d8dd9c	ram	ok	v12 0x1d6dbd4 -> v13 0x1d6dbd4 -> g80 0x1d8dd9c
 0x1d6dba0	addr:ram	emu_disp.py	193	resolved	0x1d8dd68	ram	ok	v12 0x1d6dba0 -> v13 0x1d6dba0 -> g80 0x1d8dd68
 0x2b59ca	addr:call	emu_disp.py	196	resolved	0x2c5dd2	program_code	ok	v12 0x2b59ca -> v13 0x2b5a76 -> g80 0x2c5dd2
 0xd55af	addr:call	emu_disp.py	196	resolved	0xfd653	program_code	ok	v12 0xd55af -> v13 0xd55af -> g80 0xfd652
@@ -1578,7 +1578,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x564cd00	addr:ram	emu_hud.py	32	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x564cd00
 0x59d0d00	addr:ram	emu_hud.py	32	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x59d0d00
 0x3dc2fa8	addr:ram	emu_hud.py	32	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3dc2fa8
-0x1d93640	addr:ram	emu_hud.py	38	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d93650
+0x1d93640	addr:ram	emu_hud.py	38	resolved	0x1db3d98	ram	ok	v12 0x1d93640 -> v13 0x1d93650 -> g80 0x1db3d98
 0x98cc56	addr:patch	emu_hud.py	45	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x98cc56
 0x963f1c	addr:patch	emu_hud.py	45	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x963f1c
 0x98b31e	addr:patch	emu_hud.py	45	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x98b31e
@@ -1598,7 +1598,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x966d08	addr:patch	emu_hud.py	72	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x966d08
 0x3dc3058	addr:ram	emu_hud.py	79	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3dc3058
 0x3c0543c	addr:ram	emu_hud.py	80	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c0543c
-0x1d6dbd4	addr:ram	emu_hud.py	80	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbd4
+0x1d6dbd4	addr:ram	emu_hud.py	80	resolved	0x1d8dd9c	ram	ok	v12 0x1d6dbd4 -> v13 0x1d6dbd4 -> g80 0x1d8dd9c
 0x1d6dba0	addr:ram	emu_hud.py	80	resolved	0x1d8dd68	ram	ok	v12 0x1d6dba0 -> v13 0x1d6dba0 -> g80 0x1d8dd68
 0x964408	addr:ref	emu_hud.py	81	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x964408
 0x2b583c	addr:ref	emu_hud.py	81	resolved	0x2c5c44	program_code	ok	v12 0x2b583c -> v13 0x2b58e8 -> g80 0x2c5c44
@@ -1613,10 +1613,10 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x3c05428	addr:ram	emu_hud.py	122	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c05428
 0x3c05428	addr:ram	emu_hud.py	128	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c05428
 0x3c05428	addr:ram	emu_hud.py	131	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c05428
-0x1d6dbd4	addr:ram	emu_hud.py	132	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbd4
+0x1d6dbd4	addr:ram	emu_hud.py	132	resolved	0x1d8dd9c	ram	ok	v12 0x1d6dbd4 -> v13 0x1d6dbd4 -> g80 0x1d8dd9c
 0x3c05428	addr:ram	emu_hud.py	134	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c05428
 0x3c05428	addr:ram	emu_hud.py	134	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c05428
-0x1d6dbd4	addr:ram	emu_hud.py	136	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbd4
+0x1d6dbd4	addr:ram	emu_hud.py	136	resolved	0x1d8dd9c	ram	ok	v12 0x1d6dbd4 -> v13 0x1d6dbd4 -> g80 0x1d8dd9c
 0x3c05428	addr:ram	emu_hud.py	138	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c05428
 0x3c05428	addr:ram	emu_hud.py	139	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c05428
 0x3c05428	addr:ram	emu_hud.py	168	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c05428
@@ -1639,7 +1639,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x3c05428	addr:ram	emu_hud.py	199	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3c05428
 0x964408	addr:patch	emu_hud.py	201	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x964408
 0x964408	addr:patch	emu_hud.py	202	UNRESOLVED	-	postboot1	v13->g80	no g80 portmap entry for v13 0x964408
-0x1d6dbd4	addr:ram	test_natcommit.py	31	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbd4
+0x1d6dbd4	addr:ram	test_natcommit.py	31	resolved	0x1d8dd9c	ram	ok	v12 0x1d6dbd4 -> v13 0x1d6dbd4 -> g80 0x1d8dd9c
 0x1f5fd80	addr:ram	test_natcommit.py	31	resolved	0x1f8ac68	ram	ok	v12 0x1f5fd80 -> v13 0x1f5fd80 -> g80 0x1f8ac68
 0x40426	addr:settings	test_natcommit.py	41	resolved	0x40426	settings_ram	ok	v12 0x40426 -> v13 0x40426 -> g80 0x40426
 0x40428	addr:settings	test_natcommit.py	41	resolved	0x40428	settings_ram	ok	v12 0x40428 -> v13 0x40428 -> g80 0x40428
@@ -1655,7 +1655,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x1d22c74	addr:ram	test_natcommit.py	71	resolved	0x1d42b48	ram	ok	v12 0x1d22c74 -> v13 0x1d22c74 -> g80 0x1d42b48
 0x2308ec	addr:call	test_natcommit.py	73	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x23096c
 0x40067	addr:settings	test_natcommit.py	87	resolved	0x40073	settings_ram	ok	v12 0x40067 -> v13 0x40067 -> g80 0x40072
-0x1f601b0	addr:ram	test_natcommit.py	112	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f601b0
+0x1f601b0	addr:ram	test_natcommit.py	112	resolved	0x1f8b0a0	ram	ok	v12 0x1f601b0 -> v13 0x1f601b0 -> g80 0x1f8b0a0
 0x3cf4e4	addr:call	test_natcommit.py	142	resolved	0x3f8c1c	program_code	ok	v12 0x3cf4e4 -> v13 0x3cf5e0 -> g80 0x3f8c1c
 0x2308ec	addr:call	test_natcommit.py	142	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x23096c
 0x3cf4e4	addr:call	test_natcommit.py	148	resolved	0x3f8c1c	program_code	ok	v12 0x3cf4e4 -> v13 0x3cf5e0 -> g80 0x3f8c1c
@@ -1667,7 +1667,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x1d6dba0	addr:ram	test_natcommit.py	158	resolved	0x1d8dd68	ram	ok	v12 0x1d6dba0 -> v13 0x1d6dba0 -> g80 0x1d8dd68
 0x230a22	addr:call	test_natcommit.py	166	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x230aa2
 0x3cf4e4	addr:call	test_natcommit.py	168	resolved	0x3f8c1c	program_code	ok	v12 0x3cf4e4 -> v13 0x3cf5e0 -> g80 0x3f8c1c
-0x1d6dbd4	addr:ram	test_s9handover.py	33	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1d6dbd4
+0x1d6dbd4	addr:ram	test_s9handover.py	33	resolved	0x1d8dd9c	ram	ok	v12 0x1d6dbd4 -> v13 0x1d6dbd4 -> g80 0x1d8dd9c
 0x1f5fd80	addr:ram	test_s9handover.py	33	resolved	0x1f8ac68	ram	ok	v12 0x1f5fd80 -> v13 0x1f5fd80 -> g80 0x1f8ac68
 0x40426	addr:settings	test_s9handover.py	43	resolved	0x40426	settings_ram	ok	v12 0x40426 -> v13 0x40426 -> g80 0x40426
 0x40428	addr:settings	test_s9handover.py	43	resolved	0x40428	settings_ram	ok	v12 0x40428 -> v13 0x40428 -> g80 0x40428

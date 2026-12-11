@@ -53,7 +53,7 @@ class PortReloc:
         # supplementary v13->g80 maps merged on top of the program portmap:
         #   ram_map.tsv   RAM addresses from literal-pair voting
         #   g80_extra.tsv program refs from the full BSim matcher (resolve_more.py)
-        for fn in ("ram_map.tsv", "g80_extra.tsv"):
+        for fn in ("ram_map.tsv", "ram_interp.tsv", "g80_extra.tsv"):
             p = os.path.join(HERE, fn)
             if not os.path.exists(p):
                 continue
