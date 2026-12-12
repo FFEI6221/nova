@@ -141,7 +141,7 @@ static void compose_in(hud_elem *e, u32 fb, int b, u32 now)
     if (e->bw[b] && (!show || e->bx[b] != e->x || e->by[b] != e->y || e->bw[b] != e->w || e->bh[b] != e->h)) erase_in(e, fb, b);
     if (!show) return;
     int o = owner(e, fb, b, e->x, e->y, e->w, e->h);
-    if (o == OWN_NATIVE) { e->yield_until = now + 250; e->n_yield++; ST.yields++; e->bw[b] = 0; return; }
+    if (o == OWN_NATIVE && !e->force) { e->yield_until = now + 250; e->n_yield++; ST.yields++; e->bw[b] = 0; return; }
     u32 k = e->pub & 1; const u32 *s = e->spr[k];
     u32 sq = e->seq;
     u32 any = 0, hs = rows_write(fb, e->x, e->y, e->w, 0, e->h, e->solid ? 0 : s, HASH0, &any, e->solid);
@@ -242,7 +242,7 @@ static void task_write(hud_elem *e, u32 now)
     if (e->bw[b] && e->bseq[b] == e->seq && e->bx[b] == e->x && e->by[b] == e->y) return;   /* already current */
     /* 2. ownership check (read-only, no lock: the hook never writes the displayed buffer) */
     int o = owner(e, fb, b, e->x, e->y, e->w, e->h);
-    if (o == OWN_NATIVE) { e->yield_until = now + 250; e->n_yield++; ST.yields++; return; }
+    if (o == OWN_NATIVE && !e->force) { e->yield_until = now + 250; e->n_yield++; ST.yields++; return; }
     if (swaps != s0) return;
     /* 3. write in chunks; each chunk under the lock with IRQs off; abort if a swap happened */
     u32 k = e->pub & 1; const u32 *s = e->spr[k]; u32 sq = e->seq, hs = HASH0, any = 0;

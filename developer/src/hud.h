@@ -66,6 +66,8 @@ struct hud_elem {
     u32 yield_until;                      /* a native element covers the rect: do not draw before this tick */
     u32 n_yield;                          /* statistics */
     u32 solid;                            /* build 2: != 0 = the element is this one colour (no sprite read) */
+    u32 force;                            /* 1 = draw over native pixels (no yield): the 4 px recording frame; the G80
+                                             draws translucent info panels up to the screen edges */
 };
 
 typedef struct {
