@@ -175,7 +175,14 @@ static const char *const BR4K[] = {"Camera (100)", "125 Mbps", "150 Mbps", "200 
 static const char *const GATE[] = {"Off", "4:3 24p"};   /* [video-fix 6] owner: one option only; 30p and 16:9 removed */
 static void assist_changed2(item *it) { (void)it; feat_apply_assist(); }
 static void video_changed(item *it) { (void)it; feat_apply_video(); menu_toast(feat_status(), 2000); }
+#ifdef NOVA_G80
+/* port13 G80: real bitrates. The quality records say 200/100/50M, but the rate-control record of each mode caps the frame
+ * size (206249 / 103124 / 47999 B, the same at every frame rate): measured 12 Dec 2026 FHD 60p ALL-I 93 Mbps, FHD 30p ALL-I
+ * 41..51 Mbps (all frames I). The other values are that cap x fps. */
+static const char *const VQN[] = {"Camera menu", "FHD 60p ALL-I ~100M", "FHD 30p ALL-I ~50M", "FHD 24p ALL-I ~40M", "FHD 60p ~50M", "FHD 30p ~25M", "FHD 24p ~20M", "FHD 60p ~23M", "FHD 30p ~12M"};
+#else
 static const char *const VQN[] = {"Camera menu", "FHD 60p 200M ALL-I", "FHD 30p 200M ALL-I", "FHD 24p 200M ALL-I", "FHD 60p 100M", "FHD 30p 100M", "FHD 24p 100M", "FHD 60p 50M", "FHD 30p 50M"};   /* b28: HD 720 60p removed (AVCHD id) */
+#endif
 static const char *const C24[] = {"Off", "24.00p (crop)", "23.98p full width", "24.00p full width"};
 static void sscan_changed(item *it) { (void)it; feat_apply_sscan(); menu_toast(feat_status(), 1800); }
 static void sscan_hz_changed(item *it) { (void)it; if (cfg.sscan) feat_apply_sscan(); }
