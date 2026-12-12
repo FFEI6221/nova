@@ -182,9 +182,8 @@ static void grain_apply(void)
     if (!grain_session && lv) return;
     if (lv <= 0) { g9g_hook_off(); if (grain_state() & 0x100) grain_off(); return; }   /* G9G: Lumix hook out first */
     int lumix = cfg.grain_type == 0;                                    /* G9G: Lumix grain rides on the forced Rough path */
-#ifdef NOVA_G80
-    lumix = 0;                                                          /* port13 G80: g9grain reads the still request by v1.2 offsets (rq[1..19], rq - 0x13c), not verified on G80: Rough grain only */
-#endif
+    /* port13 G80: the blend worker (0x11224a, call site 0x1126d6) builds the band request exactly as v1.2 (sp+0x2e8,
+     * copy of the 0x58-byte request from sp+0x1ac, same field stores, same bl bytes): Lumix grain runs unchanged. */
     int sz = GRAIN_SIZE_NATIVE;                                         /* slim: the "Grain size (test)" experiment is gone */
     if (grain_set(lv, sz) < 0) { cfg.grain = 1; g9g_hook_off(); grain_off(); set_status("Grain: firmware bytes differ, left off"); return; }
     if (!lumix) g9g_hook_off();                                         /* G9G */
