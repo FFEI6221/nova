@@ -219,14 +219,21 @@ static const u32 COMBO_KEY[3] = { K_MENU, K_DISP, K_FN1 };
  * it from inside the key hook (key task, nested under key_tramp/key_after) and the camera rebooted, most likely the
  * key task's stack. Written as a shift so mkg80 leaves the G80 address alone. */
 #define G80_KEY_POST  (0x1de12u << 4)                      /* 0x1de120: push {r4,r5,lr}; sub sp,#0x14 */
-static const u32 g80_nokeys[0x54 / 4];
+#define G80_KEY_CUR   ((0x202abau << 4) | 4u)                      /* the key task's current key state (0x202ab54 + 0x50), 0x54 B */
+/* NOT zeros: the state also holds the mode dial / switch positions (+0x30 = 0x10000053, +0x38 = 0x00120000 live); an
+ * all-zero copy read as a mode change and the camera restarted its shooting app (second try). The current state while
+ * NOVA's menu is open has no button down (the hook hides them), so a copy of it is "no press, same dial". */
+static u32 g80_keys[0x54 / 4];
 volatile u32 g80_awake_posts, g80_awake_t;
 static void g80_keep_awake(u32 now)
 {
     if (now - g80_awake_t < 1000u) return;
     g80_awake_t = now;
     if (p_peek32(G80_KEY_POST) != 0xb085b530u) return;
-    p_call(G80_KEY_POST | 1, (u32)g80_nokeys, 0, 0, 0);
+    for (u32 k = 0; k < 0x54 / 4; k++) g80_keys[k] = p_peek32(G80_KEY_CUR + 4 * k);
+    if (!g80_keys[12]) return;                             /* +0x30 never 0 in a real state: wrong address, stay out */
+    for (u32 k = 0; k < 12; k++) g80_keys[k] = 0;          /* button words: none down, whatever the scan saw */
+    p_call(G80_KEY_POST | 1, (u32)g80_keys, 0, 0, 0);
     g80_awake_posts++;
 }
 #endif
