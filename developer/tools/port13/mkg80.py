@@ -87,6 +87,12 @@ class PortReloc:
         # postboot1 RAM dump (based 0x920000): postboot code is not in the program image, so its original bytes come from here
         pb = os.path.join(self.R_root(), "firmware", "preserved", "g80_postboot_ram.bin")
         self.g80pb = open(pb, "rb").read() if os.path.exists(pb) else None
+        # live RAM dump of 0x920000.. read over service USB (12 Dec 2026): the postboot dump above differs from live RAM
+        # in most blocks (str_ptr is 14 B off, menu_value 4 B), so the bytes the camera really runs win where we have them
+        live = os.path.join(self.R_root(), "firmware", "preserved", "g80_postboot_live.bin")
+        if self.g80pb is not None and os.path.exists(live):
+            lb = open(live, "rb").read()
+            self.g80pb = lb + self.g80pb[len(lb):]
         self.PB_BASE = 0x920000
 
     def R_root(self):
