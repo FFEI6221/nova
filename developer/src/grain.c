@@ -46,9 +46,11 @@ static u32 g_state = 0;
 #define FXREC(r, f, v) "  ldr  r3, 9f\n  str  " f ", [r3]\n  str  " v ", [r3, #4]\n  ldr  ip, [" r ", #0xd8]\n  str  ip, [r3, #8]\n  ldr  ip, [r3, #12]\n  add  ip, ip, #1\n  str  ip, [r3, #12]\n" \
     "  push {r0, r1, r2, r3, ip, lr}\n  mov  r0, " r "\n  mov  r1, r4\n  bl   grain_snap\n  pop  {r0, r1, r2, r3, ip, lr}\n"
 #define FXN_POOL "9: .word grain_dbg\n"
-/* G80 pair = {variant, effect type}: the camera's own Rough Monochrome reads {0, 2} (hardware 12 Dec 2026); NOVA's v1.2
- * {flag 1, variant 4} selected effect type 4 on G80 (soft, smeared JPEG). */
-#define FORCE(second) "  uxtb r1, r3\n  movs " second ", #2\n"
+/* G80 (hardware 12 Dec 2026, effect structs of a plain and a Rough Monochrome still): the Rough grain pair is
+ * {flag, variant} at fx+0xc8/+0xcc (Rough Monochrome Standard: {1, 2}; plain: {0, 2}); fx+0x80/+0x84 reads {0, 2} on
+ * every still and is not grain. The hooked builders do not read +0xc8, so the stub writes the pair into the effect
+ * struct (read later in the still path) and passes the camera's own fx+0x80/+0x84 through. */
+#define FORCE(r, second) "  mov  ip, #1\n  str  ip, [" r ", #0xc8]\n  uxtb r3, r3\n  str  r3, [" r ", #0xcc]\n"
 volatile u32 grain_dbg[4];
 /* diag (G80): the last 4 stills' effect structs: words 0..0x7f = fx+0..0x1ff, [0x80] fx, [0x81] builder base (r4),
  * [0x82] sequence number. grain_snapn = stills recorded. Read over USB after a plain and a Rough Monochrome shot. */
@@ -68,7 +70,7 @@ void grain_snap(const u32 *fx, u32 base)
 #define FXN_CHECK(r, cfgl) "  ldr  ip, [" r ", #0xd0]\n"
 #define FXN_POOL ""
 #define FXREC(r, f, v) ""
-#define FORCE(second) "  movs r1, #1\n  uxtb " second ", r3\n"
+#define FORCE(r, second) "  movs r1, #1\n  uxtb " second ", r3\n"
 #endif
 __asm__(
 "  .text\n  .thumb\n  .syntax unified\n  .p2align 2\n"
@@ -85,7 +87,7 @@ __asm__(
 
 "  cmp  ip, #0\n"
 "  bne  5f\n"
- FORCE("r2")
+ FORCE("r7", "r2")
 "  ldr  r3, 6f\n"                         /* G9G: grain_req = (count + 1) << 1 | forced */
 "  ldr  ip, [r3]\n"
 "  orr  ip, ip, #1\n"
@@ -114,7 +116,7 @@ __asm__(
 
 "  cmp  ip, #0\n"
 "  bne  7f\n"
- FORCE("r0")
+ FORCE("r8", "r0")
 "  ldr  r3, 8f\n"                         /* G9G: as stub A */
 "  ldr  ip, [r3]\n"
 "  orr  ip, ip, #1\n"
@@ -204,13 +206,14 @@ int grain_set(int strength, int size)
     /* port13 G80, record only (hardware 12 Dec 2026): hooks at both G80 sites work (0x190162, 0x25d96e) and the
      * native-effect word is fx+0xd8 (1 with the camera's Rough Monochrome, 0 otherwise). But the pair at fx+0x80/+0x84
      * is not the Rough flag/variant on G80: the camera's own Rough Monochrome reads {0, 2}; forcing {1, 4} gave a
-     * smeared/hazy JPEG, {4, 2} a soft glow, no grain. Until the G80 switch is known the hooks only record (grain_cfg 0:
-     * the camera's values pass through) so a plain and a Rough Monochrome still can be compared field by field. */
+     * smeared/hazy JPEG, {4, 2} a soft glow, no grain. The effect structs of a plain and a Rough Monochrome still put
+     * the pair at fx+0xc8/+0xcc: the stubs write it there (FORCE). Size patch not used on G80. */
     if (!bl_ok(SITE_A, (u32)grain_stub_a) || !bl_ok(SITE_B, (u32)grain_stub_b)) { g_state |= 0x80000000u; return -3; }
     { u8 ba[4], bb[4]; bl_enc(SITE_A, (u32)grain_stub_a, ba); bl_enc(SITE_B, (u32)grain_stub_b, bb);
       if (!site_is(SITE_A, ORIG_A, ba) || !site_is(SITE_B, ORIG_B, bb)) { g_state |= 0x80000000u; return -1; } }
-    (void)VAR; (void)b; (void)size;
-    grain_cfg = 0;
+    (void)b; (void)size;
+    if (strength > GRAIN_HIGH) strength = GRAIN_HIGH;
+    grain_cfg = 0x80000000u | VAR[strength];
     patch_bl(SITE_A, ORIG_A, (u32)grain_stub_a);
     patch_bl(SITE_B, ORIG_B, (u32)grain_stub_b);
     g_state = (u32)strength | 0x100u;
