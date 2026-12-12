@@ -323,6 +323,9 @@ void hud_image_rect(int *x0, int *y0, int *x1, int *y1)
 static int touch_boxes(int *xywh, int max)
 {
     int n = 0;
+#ifdef NOVA_G80
+    (void)xywh; (void)max; return n;          /* port13: TOUCH_REC (native hit regions) not mapped on G80: no yield boxes */
+#endif
     for (int i = 0; i < TOUCH_N && n < max; i++) {
         u32 r = TOUCH_REC + (u32)i * 0x254;
         u16 grp = p_peek16(r), code = p_peek16(r + 2); u8 cnt = p_peek8(r + 4);

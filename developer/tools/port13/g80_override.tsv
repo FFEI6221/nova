@@ -195,3 +195,4 @@ gx80_v13	g80	source
 0x1d23034	0x1d42f18	menu_twin: v1.2 .data 0x1d23034 row in sub table via parent; resolver had 0x1d42f10 (a G80 row with a different id)
 0x1d2303c	0x1d2303c	menu_twin: no G80 twin (row id not in the G80 sub table); resolver had 0x1d42f18 (wrong row): kept v1.2 so natmenu's G80_ROW_OK gate drops it
 0x1d241bc	0x1d241bc	menu_twin: ambiguous (a {1,0} list, many identical in G80; rows 7/9 only); resolver had 0x1d44178 (type-0 rows): kept v1.2 so G80_ROW_OK drops it
+0x3dfce90	0x3e056c0	hud D_BASE (pb1 drawing mirror): field_twin 40/32/155 votes for +0/+4/+6; live 12 Dec 2026 reads 00000000 0000 0110 (+6 = 0x1001 live view)

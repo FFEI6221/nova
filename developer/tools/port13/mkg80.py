@@ -305,6 +305,8 @@ def write_tree(src, dst, force=False):
         if c:
             open(p, "w", encoding="utf-8", newline="").write(t.replace(old, newt))
             log.append((rel, "", old, newt, "layout", "g80 image size", "G80 free 0x822000.."))
+    nsoff = g80_settings_offsets(dst, log)
+    print(f"settings struct S: {nsoff} field offsets -> G80 (field_twin)")
     nsid = g80_natmenu_sids(dst, log)
     if nsid is not None:
         print(f"natmenu_table.inc: {nsid} firmware string ids -> G80 (sid_twin)")
@@ -321,6 +323,54 @@ def write_tree(src, dst, force=False):
     print(f"log: {os.path.join(dst, 'G80_REWRITE.tsv')}  "
           f"(build with SDK=sdk_g80, NOVA_BASE in the free region 0x822000..0x910000, e.g. ./build.sh 0x840000)")
     return 0 if not errors else (0 if force else 2)
+
+
+# settings working copy S (v1.2 0x1f600c8, G80 0x1f8af28): fields moved inside the struct (G80 inserted ~0x9c bytes
+# before +0x142). v1.2 offset -> G80 offset from field_twin (code twins: votes), checked on a live RAM snapshot
+# 12 Dec 2026 (rec format 5 = MP4 as set, WB 3200 K, Tv/Av apex plausible).
+G80_S_OFF = {
+    0x0fc: 0x18c,   # burst rate (3 votes; live 1)
+    0x0fe: 0x18d,   # AF area (3 votes; live 2)
+    0x142: 0x1da,   # WB kelvin (7; live 3200)
+    0x152: 0x1ee,   # ISO index (10)
+    0x153: 0x1ef,   # (15)
+    0x158: 0x1f4,   # metering (2; next to 0x15c)
+    0x15c: 0x1f8,   # rec format (8; live 5 = MP4)
+    0x160: 0x1fc,   # self-timer (3)
+    0x161: 0x1fd,   # photo style (4)
+    0x170: 0x20c,   # (77)
+    0x197: 0x237,   # DISP mode (35)
+    0x1b0: 0x24e, 0x1b2: 0x250, 0x1b4: 0x252,   # AF scope (7, 7, 12)
+    0x1d7: 0x272,   # movie quality (1 vote; live 16)
+    0x1db: 0x276,   # (2)
+    0x2b6: 0x355,   # exposure comp index (5)
+    0x2ba: 0x358,   # Av apex*256 (twin of 0x2bc)
+    0x2bc: 0x35a,   # Tv apex*256 (11)
+}
+
+
+def g80_settings_offsets(dst, log):
+    """rewrite "S_BASE + 0xNNN", "ST_S + 0xNNN" and "<S literal> + 0xNNN" to the G80 field offset; an offset with no
+    G80 twin is left as is and reported (the feature reading it is wrong on G80)."""
+    import re as _re
+    pat = _re.compile(r"((?:\bS_BASE|\bST_S|0x0?1f8af28u?)\s*\+\s*)0x([0-9a-f]+)\b")
+    n = 0; miss = set()
+    for root, _, fs in os.walk(os.path.join(dst, "src")):
+        for f in fs:
+            if not f.endswith((".c", ".h", ".inc")): continue
+            p = os.path.join(root, f); t = open(p, encoding="utf-8", errors="replace").read()
+            def rep(mo):
+                nonlocal n
+                o = int(mo.group(2), 16)
+                if o not in G80_S_OFF: miss.add((f, o)); return mo.group(0)
+                n += 1; return f"{mo.group(1)}{G80_S_OFF[o]:#x}"
+            t2 = pat.sub(rep, t)
+            if t2 != t:
+                open(p, "w", encoding="utf-8", newline="").write(t2)
+                log.append((os.path.relpath(p, dst), "", "S+v1.2 offsets", "S+G80 offsets", "soff", "field_twin", ""))
+    for f, o in sorted(miss):
+        print(f"WARN settings offset S+{o:#x} in {f}: no G80 twin (left v1.2)", file=sys.stderr)
+    return n
 
 
 def g80_natmenu_sids(dst, log):

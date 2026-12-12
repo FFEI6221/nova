@@ -723,6 +723,15 @@ void s9_key(u32 k, u32 held)
     }
     help_from_screen = 0;
     if (k & K_FN2) { back(); return; }
+    if ((k & (K_FD_NEXT | K_FD_PREV)) && !add_mode) {             /* front dial (G80): pages, across tabs, as the native menu does */
+        int d = k & K_FD_NEXT ? 1 : -1;
+        if (focus == F_TAB) { move_tab(d); return; }
+        int s = cur_sub[cur_tab] + d;
+        if (s < 0 || s >= tabs[cur_tab].count) { move_tab(d); cur_sub[cur_tab] = d > 0 ? 0 : tabs[cur_tab].count - 1; }
+        else cur_sub[cur_tab] = s;
+        cache_sub = -1; enter_sub(); need_cache(); focus = nvis ? F_LIST : F_SUB;
+        return;
+    }
     if (focus == F_TAB) {
         if (k & K_UP) move_tab(-1); if (k & K_DOWN) move_tab(1);
         if (k & (K_RIGHT | K_MENU)) focus = F_SUB;

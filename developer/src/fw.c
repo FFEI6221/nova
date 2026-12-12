@@ -224,8 +224,9 @@ void key_after(u32 *ks)
         else if (raw & (K_UP | K_DOWN | K_LEFT | K_RIGHT)) { if (++rep_scans > 40 && (rep_scans % 9) == 0) q_push(raw & (K_UP | K_DOWN | K_LEFT | K_RIGHT)); }
         else rep_scans = 0;
 #ifdef NOVA_G80
-        { int d = -(*(volatile i16 *)((u8 *)ks + 0x28)) - *(volatile i16 *)((u8 *)ks + 0x2c);   /* port13 G80: rear + front deltas, + = right */
+        { int d = -(*(volatile i16 *)((u8 *)ks + 0x28)), f = -(*(volatile i16 *)((u8 *)ks + 0x2c));   /* port13 G80: rear, front deltas, + = right */
           if (d) q_push(menu_compact() ? (d > 0 ? K_RIGHT : K_LEFT) : (d > 0 ? K_DOWN : K_UP));
+          if (f) q_push((menu_compact() ? (f > 0 ? K_RIGHT : K_LEFT) : (f > 0 ? K_DOWN : K_UP)) | (f > 0 ? K_FD_NEXT : K_FD_PREV));   /* S9: front dial = pages */
           *(volatile i16 *)((u8 *)ks + 0x28) = 0; *(volatile i16 *)((u8 *)ks + 0x2c) = 0; }
 #else
         { int d = *(volatile i16 *)((u8 *)ks + 0x26) + *(volatile i16 *)((u8 *)ks + 0x2a);                 /* dials scroll the menu and are hidden from the camera */

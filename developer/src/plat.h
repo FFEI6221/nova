@@ -50,4 +50,5 @@ int   p_ip_hook(int on);                                     /* install / remove
 u32   p_ip_calls(void);                                  /* stop the firmware presenting its own UI frames */
 /* key bits as seen by the mod (firmware raw mask, v1.2) */
 enum { K_HALF = 0x01, K_UP = 0x08, K_DOWN = 0x10, K_RIGHT = 0x20, K_LEFT = 0x40, K_FN2 = 0x80, K_PLAY = 0x100,
-       K_AFAE = 0x400, K_DISP = 0x800, K_MENU = 0x1000, K_MOVIE = 0x2000, K_DIAL = 0x8000, K_FN1 = 0x80000 };
+       K_AFAE = 0x400, K_DISP = 0x800, K_MENU = 0x1000, K_MOVIE = 0x2000, K_DIAL = 0x8000, K_FN1 = 0x80000,
+       K_FD_NEXT = 0x10000000, K_FD_PREV = 0x20000000 };   /* not firmware bits: fw.c tags front-dial steps (G80) for the S9 menu */
