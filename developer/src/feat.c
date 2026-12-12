@@ -551,11 +551,7 @@ void feat_apply_video(void)
         else if (ql_install() < 0 || qv_install() < 0) { cfg.vq = 0; set_status("Hidden quality: camera quality checks not as expected, not applied"); }
         else { if (vq_saved < 0) { vq_saved = p_peek8(q); if (vq_is_hidden((u32)vq_saved)) vq_saved = (int)vq_stock_fallback(); }   /* persisted hidden id after a restart */
                int t = p_ui_call((u32)&vq_set_job | 1, VQ_ID[cfg.vq], 0, 0, 0); if (t >= 0) vq_dbg[3]++; vq_want = VQ_ID[cfg.vq];
-               { extern int c24_fix_extra;
-#ifndef NOVA_G80
-                 c24_fix_extra = VQ_ID[cfg.vq];
-#endif
-               } /* b32: repair the LPCM clips after recording (b34: the id picks the tag) */   /* the camera's own setter, in the UI task (instrumented) */
+               { extern int c24_fix_extra; c24_fix_extra = VQ_ID[cfg.vq]; } /* b32: repair the LPCM clips after recording (b34: the id picks the tag) */   /* the camera's own setter, in the UI task (instrumented) */
                set_status(t >= 0 ? "Hidden quality selected (camera setter)" : "Hidden quality: camera UI task not reachable"); }
     }
     if (cfg.vq == 0) { vq_want = 0; extern int c24_fix_extra; c24_fix_extra = 0; }

@@ -186,7 +186,7 @@ int c24_state_get(void) { return c24_state; }
  * (moov is written at the start) and that one byte is rewritten 0x22 -> 0x12 in place (fs_seek + 1-byte fs_write).
  * Only an exact pattern match with XY == 0x22 is written; nothing else in the file changes. */
 int g9_rating_dcf_path(char *dst, u32 cap, int folder, const char *suffix5, int file, const char *ext);
-u32 g9r_last_shot_id(void);
+u32 g9r_last_shot_id(void); u32 g9r_suffix_addr(void);
 int g9r_io_open_rw(const char *path); int g9r_io_seek(u32 off); int g9r_io_write(const void *src, u32 len); void g9r_io_close(void);
 extern char nova_scratch[];
 static int fix_wasrec; static u32 fix_t;
@@ -248,7 +248,15 @@ int c24_fix_extra;                                /* set by feat.c while a hidde
  * every recording the quality actually in use (recording selection S2+0x8f5) is sampled; if it is a hidden "pro" FHD id
  * the repair runs after that recording, with that id (frame rate for the tag). */
 static int fhd_rec_id;
+#ifdef NOVA_G80
+/* port13 G80: the same 8 hidden qualities have G80 ids (feat.c VQ_ID); recording selection S2+0x971 (setter 0x334ad8).
+ * The muxer defect is the same (P1080044: N = 0x28 after the audio stsd's 'free'; PC repair decodes all audio). */
+static int fhd_is_hidden(int q) { q &= 0x7f; return (q >= 0x2f && q <= 0x34) || q == 0x39 || q == 0x3a; }
+#define FHD_REC_SEL (0x01f5d0c8u + 0x971u)               /* G80 S2 + 0x971 (the base literal becomes 0x1f87f28 in the rewrite) */
+#else
 static int fhd_is_hidden(int q) { q &= 0x7f; return q == 0x2a || q == 0x2b || q == 0x2c || q == 0x2d || q == 0x2e || q == 0x2f || q == 0x34 || q == 0x35; }
+#define FHD_REC_SEL (0x01f5d0c8u + 0x8f5)
+#endif
 volatile int fhd_fix_dbg[6];                      /* last N, files fixed, last result, last moov offset, last stbl offset, already ok */
 static u32 rd_be(u32 off) { u8 b[4]; return rd_at(off, b, 4) ? 0xffffffffu : be32(b); }
 static int is_type(const u8 *t) { for (int i = 0; i < 4; i++) if (t[i] < 0x20 || t[i] > 0x7e) return 0; return 1; }
@@ -352,7 +360,7 @@ static int c24_fix_file(void)
     char suf[6]; u32 id = g9r_last_shot_id(), i; int res = 0, opened = 0;   /* b20: -2 when no candidate file could be opened */
     /* the last-shot counter may lag/lead the movie number; a new folder starts at file 1 (184_PANA after 183's 9993) */
     static const signed char try_d[] = { -1, 0, 1, -2, 2 };   /* owner: the counter holds the NEXT number after a movie */
-    for (i = 0; i < 5; i++) { u8 c = p_peek8(0x00052f20u + i); if (!((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_')) return -1; suf[i] = (char)c; }
+    for (i = 0; i < 5; i++) { u8 c = p_peek8(g9r_suffix_addr() + i); if (!((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_')) return -1; suf[i] = (char)c; }
     suf[5] = 0; c24_fix_dbg[0] = (int)id;
     for (u32 k = 0; k < sizeof try_d + 2; k++) {
         int folder = (int)(id >> 16), file;
@@ -389,7 +397,7 @@ int c24_fix_poll(void)
     int on = c24_state == C24_2400_CROP || c24_state == C24_2400_FW || og_is24c() || og_is24c23() || c24_fix_extra;   /* + open gate via key 0x94; b32: + hidden FHD repair */
     if (on) active_until = now + 120000u;
     if (c24_fix_off) return 0;
-    if (p_recording()) { int q = p_peek8(0x01f5d0c8u + 0x8f5); if (!fix_wasrec) fhd_rec_id = 0; if (fhd_is_hidden(q)) fhd_rec_id = q; fix_wasrec = 1; fix_t = now; pending = 0; return 0; }
+    if (p_recording()) { int q = p_peek8(FHD_REC_SEL); if (!fix_wasrec) fhd_rec_id = 0; if (fhd_is_hidden(q)) fhd_rec_id = q; fix_wasrec = 1; fix_t = now; pending = 0; return 0; }
     if (fix_wasrec) { fix_wasrec = 0; if (on || fhd_rec_id || (int)(active_until - now) > 0) { pending = 1; settle_from = 0; tries = 0; open_fails = 0; fixed_once = 0; } }
     if (!pending) return 0;
     if (!p_plain_shooting()) { settle_from = 0; if (now - fix_t > 30000u) pending = 0; return 0; }   /* playback / warning screen / mode change */
