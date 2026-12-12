@@ -641,7 +641,7 @@ static void activate_row(const row_t *r, int screen_row)
     switch (r->kind) {
     case RK_NAT: { int st = nat_state(r); const nm_item *it = &nm_items[r->ref];
         if (st == NM_ST_GREY || st == NM_ST_NOCURSOR) { nm_note(NM_OP_SET, r->ref, 0, NM_R_ROW, 0, st); err_msg(NM_E_UNAVAIL); return; }
-        if (it->kind == NM_K_LIST && (it->cls == NM_C_PLAIN || it->cls == NM_C_APPLY)) {
+        if ((it->kind == NM_K_LIST || nm_value_dynamic(r->ref)) && (it->cls == NM_C_PLAIN || it->cls == NM_C_APPLY)) {
             int cur = nm_get(r->ref); const nm_value *v = cur >= 0 ? nm_value_info(r->ref, (u16)cur) : 0;
             (void)v; popup_open(r, screen_row);
             /* values that are themselves editors (HDR SET, Zebra SET, Profile SET ...) go to the firmware after the choice: handled in popup_commit via nm_set error */

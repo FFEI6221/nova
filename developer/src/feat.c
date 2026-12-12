@@ -288,6 +288,7 @@ static int ql_install(void)                                             /* 0 ok,
     return 0;
 }
 int vq_index_of(u32 id) { for (u32 k = 1; k < sizeof VQ_ID; k++) if ((id & 0x7f) == VQ_ID[k]) return (int)k; return 0; }   /* NOVA's Hidden quality choice of a camera id, 0 = none */
+int p_plain_shooting(void);
 static int vq_is_hidden(u32 id) { for (u32 k = 1; k < sizeof VQ_ID; k++) if ((id & 0x7f) == VQ_ID[k]) return 1; return 0; }
 static u32 vq_stock_fallback(void) { u32 v = p_peek16(QL_ORIG); return v == 0xffff ? 0x28 : v; }   /* first row of the camera's own list */
 /* b30: hidden id = direct writes of the 8 copies + a UI redraw (b29 trace: the setter's apply chain rewrote S+0x1db,
@@ -340,14 +341,28 @@ int vq_set_job(u32 id, u32 restore, u32 b, u32 c)
     return 0;
 }
 static int vq_want;                                                    /* hidden id while the option is set, 0 otherwise */
+static void ql_remove(void); static void qv_remove(void);
+/* owner (G80, 12 Dec 2026): a quality chosen by the user (camera menu, Q.MENU, S9) must win over the Hidden quality
+ * override, which put its mode back within 1.5 s. A user choice lets the override go: option back to "Camera menu",
+ * the list / validator patches removed, the user's quality left as chosen (no restore of the pre-override quality). */
+void vq_release(void)
+{
+    if (!cfg.vq && !vq_want) return;
+    cfg.vq = 0; vq_want = 0; vq_saved = -1; vq_orig_ok = 0;
+    { extern int c24_fix_extra; c24_fix_extra = 0; }
+    ql_remove(); qv_remove(); vq_dbg[5]++;
+}
 static void vq_trace_tick(u32 now)
 {
-    static u32 last, pend;
+    static u32 last, pend, t_menu;
     if (vq_job_t && now - vq_job_t >= 2000u) { vq_trace[5] = vq_pack(0); vq_trace[6] = vq_pack(1); vq_job_t = 0; }
-    if (!vq_want || now - last < 500u) return;
+    if (!vq_want) return;
+    if (!p_plain_shooting()) t_menu = now ? now : 1;                          /* a camera menu / Q.MENU is (or was just) open */
+    if (now - last < 500u) return;
     last = now;
     if (p_recording() || p_peek8(S_BASE + 0x15c) != 5) return;                 /* never while recording; MP4 only */
     if (p_peek8(S_BASE + 0x1db) == (u8)vq_want) { pend = 0; return; }
+    if (t_menu && now - t_menu < 3000u && !vq_is_hidden(p_peek8(S_BASE + 0x1db))) { pend = 0; vq_release(); return; }   /* the user's choice */
     if (!pend) { pend = now ? now : 1; return; }                               /* drifted: re-apply after it stayed so 1 s */
     if (now - pend < 1000u) return;
     pend = 0; if (p_ui_call((u32)&vq_set_job | 1, (u32)vq_want, 0, 0, 0) >= 0) vq_trace[7]++;

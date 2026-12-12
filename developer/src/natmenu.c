@@ -157,11 +157,13 @@ int nm_available(int i, int which)
 #define NM_QL_LIST  ((0x1d40feu << 4) | 0x8u)
 #define NM_QL_REC   ((0x1d9977u << 4) | 0x4u)
 #define NM_QL_VALID ((0x2e410u << 4) | 0xcu)
+#define NM_QL_SET   ((0x334adu << 4) | 0x8u)     /* the camera's quality setter (twin of v1.2 0x36c134, 1.00) */
 #else
 #define NM_QL_DYN   0                              /* GX80: same code with the v1.2 addresses, off until tested on a GX80 */
 #define NM_QL_LIST  0x01d2100cu
 #define NM_QL_REC   0x01d790e4u
 #define NM_QL_VALID 0x003677b0u
+#define NM_QL_SET   0x0036c134u
 #endif
 #define NM_QL_ITEM  0x008                          /* M:0x008 Rec Quality */
 #define NM_QL_MAX   24
@@ -227,6 +229,7 @@ int nm_value_available(int i, u16 v)
     return -1;
 #endif
 }
+int nm_value_dynamic(int i) { return ql_item(i); }
 int nm_value_count(int i)
 {
     if (i < 0 || i >= NM_ITEM_COUNT) return 0;
@@ -336,7 +339,9 @@ static u32 nm__job(u32 opx, u32 i, u32 v, u32 seq)
     u32 r;
     if (op == JOB_SET) {
         p_poke16(G_VAL, (u16)v); p_poke8(G_LEVEL, 2);
-        r = p_call(l2_handler(pidx) | 1, 0, 0, 0, 0);
+        if (ql_item((int)i)) { extern void vq_release(void); vq_release(); r = p_call(NM_QL_SET | 1, v, 0, 0, 0); }   /* Rec Quality: the camera's
+                                       quality setter (what its menu commit ends in); the row's level-2 handler only opens the info screen */
+        else r = p_call(l2_handler(pidx) | 1, 0, 0, 0, 0);
         u16 app1 = p_peek16(FW_APP_ID);
         int opened = app1 != app0;
         /* a screen opened by the commit (HDR SET, C1..C3 ...) saved this context (0x215e8e) for its own return path:
