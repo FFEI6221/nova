@@ -360,6 +360,40 @@ static int free_at(hud_elem *self, int x, int y, int w, int h)
     return 1;
 }
 int hud_rect_free(int x, int y, int w, int h) { nbn = hud_native_boxes(nb, 32); return free_at(0, x, y, w, h); }
+#ifdef NOVA_G80
+/* port13 G80: the native layout is not the GX80's (NB_INFO): the chip goes to the highest free spot in the top centre,
+ * judged by the pixels of the displayed OSD buffer with a 4 px margin (our own chip pixels count as free; every other
+ * pixel, native or NOVA, as taken), and is re-placed while it is shown (g80_chip_tick). No spot: not shown. */
+static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
+{
+    int x0 = x - 4, y0 = y - 4, x1 = x + w + 4, y1 = y + h + 4, b = bufidx(fb);
+    if (x0 < 0 || y0 < 0 || x1 > SCR_W || y1 > SCR_H) return 0;
+    for (int r = y0; r < y1; r++) {
+        u32 *p = (u32 *)(fb + (u32)r * OSD_STRIDE);
+        DC_CLEAN_INV(p + x0, (u32)(x1 - x0) * 4);
+        for (int i = x0; i < x1; i++) if (p[i]) {
+            if (self->bw[b] && i >= self->bx[b] && i < self->bx[b] + self->bw[b] && r >= self->by[b] && r < self->by[b] + self->bh[b]) continue;
+            return 0;
+        }
+    }
+    return 1;
+}
+static void g80_chip_place(hud_elem *e)
+{
+    u32 fb = osd_front(); int cx = ((SCR_W - e->w) / 2) & ~(HUD_ALIGN - 1), ny = -1;
+    if (fb) for (int y = 8; y <= 120 && ny < 0; y += 4) if (g80_px_free(e, fb, cx, y, e->w, e->h)) ny = y;
+    u32 irq; hud_lock(&irq);
+    if (ny >= 0) { e->x = cx; e->y = ny; e->placed = 1; } else e->placed = 0;
+    hud_unlock(irq);
+}
+static void g80_chip_tick(u32 now)
+{
+    static u32 t_last;
+    if ((int)(now - t_last) < 700) return;
+    t_last = now;
+    for (int i = 0; i < n_elem; i++) if (E[i].slot == HUD_SLOT_CHIP && E[i].want) g80_chip_place(&E[i]);
+}
+#endif
 int hud_layout(void)
 {
     int st = hud_style(), placed = 0;
@@ -371,7 +405,11 @@ int hud_layout(void)
         const pos *c = 0; int nc = 0, fx = -1, fy = -1;
         switch (e->slot) {
         case HUD_SLOT_AUDIO: if (st & HUD_ST_MOVIE) { c = C_AUDIO_MOVIE; nc = 2; } else { c = C_AUDIO_PHOTO; nc = 2; } break;
+#ifdef NOVA_G80
+        case HUD_SLOT_CHIP:  g80_chip_place(e); placed += e->placed; continue;
+#else
         case HUD_SLOT_CHIP:  if (st & HUD_ST_INFO_OFF) { c = C_CHIP_NOINFO; nc = 2; } else { c = C_CHIP_INFO; nc = 2; } break;
+#endif
         case HUD_SLOT_SCOPE: c = C_SCOPE; nc = 3; break;
         case HUD_SLOT_FRAME_T: fx = 0; fy = 0; break;                    /* the firmware never draws in the 0..7 px margin (safe area 8..712 x 8..472) */
         case HUD_SLOT_FRAME_B: fx = 0; fy = SCR_H - e->h; break;
@@ -456,6 +494,9 @@ void hud_tick(u32 now)
     if (!installed) return;
     int st = hud_style();
     if (st != cur_style) { cur_style = st; hud_layout(); }
+#ifdef NOVA_G80
+    g80_chip_tick(now);
+#endif
     for (int i = 0; i < n_elem; i++) {
         hud_elem *e = &E[i];
         if (e->dirty && e->want && e->draw) {                            /* render into the unpublished sprite buffer */
