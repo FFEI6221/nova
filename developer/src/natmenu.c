@@ -67,7 +67,7 @@ static int refuse(int op, int item, int value, int reason, int err, u32 fwret, i
 #ifdef NOVA_G80
 /* port13 G80: only the read path is live (str_ptr, checked against live RAM 12 Dec 2026: movw r1,#0x2062); the page
  * handlers, MenuRefreshStates, the value getter and the close path are not ported and nm_set/open/refresh/close refuse */
-static const u32 nm_sig[][2] = { {FW_STR_PTR, 0x0162f242u} };
+static const u32 nm_sig[][2] = { {FW_STR_PTR, 0x0162f242u}, {FW_VAL_GET, 0xf64f4602u} };   /* both read in live RAM */
 #else
 static const u32 nm_sig[][2] = {
     {0x00231660u, 0x5ff0e92du}, {0x00230edeu, 0xe92d4872u}, {0x00230cd0u, 0xb570480bu}, {0x00231444u, 0xb5104898u},
@@ -78,6 +78,9 @@ static const struct { u32 row; u16 id; u8 type; u32 sub; } nm_rowsig[] = {
     {0x01d20ab4u, 0x032, 1, 0}, {0x01d21f84u, 0x032, 1, 0}, {0x01d23ad4u, 0x0d3, 1, 0x01d23c6cu},
     {0x01d22fa4u, 0x0cf, 1, 0}, {0x01d22c74u, 0x015, 1, 0}};
 static int nm_ok = -1;
+#ifdef NOVA_G80
+volatile u32 nm_g80_val[NM_ITEM_COUNT];
+#endif
 int nm_init(void)
 {
     int bad = -1; u32 got = 0;
@@ -174,7 +177,14 @@ int nm_get(int i)
     if (i < 0 || i >= NM_ITEM_COUNT) return -1;
     const nm_item *it = &nm_items[i];
 #ifdef NOVA_G80
-    (void)it; return -1;                 /* port13: G80 settings mirror / pb1 getter kinds not verified yet */
+    /* port13 G80: every value through the firmware's own menu_value(kind, id) (live 0xa3008e): kinds 0/2/3/MP share
+     * value_by_id(id), kind 1 is Playback; the G80 kind table lost one entry (v1.2 MP 7 = G80 6). No settings-struct
+     * offsets needed. nm_g80_val[i] = last value | 0x10000 (read over USB to check against the camera's menu). */
+    if (it->get_mode == NM_G_NONE || !fw_ok()) return -1;
+    { u32 kind = it->pb1_kind == NM_PB1_MP ? 6u : it->pb1_kind;
+      u32 v = p_call(FW_VAL_GET | 1, kind, it->id, 0, 0) & 0xffff;
+      nm_g80_val[i] = v | 0x10000u;
+      return v == 0xffff ? -1 : (int)v; }
 #endif
     if (it->get_mode == NM_G_FIELD) return (p_peek8(it->get_addr) & it->get_mask) >> it->get_shift;
     if (it->get_mode == NM_G_MAP) {
