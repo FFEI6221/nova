@@ -142,9 +142,73 @@ int nm_available(int i, int which)
     if (!G80_ROW_OK(nm_items[i].entry[which])) return 0;          /* port13: row not mapped to G80: "removed" */
     return p_peek8(nm_items[i].entry[which] + 2);
 }
+/* ---------------- Rec Quality from the camera's own tables (any model)
+ * The static table's Rec Quality row (M:0x008) is the v1.2 quality list with icon glyphs, and its sub-list address is a
+ * menu-item list, not the quality list: on the G80 every value was filtered out, and the G80's ids mean other modes
+ * (G80 = GX80 + 5 for the hidden ones, 0x14 = FHD 30p 20M ...). So the values come from the camera at run time:
+ *   - the MP4/AVCHD quality list QL (rows {u16 id, u8, u8, u32}, 0xffff end; ids | 0x80 are the 0x80 variants, skipped),
+ *   - kept only if the camera's quality validator (v1.2 0x3677b0, G80 0x2e410c, code twin 1.00) accepts the id: it
+ *     checks the current Rec Format and system frequency exactly as the camera menu does,
+ *   - labelled from the quality record (0x20-byte rows {id, format, size, fps code, progressive, Mbps, gop, type}, end
+ *     id 0x67; found by the record lookup 0x29467e): "FHD 60p 28M", "4K 30p 100M", "FHD 60i 17M".
+ * Unlisted (type 2) records never enter the list; a current hidden quality (NOVA's Hidden quality) still gets a label. */
+#ifdef NOVA_G80
+#define NM_QL_DYN   1
+#define NM_QL_LIST  ((0x1d40feu << 4) | 0x8u)
+#define NM_QL_REC   ((0x1d9977u << 4) | 0x4u)
+#define NM_QL_VALID ((0x2e410u << 4) | 0xcu)
+#else
+#define NM_QL_DYN   0                              /* GX80: same code with the v1.2 addresses, off until tested on a GX80 */
+#define NM_QL_LIST  0x01d2100cu
+#define NM_QL_REC   0x01d790e4u
+#define NM_QL_VALID 0x003677b0u
+#endif
+#define NM_QL_ITEM  0x008                          /* M:0x008 Rec Quality */
+#define NM_QL_MAX   24
+static nm_value ql_v[NM_QL_MAX + 1]; static char ql_t[NM_QL_MAX + 1][24]; static int ql_n = -1; static u32 ql_t0;
+static int ql_item(int i) { return NM_QL_DYN && i >= 0 && i < NM_ITEM_COUNT && nm_items[i].id == NM_QL_ITEM && !nm_items[i].play; }
+static u32 ql_rec(u32 id)
+{
+    u32 a = NM_QL_REC;
+    for (int k = 0; k < 160; k++, a += 0x20) { u32 x = p_peek32(a); if (x == 0x67) break; if (x == (id & 0x7f)) return a; }
+    return 0;
+}
+static char *ql_cat(char *d, const char *s) { while (*s) *d++ = *s++; *d = 0; return d; }
+static int ql_label(u32 id, char *b)               /* 0 ok, -1 no record */
+{
+    static const char *const SZ[8] = { "?", "VGA", "?", "HD", "FHD", "4K", "C4K", "?" };
+    static const char *const FP[6] = { "24", "24", "25", "30", "50", "60" };
+    u32 r = ql_rec(id); if (!r) return -1;
+    u32 sz = p_peek32(r + 8), fp = p_peek32(r + 12), prog = p_peek32(r + 16), mb = p_peek32(r + 20), gop = p_peek32(r + 24), ty = p_peek32(r + 28);
+    char *q = ql_cat(b, SZ[sz & 7]); *q++ = ' ';
+    q = ql_cat(q, fp < 6 ? FP[fp] : "?"); *q++ = !prog && fp >= 4 && fp <= 5 ? 'i' : 'p'; *q++ = ' ';
+    if (mb >= 100) *q++ = (char)('0' + mb / 100 % 10);
+    if (mb >= 10) *q++ = (char)('0' + mb / 10 % 10);
+    *q++ = (char)('0' + mb % 10); *q++ = 'M'; *q = 0;
+    if (!gop && mb >= 100) q = ql_cat(q, " ALL-I");
+    if (ty == 2) ql_cat(q, " *");                  /* a quality the camera menu does not list (NOVA Hidden quality) */
+    return 0;
+}
+static void ql_build(void)
+{
+    u32 now = p_ticks();
+    if (ql_n >= 0 && now - ql_t0 < 500u) return;
+    ql_t0 = now; ql_n = 0;
+    if (!fw_ok()) return;
+    u32 a = NM_QL_LIST;
+    for (int k = 0; k < 40 && ql_n < NM_QL_MAX; k++, a += 8) {
+        u32 id = p_peek16(a); if (id == 0xffff) break;
+        if (id & 0x80) continue;
+        u32 r = ql_rec(id); if (!r || p_peek32(r + 28) == 2) continue;
+        if (!p_call(NM_QL_VALID | 1, id, 0, 0, 0)) continue;                  /* not for this Rec Format / frequency */
+        if (ql_label(id, ql_t[ql_n]) < 0) continue;
+        nm_value *x = &ql_v[ql_n]; x->value = (u16)id; x->label_sid = x->glyph = x->help_sid = x->raw = 0xffff; x->text = ql_t[ql_n]; ql_n++;
+    }
+}
 int nm_value_available(int i, u16 v)
 {
     if (i < 0 || i >= NM_ITEM_COUNT) return -1;
+    if (ql_item(i)) { ql_build(); for (int k = 0; k < ql_n; k++) if (ql_v[k].value == v) return NM_ST_ENABLED; return -3; }
     u32 a = nm_items[i].sub[0];
     if (!a) return -1;
     if (!G80_ROW_OK(a)) return -2;                                     /* port13: value table not mapped to G80 */
@@ -159,15 +223,30 @@ int nm_value_available(int i, u16 v)
     return -1;
 #endif
 }
+int nm_value_count(int i)
+{
+    if (i < 0 || i >= NM_ITEM_COUNT) return 0;
+    if (ql_item(i)) { ql_build(); return ql_n; }
+    return nm_items[i].val_count;
+}
 const nm_value *nm_value_info(int i, u16 v)
 {
     if (i < 0 || i >= NM_ITEM_COUNT) return 0;
+    if (ql_item(i)) {
+        ql_build();
+        for (int k = 0; k < ql_n; k++) if (ql_v[k].value == v) return &ql_v[k];
+        nm_value *x = &ql_v[NM_QL_MAX];                                          /* the current value is not in the list */
+        if (x->value != v || !x->text) { if (ql_label(v, ql_t[NM_QL_MAX]) < 0) return 0;
+            x->value = v; x->label_sid = x->glyph = x->help_sid = x->raw = 0xffff; x->text = ql_t[NM_QL_MAX]; }
+        return x;
+    }
     const nm_item *it = &nm_items[i];
     for (int k = 0; k < it->val_count; k++) if (nm_values[it->val_first + k].value == v) return &nm_values[it->val_first + k];
     return 0;
 }
 const nm_value *nm_value_at(int i, int k)   /* added by eveS9UI */
 {
+    if (ql_item(i)) { ql_build(); return k >= 0 && k < ql_n ? &ql_v[k] : 0; }
     if (i < 0 || i >= NM_ITEM_COUNT || k < 0 || k >= nm_items[i].val_count) return 0;
     return &nm_values[nm_items[i].val_first + k];
 }
