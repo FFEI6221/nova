@@ -41,13 +41,27 @@ static u32 g_state = 0;
 #define FXF "0x80"
 #define FXV "0x84"
 #define FXN_CHECK(r, cfgl) "  ldr  ip, [" r ", #0xd8]\n"
-/* diag: every still, before NOVA decides: grain_dbg = {flag, variant, fx+0xd8, count} (the camera's own encoding) */
-#define FXREC(r, f, v) "  ldr  r3, 9f\n  str  " f ", [r3]\n  str  " v ", [r3, #4]\n  ldr  ip, [" r ", #0xd8]\n  str  ip, [r3, #8]\n  ldr  ip, [r3, #12]\n  add  ip, ip, #1\n  str  ip, [r3, #12]\n"
+/* diag: every still, before NOVA decides: grain_dbg = {flag, variant, fx+0xd8, count} (the camera's own encoding), then
+ * grain_snap(fx, builder base) copies the effect struct (all live registers saved around the call). */
+#define FXREC(r, f, v) "  ldr  r3, 9f\n  str  " f ", [r3]\n  str  " v ", [r3, #4]\n  ldr  ip, [" r ", #0xd8]\n  str  ip, [r3, #8]\n  ldr  ip, [r3, #12]\n  add  ip, ip, #1\n  str  ip, [r3, #12]\n" \
+    "  push {r0, r1, r2, r3, ip, lr}\n  mov  r0, " r "\n  mov  r1, r4\n  bl   grain_snap\n  pop  {r0, r1, r2, r3, ip, lr}\n"
 #define FXN_POOL "9: .word grain_dbg\n"
 /* G80 pair = {variant, effect type}: the camera's own Rough Monochrome reads {0, 2} (hardware 12 Dec 2026); NOVA's v1.2
  * {flag 1, variant 4} selected effect type 4 on G80 (soft, smeared JPEG). */
 #define FORCE(second) "  uxtb r1, r3\n  movs " second ", #2\n"
 volatile u32 grain_dbg[4];
+/* diag (G80): the last 4 stills' effect structs: words 0..0x7f = fx+0..0x1ff, [0x80] fx, [0x81] builder base (r4),
+ * [0x82] sequence number. grain_snapn = stills recorded. Read over USB after a plain and a Rough Monochrome shot. */
+volatile u32 grain_snapn;
+u32 grain_snapv[4][0x84];
+void grain_snap(const u32 *fx, u32 base);
+void grain_snap(const u32 *fx, u32 base)
+{
+    u32 *d = grain_snapv[grain_snapn & 3], i;
+    for (i = 0; i < 0x80; i++) d[i] = fx[i];
+    d[0x80] = (u32)fx; d[0x81] = base; d[0x82] = grain_snapn;
+    grain_snapn++;
+}
 #else
 #define FXF "0x78"
 #define FXV "0x7c"
@@ -187,11 +201,20 @@ int grain_set(int strength, int size)
     u8 b[4];
     if (strength <= GRAIN_OFF) { grain_off(); return 0; }
 #ifdef NOVA_G80
-    /* port13 G80, parked (hardware 12 Dec 2026): hooks at both G80 sites work (0x190162, 0x25d96e) and the native-effect
-     * word is fx+0xd8 (1 with the camera's Rough Monochrome, 0 otherwise). But the pair at fx+0x80/+0x84 is not the
-     * Rough flag/variant on G80: the camera's own Rough Monochrome reads {0, 2}; forcing {1, 4} gave a smeared/hazy JPEG,
-     * {4, 2} a soft glow, no grain. The G80 decides Rough grain elsewhere (probably from fx+0xd8): not ported yet. */
-    g_state |= 0x80000000u; return -4;
+    /* port13 G80, record only (hardware 12 Dec 2026): hooks at both G80 sites work (0x190162, 0x25d96e) and the
+     * native-effect word is fx+0xd8 (1 with the camera's Rough Monochrome, 0 otherwise). But the pair at fx+0x80/+0x84
+     * is not the Rough flag/variant on G80: the camera's own Rough Monochrome reads {0, 2}; forcing {1, 4} gave a
+     * smeared/hazy JPEG, {4, 2} a soft glow, no grain. Until the G80 switch is known the hooks only record (grain_cfg 0:
+     * the camera's values pass through) so a plain and a Rough Monochrome still can be compared field by field. */
+    if (!bl_ok(SITE_A, (u32)grain_stub_a) || !bl_ok(SITE_B, (u32)grain_stub_b)) { g_state |= 0x80000000u; return -3; }
+    { u8 ba[4], bb[4]; bl_enc(SITE_A, (u32)grain_stub_a, ba); bl_enc(SITE_B, (u32)grain_stub_b, bb);
+      if (!site_is(SITE_A, ORIG_A, ba) || !site_is(SITE_B, ORIG_B, bb)) { g_state |= 0x80000000u; return -1; } }
+    (void)VAR; (void)b; (void)size;
+    grain_cfg = 0;
+    patch_bl(SITE_A, ORIG_A, (u32)grain_stub_a);
+    patch_bl(SITE_B, ORIG_B, (u32)grain_stub_b);
+    g_state = (u32)strength | 0x100u;
+    return 0;
 #endif
     if (strength > GRAIN_HIGH) strength = GRAIN_HIGH;
     /* verify everything before changing anything */
