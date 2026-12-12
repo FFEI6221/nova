@@ -184,6 +184,8 @@ static int ql_label(u32 id, char *b)               /* 0 ok, -1 no record */
     q = ql_cat(q, fp < 6 ? FP[fp] : "?"); *q++ = !prog && fp >= 4 && fp <= 5 ? 'i' : 'p'; *q++ = ' ';
     if (ty == 2) {                                 /* unlisted (NOVA Hidden quality): the record's Mbps is not what is
                                                       recorded (G80: 200M ALL-I records ~93 Mbps at 60p), so no number */
+        const char *vq_label(u32 id); const char *nv = vq_label(id);           /* NOVA's own name: the measured bitrate */
+        if (nv) { q = ql_cat(b, nv); ql_cat(q, " *"); return 0; }
         q--; *q = 0; if (!gop && mb >= 100) q = ql_cat(q, " ALL-I"); ql_cat(q, " *"); return 0; }
     if (mb >= 100) *q++ = (char)('0' + mb / 100 % 10);
     if (mb >= 10) *q++ = (char)('0' + mb / 10 % 10);

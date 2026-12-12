@@ -287,6 +287,7 @@ static int ql_install(void)                                             /* 0 ok,
     ql_point((u32)ql_list); vq_dbg[2]++; ql_on = 1;
     return 0;
 }
+int vq_index_of(u32 id) { for (u32 k = 1; k < sizeof VQ_ID; k++) if ((id & 0x7f) == VQ_ID[k]) return (int)k; return 0; }   /* NOVA's Hidden quality choice of a camera id, 0 = none */
 static int vq_is_hidden(u32 id) { for (u32 k = 1; k < sizeof VQ_ID; k++) if ((id & 0x7f) == VQ_ID[k]) return 1; return 0; }
 static u32 vq_stock_fallback(void) { u32 v = p_peek16(QL_ORIG); return v == 0xffff ? 0x28 : v; }   /* first row of the camera's own list */
 /* b30: hidden id = direct writes of the 8 copies + a UI redraw (b29 trace: the setter's apply chain rewrote S+0x1db,

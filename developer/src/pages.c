@@ -183,6 +183,7 @@ static const char *const VQN[] = {"Camera menu", "FHD 60p ALL-I ~100M", "FHD 30p
 #else
 static const char *const VQN[] = {"Camera menu", "FHD 60p 200M ALL-I", "FHD 30p 200M ALL-I", "FHD 24p 200M ALL-I", "FHD 60p 100M", "FHD 30p 100M", "FHD 24p 100M", "FHD 60p 50M", "FHD 30p 50M"};   /* b28: HD 720 60p removed (AVCHD id) */
 #endif
+const char *vq_label(u32 id) { int vq_index_of(u32 id); int k = vq_index_of(id); return k > 0 && k < (int)N(VQN) ? VQN[k] : 0; }   /* S9 Rec Quality: the Hidden quality name (measured bitrate on G80) */
 static const char *const C24[] = {"Off", "24.00p (crop)", "23.98p full width", "24.00p full width"};
 static void sscan_changed(item *it) { (void)it; feat_apply_sscan(); menu_toast(feat_status(), 1800); }
 static void sscan_hz_changed(item *it) { (void)it; if (cfg.sscan) feat_apply_sscan(); }
