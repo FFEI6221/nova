@@ -238,7 +238,7 @@ int nm_value_opens_screen(int i, u16 v)
  * are saved and restored around it so that a firmware menu that is really open keeps its own page / cursor. */
 enum { JOB_SET = 1, JOB_OPEN = 2 };
 enum { PD_IDLE = 0, PD_QUEUED, PD_DONE };
-static struct { volatile u32 seq; u32 t0; int item; u16 value; volatile u8 state; u8 reason; u8 opens; u32 fwret; int got, app1; } pend;
+static struct { volatile u32 seq; u32 t0; int item; u16 value; volatile u8 state; u8 reason; u8 opens; u32 fwret; int got, app1; u32 tdone; } pend;
 static u32 pend_seq;
 static u32 nm__job(u32 opx, u32 i, u32 v, u32 seq)
 {
@@ -298,7 +298,7 @@ int nm_set(int i, u16 v)
     if (p_recording()) return refuse(NM_OP_SET, i, v, NM_R_REC, NM_E_BUSY, 0, 0);
     if (!fw_ok()) return refuse(NM_OP_SET, i, v, NM_R_SIG, NM_E_UI, 0, 0);
     u32 seq = ++pend_seq; if (!seq) seq = ++pend_seq;
-    pend.state = PD_IDLE; pend.seq = seq; pend.item = i; pend.value = v; pend.opens = (u8)nm_value_opens_screen(i, v); pend.t0 = p_ticks();
+    pend.state = PD_IDLE; pend.tdone = 0; pend.seq = seq; pend.item = i; pend.value = v; pend.opens = (u8)nm_value_opens_screen(i, v); pend.t0 = p_ticks();
     pend.state = PD_QUEUED; __asm volatile("dmb ish" ::: "memory");     /* before queueing: the UI task may run the job at once */
     int t = queue(NM_OP_SET, i, v, (u32)nm__job | 1, JOB_SET | (pend.opens ? 0x100u : 0), (u32)i, v, seq);
     if (t < 0) { pend.seq = 0; pend.state = PD_IDLE; return t; }
@@ -314,6 +314,18 @@ int nm_poll(int *item)
         return refuse(NM_OP_POLL, pend.item, pend.value, NM_R_TIMEOUT, NM_E_UI, ui_jobs_done(), ui_hook_active());
     }
     if (pend.state != PD_DONE) return 0;
+#ifdef NOVA_G80
+    /* port13 G80: the commit lands a moment after the page handler returns (live: Metering Spot -> Multiple read back Spot
+     * in the job, Multiple at the next set), so a "not taken" from the job is re-checked here for up to 600 ms */
+    if (pend.reason == NM_R_NOTAKE) {
+        if (!pend.tdone) pend.tdone = p_ticks() | 1;
+        int g = nm_get(pend.item);
+        if (g == (int)pend.value) { pend.reason = NM_R_OK; pend.got = g; nm_note(NM_OP_POLL, pend.item, pend.value, 0, p_ticks() - pend.tdone, g); }
+        else if (p_ticks() - pend.tdone < 600u) return 0;
+        else pend.got = g;
+    }
+    pend.tdone = 0;
+#endif
     pend.state = PD_IDLE;
     if (pend.reason == NM_R_SCREEN) { last_reason = NM_R_SCREEN; return NM_E_SCREEN; }
     if (pend.reason) { nm_diag.refusals++; last_reason = pend.reason; nm_diag.last_reason = pend.reason; return NM_E_UI; }
