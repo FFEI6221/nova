@@ -579,7 +579,7 @@ static void nova_task(u32 exinf)
         } else {
             if (first) boot_mark("starting\n"); bc_step(0x22);
             nova_bringup(first); bc_step(18);                                        /* 3. */
-            if (mk == 2) feat_note(tr("NOVA skipped the last start: the one before did not finish"), 9000);
+            if (mk == 2) feat_note(tr("NOVA skipped one start (safety)"), 9000);
         }
     }
     if (!nova_running()) { for (;;) { S.loops++; S.heartbeat = 0; mailbox_service(); boot_led_tick(sys_ticks()); dly_tsk(50); } }   /* skipped / safe start: PC mailbox only */
