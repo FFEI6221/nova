@@ -1091,6 +1091,14 @@ static void draw_toast(void)
 {
     if (!toast_msg) return;
     int w = txt(&F_S9L, 0, 0, toast_msg, 0, 230, 230, 0) + 48, x0 = 360 - w / 2 + 40, y0 = 380;
+    { extern int ui_split2(const char *s, char *a, char *b, int n); char l1[80], l2[80];   /* too wide: two lines */
+      if (w > 560 && ui_split2(tr(toast_msg), l1, l2, 80)) {
+          int w1 = txt_raw(&F_S9L, 0, 0, l1, 0, 230, 230, 0), w2 = txt_raw(&F_S9L, 0, 0, l2, 0, 230, 230, 0);
+          w = (w1 > w2 ? w1 : w2) + 48; if (w > 600) w = 600; x0 = 360 - w / 2 + 40; y0 = 350;
+          if (!band_hit(y0, y0 + 80)) return;
+          g_rrect(x0, y0, w, 80, 8, RGBA(30,30,30,240)); frame9(x0, y0, w, 80, 8, 2, C9_ICON);
+          txt_raw(&F_S9L, x0 + 24, y0 + 34, l1, C9_TEXT, 230, 230, 1); txt_raw(&F_S9L, x0 + 24, y0 + 64, l2, C9_TEXT, 230, 230, 1);
+          return; } }
     if (!band_hit(y0, y0 + 50)) return;
     g_rrect(x0, y0, w, 50, 8, RGBA(30,30,30,240)); frame9(x0, y0, w, 50, 8, 2, C9_ICON);
     txt(&F_S9L, x0 + 24, y0 + 34, toast_msg, C9_TEXT, 230, 230, 1);
