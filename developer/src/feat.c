@@ -207,7 +207,16 @@ void feat_apply_rec_limit(void)
 /* video quality override: the UI's quality id for MP4 lives in the settings mirror; ids outside the menu select encoder
  * entries the firmware carries but does not list. The original id is put back when the override is switched off. */
 #define S_BASE 0x01f600c8u
-static const u8 VQ_ID[] = { 0, 0x2a, 0x2d, 0x34, 0x2b, 0x2e, 0x35, 0x2c, 0x2f };   /* C4K and 24.00p ids are left out: no matching sensor readout.
+#ifdef NOVA_G80
+/* port13 G80: G80 quality ids of the same 8 modes. The G80 inserted ids, so they are matched by the quality record
+ * (0x20-byte rows at .data 0x1d99774, found by 0x29467e's twin: id, format 5, size 4 = FHD, fps code, Mbps 0xc8/0x64/0x32,
+ * ALL-I flag, type 2 = unlisted): every G80 record below is byte-identical to the GX80 record of the id it replaces
+ * (12 Dec 2026), and the mode -> encoder entry map is identical for all 199 modes. Order follows VQN. */
+static const u8 VQ_ID[] = { 0, 0x2f, 0x32, 0x39, 0x30, 0x33, 0x3a, 0x31, 0x34 };
+#define G80A(h, l) (((u32)(h) << 12) | (u32)(l))       /* G80 address in two parts: kept out of the v1.2 address rewrite */
+#else
+static const u8 VQ_ID[] = { 0, 0x2a, 0x2d, 0x34, 0x2b, 0x2e, 0x35, 0x2c, 0x2f };
+#endif   /* C4K and 24.00p ids are left out: no matching sensor readout.
    b28: "HD 720 60p" (0x14) removed: the camera's setter derives the Rec Format from the id (0x36c0c8: 0x14 -> format 0,
    AVCHD), so selecting it through the setter would switch the camera to AVCHD. Every remaining id maps to format 5 (MP4). */
 /* b27 (E.29): hidden qualities selected the way the camera menu selects a quality.
@@ -225,28 +234,41 @@ static const u8 VQ_ID[] = { 0, 0x2a, 0x2d, 0x34, 0x2b, 0x2e, 0x35, 0x2c, 0x2f };
  * contain it, so the camera puts a listed quality back itself; if not: Setup > Reset (recording settings). */
 #define QL_ORIG   0x01d2100cu
 #define QL_SET    0x0036c134u
-static const u32 QL_REF_CODE[6] = { 0x209fa0, 0x20a3a8, 0x20a7e8, 0x232db4, 0x3a1404, 0x3bc074 };
+#ifdef NOVA_G80
+/* port13 G80: every word holding the list address 0x1d40fe8: 7 literal-pool words in code, 5 in .data (all read live
+ * over USB, 12 Dec 2026). NOVA's own memory on G80 is 0x822000..0x920000 (program data ends at 0x8215f6). */
+#define QL_NC 7
+static const u32 QL_REF_CODE[QL_NC] = { G80A(0x21c, 0x594), G80A(0x21c, 0x9c8), G80A(0x21c, 0xdb8), G80A(0x23f, 0x1c4), G80A(0x38d, 0x7fc), G80A(0x3b1, 0xf40), G80A(0x3b2, 0x334) };
+static const u32 QL_REF_DATA[5] = { G80A(0x1d44, 0x304), G80A(0x1d44, 0x41c), G80A(0x1d44, 0x51c), G80A(0x1d44, 0x594), G80A(0x1d48, 0x5a4) };
+#define NOVA_LO G80A(0x822, 0)
+#define NOVA_HI G80A(0x920, 0)
+#else
+#define QL_NC 6
+static const u32 QL_REF_CODE[QL_NC] = { 0x209fa0, 0x20a3a8, 0x20a7e8, 0x232db4, 0x3a1404, 0x3bc074 };
 static const u32 QL_REF_DATA[5] = { 0x1d24320, 0x1d24440, 0x1d24538, 0x1d245b0, 0x1d28440 };
+#define NOVA_LO 0x7d0000u
+#define NOVA_HI 0x920000u
+#endif
 #define QL_MAX 48
 static u8 ql_list[8 * QL_MAX] __attribute__((aligned(4)));
 static int vq_saved = -1, ql_on;
 volatile int vq_dbg[8];                                                 /* list rows copied, hidden rows added, refs moved, setter tickets, refusals, restores */
 static int ql_refs_ok(u32 want)
 {
-    for (int i = 0; i < 6; i++) if (p_peek32(QL_REF_CODE[i]) != want) return 0;
+    for (int i = 0; i < QL_NC; i++) if (p_peek32(QL_REF_CODE[i]) != want) return 0;
     for (int i = 0; i < 5; i++) if (p_peek32(QL_REF_DATA[i]) != want) return 0;
     return 1;
 }
 static void ql_point(u32 to)
 {
-    for (int i = 0; i < 6; i++) { u32 v = to; p_code_patch(QL_REF_CODE[i], (const u8 *)&v, 4); }
+    for (int i = 0; i < QL_NC; i++) { u32 v = to; p_code_patch(QL_REF_CODE[i], (const u8 *)&v, 4); }
     for (int i = 0; i < 5; i++) p_poke32(QL_REF_DATA[i], to);
 }
 static int ql_install(void)                                             /* 0 ok, <0 refused (nothing changed) */
 {
     if (ql_on) return 0;
-    for (int i = 0; i < 6; i++) { u32 v = p_peek32(QL_REF_CODE[i]); if (v >= 0x7d0000u && v < 0x920000u) { u32 o = QL_ORIG; p_code_patch(QL_REF_CODE[i], (const u8 *)&o, 4); } }   /* leftovers */
-    for (int i = 0; i < 5; i++) { u32 v = p_peek32(QL_REF_DATA[i]); if (v >= 0x7d0000u && v < 0x920000u) p_poke32(QL_REF_DATA[i], QL_ORIG); }
+    for (int i = 0; i < QL_NC; i++) { u32 v = p_peek32(QL_REF_CODE[i]); if (v >= NOVA_LO && v < NOVA_HI) { u32 o = QL_ORIG; p_code_patch(QL_REF_CODE[i], (const u8 *)&o, 4); } }   /* leftovers */
+    for (int i = 0; i < 5; i++) { u32 v = p_peek32(QL_REF_DATA[i]); if (v >= NOVA_LO && v < NOVA_HI) p_poke32(QL_REF_DATA[i], QL_ORIG); }
     if (!ql_refs_ok(QL_ORIG)) { vq_dbg[4]++; return -1; }
     int n = 0;                                                          /* copy the stock rows */
     for (; n < QL_MAX - 1; n++) { u32 e = QL_ORIG + 8u * (u32)n; if (p_peek16(e) == 0xffff) break; for (int b = 0; b < 8; b++) ql_list[8 * n + b] = p_peek8(e + (u32)b); }
@@ -281,11 +303,23 @@ static u32 vq_stock_fallback(void) { u32 v = p_peek16(QL_ORIG); return v == 0xff
  * (the v1.3 rewrite moves them with those bases). Three Creative-Video heap bytes (menu/UI cache) are not touched. */
 #define VQ_S2 0x01f5d0c8u
 #define VQ_LM 0x01f56a58u
+#ifdef NOVA_G80
+/* port13 G80: the 8 copies by camera RAM diff (Rec Quality 0x14 -> 0x12 in the camera menu, 12 Dec 2026): S+0x276 and
+ * S2+0x971 and U 0x400fe are also the setter 0x334ad8's own stores; S+0x562, S+0x7cf, LM+0xb39, S2-0x3292, S2-0x2fa6
+ * are the twins of the mirrors (same order as below). Base macros without "S_BASE +" so the offset rewrite leaves them. */
+#define VQ_SB 0x01f600c8u
+static u32 vq_addr(int i)
+{
+    switch (i) { case 0: return VQ_SB + 0x276; case 1: return VQ_S2 + 0x971; case 2: return VQ_SB + 0x562; case 3: return VQ_SB + 0x7cf;
+                 case 4: return VQ_LM + 0xb39; case 5: return VQ_S2 - 0x3292; case 6: return VQ_S2 - 0x2fa6; default: return 0x400feu; }
+}
+#else
 static u32 vq_addr(int i)
 {
     switch (i) { case 0: return S_BASE + 0x1db; case 1: return VQ_S2 + 0x8f5; case 2: return S_BASE + 0x4e3; case 3: return S_BASE + 0x777;
                  case 4: return VQ_LM + 0xabd; case 5: return VQ_S2 - 0x32cd; case 6: return VQ_S2 - 0x2fc5; default: return 0x000400f3u; }
 }
+#endif
 static u8 vq_orig8[8]; static int vq_orig_ok;
 /* vq_trace = {id asked, jobs run, restores, 8 bytes right after the job (packed), 8 bytes 2 s later (packed)} */
 volatile u32 vq_trace[8]; static u32 vq_job_t;
@@ -320,10 +354,6 @@ static void vq_trace_tick(u32 now)
 static int qv_on; static void qv_restore_stock(void);
 void feat_vq_boot_check(void)                    /* b27: a hidden id saved by the camera while NOVA's override is off -> a listed one */
 {
-#ifdef NOVA_G80
-    return;   /* port13 G80: settings offsets (S+0x1db/0x15c) and validator sites unverified; qv_restore_stock's "NOVA range"
-                 0x7d0000..0x920000 covers G80 program data (to 0x8215f6): it could patch real data. Off until ported */
-#endif
     if (!qv_on) qv_restore_stock();                                    /* b31: validator patches left by an earlier instance */
     u32 cur = p_peek8(S_BASE + 0x1db);
     if (!cfg.vq && vq_is_hidden(cur) && p_peek8(S_BASE + 0x15c) == 5) { p_ui_call(QL_SET | 1, vq_stock_fallback(), 0, 0, 0); vq_dbg[5]++; }
@@ -337,8 +367,17 @@ void feat_vq_boot_check(void)                    /* b27: a hidden id saved by th
  * Installed only while a hidden quality is selected, removed on "Camera menu"; journalled code patches, original bytes
  * and literal values checked first (v1.3: addresses through the rewrite; a mismatch refuses, vq_dbg[6] bit flags). */
 #define QV_CMP   0x003677f0u                      /* cmp r0,#2 (02 28) + beq (3e d0): one aligned word */
-#define QV_LIT0  0x00367b78u
-#define QV_LIT1  0x00367b7cu
+#ifdef NOVA_G80
+/* port13 G80: the validator 0x2e410c (twin, 1.00) loads each allowed list from two literal pools: list 0 at 0x2e4250
+ * and 0x2e4664, list 1 at 0x2e4254 and 0x2e4654 (6 loads, as the 6 on v1.2); all four words are pointed at the copies. */
+#define QV_NLIT 4
+static const u32 QV_LIT[QV_NLIT] = { G80A(0x2e4, 0x250), G80A(0x2e4, 0x254), G80A(0x2e4, 0x664), G80A(0x2e4, 0x654) };
+static const u8 QV_LTAB[QV_NLIT] = { 0, 1, 0, 1 };
+#else
+#define QV_NLIT 2
+static const u32 QV_LIT[QV_NLIT] = { 0x00367b78u, 0x00367b7cu };
+static const u8 QV_LTAB[QV_NLIT] = { 0, 1 };
+#endif
 #define QV_TAB0  0x0061fa04u
 #define QV_TAB1  0x0061fa2au
 static u16 qv_tab[2][48]; static int qv_on;
@@ -353,26 +392,26 @@ static int qv_install(void)
 {
     if (qv_on) return 0;
     if (p_peek32(QV_CMP) != 0xd03e2802u) { vq_dbg[6] |= 0x100; return -1; }
-    if (p_peek32(QV_LIT0) != QV_TAB0 || p_peek32(QV_LIT1) != QV_TAB1) { vq_dbg[6] |= 0x200; return -1; }
+    for (int i = 0; i < QV_NLIT; i++) if (p_peek32(QV_LIT[i]) != (QV_LTAB[i] ? QV_TAB1 : QV_TAB0)) { vq_dbg[6] |= 0x200; return -1; }
     if (qv_copy(QV_TAB0, qv_tab[0]) < 0 || qv_copy(QV_TAB1, qv_tab[1]) < 0) { vq_dbg[6] |= 0x400; return -1; }
     __asm volatile("dmb ish" ::: "memory");
-    u32 a = (u32)qv_tab[0], b = (u32)qv_tab[1], w = 0xbf002802u;
-    p_code_patch(QV_LIT0, (const u8 *)&a, 4); p_code_patch(QV_LIT1, (const u8 *)&b, 4);
+    u32 w = 0xbf002802u;
+    for (int i = 0; i < QV_NLIT; i++) { u32 a = (u32)qv_tab[QV_LTAB[i]]; p_code_patch(QV_LIT[i], (const u8 *)&a, 4); }
     p_code_patch(QV_CMP, (const u8 *)&w, 4);                           /* cmp r0,#2 ; nop */
     qv_on = 1; vq_dbg[6] |= 1; return 0;
 }
 static void qv_restore_stock(void)                /* also used at start: leftovers of an earlier NOVA instance */
 {
-    u32 a = QV_TAB0, b = QV_TAB1, w = 0xd03e2802u, v;
+    u32 w = 0xd03e2802u;
     if (p_peek32(QV_CMP) == 0xbf002802u) p_code_patch(QV_CMP, (const u8 *)&w, 4);
-    v = p_peek32(QV_LIT0); if (v != QV_TAB0 && v >= 0x7d0000u && v < 0x920000u) p_code_patch(QV_LIT0, (const u8 *)&a, 4);
-    v = p_peek32(QV_LIT1); if (v != QV_TAB1 && v >= 0x7d0000u && v < 0x920000u) p_code_patch(QV_LIT1, (const u8 *)&b, 4);
+    for (int i = 0; i < QV_NLIT; i++) { u32 s = QV_LTAB[i] ? QV_TAB1 : QV_TAB0, v = p_peek32(QV_LIT[i]);
+        if (v != s && v >= NOVA_LO && v < NOVA_HI) p_code_patch(QV_LIT[i], (const u8 *)&s, 4); }
 }
 static void qv_remove(void) { if (!qv_on) return; qv_restore_stock(); qv_on = 0; vq_dbg[6] &= ~1; }
 static void ql_remove(void)
 {
     if (!ql_on) return;
-    for (int i = 0; i < 6; i++) if (p_peek32(QL_REF_CODE[i]) == (u32)ql_list) { u32 o = QL_ORIG; p_code_patch(QL_REF_CODE[i], (const u8 *)&o, 4); }
+    for (int i = 0; i < QL_NC; i++) if (p_peek32(QL_REF_CODE[i]) == (u32)ql_list) { u32 o = QL_ORIG; p_code_patch(QL_REF_CODE[i], (const u8 *)&o, 4); }
     for (int i = 0; i < 5; i++) if (p_peek32(QL_REF_DATA[i]) == (u32)ql_list) p_poke32(QL_REF_DATA[i], QL_ORIG);
     ql_on = 0;
 }
@@ -512,7 +551,11 @@ void feat_apply_video(void)
         else if (ql_install() < 0 || qv_install() < 0) { cfg.vq = 0; set_status("Hidden quality: camera quality checks not as expected, not applied"); }
         else { if (vq_saved < 0) { vq_saved = p_peek8(q); if (vq_is_hidden((u32)vq_saved)) vq_saved = (int)vq_stock_fallback(); }   /* persisted hidden id after a restart */
                int t = p_ui_call((u32)&vq_set_job | 1, VQ_ID[cfg.vq], 0, 0, 0); if (t >= 0) vq_dbg[3]++; vq_want = VQ_ID[cfg.vq];
-               { extern int c24_fix_extra; c24_fix_extra = VQ_ID[cfg.vq]; } /* b32: repair the LPCM clips after recording (b34: the id picks the tag) */   /* the camera's own setter, in the UI task (instrumented) */
+               { extern int c24_fix_extra;
+#ifndef NOVA_G80
+                 c24_fix_extra = VQ_ID[cfg.vq];
+#endif
+               } /* b32: repair the LPCM clips after recording (b34: the id picks the tag) */   /* the camera's own setter, in the UI task (instrumented) */
                set_status(t >= 0 ? "Hidden quality selected (camera setter)" : "Hidden quality: camera UI task not reachable"); }
     }
     if (cfg.vq == 0) { vq_want = 0; extern int c24_fix_extra; c24_fix_extra = 0; }
