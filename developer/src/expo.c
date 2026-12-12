@@ -189,7 +189,7 @@ int g9_rating_dcf_path(char *dst, u32 cap, int folder, const char *suffix5, int 
 u32 g9r_last_shot_id(void); u32 g9r_suffix_addr(void);
 int g9r_io_open_rw(const char *path); int g9r_io_seek(u32 off); int g9r_io_write(const void *src, u32 len); void g9r_io_close(void);
 extern char nova_scratch[];
-static int fix_wasrec; static u32 fix_t;
+static int fix_wasrec;
 char c24_fixed[40];                       /* last file actually fixed (for the toast) */
 char c24_fix_path[40];
 /* read n bytes at file offset off of the open p_fopen stream */
@@ -398,10 +398,13 @@ int c24_fix_poll(void)
     int on = c24_state == C24_2400_CROP || c24_state == C24_2400_FW || og_is24c() || og_is24c23() || c24_fix_extra;   /* + open gate via key 0x94; b32: + hidden FHD repair */
     if (on) active_until = now + 120000u;
     if (c24_fix_off) return 0;
-    if (p_recording()) { int q = p_peek8(FHD_REC_SEL); if (!fix_wasrec) fhd_rec_id = 0; if (fhd_is_hidden(q)) fhd_rec_id = q; fix_wasrec = 1; fix_t = now; pending = 0; return 0; }
+    if (p_recording()) { int q = p_peek8(FHD_REC_SEL); if (!fix_wasrec) fhd_rec_id = 0; if (fhd_is_hidden(q)) fhd_rec_id = q; fix_wasrec = 1; pending = 0; return 0; }
     if (fix_wasrec) { fix_wasrec = 0; if (on || fhd_rec_id || (int)(active_until - now) > 0) { pending = 1; settle_from = 0; tries = 0; open_fails = 0; fixed_once = 0; } }
+    { static int boot_check; if (!boot_check && c24_fix_extra) { boot_check = 1; pending = 1; settle_from = 0; tries = 0; open_fails = 0; fixed_once = 0; } }   /* once per start:
+                                                                  the last clip, if the camera went off before its repair ran (only the muxer defect is changed) */
     if (!pending) return 0;
-    if (!p_plain_shooting()) { settle_from = 0; if (now - fix_t > 30000u) pending = 0; return 0; }   /* playback / warning screen / mode change */
+    if (!p_plain_shooting()) { settle_from = 0; return 0; }   /* playback / warning screen / mode change: wait (owner, 12 Dec 2026: a clip
+                                                                  checked in playback first was never repaired after the old 30 s limit) */
     if (!settle_from) { settle_from = now ? now : 1; next_try = now + FIX_SETTLE_MS; return 0; }
     if ((int)(next_try - now) > 0) return 0;
     int r = c24_fix_file(); c24_fix_dbg[6] = r; c24_fix_dbg[7]++; tries++;
