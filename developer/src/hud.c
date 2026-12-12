@@ -373,6 +373,9 @@ static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
         DC_CLEAN_INV(p + x0, (u32)(x1 - x0) * 4);
         for (int i = x0; i < x1; i++) if (p[i]) {
             if (self->bw[b] && i >= self->bx[b] && i < self->bx[b] + self->bw[b] && r >= self->by[b] && r < self->by[b] + self->bh[b]) continue;
+            /* our own chip where it stands now also counts as free in a buffer whose bookkeeping says otherwise (a write
+             * cut by a swap): seen on the camera as "no spot" -> chip hidden -> found again -> shown, i.e. flashing */
+            if (self->want && i >= self->x && i < self->x + self->w && r >= self->y && r < self->y + self->h) continue;
             return 0;
         }
     }

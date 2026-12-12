@@ -155,6 +155,10 @@ void ovl_tick(u32 now)
     int same = k == chip_kind; for (int i = 0; same && (t[i] || chip_txt[i]); i++) if (t[i] != chip_txt[i]) same = 0;
     if (!same) { for (int i = 0; i < 80; i++) { chip_txt[i] = t[i]; if (!t[i]) break; } chip_kind = k; hud_invalidate(e_chip); }
     { int boot = (k & 0xff) == 5 || (k & 0xff) == 6;
+#ifdef NOVA_G80
+      boot = 0;                       /* port13 G80: the GX80's fixed boot spot (top centre, y 48) is native OSD on the G80
+                                         (the chip gave way at once): the boot chip takes the free-spot search too */
+#endif
       if (boot != chip_fixed) { u32 irq; hud_lock(&irq);
           if (boot) { e_chip->slot = HUD_SLOT_FIXED; hud_place(e_chip, CHIP_BOOT_X, CHIP_BOOT_Y); }
           else { e_chip->slot = HUD_SLOT_CHIP; e_chip->placed = 0; }
