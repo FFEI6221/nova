@@ -210,6 +210,26 @@ volatile u32 nova_block_flip;
 void p_key_inject(u32 m) { inject_mask = m; }
 static const u32 COMBO_KEY[3] = { K_MENU, K_DISP, K_FN1 };
 #define HOLD_SCANS 55                      /* about 0.55 s */
+#ifdef NOVA_G80
+/* port13 G80: keep the camera awake while the NOVA / S9 menu is used. The key task posts every key change to the UI task
+ * as message 0xd2001 (mailbox 0x9d, received at 0xa1d2c) through 0x1de120(key state, 0x54 bytes) right after the scan
+ * (0x1df2a0); that message is what restarts Auto LVF/Monitor Off. NOVA hides the keys while its menu is open, so nothing
+ * was posted and the monitor went dark after its timeout during S9 use. Here, at most once a second while NOVA keys
+ * arrive, the same message with NO key down (activity, never a press). Sent from NOVA's own task: the first try called
+ * it from inside the key hook (key task, nested under key_tramp/key_after) and the camera rebooted, most likely the
+ * key task's stack. Written as a shift so mkg80 leaves the G80 address alone. */
+#define G80_KEY_POST  (0x1de12u << 4)                      /* 0x1de120: push {r4,r5,lr}; sub sp,#0x14 */
+static const u32 g80_nokeys[0x54 / 4];
+volatile u32 g80_awake_posts, g80_awake_t;
+static void g80_keep_awake(u32 now)
+{
+    if (now - g80_awake_t < 1000u) return;
+    g80_awake_t = now;
+    if (p_peek32(G80_KEY_POST) != 0xb085b530u) return;
+    p_call(G80_KEY_POST | 1, (u32)g80_nokeys, 0, 0, 0);
+    g80_awake_posts++;
+}
+#endif
 void key_after(u32 *ks)
 {
     u32 raw = ks[0]; S.scans++; S.raw_keys = raw; S.keys_seen |= raw;
@@ -568,6 +588,9 @@ static void nova_task(u32 exinf)
         if (nova_boot.stage == NB_RUNNING && now - nova_boot.t_running >= READY_CONFIRM_MS) {   /* stage READY (diagnostics) 10 s after RUNNING */
             nova_boot.stage = NB_READY; nova_boot.t_ready = now; boot_led(NB_READY); }
         boot_led_tick(now);
+#ifdef NOVA_G80
+        if (q_tail != q_head && S.open) g80_keep_awake(now);
+#endif
         while (q_tail != q_head) {
             u32 k = q_keys[q_tail % QN]; q_tail++;
             if (k == 0x80000000u) { menu_open(); dirty = 1; continue; }
