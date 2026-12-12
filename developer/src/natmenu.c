@@ -182,11 +182,13 @@ static int ql_label(u32 id, char *b)               /* 0 ok, -1 no record */
     u32 sz = p_peek32(r + 8), fp = p_peek32(r + 12), prog = p_peek32(r + 16), mb = p_peek32(r + 20), gop = p_peek32(r + 24), ty = p_peek32(r + 28);
     char *q = ql_cat(b, SZ[sz & 7]); *q++ = ' ';
     q = ql_cat(q, fp < 6 ? FP[fp] : "?"); *q++ = !prog && fp >= 4 && fp <= 5 ? 'i' : 'p'; *q++ = ' ';
+    if (ty == 2) {                                 /* unlisted (NOVA Hidden quality): the record's Mbps is not what is
+                                                      recorded (G80: 200M ALL-I records ~93 Mbps at 60p), so no number */
+        q--; *q = 0; if (!gop && mb >= 100) q = ql_cat(q, " ALL-I"); ql_cat(q, " *"); return 0; }
     if (mb >= 100) *q++ = (char)('0' + mb / 100 % 10);
     if (mb >= 10) *q++ = (char)('0' + mb / 10 % 10);
     *q++ = (char)('0' + mb % 10); *q++ = 'M'; *q = 0;
-    if (!gop && mb >= 100) q = ql_cat(q, " ALL-I");
-    if (ty == 2) ql_cat(q, " *");                  /* a quality the camera menu does not list (NOVA Hidden quality) */
+    if (!gop && mb >= 100) ql_cat(q, " ALL-I");
     return 0;
 }
 static void ql_build(void)
