@@ -539,7 +539,7 @@ static void popup_open(const row_t *r, int screen_row)
     ov_n = 0; pop_r = r; ov_sel = 0;
     if (r->kind == RK_NAT) { const nm_item *it = &nm_items[r->ref]; int cur = nm_get(r->ref);
         for (int k = 0; k < it->val_count && ov_n < 64; k++) { const nm_value *v = nm_value_at(r->ref, k); int st = nm_value_available(r->ref, v->value);
-            if (st == NM_ST_REMOVED || st == NM_ST_HIDDEN) continue; pop_vals[ov_n] = (short)v->value; pop_grey[ov_n] = st == NM_ST_GREY; if (v->value == cur) ov_sel = ov_n; ov_n++; } pop_kind = 0; }
+            if (st == NM_ST_REMOVED || st == NM_ST_HIDDEN || st == -3) continue; pop_vals[ov_n] = (short)v->value; pop_grey[ov_n] = st == NM_ST_GREY; if (v->value == cur) ov_sel = ov_n; ov_n++; } pop_kind = 0; }
     else if (r->kind == RK_OP) { pop_vals[0] = 1; pop_vals[1] = 0; pop_grey[0] = pop_grey[1] = 0; ov_n = 2; ov_sel = my.flags & 1 ? 0 : 1; pop_kind = 2; }
     else { item *it = nv[r->ref]; pop_kind = 1;
         if (it->type == IT_TOGGLE) { pop_vals[0] = 1; pop_vals[1] = 0; pop_grey[0] = pop_grey[1] = 0; ov_n = 2; ov_sel = it->val && *it->val ? 0 : 1; }

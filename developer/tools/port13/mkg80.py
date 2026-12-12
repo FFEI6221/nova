@@ -207,6 +207,9 @@ G80_LAYOUT = [
     # the GX80 NOVA.BIN (nova.ld, linked at $BASE) is not used on G80 and overflows its GX80 slot with S9: link it anyway
     ("build.sh", 'ld.lld -T nova.ld --defsym=NOVA_BASE=$BASE --gc-sections $LU $T/*.o -o $T/nova.elf', 'ld.lld -T nova.ld --defsym=NOVA_BASE=$BASE --gc-sections --noinhibit-exec $LU $T/*.o -o $T/nova.elf 2>/dev/null', 1),
     ("build.sh", '$FWDEF"\n', '$FWDEF -DNOVA_G80"\n', 1),
+    # natmenu str_ptr signature: G80 str_ptr starts movw r1,#0x2062 (live RAM), the v1.2 word is movw r1,#0x1fd6 (the
+    # word rewrite only swaps words of the same instruction)
+    ("src/natmenu.c", "{0x00a0a380u, 0x71d6f641u}", "{0x00a0a380u, 0x0162f242u}", 1),
     ("build.sh", "-O3 ", "-Oz -DT2_POOL_BYTES=16u ", 1),
     ("build.sh", 'LIST="fw ', 'LIST="fw aeabi_rt ', 1),
     ("nova.ld", ".far 0x7dd300 ", ".far 0x913000 ", 1),

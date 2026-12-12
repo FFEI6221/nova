@@ -197,3 +197,11 @@ gx80_v13	g80	source
 0x1d241bc	0x1d241bc	menu_twin: ambiguous (a {1,0} list, many identical in G80; rows 7/9 only); resolver had 0x1d44178 (type-0 rows): kept v1.2 so G80_ROW_OK drops it
 0x3dfce90	0x3e056c0	hud D_BASE (pb1 drawing mirror): field_twin 40/32/155 votes for +0/+4/+6; live 12 Dec 2026 reads 00000000 0000 0110 (+6 = 0x1001 live view)
 0xa578e4	0xa3008e	natmenu FW_VAL_GET menu_value(kind,id): found in LIVE RAM (dump 12 Dec 2026; the postboot dump has it at 0xa30092 and differs from live RAM in most blocks); kind table drops one entry: v1.2 kind 7 (MP) = G80 6
+0x232a52	0x23eb48	natmenu L1 page 0/9 handler: tail b.w in the G80 twin of the v1.2 page dispatch (L1 block 0x23fa86 = v1.2 0x233864, L2 0x23fadc..= 0x2338ba..); the resolver had a neighbouring function
+0x232368	0x23e3cc	natmenu L1 page 1 handler: tail b.w in the G80 twin of the v1.2 page dispatch (L1 block 0x23fa86 = v1.2 0x233864, L2 0x23fadc..= 0x2338ba..); the resolver had a neighbouring function
+0x23208c	0x23e0dc	natmenu L1 page 2 handler: tail b.w in the G80 twin of the v1.2 page dispatch (L1 block 0x23fa86 = v1.2 0x233864, L2 0x23fadc..= 0x2338ba..); the resolver had a neighbouring function
+0x2326da	0x23e7a4	natmenu L1 page 3 handler: tail b.w in the G80 twin of the v1.2 page dispatch (L1 block 0x23fa86 = v1.2 0x233864, L2 0x23fadc..= 0x2338ba..); the resolver had a neighbouring function
+0x2316e0	0x23d6d4	natmenu L2 page 0/9 handler: tail b.w in the G80 twin of the v1.2 page dispatch (L1 block 0x23fa86 = v1.2 0x233864, L2 0x23fadc..= 0x2338ba..); the resolver had a neighbouring function
+0x230f5e	0x23cee0	natmenu L2 page 1 handler: tail b.w in the G80 twin of the v1.2 page dispatch (L1 block 0x23fa86 = v1.2 0x233864, L2 0x23fadc..= 0x2338ba..); the resolver had a neighbouring function
+0x230d50	0x23cce4	natmenu L2 page 2 (callers 0x23f18e/0x23fa00 = v1.2 0x232ff8/0x2337ea) handler: tail b.w in the G80 twin of the v1.2 page dispatch (L1 block 0x23fa86 = v1.2 0x233864, L2 0x23fadc..= 0x2338ba..); the resolver had a neighbouring function
+0x2314c4	0x23d494	natmenu L2 page 3 handler: tail b.w in the G80 twin of the v1.2 page dispatch (L1 block 0x23fa86 = v1.2 0x233864, L2 0x23fadc..= 0x2338ba..); the resolver had a neighbouring function
