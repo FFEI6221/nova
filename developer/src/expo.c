@@ -244,6 +244,7 @@ volatile int c24_fix_dbg[8];                  /* for USB reads: last id, tried f
  * (N = 0x28) -> dumps/hiddenfhd_b31_fixed.MP4: box tree consistent, decodes cleanly.
  * Returns 1 fixed, 2 already consistent, 0 not this defect / not ours, <0 error. */
 int c24_fix_extra;                                /* set by feat.c while a hidden quality is selected */
+int c24_fix_fhd;                                  /* last repair was a hidden-quality (LPCM) clip: the toast says so */
 /* b35 (hardware b34: the fixer never ran after a battery boot): the trigger no longer depends on NOVA's option. During
  * every recording the quality actually in use (recording selection S2+0x8f5) is sampled; if it is a hidden "pro" FHD id
  * the repair runs after that recording, with that id (frame rate for the tag). */
@@ -367,7 +368,7 @@ static int c24_fix_file(void)
         if (k < sizeof try_d) file = (int)(id & 0xffff) + try_d[k]; else { folder++; file = (int)(k - sizeof try_d) + 1; }
         if (file < 1 || file > 9999 || folder > 999) continue;
         if (g9_rating_dcf_path(c24_fix_path, sizeof c24_fix_path, folder, suf, file, "MP4") < 0) continue;
-        int fhd = fhd_rec_id || c24_fix_extra; int r = fhd ? fix_fhd() : fix_one(); if (k < 5) c24_fix_dbg[1 + k] = r; if (fhd) fhd_fix_dbg[2] = r; if (r != -2) opened = 1;
+        int fhd = fhd_rec_id || c24_fix_extra; c24_fix_fhd = fhd; int r = fhd ? fix_fhd() : fix_one(); if (k < 5) c24_fix_dbg[1 + k] = r; if (fhd) fhd_fix_dbg[2] = r; if (r != -2) opened = 1;
         if (r == 1) { res = 1; for (u32 j = 0; j < sizeof c24_fixed; j++) c24_fixed[j] = c24_fix_path[j]; }
         else if ((r == -5 || r == -6) && res != 1) res = r;
     }
