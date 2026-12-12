@@ -1,15 +1,18 @@
 /* model_ui.c -- per-model menu policy (owner rule, 12 Dec 2026): on a model where a feature does not work, its row is
- * hidden (FL_MHIDE); where it is ported but not yet verified on that model's hardware, the row carries an "UNTESTED" tag
- * (FL_UNTESTED). The menu tables stay shared by every model: the flags are set once at menu start, by label. */
+ * hidden (FL_MHIDE, confirmed incompatible only); where it is ported but not yet verified on that model's hardware, the row carries an "UNTESTED" tag
+ * (FL_UNTESTED); where it can be ported but is not yet, the row is greyed with "SOON" (FL_RESEARCH). The menu tables stay shared by every model: the flags are set once at menu start, by label. */
 #include "menu.h"
 
 #ifdef NOVA_G80
-static const char *const HIDE[] = {
-    "4K 24p", "4K bitrate (experimental)", "Open gate", "Ultraviolet",          /* sensor readout / encoder tables not ported */
-    "Cinelike D / V in Photo Style",                                          /* refused on G80 (pointer rewrite range); the G80 has Cinelike built in */
+static const char *const HIDE[] = {                                        /* confirmed incompatible only (owner rule) */
+    "Cinelike D / V in Photo Style",                                          /* the G80 has Cinelike D / V built in; NOVA's pointer rewrite range covers G80 firmware data */
+};
+static const char *const SOON[] = {                                        /* portable, not ported yet: greyed, "Not available yet" */
+    "4K 24p", "Open gate", "Ultraviolet",                                     /* sensor readout tables not found on G80 yet */
+    "4K bitrate (experimental)",                                              /* encoder tables: off on G80 until verified (risky even on GX80) */
     "USB webcam", "Webcam: camera HUD (experimental)",                        /* usbcam not ported */
     "Camera menu theme",                                                      /* theme2 tables / layout sites not ported yet */
-    "Save / restore camera settings",                                         /* g9_camset refused on G80 (settings block layout) */
+    "Save / restore camera settings",                                         /* settings block layout (saved to flash) not mapped */
 };
 static const char *const UNTESTED[] = {
     "Min. shutter speed", "ISO Auto max. (video)", "Exposure offset adjust", "Exposure comp. in M",
@@ -20,10 +23,12 @@ static const char *const UNTESTED[] = {
     "Check file", "Delete file",
 };
 #define N_HIDE (sizeof HIDE / sizeof HIDE[0])
+#define N_SOON (sizeof SOON / sizeof SOON[0])
 #define N_UNTESTED (sizeof UNTESTED / sizeof UNTESTED[0])
 #else
-static const char *const HIDE[1] = { 0 }, *const UNTESTED[1] = { 0 };
+static const char *const HIDE[1] = { 0 }, *const UNTESTED[1] = { 0 }, *const SOON[1] = { 0 };
 #define N_HIDE 0u
+#define N_SOON 0u
 #define N_UNTESTED 0u
 #endif
 
@@ -37,9 +42,10 @@ static void walk(const page *p, int depth)
         item *it = &p->items[i];
         if (it->type != IT_HEADER) {
             if (in(it->label, HIDE, N_HIDE)) it->flags |= FL_MHIDE;
+            else if (in(it->label, SOON, N_SOON)) it->flags |= FL_RESEARCH;
             else if (in(it->label, UNTESTED, N_UNTESTED)) it->flags |= FL_UNTESTED;
         }
         if (it->type == IT_SUB && it->sub && !(it->flags & FL_MHIDE)) walk(it->sub, depth + 1);
     }
 }
-void model_ui_apply(const page *const *tabs, int n) { if (!N_HIDE && !N_UNTESTED) return; for (int i = 0; i < n; i++) walk(tabs[i], 0); }
+void model_ui_apply(const page *const *tabs, int n) { if (!N_HIDE && !N_UNTESTED && !N_SOON) return; for (int i = 0; i < n; i++) walk(tabs[i], 0); }
