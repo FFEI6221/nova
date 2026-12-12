@@ -184,7 +184,7 @@ static void add_sect(const char *title, const char *sub, int icon, int kind, int
 }
 void menu_init(const page *const *tabs, int n)
 {
-    g_tabs = tabs; g_ntabs = n; nsects = 0; can_init(); ui_init();
+    g_tabs = tabs; g_ntabs = n; nsects = 0; model_ui_apply(tabs, n); can_init(); ui_init();
     looks_tab = tab_of("look");
     int used[16], tv = tab_of("video"), te = tab_of("expo"), tf = tab_of("focus"), to = tab_of("overlay"), ti = tab_of("interface"), tt = tab_of("tool"), ta = tab_of("about");
     if (ti < 0) ti = tab_of("display");
@@ -224,7 +224,7 @@ void menu_run_app(void (*draw)(int, int, int, int, u32), int (*key)(u32))
     if (draw && sp + 1 < 10) { stk[sp].sel = L.sel; stk[sp].scroll = L.scroll_to; sp++; stk[sp].scr = SC_APP; go_transition(); }
 }
 /* ---------------------------------------------------------------- building screens */
-static void view_add(item *it, const page *pg, int idx) { if (nvr < MAXR) { vr[nvr].it = it; vr[nvr].pg = pg; vr[nvr].idx = (short)idx; nvr++; } }
+static void view_add(item *it, const page *pg, int idx) { if (it->flags & FL_MHIDE) return; if (nvr < MAXR) { vr[nvr].it = it; vr[nvr].pg = pg; vr[nvr].idx = (short)idx; nvr++; } }
 static int skip_in_finetune(const item *it)
 {
     if (it->type == IT_SUB && it->sub && s_has(it->sub->title, "librar")) return 1;   /* the look and LUT browsers: the shelf and Live LUT replace them */
@@ -247,6 +247,7 @@ static void build_view(frame *f)
         if (s->ntabs == 1 && g_tabs[s->tabs[0]]->sub) v_sub = g_tabs[s->tabs[0]]->sub;
     }
     static char sub[96];
+    { int o = 0; for (int i = 0; i < nvr; i++) { if (vr[i].it->type == IT_HEADER && (i + 1 >= nvr || vr[i + 1].it->type == IT_HEADER)) continue; vr[o++] = vr[i]; } nvr = o; }   /* model_ui: no empty sections */
     if (!v_sub) { sub[0] = 0; int k = 0; for (int i = 0; i < nvr && k < 3; i++) if (vr[i].it->type != IT_HEADER) { if (k) s_cat(sub, ", "); s_cat(sub, tr(vr[i].it->label)); k++; } v_sub = sub; }   /* phase 4: the labels translated */
     for (int i = 0; i < nvr; i++) { L.h[i] = vr[i].it->type == IT_HEADER ? HDR_H : ROW_H; const item *it = vr[i].it; knob[i].x = it->type == IT_TOGGLE && it->val && *it->val ? Q16(1) : 0; knob[i].v = 0;
         if (it->type == IT_INT && it->val && !is_wide_int(it)) knob[i].x = knob_of(it); }
@@ -916,6 +917,7 @@ static void prow(int i, int y, int sel)
     }
     int room = rx - right - 14 - lx, w = label_fit(lx, base, it->label, lc, room);
     if (research && w + 60 < room + 40) tag(lx + w + 10, cy, "SOON", C_TEXT3);
+    else if ((it->flags & FL_UNTESTED) && w + 96 < room) tag(lx + w + 10, cy, "UNTESTED", C_TEXT3);
     else if ((it->flags & FL_NEW) && w + 56 < room) tag(lx + w + 10, cy, "NEW", C_ACCENT2);
 }
 static void preview_item(const vrow *v)

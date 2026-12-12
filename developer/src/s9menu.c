@@ -329,7 +329,7 @@ static void add_sub(int tab, int icon, const char *name, int first, int count, i
 { if (nsubs >= MAXSUBS) return; sub_t *s = &subs[nsubs++]; s->tab = (u8)tab; s->icon = (u8)icon; s->name = name; s->first = (short)first; s->count = (short)count; s->pagenum = (u8)pagenum; }
 static int nv_add(item *it, const page *pg) { if (nnv >= NV_MAX) return -1; nv[nnv] = it; nvpg[nnv] = pg; return nnv++; }
 static u16 nova_key(const item *it) { u32 h = 5381; for (const char *s = it->label; *s; s++) h = h * 33 + (u8)*s; return (u16)(0x4000 | (h & 0x3fff)); }
-static int skip_nova(const item *it) { return it->type == IT_HEADER; }
+static int skip_nova(const item *it) { return it->type == IT_HEADER || (it->flags & FL_MHIDE); }
 static void nova_page_rows(int tab, int icon, const char *name, const page *a, const page *b)
 {
     int first = nrows;
@@ -601,11 +601,11 @@ static void screen_push(int kind, const page *pg, const char *title)
 { if (ssp >= 3) return; ssp++; ss[ssp].kind = kind; ss[ssp].pg = pg; ss[ssp].sel = 0; ss[ssp].scroll = 0; ss[ssp].grab = -1; ss[ssp].title = title; ov = OV_SCREEN; ov_t0 = (int)now; }
 static int screen_rows(const sscreen *s)
 {
-    if (s->kind == SS_PAGE) { int n = 0; for (int i = 0; i < s->pg->n; i++) if (s->pg->items[i].type != IT_HEADER) n++; return n; }
+    if (s->kind == SS_PAGE) { int n = 0; for (int i = 0; i < s->pg->n; i++) if (!skip_nova(&s->pg->items[i])) n++; return n; }
     if (s->kind == SS_DELCHOICE) return 2;
     return my.count;
 }
-static item *screen_item(const sscreen *s, int k) { for (int i = 0, n = 0; i < s->pg->n; i++) if (s->pg->items[i].type != IT_HEADER) { if (n == k) return &s->pg->items[i]; n++; } return 0; }
+static item *screen_item(const sscreen *s, int k) { for (int i = 0, n = 0; i < s->pg->n; i++) if (!skip_nova(&s->pg->items[i])) { if (n == k) return &s->pg->items[i]; n++; } return 0; }
 static void my_label(int k, char *b, int n) { row_label(&myrows[k], b, n); }
 /* ------------------------------------------------------------------ activation */
 static void delegate(int what, const page *pg) { deleg = 1; ov = OV_NONE; menu_delegate(what, pg, s9_back_from_nova); }
