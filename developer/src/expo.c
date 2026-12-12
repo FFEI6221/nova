@@ -497,6 +497,13 @@ void c24_poll(void)
  * fight). Synchro Scan now works only in Creative Video S or M. */
 #define SS_CAP 0x01f56a58u
 static int ss_submode_ok(void) { u8 m = p_peek8(SS_CAP); return (m == 0x11 || m == 0x12) && p_peek8(SS_CAP + 2) == 1; }
+#ifdef NOVA_G80
+/* port13 G80: the rewritten D_MODE word reads 0x12 in Creative Video M (hardware, 12 Dec 2026), not 0x0d, and no byte
+ * of S2 holds 0x0d there: Creative Video is taken from the capability record instead (byte 2 = 1, read 0x10112 in CV M) */
+static int ss_is_cv(void) { return p_peek8(SS_CAP + 2) == 1; }
+#else
+static int ss_is_cv(void) { return p_peek8(D_MODE) == 0x0d; }
+#endif
 static const u8 HOOK_ORIG[4] = { 0x10, 0xb5, 0x0c, 0x46 };
 static volatile u32 ss_hz;               /* hz*100, 0 = off */
 static volatile i32 ss_anchor = 0x7fffffff;
@@ -512,7 +519,7 @@ static u32 fw_lines(i32 tv, u32 timing)  /* exact re-implementation of 0x28498e 
 u32 sscan_entry(i32 tv, u32 timing)
 {
     u32 hz = ss_hz;
-    if (hz && (i16)tv == (i16)ss_anchor && p_peek8(D_MODE) == 0x0d && (i16)tv < 0xa00 && ss_submode_ok()) {
+    if (hz && (i16)tv == (i16)ss_anchor && ss_is_cv() && (i16)tv < 0xa00 && ss_submode_ok()) {
         u32 q = 1000000000u / hz, r = 1000000000u % hz;
         u32 ns = q * 100u + (r * 100u) / hz;                  /* exposure in ns, 32-bit only */
         u32 n = p_call(0x00284936u | 1, ns, timing, 0, 0);    /* the firmware's ns -> lines (ceil, offset, step) */
@@ -536,7 +543,7 @@ int sscan_set(u32 hz_x100)                /* e.g. 5030 = 1/50.30 s; valid 2400..
 {
     u8 b[4];
     if (hz_x100 < 2400 || hz_x100 > 100000) return -1;
-    if (p_peek8(D_MODE) != 0x0d) return -2;                  /* Creative Video only (mode code 0x0d, predicate 0x2b211e) */
+    if (!ss_is_cv()) return -2;                  /* Creative Video only (mode code 0x0d, predicate 0x2b211e) */
     if (!ss_submode_ok()) return -3;                         /* ... and its S or M exposure mode */
     ss_anchor = (i16)p_peek16(S_TV);                         /* the camera keeps showing this standard Tv */
     ss_hz = hz_x100;
