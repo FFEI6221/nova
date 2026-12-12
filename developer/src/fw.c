@@ -210,6 +210,25 @@ volatile u32 nova_block_flip;
 void p_key_inject(u32 m) { inject_mask = m; }
 static const u32 COMBO_KEY[3] = { K_MENU, K_DISP, K_FN1 };
 #define HOLD_SCANS 55                      /* about 0.55 s */
+#ifdef NOVA_G80
+/* port13 G80: keep the camera awake while the S9 / NOVA menu is used. The key task posts every key change to the UI as
+ * message 0xd2001 (mailbox 0x9d) through 0x1de120(key state, 0x54 bytes) right after the scan (0x1df2a0); that message is
+ * what restarts Auto LVF/Monitor Off. NOVA hides the keys while its menu is open, so nothing is posted and the monitor
+ * went dark after 1 min of S9 use. Here: on each NOVA key, at most once a second, the same message with NO key down
+ * (the camera sees activity, never a press). Runs in the key task, like the firmware's own call. Written as shifts so
+ * mkg80 leaves these G80 addresses alone. */
+#define G80_KEY_POST  (0x1de12u << 4)                      /* 0x1de120: push {r4,r5,lr}; sub sp,#0x14 */
+static u32 g80_awake_t;
+static const u32 g80_nokeys[0x54 / 4];
+static void g80_keep_awake(void)
+{
+    u32 now = p_ticks();
+    if (now - g80_awake_t < 1000u) return;
+    g80_awake_t = now;
+    if (p_peek32(G80_KEY_POST) != 0xb085b530u) return;
+    p_call(G80_KEY_POST | 1, (u32)g80_nokeys, 0, 0, 0);
+}
+#endif
 void key_after(u32 *ks)
 {
     u32 raw = ks[0]; S.scans++; S.raw_keys = raw; S.keys_seen |= raw;
@@ -224,6 +243,7 @@ void key_after(u32 *ks)
         else if (raw & (K_UP | K_DOWN | K_LEFT | K_RIGHT)) { if (++rep_scans > 40 && (rep_scans % 9) == 0) q_push(raw & (K_UP | K_DOWN | K_LEFT | K_RIGHT)); }
         else rep_scans = 0;
 #ifdef NOVA_G80
+        if (pressed || (raw & (K_UP | K_DOWN | K_LEFT | K_RIGHT)) || *(volatile i16 *)((u8 *)ks + 0x28) || *(volatile i16 *)((u8 *)ks + 0x2c)) g80_keep_awake();
         { int d = -(*(volatile i16 *)((u8 *)ks + 0x28)), f = -(*(volatile i16 *)((u8 *)ks + 0x2c));   /* port13 G80: rear, front deltas, + = right */
           if (d) q_push(menu_compact() ? (d > 0 ? K_RIGHT : K_LEFT) : (d > 0 ? K_DOWN : K_UP));
           if (f) q_push((menu_compact() ? (f > 0 ? K_RIGHT : K_LEFT) : (f > 0 ? K_DOWN : K_UP)) | (f > 0 ? K_FD_NEXT : K_FD_PREV));   /* S9: front dial = pages */
