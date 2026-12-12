@@ -378,17 +378,40 @@ static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
     }
     return 1;
 }
+/* spots where the chip had to give way to a native element (a blinking icon, a filter name that comes and goes) stay
+ * blocked for 4 s, so the chip does not hop back and flash */
+#define G80_NBLK 4
+static struct { int y0, y1; u32 until; } g80_blk[G80_NBLK];
+static int g80_blocked(int y, int h, u32 now)
+{
+    for (int i = 0; i < G80_NBLK; i++) if ((int)(g80_blk[i].until - now) > 0 && y < g80_blk[i].y1 && g80_blk[i].y0 < y + h) return 1;
+    return 0;
+}
+static void g80_block(int y, int h, u32 now)
+{
+    int k = 0;
+    for (int i = 1; i < G80_NBLK; i++) if ((int)(g80_blk[i].until - g80_blk[k].until) < 0) k = i;   /* replace the oldest */
+    g80_blk[k].y0 = y - 4; g80_blk[k].y1 = y + h + 4; g80_blk[k].until = now + 4000;
+}
 static void g80_chip_place(hud_elem *e)
 {
-    u32 fb = osd_front(); int cx = ((SCR_W - e->w) / 2) & ~(HUD_ALIGN - 1), ny = -1;
-    if (fb) for (int y = 8; y <= 120 && ny < 0; y += 4) if (g80_px_free(e, fb, cx, y, e->w, e->h)) ny = y;
+    u32 fb = osd_front(), now = p_ticks(); int cx = ((SCR_W - e->w) / 2) & ~(HUD_ALIGN - 1), ny = -1;
+    if (fb) for (int y = 8; y <= 120 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, cx, y, e->w, e->h)) ny = y;
     u32 irq; hud_lock(&irq);
     if (ny >= 0) { e->x = cx; e->y = ny; e->placed = 1; } else e->placed = 0;
     hud_unlock(irq);
 }
 static void g80_chip_tick(u32 now)
 {
-    static u32 t_last;
+    static u32 t_last, ny_last;
+    for (int i = 0; i < n_elem; i++) if (E[i].slot == HUD_SLOT_CHIP) {
+        hud_elem *e = &E[i];
+        if (e->n_yield != ny_last) {                                     /* gave way: block that spot, move now */
+            ny_last = e->n_yield;
+            if (e->placed) g80_block(e->y, e->h, now);
+            if (e->want) { g80_chip_place(e); t_last = now; }
+        }
+    }
     if ((int)(now - t_last) < 700) return;
     t_last = now;
     for (int i = 0; i < n_elem; i++) if (E[i].slot == HUD_SLOT_CHIP && E[i].want) g80_chip_place(&E[i]);
