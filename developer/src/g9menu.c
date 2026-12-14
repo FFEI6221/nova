@@ -9,8 +9,10 @@
 
 #ifdef __arm__
 int fn_extra_set(int (*h)(int code));                /* native.c (G9P) */
+void fn_keep(void);                                  /* native.c: re-assert the Open-NOVA Fn slot */
 #else   /* ---- PC simulator: module stubs (the modules themselves are tested on the camera image by emu.py) ---- */
 static int fn_extra_set(int (*h)(int)) { (void)h; return 0; }
+static void fn_keep(void) {}
 int  g9_ae_init(void) { return 0; } int g9_ae_apply(const g9_ae_cfg *c) { (void)c; return 0; } void g9_ae_remove(void) {}
 int  g9_night_init(void) { return 0; } int g9_night_apply(const g9_night_cfg *c) { (void)c; return 0; } void g9_night_remove(void) {} void g9_night_poll(void) {}
 int  g9_night_active(void) { return 0; }
@@ -135,6 +137,18 @@ static int slot_take(int k, int slot)
     fn_saved[k] = m; fn_slot[k] = slot;
     p_poke8(FN_MIRROR + (u32)slot, FN_CODE[k]);              /* RAM working copy only: the saved settings (U 0x400df..) stay untouched */
     return 0;
+}
+/* The camera reloads its Fn table working copy from the saved settings (seen on the G80 after a video recording), which
+ * drops our RAM-only code from the slot. Put it back whenever the slot holds a plain camera code again, and take that
+ * code as the one to restore on release (the user may have changed the camera's own Fn setting meanwhile). */
+static void fn_keep_slots(void)
+{
+    for (int k = 0; k < 2; k++) {
+        if (fn_slot[k] < 0) continue;
+        u8 m = p_peek8(FN_MIRROR + (u32)fn_slot[k]);
+        if (m == FN_CODE[k] || m > 0x67 || (m >= 0x62 && m <= 0x64)) continue;
+        fn_saved[k] = m; p_poke8(FN_MIRROR + (u32)fn_slot[k], FN_CODE[k]);
+    }
 }
 int g9p_fn_code(int code)                                    /* UI task */
 {
@@ -293,7 +307,7 @@ void g9p_tick(u32 now, int menu_open)
 {
     static u32 slow;
     if (!booted) { booted = 1; if (cfg.g9_boot) { ae_apply(); night_apply(); fn_apply(); } }
-    if (now - slow >= 150) { slow = now; if (night_on) g9_night_poll(); }
+    if (now - slow >= 150) { slow = now; if (night_on) g9_night_poll(); fn_keep_slots(); fn_keep(); }
     if (fn_seq != fn_seq_seen) {                             /* report Fn results from the UI task */
         fn_seq_seen = fn_seq;
         if (fn_last_r < 0 ) feat_note(fn_last_r == G9P_ERR_STATE ? "Fn: not possible in this mode" : "Fn: refused", 1500);
