@@ -101,6 +101,35 @@ class Flow:
             return default
         return self.ui.ask_yes(prompt, default)
 
+    def _state_matches(self, prof: dict, observed: str, expected: str) -> bool:
+        """Whether an observed camera state satisfies the state a flash step expects.
+
+        On the G80 (runtime_key_reverts) the 'keyed' state is not observable: between the key flash and the
+        loader6 flash the pubkey reverts and the hook block is still official, so the camera reads as 'stock'.
+        Accept 'stock' wherever 'keyed' is expected for such a model."""
+        if observed == expected:
+            return True
+        if prof.get("runtime_key_reverts") and expected == "keyed":
+            return observed == "stock"
+        return False
+
+    def _battery_gate(self, d):
+        """Battery safety check before a flash. Returns None to proceed, or a _stop(...) result to return.
+
+        When the profile can read the battery (GX80/GX85) a reading below full hard-stops. When it cannot
+        (the G80 battery address is not yet known), the camera itself refuses a firmware update on a low
+        battery, so the installer asks the user to confirm the battery is full instead of stopping blind."""
+        if d.battery_checked and not d.battery_ok:
+            self.ui.say("STOP: the battery is not full. Charge it completely (until the charger light goes out), "
+                        "then start the installer again. Nothing was changed.")
+            return self._stop(EXIT_REFUSED, "the battery was not full")
+        if not d.battery_checked:
+            if not self._yes("Is the camera's battery fully charged? The camera will refuse the update if it is "
+                             "not, and losing power during a firmware write can ruin the camera.", default=True):
+                self.ui.say("STOP: charge the battery completely, then start the installer again. Nothing was changed.")
+                return self._stop(EXIT_REFUSED, "battery not confirmed full")
+        return None
+
     # ------------------------------------------------------------ guided screens (native app only)
     def _modern(self) -> bool:
         """True with the native app (its UI has `screen`); the text installer and every dry-run keep the text prompts."""
@@ -150,7 +179,8 @@ class Flow:
             describe(self.ui, d, facts)
         if d.supported and self._modern() and hasattr(self.ui, "facts"):
             self.ui.facts([("Camera", d.model), ("Firmware", d.profile["label"] if d.profile else "?"),
-                           ("Region", d.area_name), ("Battery", "full" if d.battery_ok else "not full")])
+                           ("Region", d.area_name),
+                           ("Battery", ("full" if d.battery_ok else "not full") if d.battery_checked else "please confirm")])
         return d
 
     def _connect_and_check(self, why: str, first: bool = False, screen: Optional[dict] = None) -> Decision:
@@ -355,9 +385,9 @@ class Flow:
         if not d.supported or d.state not in ("installed", "keyed"):
             self.ui.say(f"STOP: the camera is not in the expected state ({STATE_TEXT.get(d.state, d.state)}).")
             return self._stop(EXIT_VERIFY, "the camera changed unexpectedly")
-        if not d.battery_ok:
-            self.ui.say("STOP: the battery is not full. Charge it completely, then start again. Nothing was changed.")
-            return self._stop(EXIT_REFUSED, "the battery was not full")
+        stop = self._battery_gate(d)
+        if stop is not None:
+            return stop
         if self._modern():
             asked = self.ui.screen(
                 key="uninstall-playback", icon="camera", headline="Open the update question",
@@ -767,13 +797,12 @@ class Flow:
                      "Take the battery out, wait 10 seconds, and put it back. It must be fully charged.",
                      "Switch the camera on (mode dial on P) and plug the USB cable in."],
             button="The camera is ready"))
-        if not d.supported or d.state != state:
+        if not d.supported or not self._state_matches(prof, d.state, state):
             self.ui.say(f"STOP: the camera is not in the expected state ({STATE_TEXT.get(d.state, d.state)}).")
             return self._stop(EXIT_VERIFY, "the camera changed unexpectedly")
-        if not d.battery_ok:
-            self.ui.say("STOP: the battery is not full. Charge it completely (until the charger light goes out), "
-                        "then start the installer again. Nothing was changed.")
-            return self._stop(EXIT_REFUSED, "the battery was not full")
+        stop = self._battery_gate(d)
+        if stop is not None:
+            return stop
 
         if self._modern():
             asked = self.ui.screen(
@@ -863,9 +892,9 @@ class Flow:
             actions=["Leave the USB cable plugged in." if need_key else "Plug the USB cable back in.",
                      "Do not press PLAYBACK: the camera would offer the update again (if it does, choose No)."],
             button="The camera is on and connected"))
-        if not d.supported or d.state != target:
+        if not d.supported or not self._state_matches(prof, d.state, target):
             return self._stop(EXIT_VERIFY, "the camera is not as expected after the update")
-        if target == "installed" and not d.loader_ok:
+        if target == "installed" and "test_payload" in prof and not d.loader_ok:
             self.ui.say("Note: the camera's SD loader test has not passed yet. The firmware is installed; the card "
                         "is checked and the test repeated at the end.")
             self.loader_repair = True

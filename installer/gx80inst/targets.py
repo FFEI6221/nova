@@ -145,6 +145,7 @@ class Decision:
     notes: list = field(default_factory=list)     # informational lines
     profile: Optional[dict] = None
     battery_ok: bool = False
+    battery_checked: bool = False                 # False = this profile has no battery address (G80); gate asks the user
     loader_ok: Optional[bool] = None
     region_released: Optional[bool] = None        # initial-settings state 0, as on the owner's camera
     unrestricted: Optional[bool] = None           # state 0 and PAL latch 0 (owner's effective video state)
@@ -201,8 +202,9 @@ def classify_state(profile: dict, facts: CameraFacts) -> str:
 
 
 def check_loader_status(profile: dict, facts: CameraFacts) -> Optional[bool]:
-    """True if the loader ran the project's test payload exactly as after the owner's third flash."""
-    if facts.loader_status is None:
+    """True if the loader ran the project's test payload exactly as after the owner's third flash.
+    None when there is nothing to check: no reading, or a model (G80) whose profile defines no loader self-test."""
+    if facts.loader_status is None or "test_payload" not in profile:
         return None
     e = profile["test_payload"]["expect"]
     open_rc, nread, ret, tries, cell = facts.loader_status
@@ -283,6 +285,7 @@ def decide(t: Targets, facts: CameraFacts) -> Decision:
     bat = prof.get("battery")
     if bat is not None and facts.battery_code is not None:
         d.battery_ok = facts.battery_code in bat["ok_codes"]
+        d.battery_checked = True
         d.notes.append(f"battery: {bat['meaning'].get(str(facts.battery_code), 'unknown')}")
 
     if d.reasons:
