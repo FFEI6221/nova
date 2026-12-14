@@ -484,7 +484,11 @@ class Flow:
                 button="The camera is on and connected"))
         else:
             self.ui.say("The camera was checked at the start: the firmware is installed and the SD loader works.")
-        if not (d.supported and d.state == "installed" and d.loader_ok):
+        # The loader self-test (test_payload) is an extra confidence check. Models whose profile defines it
+        # (GX80/GX85) must pass it; a model without it (G80) is verified by state == "installed" alone.
+        has_selftest = "test_payload" in (d.profile or {})
+        final_ok = d.supported and d.state == "installed" and (d.loader_ok if has_selftest else True)
+        if not final_ok:
             self.ui.say("STOP: after the cold start the camera is not as expected (see above). Keep the log; do "
                         "not try to update the camera again.")
             return self._stop(EXIT_VERIFY, "the final check failed")

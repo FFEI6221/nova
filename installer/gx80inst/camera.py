@@ -230,10 +230,13 @@ class FakeCamera:
         fid = fid or opts.get("fw", "v1.2")
         prof = targets.profile_by_id(fid)
         self.prof = prof
-        b = prof["blocks"]
+        b = prof.get("blocks", {})
         area = int(opts.get("area", next(iter(prof["areas"]["tested"]))), 16)
-        model = opts.get("model", "DMC-GX80")
+        model = opts.get("model", prof["identity"]["models"][0])
         retail = "retail" in flags or "service" in flags
+        # Only the block variants the profile actually carries (a G80 profile has no stock 'ldr' or 'samples').
+        stock_blocks = {nm: b[nm]["official"] for nm in ("key", "hook", "ldr", "version")
+                        if nm in b and "official" in b[nm]}
         self.f = CameraFacts(
             usb_strings={"manufacturer": "simulated", "product": "simulated", "serial": "SIM0001"},
             version_word=h(prof["version_word"]),
@@ -241,9 +244,8 @@ class FakeCamera:
             init_state=(2 if "service" in flags else 1) if retail else 0, area_code=area,
             region_gate=0 if retail else 1, pal_latch=(1 if area in AREA_PAL else 0) if retail else 0,
             hw_latch=0, battery_code=1,
-            blocks={"key": b["key"]["official"], "hook": b["hook"]["official"], "ldr": b["ldr"]["official"],
-                    "version": b["version"]["official"]},
-            samples={a: v for a, v in prof["samples"].items() if not a.startswith("_")},
+            blocks=stock_blocks,
+            samples={a: v for a, v in prof.get("samples", {}).items() if not a.startswith("_")},
             loader_status=(0xFFFFFFFF,) * 5, payload_head=b"\xff" * 24)
         known = {"stock", "keyed", "installed", "retail", "service", "lowbatt", "modified", "weird", "badmodel",
                  "unreadable-area", ""}
@@ -292,11 +294,19 @@ class FakeCamera:
         """What the camera would look like after a completed update and restart (RAM reloaded from flash)."""
         self.ram_key = False
         b = self.prof["blocks"]
-        self.f.blocks["key"] = b["key"]["custom"] if result_state in ("keyed", "installed") else b["key"]["official"]
         loader = result_state == "installed"
+        # G80 reverts the pubkey at runtime: key is always official, state is read from the hook block.
+        if self.prof.get("runtime_key_reverts"):
+            self.f.blocks["key"] = b["key"]["official"]
+        else:
+            self.f.blocks["key"] = b["key"]["custom"] if result_state in ("keyed", "installed") else b["key"]["official"]
         self.f.blocks["hook"] = b["hook"]["loader" if loader else "official"]
-        self.f.blocks["ldr"] = b["ldr"]["loader" if loader else "official"]
-        if loader:
+        want = "loader" if loader else "official"
+        if want in b.get("ldr", {}):  # a G80 profile has no stock 'ldr' fingerprint
+            self.f.blocks["ldr"] = b["ldr"][want]
+        else:
+            self.f.blocks.pop("ldr", None)
+        if loader and "test_payload" in self.prof:
             e = self.prof["test_payload"]["expect"]
             self.f.loader_status = (e["open_rc"], e["bytes_read"], h(e["ret"]), e["min_tries"], h(e["cell"]))
 
