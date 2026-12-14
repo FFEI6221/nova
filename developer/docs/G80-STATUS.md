@@ -41,6 +41,7 @@ Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (
 | Live LUT long-list scrolling | Taken from upstream PR #33. Model-independent. Not yet tried on the camera. |
 | Tone tuner, Colour mixer, WB warmth, WB tint | Verified 14 Dec. |
 | Red frame while recording | Verified 14 Dec. |
+| NOVA Fn (Fn1, WB: Daylight, Style: Vivid, Open NOVA) | Verified 14 Dec after two fixes: Fn table address and the G80's moved mode / WB / style fields. |
 
 ## Untested (ported, needs a camera test)
 
@@ -49,7 +50,6 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | Row | How to test | Result (14 Dec) |
 |---|---|---|
 | Frame guide, Safe area | Pick a guide; the lines should be solid | **Bug:** lines show dashed, not solid |
-| NOVA Fn | Fn A: button = Fn1, function = WB: Daylight; press the Fn1 button | **Bug:** reacts on Fn2, not Fn1 (the G80 has Fn1–Fn5 + touch Fn6–Fn10, the GX80 Fn1–Fn4 + touch Fn5–Fn9) |
 | Night mode | Turn on Monitor in red, then press left/right on Monitor level | **Check:** reported as not adjustable |
 | AF point scope | NOVA Fn A = AF point scope, MF mode, press the button: a magnified view should open | not yet |
 | Operation lock (Lock DISP. / cursor keys / dials) | NOVA Fn B = Operation lock, turn on Lock dials, press the button, turn a dial (nothing happens), press again (dial works) | not yet |
