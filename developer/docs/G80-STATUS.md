@@ -38,28 +38,39 @@ Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (
 | NOVA status chip | Uses the free-spot search on the G80. |
 | Native WB / ISO / aperture / focus overlays | Work alongside NOVA. |
 | Synchro Scan detects Creative Video | Fixed in 4aa54b4. The row itself is still Untested. |
-| Live LUT long-list scrolling | Taken from upstream PR #33 (e0008ad). Model-independent. |
+| Live LUT long-list scrolling | Taken from upstream PR #33. Model-independent. Not yet tried on the camera. |
+| Tone tuner, Colour mixer, WB warmth, WB tint | Verified 14 Dec. |
+| Red frame while recording | Verified 14 Dec. |
 
 ## Untested (ported, needs a camera test)
 
 Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.c` to this file's Done table.
 
-| Group | Rows | Result |
+| Row | How to test | Result (14 Dec) |
 |---|---|---|
-| Exposure | Min. shutter speed · ISO Auto max. (video) · Exposure offset adjust · Exposure comp. in M | |
-| Colour | Tone tuner · Colour mixer · Hue per colour · WB warmth · WB tint · Film WB · Look colour · Apply instantly | |
-| Video | Texture (video / live) · Synchro Scan · Auto level control off · Red frame while recording · WB / style while recording | |
-| Photo Style | L.Monochrome D in Photo Style | |
-| Display | Night mode · Frame guide · Safe area · AF point scope | |
-| Controls | NOVA Fn · Lock DISP. · Lock cursor keys · Lock dials | |
-| Tools | Screenshot · Check file · Delete file | |
+| Frame guide, Safe area | Pick a guide; the lines should be solid | **Bug:** lines show dashed, not solid |
+| NOVA Fn | Fn A: button = Fn1, function = WB: Daylight; press the Fn1 button | **Bug:** reacts on Fn2, not Fn1 (the G80 has Fn1–Fn5 + touch Fn6–Fn10, the GX80 Fn1–Fn4 + touch Fn5–Fn9) |
+| Night mode | Turn on Monitor in red, then press left/right on Monitor level | **Check:** reported as not adjustable |
+| AF point scope | NOVA Fn A = AF point scope, MF mode, press the button: a magnified view should open | not yet |
+| Operation lock (Lock DISP. / cursor keys / dials) | NOVA Fn B = Operation lock, turn on Lock dials, press the button, turn a dial (nothing happens), press again (dial works) | not yet |
+| Hue per colour | Colour mixer page: set Red hue to the maximum, shoot something red; it should turn orange or magenta | not clear |
+| Film WB | Load a warm film (Portra 400); toggle Film WB on and off: the picture should warm and cool | not yet |
+| Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | not yet |
+| Apply instantly | With a film loaded, toggle it: on = live view shows the look at once | not yet |
+| Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
+| Auto level control off | Record a clip with loud then quiet sound; on = the quiet part stays quiet (no pumping) | not yet |
+| WB / style while recording | NOVA Fn = WB: Daylight; while recording, press the button: WB should change | not yet |
+| L.Monochrome D in Photo Style | Turn it on, Photo Style = L.Monochrome: a harder, deeper black-and-white | not yet |
+| Min. shutter speed, ISO Auto max. (video), Exposure offset adjust, Exposure comp. in M | Set a value and check the camera follows it | not yet |
+| Synchro Scan | Creative Video mode, flickering light | probably works |
+| Screenshot | Test builds only; not in the normal build | — |
 
 ## Soon (portable, not ported yet)
 
 | Feature | What is missing | Estimate | Notes |
 |---|---|---|---|
 | Camera menu theme (**In progress**) | Found by content in live G80 RAM: palette `PAL_SRC` 0x6f6d34, descriptor 0x6f71f0, widget tables `WTAB_LO` 0xb1f4ec / `WTAB_HI` 0xb213ac (same 0x1ec0 gap as on the GX80). Still open: `SET2`/`SET3` pointer tables, the renderer RAM `PAL_CUR`/`PAL_LIVE`/`PAL_LIVE_PM` (needs a normal-mode RAM read on the camera), and 13 layout code patches in postboot1. The G80 orders that code differently, so each patch site needs finding by hand (for example, the stock word for v1.2 0xa588c4 is at G80 0xa31092, not the portmap's 0xa3107e). Plus a RAM home for the 120 KiB image pool. | ½–1 day left | Plan: port the colours first, then the layout patches. The pool cannot go in high RAM: that space is live firmware in normal mode. |
-| Save / restore camera settings | The layout of the settings block the camera saves to flash | ½–1 day | The block is written to flash, so test carefully. |
+| Save / restore camera settings (with Check file, Delete file) | The layout of the settings block the camera saves to flash. Check file and Delete file act on the saved file, so they wait for this | ½–1 day | The block is written to flash, so test carefully. |
 | USB webcam, Webcam: camera HUD | usbcam (13 addresses) and hud | ~1 day | |
 | 4K 24p, Open gate, Ultraviolet | The G80 sensor readout tables (expo.c, 16 addresses) | 1–3 days, uncertain | Upstream PRs #18, #20 and #29 improve Open gate on the GX85 (16:9 full width, Creative Video gate). They become portable once the G80 tables are found. |
 | 4K bitrate (experimental) | Encoder tables | — | Low priority. The same experiment left a GX80 in a lasting failure state. |

@@ -13,14 +13,14 @@ static const char *const SOON[] = {                                        /* po
     "USB webcam", "Webcam: camera HUD (experimental)",                        /* usbcam not ported */
     "Camera menu theme",                                                      /* theme2 tables / layout sites not ported yet */
     "Save / restore camera settings",                                         /* settings block layout (saved to flash) not mapped */
+    "Check file", "Delete file",                                              /* act on the saved settings file: need Save / restore first */
 };
-static const char *const UNTESTED[] = {
+static const char *const UNTESTED[] = {                                    /* 14 Dec 2026 HW-verified and removed: Tone tuner, Colour mixer, WB warmth, WB tint, Red frame while recording */
     "Min. shutter speed", "ISO Auto max. (video)", "Exposure offset adjust", "Exposure comp. in M",
-    "Tone tuner", "Colour mixer", "Hue per colour", "WB warmth", "WB tint", "Film WB", "Look colour", "Apply instantly",
+    "Hue per colour", "Film WB", "Look colour", "Apply instantly",
     "Texture (video / live)", "L.Monochrome D in Photo Style", "Synchro Scan", "Auto level control off",
-    "Red frame while recording", "WB / style while recording", "Night mode", "NOVA Fn",
+    "WB / style while recording", "Night mode", "NOVA Fn",
     "Lock DISP.", "Lock cursor keys", "Lock dials", "AF point scope", "Frame guide", "Safe area", "Screenshot",
-    "Check file", "Delete file",
 };
 #define N_HIDE (sizeof HIDE / sizeof HIDE[0])
 #define N_SOON (sizeof SOON / sizeof SOON[0])
