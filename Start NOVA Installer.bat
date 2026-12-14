@@ -8,7 +8,7 @@ rem ============================================================
 
 set "ROOT=%~dp0"
 set "GX80_ENGINE_DIR=%ROOT%installer"
-set "GX80_ENGINE_CMD=py -3 -m gx80inst.cli"
+set "GX80_ENGINE_CMD=py -3 -m gx80inst"
 set "GX80_LIBUSB=%ROOT%installer\libusb\libusb-1.0.dll"
 
 set "EXE=%ROOT%app\bin\Release\net8.0\NOVA-Installer.exe"
