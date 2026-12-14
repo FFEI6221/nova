@@ -207,3 +207,6 @@ gx80_v13	g80	source
 0x2314c4	0x23d494	natmenu L2 page 3 handler: tail b.w in the G80 twin of the v1.2 page dispatch (L1 block 0x23fa86 = v1.2 0x233864, L2 0x23fadc..= 0x2338ba..); the resolver had a neighbouring function
 0x1f6028f	0x1f8b18a	Fn table working copy (REC slots): CONFIRMED live 14 Dec: camera menu Fn1 AF mode -> WB changed 0x1f8b18a 0x29->0x28 (and saved copy 0x400ea); Fn2 = 0x1f8b18b
 0x400df	0x400ea	Fn table, saved settings copy: CONFIRMED live 14 Dec (Fn1 byte changed with the working copy); read-only sanity check in native.c
+0x2d3770	0x1a7170	night: MTX_STATE literal of the G80 commit fn (ldr r5,[pc,#0x58] at 0x1a7116); read live 14 Dec = 0x1d962a8
+0x2d3774	0x1a7174	night: HW_MTX literal next to it; read live 14 Dec = 0x7c05646c
+0x2b6f10	0x2c7224	night: ACT_OUT literal of the active-output getter (ldr r0,[pc,#0x1b4] at 0x2c706e); read live 14 Dec = 0x1d96a34
