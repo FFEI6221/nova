@@ -648,6 +648,125 @@
     "addr": "0x49000",
     "len": 49152
    }
+  },
+  {
+   "id": "g80-v1.6",
+   "label": "G80 1.6",
+   "version_word": "0x0160",
+   "_status": "partial: recognizes the camera and reads model/region/firmware/settings (all confirmed live 14 Dec). Install (flashing) is NOT offered yet -- classify_state returns 'unknown' until the state fingerprints in 'blocks' and the loader_status/test_payload checks are captured from one real G80 install. See developer/docs/G80-STATUS.md (path B).",
+   "official_package": {
+    "name": "G80__V16.bin",
+    "sha256": "49aa4cc9d1a511198749c8de5f1a48212f7bec8739ffe913c0c77b4f7f8c8c6e",
+    "size": 76730368,
+    "search": [
+     "firmware/G80__V16.bin",
+     "~/Downloads/G80__V16.bin"
+    ],
+    "download": "DMC-G80/G85 body firmware Ver.1.6 (run Panasonic's installer to unpack G80__V16.bin)",
+    "download_site": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/"
+   },
+   "aes5": {
+    "model": "MC361",
+    "_note": "MC361 content key ships built in (gx80inst/_modelkeys.py); no key file needed."
+   },
+   "identity": {
+    "area": "0x20",
+    "word_index": "0x5ea0",
+    "words": 24,
+    "manufacturer": "Panasonic",
+    "models": [
+     "DMC-G80",
+     "DMC-G85",
+     "DMC-G81"
+    ],
+    "_note": "word_index 0x5ea0 CONFIRMED live 14 Dec: the camera reports 'Panasonic DMC-G80' through it."
+   },
+   "settings": {
+    "init_state_addr": "0x40426",
+    "area_code_addr": "0x40428",
+    "region_gate_addr": "0x4025b",
+    "_note": "init_state/area_code/region_gate confirmed live (0, 0x109, 0x0c). pal_latch/hw_latch addresses not yet found on G80 -> omitted (optional)."
+   },
+   "unrestricted": {
+    "init_state": 0,
+    "pal_latch": 0,
+    "_note": "init_state 0 = regional rules off (same meaning as GX80, confirmed live). pal_latch value unconfirmed."
+   },
+   "packages": {
+    "key": {
+     "file": "candidates/g80_v16_key_v161_signed.bin",
+     "sha256": "c41c83f11a40f673cc92f69ec4869d20a03e53c6d12b42fcd89f036ce52a7d17",
+     "size": 76730368,
+     "result_state": "keyed",
+     "recipe": [
+      {
+       "kind": "pubkey",
+       "component": "program",
+       "offset": "0x67e2ce"
+      }
+     ]
+    },
+    "loader6": {
+     "file": "candidates/g80_v16_loader6_v161_signed.bin",
+     "sha256": "7e8b37ef00949e8ade983d9608b412704300a9e773c0f8dc5afffe1a11b9f09c",
+     "size": 76730368,
+     "result_state": "installed",
+     "recipe": [
+      {
+       "kind": "loader_json",
+       "path": "project/dist/g80/loader_v6_g80.json",
+       "component": "program",
+       "link_base": "0x20000"
+      },
+      {
+       "kind": "pubkey",
+       "component": "program",
+       "offset": "0x67e2ce"
+      }
+     ]
+    }
+   },
+   "routes": {
+    "tested": {
+     "packages": [
+      "key",
+      "loader6"
+     ],
+     "note": "The two G80 flashes: key, then loader6. Default."
+    }
+   },
+   "default_route": "tested",
+   "ram_key": {
+    "tool": "g80_pubkey_patch",
+    "mode": "normal-mode-update-prompt",
+    "key_addr": "0x0069e1ce",
+    "block": "key",
+    "note": "G80 writes the pubkey into RAM at the camera's own update prompt in NORMAL mode, not service mode."
+   },
+   "header_bump": [
+    {
+     "offset": "0x1c",
+     "old": "0x60",
+     "new": "0x61"
+    },
+    {
+     "offset": "0x2bc",
+     "old": "0x60",
+     "new": "0x61"
+    }
+   ],
+   "areas": {
+    "_comment": "G80 area (market suffix) codes. Only 0x109 seen live on the developer's camera (14 Dec). The full G80 area table (firmware 0x4668a6 region) is not yet transcribed, so other codes are refused until confirmed.",
+    "tested": [
+     "0x109"
+    ],
+    "known": {
+     "0x109": {
+      "name": "EG-area (live)",
+      "model": "G80"
+     }
+    }
+   }
   }
  ]
 }

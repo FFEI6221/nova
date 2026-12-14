@@ -164,6 +164,8 @@ def parse_identity(raw: bytes) -> tuple[str, str]:
 
 
 def area_info(profile: dict, code: int) -> Optional[dict]:
+    if "areas" not in profile:
+        return None
     for k, v in profile["areas"]["known"].items():
         if h(k) == code:
             return dict(v, tested=k in profile["areas"]["tested"] or any(h(x) == code for x in profile["areas"]["tested"]))
@@ -171,7 +173,9 @@ def area_info(profile: dict, code: int) -> Optional[dict]:
 
 
 def classify_state(profile: dict, facts: CameraFacts) -> str:
-    b = profile["blocks"]
+    b = profile.get("blocks")
+    if not b or not all(k in b for k in ("key", "hook", "ldr")):
+        return "unknown"  # a profile without the state fingerprints cannot classify
     key, hook, ldr = facts.blocks.get("key"), facts.blocks.get("hook"), facts.blocks.get("ldr")
     if key == b["key"]["official"] and hook == b["hook"]["official"] and ldr == b["ldr"]["official"]:
         return "stock"
@@ -235,23 +239,25 @@ def decide(t: Targets, facts: CameraFacts) -> Decision:
             d.notes.append(f"region: {a['name']} (code 0x{facts.area_code:03x}, sold as {a['model']})"
                            + ("" if a["tested"] else " - not tested yet with this installer"))
 
-    if facts.init_state is not None:
-        d.region_released = facts.init_state == prof["unrestricted"]["init_state"]
+    unr = prof.get("unrestricted")
+    if facts.init_state is not None and unr is not None:
+        d.region_released = facts.init_state == unr["init_state"]
         d.notes.append(f"initial-settings state {facts.init_state} "
                        "(0 = regional rules off, like the developer's camera; 1 = retail; 2 = service mode)")
-    if facts.pal_latch is not None and facts.init_state is not None:
-        d.unrestricted = d.region_released and facts.pal_latch == prof["unrestricted"]["pal_latch"]
+    if facts.pal_latch is not None and facts.init_state is not None and unr is not None:
+        d.unrestricted = d.region_released and facts.pal_latch == unr["pal_latch"]
     if facts.hw_latch is not None:
         d.notes.append(f"hardware recording-limit latch: {facts.hw_latch} "
                        "(0 = firmware applies the 29:59 limit, as on the developer's camera; NOVA lifts it)")
 
-    bad = [a for a, want in prof["samples"].items() if not a.startswith("_") and facts.samples.get(a) != want]
+    bad = [a for a, want in prof.get("samples", {}).items() if not a.startswith("_") and facts.samples.get(a) != want]
     if bad:
         d.reasons.append(f"{len(bad)} parts of the camera's firmware differ from Panasonic's official "
                          f"{prof['label']}. Fix: take the card out, take the battery out for 10 seconds, put it back, "
                          "and try again. If it still happens, this camera has modified firmware that the installer "
                          "does not know.")
-    if facts.blocks.get("version") != prof["blocks"]["version"]["official"]:
+    ver_block = prof.get("blocks", {}).get("version")
+    if ver_block is not None and facts.blocks.get("version") != ver_block["official"]:
         d.reasons.append("The firmware version area differs from Panasonic's official firmware.")
 
     d.state = classify_state(prof, facts)
@@ -260,8 +266,8 @@ def decide(t: Targets, facts: CameraFacts) -> Decision:
                          "It will not touch it.")
     d.loader_ok = check_loader_status(prof, facts) if d.state == "installed" else None
 
-    bat = prof["battery"]
-    if facts.battery_code is not None:
+    bat = prof.get("battery")
+    if bat is not None and facts.battery_code is not None:
         d.battery_ok = facts.battery_code in bat["ok_codes"]
         d.notes.append(f"battery: {bat['meaning'].get(str(facts.battery_code), 'unknown')}")
 

@@ -124,23 +124,38 @@ def collect_facts(cam, t: Targets) -> CameraFacts:
     prof = t.profile(f.version_word)
     if prof is None:
         return f
-    ident = prof["identity"]
-    f.identity = cam.words(h(ident["area"]), h(ident["word_index"]), ident["words"])
-    st = prof["settings"]
-    f.init_state = struct.unpack("<H", cam.read(h(st["init_state_addr"]), 2))[0]
-    f.area_code = struct.unpack("<H", cam.read(h(st["area_code_addr"]), 2))[0]
-    f.region_gate = cam.read(h(st["region_gate_addr"]), 1)[0]
-    f.pal_latch = struct.unpack("<I", cam.read(h(st["pal_latch_addr"]), 4))[0]
-    f.hw_latch = struct.unpack("<H", cam.read(h(st["hw_latch_addr"]), 2))[0]
-    f.battery_code = cam.read(h(prof["battery"]["bar_code_addr"]), 1)[0]
-    for name, b in prof["blocks"].items():
+    # Each read is profile-driven: a field whose address the profile omits is skipped, not read.
+    # GX80 profiles carry every key, so this is identical to reading them all; a partial profile
+    # (e.g. a camera still being brought up, where some addresses are not yet confirmed) recognizes
+    # and reports what it can instead of crashing on a missing/placeholder address. The diagnose side
+    # (targets.classify) already treats every one of these facts as optional.
+    ident = prof.get("identity")
+    if ident and "word_index" in ident:
+        f.identity = cam.words(h(ident["area"]), h(ident["word_index"]), ident["words"])
+    st = prof.get("settings", {})
+    if "init_state_addr" in st:
+        f.init_state = struct.unpack("<H", cam.read(h(st["init_state_addr"]), 2))[0]
+    if "area_code_addr" in st:
+        f.area_code = struct.unpack("<H", cam.read(h(st["area_code_addr"]), 2))[0]
+    if "region_gate_addr" in st:
+        f.region_gate = cam.read(h(st["region_gate_addr"]), 1)[0]
+    if "pal_latch_addr" in st:
+        f.pal_latch = struct.unpack("<I", cam.read(h(st["pal_latch_addr"]), 4))[0]
+    if "hw_latch_addr" in st:
+        f.hw_latch = struct.unpack("<H", cam.read(h(st["hw_latch_addr"]), 2))[0]
+    bat = prof.get("battery")
+    if bat and "bar_code_addr" in bat:
+        f.battery_code = cam.read(h(bat["bar_code_addr"]), 1)[0]
+    for name, b in prof.get("blocks", {}).items():
         if not name.startswith("_"):
             f.blocks[name] = sha(cam.read(h(b["addr"]), b["len"]))
-    for a in prof["samples"]:
+    for a in prof.get("samples", {}):
         if not a.startswith("_"):
             f.samples[a] = sha(cam.read(h(a), 1024))
-    f.loader_status = struct.unpack("<5I", cam.read(h(prof["loader_status"]["addr"]), 20))
-    f.payload_head = cam.read(h(prof["loader_status"]["payload_addr"]), 24)
+    ls = prof.get("loader_status")
+    if ls and "addr" in ls:
+        f.loader_status = struct.unpack("<5I", cam.read(h(ls["addr"]), 20))
+        f.payload_head = cam.read(h(ls["payload_addr"]), 24)
     return f
 
 

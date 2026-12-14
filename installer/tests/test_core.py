@@ -17,9 +17,10 @@ PROFS = (P12, P13)
 
 class TestTargetData(unittest.TestCase):
     def test_both_versions_supported(self):
-        self.assertEqual(sorted(f["id"] for f in T.data["firmware"]), ["v1.2", "v1.3"])
+        self.assertEqual(sorted(f["id"] for f in T.data["firmware"]), ["g80-v1.6", "v1.2", "v1.3"])
         self.assertEqual(T.profile(0x0120)["id"], "v1.2")
         self.assertEqual(T.profile(0x0130)["id"], "v1.3")
+        self.assertEqual(T.profile(0x0160)["id"], "g80-v1.6")
 
     def test_bad_data_rejected(self):
         bad = json.loads(paths.targets_file().read_text())
