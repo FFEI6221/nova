@@ -131,6 +131,11 @@ int c24_bad_index;                       /* index of the first non-stock patch s
 int c24_set(int mode)
 {
     u32 i;
+#ifdef NOVA_G80
+    /* G80: native 4K 24p; the GX80 timing / LVM / engine-key sites are not verified on the G80 (some map to unrelated
+     * code), so only OFF is accepted. */
+    if (mode != C24_OFF) return C24E_PA;
+#endif
     if (!not_recording_ok()) return C24E_REC;
     if ((mode == C24_2398_FW || mode == C24_2400_FW) && (p_peek16(0x01f5d0c8u + 0x34e) & 0xf00) != 0x300u)
         return C24E_ASPECT;              /* the mode-9 capture window follows the still aspect (open-gate.md 2.1) */
