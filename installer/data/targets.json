@@ -665,6 +665,11 @@
     "download": "DMC-G80/G85 body firmware Ver.1.6 (run Panasonic's installer to unpack G80__V16.bin)",
     "download_site": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/fts/dl/g80_g81_g85.html"
    },
+   "calibration_ram": {
+    "_comment": "Settings/calibration area (service area 0x20, 49152 bytes) mirrored in RAM at service address 0x80000000 + addr. Read through the same 1 KiB block reads (opcode 0x5c) as the camera check: seconds, where the slow word-by-word copy (opcode 0x38) stalls at 0% on G80. Verified on the owner's live G80 2026-12-14: reads Panasonic DMC-G80 identity at +0xBD40, 49152 bytes, full byte variety. Same settings address as GX80 (0x49000); the quick copy still validates the bytes and falls back to the slow copy if they are not the camera's calibration.",
+    "addr": "0x49000",
+    "len": 49152
+   },
    "aes5": {
     "model": "MC361",
     "_note": "MC361 content key ships built in (gx80inst/_modelkeys.py); no key file needed."
