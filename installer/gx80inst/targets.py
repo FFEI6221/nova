@@ -174,9 +174,23 @@ def area_info(profile: dict, code: int) -> Optional[dict]:
 
 def classify_state(profile: dict, facts: CameraFacts) -> str:
     b = profile.get("blocks")
-    if not b or not all(k in b for k in ("key", "hook", "ldr")):
+    if not b:
         return "unknown"  # a profile without the state fingerprints cannot classify
     key, hook, ldr = facts.blocks.get("key"), facts.blocks.get("hook"), facts.blocks.get("ldr")
+    if profile.get("runtime_key_reverts"):
+        # G80: the public-key RAM patch is applied only transiently at the update prompt, so at normal
+        # runtime the pubkey block is always the official (Panasonic) one, whether or not NOVA is installed.
+        # The hook block is the stable discriminator: official = stock, loader = NOVA installed. The 'keyed'
+        # intermediate state is not observable at runtime here (the install does key then loader6 in one go;
+        # each flash is verified in the flow, not via this classifier).
+        hk = b.get("hook", {})
+        if hook == hk.get("official"):
+            return "stock"
+        if hook == hk.get("loader"):
+            return "installed"
+        return "unknown"
+    if not all(k in b for k in ("key", "hook", "ldr")):
+        return "unknown"
     if key == b["key"]["official"] and hook == b["hook"]["official"] and ldr == b["ldr"]["official"]:
         return "stock"
     if key == b["key"]["custom"] and hook == b["hook"]["official"] and ldr == b["ldr"]["official"]:

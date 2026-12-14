@@ -653,7 +653,7 @@
    "id": "g80-v1.6",
    "label": "G80 1.6",
    "version_word": "0x0160",
-   "_status": "partial: recognizes the camera and reads model/region/firmware/settings (all confirmed live 14 Dec). Install (flashing) is NOT offered yet -- classify_state returns 'unknown' until the state fingerprints in 'blocks' and the loader_status/test_payload checks are captured from one real G80 install. See developer/docs/G80-STATUS.md (path B).",
+   "_status": "working: recognizes the camera (model/region/firmware/settings) and classifies stock vs NOVA-installed from the hook block (all read live 14 Dec 2026). Still to confirm with a full install run: the per-flash verification (ldr.official stock fingerprint, loader_status/test_payload expect{}), and one real stock->install->remove cycle. See developer/docs/G80-STATUS.md (path B).",
    "official_package": {
     "name": "G80__V16.bin",
     "sha256": "49aa4cc9d1a511198749c8de5f1a48212f7bec8739ffe913c0c77b4f7f8c8c6e",
@@ -765,6 +765,32 @@
       "name": "EG-area (live)",
       "model": "G80"
      }
+    }
+   },
+   "runtime_key_reverts": true,
+   "blocks": {
+    "_comment": "SHA-256 of 1 KiB RAM blocks (service addr = 0x80000000 + linked). G80 differs from GX80: the pubkey RAM patch is transient (applied at the update prompt), so at runtime key is ALWAYS official. State is read from the HOOK block: official=stock, loader=NOVA installed (runtime_key_reverts). Captured 14 Dec 2026 from the developer's camera (NOVA installed): hook.loader/ldr.loader/key.official/version.official read live; hook.official reverse-derived from the known 4-byte loader branch (0x2c9c4c fff781fc<->75f5d8f9), exact because the install touches only those 4 bytes in this block; key.custom computed by splicing the NOVA pubkey. ldr.official (stock) not yet captured (needs a stock camera) and not required: classify keys on hook.",
+    "key": {
+     "addr": "0x69e000",
+     "len": 1024,
+     "official": "d149f52c2febee9bcc2c9025dcd2de2db5c7c560c0985d2c2245dfd94436e430",
+     "custom": "71f40dbdd471e1fd9105ccb9339ddb1b4dec4d469de558c1264e8fd97a11bc21"
+    },
+    "hook": {
+     "addr": "0x2c9c00",
+     "len": 1024,
+     "official": "fb9319136c555741ba945f8a5a99d8258f32163ad0a3e95324101e1cb50a3c29",
+     "loader": "005eae82f760525023dc3acb34be2fae11091389096796561ea035a78b65d666"
+    },
+    "ldr": {
+     "addr": "0x3f000",
+     "len": 256,
+     "loader": "6536ea446667c60964c455d14a932f2c10ce995bcf5bb7b76b874a40759fff04"
+    },
+    "version": {
+     "addr": "0xa0000",
+     "len": 1024,
+     "official": "6596a49023d15a39c8cf770fd8f702d8f4d225425c8f3f89052b4e9e2fb70df5"
     }
    }
   }
