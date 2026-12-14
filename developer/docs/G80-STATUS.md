@@ -61,7 +61,7 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | **No visible effect** (14 Dec). Suspect: the G80 Photo Style tables hold more styles (Cinelike built in) |
 | Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
 | Auto level control off | Record a clip with loud then quiet sound; on = the quiet part stays quiet (no pumping) | not yet |
-| Min. shutter speed, ISO Auto max. (video), Exposure offset adjust | Set a value and check the camera follows it | Applied on the camera (patches read live, 14 Dec). First try said "v1.2 only" (probably leftover patches after a warm restart; worked after a power cycle). Behaviour still to confirm |
+| Min. shutter speed, ISO Auto max. (video), Exposure offset adjust | Set a value and check the camera follows it | **Not working** (14 Dec): the patches are written (read live) but the camera does not follow them. Also said "v1.2 only" once (worked after a power cycle). Next: find which G80 code reads the Auto ISO table |
 | Synchro Scan | Creative Video mode, flickering light | probably works |
 | Screenshot | Test builds only; not in the normal build | — |
 
