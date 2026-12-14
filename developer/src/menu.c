@@ -143,9 +143,10 @@ static void list_layout(int n, int x, int w, int top, int vis)
 static int list_max_scroll(void) { int m = L.y[L.n] - L.vis; return m > 0 ? m : 0; }
 static void list_show(int i, int snap)
 {
+    int vis = LIST_H; L.vis = vis;                            /* the viewport is 36 px shorter with the key hints: using the stale one clips the last row */
     int t = L.scroll_to, top = L.y[i], bot = L.y[i + 1];
     if (i > 0 && L.h[i - 1] == HDR_H && top - HDR_H < t) top -= HDR_H;
-    if (top < t) t = top; if (bot > t + L.vis) t = bot - L.vis;
+    if (top < t) t = top; if (bot > t + vis) t = bot - vis;
     t = clampi(t, 0, list_max_scroll()); L.scroll_to = t; L.fling = 0;
     if (snap) { L.scroll.x = t << 16; L.scroll.v = 0; L.hl.x = L.y[i] << 16; L.hlh.x = L.h[i] << 16; L.hl.v = L.hlh.v = 0; }
 }
