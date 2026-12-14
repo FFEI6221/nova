@@ -23,6 +23,9 @@ developer/tools/port13/cache/
 /dumps/
 /firmware/
 /candidates/
+# Panasonic firmware copied into the installer's dev tree (never commit: copyright + size)
+installer/project/firmware/
+installer/project/candidates/
 /keys/
 /tmp/
 /work/

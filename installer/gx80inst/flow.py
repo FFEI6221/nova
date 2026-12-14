@@ -793,6 +793,19 @@ class Flow:
         if need_key and self.pending_key_problem:
             raise InstallerError(self.pending_key_problem, EXIT_START)
 
+        if i == 1 and self._modern():
+            self.ui.screen(
+                key="overview", icon="info", headline="How each update works",
+                text="An update is a hand-off between this app and the camera. Every screen tells you where to act: "
+                     "IN THE APP, on the CARD, or on the CAMERA. You never start an update on the camera yourself — "
+                     "the app tells you the exact moment.",
+                actions=["CARD — the app writes the update file to the SD card (card in this computer).",
+                         "CAMERA — you move the card to the camera and press PLAYBACK; the camera offers the update.",
+                         "APP — the app unlocks the camera over USB (automatic; lasts only while the battery stays in).",
+                         "CAMERA — you choose Yes on the camera; it rewrites its firmware and restarts by itself.",
+                         ("Then the same four steps again for update 2 of 2." if n > 1 else "Then the final step.")],
+                button="Got it — start update 1" if n > 1 else "Got it — start")
+
         self._step(f"prepare the card for firmware update {i} of {n}", phase=1 + i)
         self.prepare_card(prof, f"flash:{name}")
 
@@ -801,8 +814,8 @@ class Flow:
             self.ui.say("Put the card in the camera. Take the battery out, wait 10 seconds, put it back (a FULLY "
                         "CHARGED battery).")
         d = self._connect_and_check("pre-update check", screen=dict(
-            key=f"prepare-{i}", icon="battery", headline="Get the camera ready",
-            text="The card is ready. Now it goes back in the camera.",
+            key=f"prepare-{i}", icon="battery", headline="On the camera — get it ready",
+            text="The card is ready. Now it goes back in the camera. Do these on the CAMERA, not in the app.",
             actions=["Take the SD card out of the computer (the installer has already ejected it safely)."
                      if self.card_ejected else "Eject the SD card from the computer (right-click it, then Eject).",
                      "Put the card in the camera.",
@@ -818,8 +831,8 @@ class Flow:
 
         if self._modern():
             asked = self.ui.screen(
-                key=f"playback-{i}", icon="camera", headline="Open the update question",
-                text="The camera should now offer to update its firmware. Do not answer it yet.",
+                key=f"playback-{i}", icon="camera", headline="On the camera — open the update question",
+                text="The camera should now offer to update its firmware. Do this on the CAMERA. Do not answer it yet.",
                 actions=["Press the PLAYBACK button on the camera.",
                          "A question about updating the firmware appears on the camera's screen."],
                 button="Yes, I see the question", secondary="No, nothing happened") == "primary"
