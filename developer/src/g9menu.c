@@ -95,7 +95,11 @@ static int ae_apply(void)
     int r = once(&ae_init, g9_ae_init);
     if (r == 0) r = g9_ae_apply(&c);
     if (r < 0) { if (ae_on) g9_ae_remove(); ae_on = 0; st("Auto ISO: ", err_text(r)); return r; }
+#ifdef NOVA_G80
+    ae_on = 1; st("Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)", 0); return 0;
+#else
     ae_on = 1; st("Auto ISO limits set (camera ISO Limit Set must be OFF)", 0); return 0;
+#endif
 }
 void g9p_ae_changed(item *it) { (void)it; ae_apply(); menu_toast(status, 1800); }
 
