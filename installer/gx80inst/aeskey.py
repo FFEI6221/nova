@@ -25,9 +25,17 @@ from . import InstallerError, EXIT_START, EXIT_VERIFY, paths
 from . import rebuild as rebuildmod
 
 
+def _builtin_key(prof: dict) -> Optional[bytes]:
+    """The built-in content key for this profile's model, or None if the model has no built-in key."""
+    from ._modelkeys import BUILTIN_KEYS
+    model = prof["aes5"]["model"].encode("ascii") if "aes5" in prof else rebuildmod.MODEL
+    return BUILTIN_KEYS.get(model)
+
+
 def profile_uses_builtin_key(prof: dict) -> bool:
-    """True for the GX80 family: no per-model key file is needed."""
-    return "aes5" not in prof
+    """True when the model's key ships with the installer (no local key file needed). GX80 family and any other
+    model whose key is in _modelkeys.BUILTIN_KEYS."""
+    return _builtin_key(prof) is not None
 
 
 def _candidates(prof: dict) -> list[Path]:
@@ -60,9 +68,9 @@ def key_file_for(prof: dict) -> Optional[Path]:
 def missing_key_text(prof: dict) -> str:
     a = prof["aes5"]
     where = "\n  ".join(str(p) for p in _candidates(prof))
-    return (f"The content key for firmware {prof['label']} was not found. This key is not part of NOVA and is "
-            f"never shared in the download; the project maintainer sends it to each tester privately. Save it as "
-            f"'{a['key_file']}' (32 hex characters) in one of these places and start again:\n  " + where)
+    return (f"Your unlock code for the {prof['label']} was not found. This code is not part of NOVA and is never "
+            f"in the download — the project sends it to each tester personally. Save the little file we sent you, "
+            f"named '{a['key_file']}', in one of these places and start again:\n  " + where)
 
 
 def _parse_key(raw: bytes, prof: dict) -> bytes:
@@ -70,10 +78,11 @@ def _parse_key(raw: bytes, prof: dict) -> bytes:
     try:
         key = bytes.fromhex(txt)
     except ValueError:
-        raise InstallerError(f"the key file for firmware {prof['label']} is not 32 hex characters", EXIT_VERIFY) from None
+        raise InstallerError(f"Your unlock code file for the {prof['label']} does not look right. It should be one "
+                             f"line of letters and numbers, exactly as we sent it.", EXIT_VERIFY) from None
     if len(key) != 16:
-        raise InstallerError(f"the key file for firmware {prof['label']} decodes to {len(key)} bytes, expected 16",
-                             EXIT_VERIFY)
+        raise InstallerError(f"Your unlock code file for the {prof['label']} is the wrong length. Please use the "
+                             f"file exactly as we sent it, without changing it.", EXIT_VERIFY)
     return key
 
 
@@ -82,14 +91,14 @@ def resolve(prof: dict) -> tuple[bytes, bytes]:
 
     Raises InstallerError(EXIT_START) with a where-to-put-it message if a required key file is absent.
     """
-    if profile_uses_builtin_key(prof):
-        return rebuildmod.KEY, rebuildmod.MODEL
+    model = prof["aes5"]["model"].encode("ascii") if "aes5" in prof else rebuildmod.MODEL
+    builtin = _builtin_key(prof)
+    if builtin is not None:
+        return builtin, model
     kf = key_file_for(prof)
     if kf is None:
         raise InstallerError(missing_key_text(prof), EXIT_START)
-    key = _parse_key(kf.read_bytes(), prof)
-    model = prof["aes5"]["model"].encode("ascii")
-    return key, model
+    return _parse_key(kf.read_bytes(), prof), model
 
 
 def validate_against(prof: dict, official_firmware: bytes) -> bytes:
@@ -102,11 +111,13 @@ def validate_against(prof: dict, official_firmware: bytes) -> bytes:
     try:
         recs = rebuildmod.records(official_firmware, expected_model=model)
     except Exception as e:  # noqa: BLE001 - surfaced as a friendly installer error
-        raise InstallerError(f"the official file is not a {model.decode()} package for firmware {prof['label']} "
-                             f"({e})", EXIT_VERIFY) from None
+        raise InstallerError(f"The Panasonic file you picked does not look like the update file for the "
+                             f"{prof['label']}. Please download the one for your camera and try again.",
+                             EXIT_VERIFY) from None
     pr = next((r for r in recs if r["name"] == "program" and r["bytes"]), None)
     if pr is None:
-        raise InstallerError(f"the official file has no program component for firmware {prof['label']}", EXIT_VERIFY)
+        raise InstallerError(f"The Panasonic file you picked does not look like the update file for the "
+                             f"{prof['label']}. Please download the one for your camera and try again.", EXIT_VERIFY)
     plain = rebuildmod._decrypt_cached(
         official_firmware[pr["file_offset"]:pr["file_offset"] + pr["bytes"]], pr["field16"], key)
     # a correct key yields clean ARM: the first 64 bytes are low-entropy (few distinct bytes, many zeros). A wrong
@@ -114,6 +125,7 @@ def validate_against(prof: dict, official_firmware: bytes) -> bytes:
     head = plain[:256]
     if len(set(head)) > 200 or head.count(0) < 8:
         raise InstallerError(
-            f"the content key for firmware {prof['label']} does not decrypt the official file (the program image "
-            f"stays scrambled). Check that the key file is the right one for this camera.", EXIT_VERIFY)
+            f"Your unlock code does not match the Panasonic file for the {prof['label']}. Please check you are "
+            f"using the unlock code we sent you for this camera, and the Panasonic file for this camera.",
+            EXIT_VERIFY)
     return key

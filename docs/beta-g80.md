@@ -1,40 +1,39 @@
-# NOVA on the DMC-G80 / G85 — beta
+# Trying NOVA on the G80 / G85 (beta)
 
-Unofficial community project. No warranty. Not made or supported by Panasonic. Flashing camera firmware carries a
-real risk: if the camera loses power while it writes firmware, it may never start again.
+This is a free community project. It is not from Panasonic, and Panasonic does not support it. It changes the
+camera's own software. There is a real risk: if the camera loses power while it is updating itself, it can stop
+working for good, with no known way to fix it. Only try this if you are comfortable with that.
 
-This beta is for a few technical G80 owners on firmware 1.6. It is not a public release yet.
+Right now this is a small test with a few G80 owners. It is not open to everyone yet.
 
-## What you need
+## Before you start, you need
 
-1. **Your camera's own firmware file** from Panasonic. Download the DMC-G80/G85 body firmware from Panasonic's
-   support site and unpack it to get the `.bin`. NOVA never ships Panasonic's firmware; you bring your own.
-2. **The content key for the G80.** The maintainer sends this to you privately (not here, not in the download).
-   Save it as `installer/project/keys/g80_aes5.key` — one line, 32 hex characters.
-3. A full battery, a USB cable straight into the computer (not a hub), and an SD card formatted in the camera.
+1. **Panasonic's own update file for your camera.** You download this yourself from Panasonic's website
+   (search for "DMC-G80 firmware" or "DMC-G85 firmware") and unpack it to get the file. We never give you
+   Panasonic's file — you get it straight from them.
+2. **A full battery**, the camera's USB cable plugged **straight into the computer** (not through a hub or dock),
+   and a memory card you have formatted in the camera.
 
-The key never leaves your computer. The installer reads it only to rebuild the two bootstrap packages from your own
-Panasonic firmware, on your machine.
+That's it. There is no code to request and nothing to set up by hand — the app has everything else it needs.
 
-## Install
+## Installing
 
-> This phase of the installer is still being finished (the guided G80 flow and the tested uninstall path). Until it
-> lands, installing means the manual runbooks in `installer/project/` and is for maintainers only. This page is the
-> tester-facing guide it will follow.
+> The easy one-app version of these steps is still being finished. Until it is ready, installing is done by hand and
+> is only for the people building the project. This page is the guide the finished app will follow.
 
-1. Run the installer. It reads your camera (nothing is changed) and reports the firmware and battery.
-2. It asks for your Panasonic firmware file and finds your key file. If the key is missing or wrong, it stops and
-   tells you exactly what to do — it never guesses a key.
-3. It builds the two bootstrap packages on your computer, then walks you through the two flashes. Follow the
-   on-screen steps and never remove power during a write.
-4. After the second flash it copies the NOVA payload to the card. The camera starts with NOVA.
+1. Start the app. It looks at your camera and tells you what it found. It does not change anything yet.
+2. It asks for the Panasonic file you downloaded. If you pick the wrong one, it tells you plainly and lets you try
+   again.
+3. It gets the update ready on your computer, then guides you through two updates on the camera, one screen at a
+   time. **Never unplug or switch off the camera while it is updating.**
+4. When it finishes, it copies NOVA onto the memory card. The camera starts up with NOVA.
 
-## Remove NOVA
+## Going back to normal
 
-The installer's **Remove NOVA** option puts Panasonic's own firmware back. (Being proven on the G80 before the beta
-opens.)
+The app has a **"Remove NOVA"** button that puts the camera's original Panasonic software back. (We are making sure
+this works on the G80 before the test opens to more people.)
 
-## What works today
+## What works so far
 
-See [../developer/docs/G80-STATUS.md](../developer/docs/G80-STATUS.md) for the current feature list: what is tested
-on the camera, what is marked untested, and what is not ready yet.
+The list of what is tested and working, and what is not ready yet, is kept by the developers here:
+[../developer/docs/G80-STATUS.md](../developer/docs/G80-STATUS.md).

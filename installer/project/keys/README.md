@@ -10,38 +10,20 @@ Two different kinds of key live here. One is tracked; the others must never be.
 
 ## Never tracked: per-model content keys (`*.key`)
 
-The AES-5 **content key** decrypts Panasonic's own firmware so a package can be rebuilt. It is Panasonic's, not
-ours, so it is copyright-sensitive:
+The AES-5 **content key** decrypts Panasonic's own firmware so a package can be rebuilt. The installer ships one
+built-in key per supported model (`gx80inst/_modelkeys.py`): MC262 for the GX80 family and MC361 for the G80 family.
+Each is recoverable from that model's own camera (read-only, over USB) and already circulates upstream. With the key
+built in, a tester supplies nothing — only Panasonic's own firmware file, which they download themselves.
 
-- The **GX80 family** (MC262: GX80 / GX85 / GX7 Mk II) key is already public upstream and ships built into the
-  installer. No file is needed.
-- Every **other model** (G80 = MC361, and later TZ90 / GX7 / GF7) needs its key in a local file here. These files
-  are git-ignored (`*.key`, `*_aes5.key`) and are **never** committed and **never** put in a release download.
+### Local key file (fallback only)
 
-### For a beta tester
+A model whose key is **not** built in yet can supply it as a local file instead. That path stays as a fallback: for
+a firmware profile with an `aes5` block and no built-in key, the installer searches (first hit wins) the paths in
+`aes5.search`, then `installer/project/keys/<key_file>`. These files are git-ignored (`*.key`, `*_aes5.key`) and are
+never committed and never put in a release download. If none exists, the installer stops with a clear message; it
+never guesses a key and never creates one.
 
-The maintainer sends you the key for your camera **privately** (not through GitHub, not in the installer
-download). Save it here with the name the installer asks for, for example:
+### Adding a camera later
 
-```
-installer/project/keys/g80_aes5.key
-```
-
-The file is just the 16-byte key as 32 hexadecimal characters on one line, for example:
-
-```
-0123456789abcdef0123456789abcdef
-```
-
-The installer reads it only to rebuild the two bootstrap packages from Panasonic's official firmware **on your own
-computer**. The key never leaves your machine and is never written anywhere else.
-
-### Where the installer looks
-
-For a profile with an `aes5` block in `targets.json`, the installer searches (first hit wins):
-
-1. the paths listed in that profile's `aes5.search`
-2. `installer/project/keys/<key_file>`
-
-If none exists, it stops with a message naming the file and these locations. It never continues with a wrong or
-guessed key, and it never creates one.
+To add TZ90 / GX7 / GF7: recover its key from its own camera the same read-only way, add one line to
+`BUILTIN_KEYS` in `gx80inst/_modelkeys.py`, and add that model's firmware profile. No tester-side step.
