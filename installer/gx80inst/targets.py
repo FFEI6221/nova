@@ -212,9 +212,20 @@ def check_loader_status(profile: dict, facts: CameraFacts) -> Optional[bool]:
             and tries >= e["min_tries"] and cell == h(e["cell"]))
 
 
-UNKNOWN_VERSION = ("This camera has firmware version word 0x{v:04x}, which the installer does not know. "
-                   "Fix: update the camera to Panasonic's official firmware 1.3 the normal way (Panasonic support "
-                   "site, MENU > Setup > Version Disp. shows the version), then start the installer again.")
+UNKNOWN_VERSION = ("This camera's firmware is not one the installer supports (yet). Supported: {supported}. "
+                   "Fix: update the camera to Panasonic's latest official firmware the normal way (Panasonic support "
+                   "site; MENU > Setup > Version Disp. shows the version), then start the installer again. "
+                   "(version word 0x{v:04x})")
+
+
+def supported_list(t) -> str:
+    """Plain list of supported cameras and firmware, from the loaded profiles: 'DMC-GX80 / ... (firmware 1.2, 1.3);
+    DMC-G80 / ... (firmware G80 1.6)'."""
+    groups: dict = {}
+    for p in t.data["firmware"]:
+        key = " / ".join(p["identity"]["models"])
+        groups.setdefault(key, []).append(p["label"])
+    return "; ".join(f"{models} (firmware {', '.join(labels)})" for models, labels in groups.items())
 
 
 def decide(t: Targets, facts: CameraFacts) -> Decision:
@@ -223,7 +234,7 @@ def decide(t: Targets, facts: CameraFacts) -> Decision:
     prof = t.profile(facts.version_word)
     if prof is None:
         u = t.unsupported(facts.version_word)
-        return Decision(False, "n/a", EXIT_REFUSED, [u["message"] if u else UNKNOWN_VERSION.format(v=facts.version_word)])
+        return Decision(False, "n/a", EXIT_REFUSED, [u["message"] if u else UNKNOWN_VERSION.format(v=facts.version_word, supported=supported_list(t))])
     d = Decision(True, "unknown", EXIT_OK, profile=prof)
     d.notes.append(f"firmware {prof['label']} (version word 0x{facts.version_word:04x})")
     model_problem = False
@@ -237,8 +248,8 @@ def decide(t: Targets, facts: CameraFacts) -> Decision:
         d.model = model
         d.notes.append(f"model: {man} {model}")
         if man != ident["manufacturer"] or model not in ident["models"]:
-            d.reasons.append(f"This camera reports itself as '{man} {model}'. Only the Panasonic DMC-GX80 / "
-                             "DMC-GX85 / DMC-GX7MK2 is supported.")
+            d.reasons.append(f"This camera reports itself as '{man} {model}', but this firmware version belongs to "
+                             f"the {' / '.join(ident['models'])}. The installer will not touch it.")
             model_problem = True
 
     if facts.area_code is None:

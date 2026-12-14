@@ -231,7 +231,7 @@ class TestDecisionRegionsModels(unittest.TestCase):
         for v in (0x0100, 0x0110, 0x0140, 0x0121, 0xffff):
             d = decide(T, FakeCamera(T, f"version={v:#06x}").facts())
             self.assertEqual(d.exit_code, EXIT_REFUSED, hex(v))
-            self.assertIn("official firmware 1.3", d.reasons[0])
+            self.assertIn("latest official firmware", d.reasons[0]); self.assertIn("DMC-G80", d.reasons[0])
 
     def test_states_and_problems(self):
         for fw in ("v1.2", "v1.3"):
@@ -280,6 +280,37 @@ class TestReplayOwnerCamera(unittest.TestCase):
         f = collect_facts(cam, T)
         self.assertEqual(cam.reads, [T.version_word_addr])
         self.assertEqual(decide(T, f).exit_code, EXIT_REFUSED)
+
+
+class TestG80(unittest.TestCase):
+    """G80 specifics: the pubkey reverts at runtime, so state comes from the hook block; 'keyed' is not observable."""
+
+    def setUp(self):
+        self.prof = T.profile(0x0160)
+
+    def test_profile_recognised(self):
+        self.assertEqual(self.prof["id"], "g80-v1.6")
+        self.assertTrue(self.prof["runtime_key_reverts"])
+        self.assertEqual(self.prof["restore_package"], "identical")
+
+    def test_stock_and_installed_from_hook(self):
+        for scen, want in (("stock", "stock"), ("installed", "installed")):
+            d = decide(T, FakeCamera(T, f"{scen},fw=g80-v1.6").facts())
+            self.assertTrue(d.supported, (scen, d.reasons))
+            self.assertEqual(d.state, want)
+            self.assertTrue(d.battery_checked)
+
+    def test_keyed_reads_as_stock(self):
+        from gx80inst.flow import Flow
+        fl = Flow(T, quiet_ui(), FakeCamera(T, "stock,fw=g80-v1.6"), ScriptRunner(quiet_ui(), True), dry_run=True)
+        self.assertTrue(fl._state_matches(self.prof, "stock", "keyed"))
+        self.assertFalse(fl._state_matches(self.prof, "installed", "keyed"))
+        self.assertFalse(fl._state_matches(P12, "stock", "keyed"))   # GX80 keeps the key: no such allowance
+
+    def test_unknown_version_lists_supported_cameras(self):
+        d = decide(T, FakeCamera(T, "version=0x0199").facts())
+        self.assertIn("DMC-GX80", d.reasons[0])
+        self.assertIn("DMC-G80", d.reasons[0])
 
 
 if __name__ == "__main__":

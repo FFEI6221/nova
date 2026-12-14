@@ -359,7 +359,8 @@ class Flow:
             self.ui.say(f"STOP: the camera is in a state the installer does not know ({STATE_TEXT.get(d.state, d.state)}). "
                         "Nothing was changed.")
             return self._stop(EXIT_VERIFY, "the camera is in an unknown state")
-        # the restore package (official content, project-signed) is accepted because the project key is in flash
+        # the restore package is official content, project-signed. GX80/GX85 accept it because the project key
+        # stays in flash; the G80 has it re-applied into RAM at the update prompt below (runtime_key_reverts).
         name = prof["restore_package"]
         if not self.demo:
             if not package_path(prof, name).is_file():
@@ -401,6 +402,17 @@ class Flow:
         if not asked:
             self.ui.say("Switch the camera off; nothing was changed. Start again.")
             return self._stop(EXIT_VERIFY, "the camera did not offer the update")
+        # G80 (runtime_key_reverts): the project key is not resident at runtime, so re-apply it into RAM now,
+        # at the update prompt, or the camera would reject the project-signed restore package. GX80/GX85 keep
+        # the key in flash and skip this.
+        if prof.get("runtime_key_reverts"):
+            rc = self._ram_key(prof)
+            if rc != 0:
+                self.ui.say("STOP: the preparation step failed. On the camera choose No, switch it off and take the "
+                            "battery out. Nothing was written to the firmware.")
+                return self._stop(EXIT_WRITE if rc == 1 else EXIT_VERIFY, "the camera could not be prepared")
+            if self.dry_run and hasattr(self.cam, "simulate_ram_key"):
+                self.cam.simulate_ram_key()
         if self._modern():
             r = self.ui.screen(
                 key="uninstall-confirm", icon="chip", style="warn", lock=True, headline="Put Panasonic's firmware back",

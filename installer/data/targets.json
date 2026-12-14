@@ -724,6 +724,14 @@
        "offset": "0x67e2ce"
       }
      ]
+    },
+    "identical": {
+     "file": "candidates/g80_v16_identical_v161_signed.bin",
+     "size": 76730368,
+     "result_state": "stock",
+     "recipe": [],
+     "sha256": "935bc1ca0ce12b4055a4baa44e740356a8432c16de63d950e6cbf57db61b3606",
+     "history": "Stock G80__V16.bin content, NOVA-signed, header-bumped (no program patch). The back-to-stock package for Remove NOVA. Built locally from the tester's own Panasonic file; never committed/bundled."
     }
    },
    "routes": {
@@ -733,6 +741,12 @@
       "loader6"
      ],
      "note": "The two G80 flashes: key, then loader6. Default."
+    },
+    "uninstall": {
+     "packages": [
+      "identical"
+     ],
+     "note": "Remove NOVA: one flash of the stock-content package, back to Panasonic firmware."
     }
    },
    "default_route": "tested",
@@ -808,7 +822,8 @@
      "6": "error"
     },
     "_note": "Found 14 Dec 2026 by draining the live camera: this byte stepped 1->2->3 as the on-screen bars went 3->2->1 (same coding as GX80). Codes 4-6 assumed per GX80. 9 cells tracked in lockstep; this isolated device-status field chosen over the triple-buffered log cluster at 0x1d96xxx/0x1d98xxx/0x1d9b5xx."
-   }
+   },
+   "restore_package": "identical"
   }
  ]
 }

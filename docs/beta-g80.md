@@ -30,8 +30,11 @@ That's it. There is no code to request and nothing to set up by hand — the app
 
 ## Going back to normal
 
-The app has a **"Remove NOVA"** button that puts the camera's original Panasonic software back. (We are making sure
-this works on the G80 before the test opens to more people.)
+Start the app and choose **"Remove NOVA"**. It checks the camera, asks for the same Panasonic file, and guides you
+through one update on the camera. When it finishes, the camera starts with Panasonic's own software again, exactly as
+it came. You can install NOVA again any time.
+
+(Removing is built and rehearsed; we are doing a first real run on a G80 before the test opens to more people.)
 
 ## What works so far
 

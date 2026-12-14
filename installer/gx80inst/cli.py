@@ -153,7 +153,8 @@ def cmd_check_card(t, ui, a) -> int:
 
 
 def cmd_install(t, ui, a) -> int:
-    sim = a.simulate or ("stock" if a.dry_run and not a.real_camera else None)
+    default_sim = "installed" if getattr(a, "remove", False) else "stock"
+    sim = a.simulate or (default_sim if a.dry_run and not a.real_camera else None)
     if a.simulate and not a.dry_run:
         raise InstallerError("--simulate is only allowed together with --dry-run")
     cam = make_camera(t, ui, sim)
@@ -163,14 +164,16 @@ def cmd_install(t, ui, a) -> int:
     nz = nova_zip_arg(a, ui)
     flow = Flow(t, ui, cam, ScriptRunner(ui, a.dry_run), dry_run=a.dry_run, route=a.route, card=a.card,
                 nova_zip=str(nz) if nz else None, skip_backup=a.skip_backup)
+    run = flow.uninstall if getattr(a, "remove", False) else flow.install
     try:
         if a.dry_run:
-            code = flow.install()
+            code = run()
         else:
             with Lock():
-                code = flow.install()
+                code = run()
     finally:
         ui.result = flow.result_line
+        ui.next_steps = flow.next_steps
     return code
 
 
@@ -214,8 +217,8 @@ def offer_udev_rule(ui) -> None:
 
 def cmd_wizard(t, ui, a) -> int:
     """The text version of the guided installation: computer check, then install or remove NOVA."""
-    ui.box(["GX80 installer " + __version__,
-            "Prepares a Lumix GX80 / GX85 / GX7 Mark II for NOVA. You need: the camera with a FULLY",
+    ui.box(["NOVA installer " + __version__,
+            "Installs or removes NOVA on a supported Lumix camera. You need: the camera with a FULLY",
             "CHARGED battery, its USB cable, its SD card and a card reader on this computer."])
     offer_udev_rule(ui)
     if selftest(t, ui, quiet=True) != EXIT_OK:
@@ -363,6 +366,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--nova", help="NOVA release .zip for the final card step")
     s.add_argument("--skip-backup", action="store_true", help=argparse.SUPPRESS)
     s.set_defaults(fn=cmd_install)
+    s = sub.add_parser("remove", help="remove NOVA: put Panasonic's own firmware back")
+    s.add_argument("--dry-run", action="store_true", help="change nothing; simulated camera unless --real-camera")
+    s.add_argument("--real-camera", action="store_true", help="with --dry-run: read the real camera (read-only)")
+    s.add_argument("--simulate", metavar="SCENARIO", help="with --dry-run: start state of the simulated camera")
+    s.add_argument("--card", help="card folder (otherwise asked when needed)")
+    s.set_defaults(fn=cmd_install, remove=True, route=None, nova=None, skip_backup=False)
     return ap
 
 
