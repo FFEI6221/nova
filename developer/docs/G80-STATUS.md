@@ -42,6 +42,7 @@ Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (
 | Tone tuner, Colour mixer, WB warmth, WB tint | Verified 14 Dec. |
 | Red frame while recording | Verified 14 Dec. |
 | Film WB, Apply instantly | Verified 14 Dec. |
+| Exposure comp. in M | Verified 14 Dec. |
 | WB / style while recording | Verified 14 Dec (NOVA Fn page, last row). Needed the Fn-slot re-apply after recording. |
 | L.Monochrome D in Photo Style | Verified 14 Dec. Works only with no film and no V-Log LUT loaded: a loaded film replaces the Photo Style curves (same as on the GX80). |
 | Night mode | Verified 14 Dec, after fixing three firmware checks that read the wrong G80 addresses. |
@@ -60,7 +61,7 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | **No visible effect** (14 Dec). Suspect: the G80 Photo Style tables hold more styles (Cinelike built in) |
 | Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
 | Auto level control off | Record a clip with loud then quiet sound; on = the quiet part stays quiet (no pumping) | not yet |
-| Min. shutter speed, ISO Auto max. (video), Exposure offset adjust, Exposure comp. in M | Set a value and check the camera follows it | not yet |
+| Min. shutter speed, ISO Auto max. (video), Exposure offset adjust | Set a value and check the camera follows it | Applied on the camera (patches read live, 14 Dec). First try said "v1.2 only" (probably leftover patches after a warm restart; worked after a power cycle). Behaviour still to confirm |
 | Synchro Scan | Creative Video mode, flickering light | probably works |
 | Screenshot | Test builds only; not in the normal build | — |
 
