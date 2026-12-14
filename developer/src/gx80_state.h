@@ -63,7 +63,17 @@ static inline int st_iso_is_auto(void)   { int i = st_iso_index_raw(); return i 
 #define ST_MODE_A 0x10
 #define ST_MODE_S 0x11
 #define ST_MODE_M 0x12
-static inline int st_mode(void)          { return ST_R8(ST_S2 + 0x348); }
+#ifdef NOVA_G80
+/* port13 G80: S2 fields +0x78, S fields +0x9c (offset votes; mode/WB read live 14 Dec) */
+#define ST_OFF_MODE 0x3c0
+#define ST_OFF_WB   0x3c5
+#define ST_OFF_PSTY 0x1fd
+#else
+#define ST_OFF_MODE 0x348
+#define ST_OFF_WB   0x34d
+#define ST_OFF_PSTY 0x161
+#endif
+static inline int st_mode(void)          { return ST_R8(ST_S2 + ST_OFF_MODE); }
 static inline int st_mode_is_pasm(void)  { int m = st_mode(); return m == 0x0b || m == 0x10 || m == 0x11 || m == 0x12; }
 static inline int st_is_bulb(void)       { return st_tv_apex256() == 0x4000 && st_mode() == ST_MODE_M; }
 /* Physical mode-dial code from the last key event (+0x2a). CERTAIN. Ladder-2 codes P 0x0b, A 0x10, S 0x11,
@@ -72,7 +82,7 @@ static inline int st_mode_dial(void)     { return ST_R8(ST_EVT + 0x2a); }
 
 /* White balance mode, u8 (S2+0x34d). Storage CERTAIN (Wi-Fi WB set path 0x39be5c / 0x36599c);
  * 0 = AWB LIKELY (dump 0); 0x0d = colour-temperature mode CERTAIN (then Kelvin below is used). */
-static inline int st_wb_mode_raw(void)   { return ST_R8(ST_S2 + 0x34d); }
+static inline int st_wb_mode_raw(void)   { return ST_R8(ST_S2 + ST_OFF_WB); }
 static inline int st_wb_kelvin(void)     { return ST_R16(ST_S + 0x142); }   /* U 0x4005a, LIKELY K */
 
 /* Drive mode code, u8 (S2+0x37e; copies U 0x401cf / S+0x2b7; setter 0x229aec). Storage CERTAIN.
@@ -92,7 +102,7 @@ static inline int st_af_area_raw(void)   { return ST_R8(ST_S + 0xfe); }
 /* Metering mode (S+0x158 = U 0x70; Wi-Fi type 0x10 readback). Menu order 1,2,0 = Multi, Centre, Spot: LIKELY. */
 static inline int st_metering_raw(void)  { return ST_R8(ST_S + 0x158); }
 /* Photo style (S+0x161 = U 0x79). CERTAIN: 0 Std 1 Vivid 2 Natural 3 Mono 4 L.Mono 5 Scenery 6 Portrait 7 Custom. */
-static inline int st_photo_style(void)   { return ST_R8(ST_S + 0x161); }
+static inline int st_photo_style(void)   { return ST_R8(ST_S + ST_OFF_PSTY); }
 /* Picture quality code (S2+0x350): menu values 0,1,4,5,3; 3 = RAW only LIKELY (capacity check, map §2.2). */
 static inline int st_quality_raw(void)   { return ST_R8(ST_S2 + 0x350); }
 /* Picture size (S2+0x34e, u16, bit 15 masked by firmware) and aspect (S2+0x358: 0x100 4:3, 0x200 3:2,

@@ -299,7 +299,11 @@ int hud_style(void)
     if (m == 11 || m == 12 || m == 13) st |= HUD_ST_GAUGE;
     if (m == 3 || m == 13) st |= HUD_ST_HIST;
     if (m == 10) return 0;                                               /* monitor-info black screen: no live view */
+#ifdef NOVA_G80
+    u8 mode = p_peek8(S2_BASE + 0x3c0);                                 /* port13 G80: S2 mode field moved (+0x78) */
+#else
     u8 mode = p_peek8(S2_BASE + 0x348);
+#endif
     if (mode == 0x27 || mode == 0x34 || mode == 0x49) st |= HUD_ST_MOVIE;
 #ifdef NOVA_G80
     if (p_peek8(S2_BASE + 0x449) || p_peek8(S2_BASE + 0x973)) st |= HUD_ST_REC;   /* port13 G80: fields moved (gx80_state.h ST_S2_REC) */
