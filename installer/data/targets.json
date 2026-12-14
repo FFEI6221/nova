@@ -794,7 +794,21 @@
     }
    },
    "card_name": "G80__V16.bin",
-   "_card_note": "card_name confirmed from the preserved G80 install cards (firmware/preserved/sdcard, sdcard-loader6: both hold the signed package as G80__V16.bin). The SD loader scans for GX80LDR.BIN (same name as GX80; the G80 loader blob embeds a:\\GX80LDR.BIN). No loader test payload is written on G80 (no test_payload)."
+   "battery": {
+    "bar_code_addr": "0x1dad9d1",
+    "ok_codes": [
+     1
+    ],
+    "meaning": {
+     "1": "3 bars (full)",
+     "2": "2 bars",
+     "3": "1 bar",
+     "4": "empty",
+     "5": "exhausted",
+     "6": "error"
+    },
+    "_note": "Found 14 Dec 2026 by draining the live camera: this byte stepped 1->2->3 as the on-screen bars went 3->2->1 (same coding as GX80). Codes 4-6 assumed per GX80. 9 cells tracked in lockstep; this isolated device-status field chosen over the triple-buffered log cluster at 0x1d96xxx/0x1d98xxx/0x1d9b5xx."
+   }
   }
  ]
 }
