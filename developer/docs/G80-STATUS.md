@@ -42,6 +42,7 @@ Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (
 | Tone tuner, Colour mixer, WB warmth, WB tint | Verified 14 Dec. |
 | Red frame while recording | Verified 14 Dec. |
 | Film WB, Apply instantly | Verified 14 Dec. |
+| L.Monochrome D in Photo Style | Verified 14 Dec. Works only with no film and no V-Log LUT loaded: a loaded film replaces the Photo Style curves (same as on the GX80). |
 | Night mode | Verified 14 Dec, after fixing three firmware checks that read the wrong G80 addresses. |
 | AF point scope | Verified 14 Dec, after fixing the magnification / position fields (+0x9c). The magnified view looks brighter than live view: probably the camera's own MF-assist behaviour (it does not simulate exposure); to confirm. |
 | Operation lock (Lock DISP. / cursor keys / dials) | Verified 14 Dec. There is no on-screen sign that the lock is on; a toast or icon would help. |
@@ -58,8 +59,7 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | **No visible effect** (14 Dec). Suspect: the G80 Photo Style tables hold more styles (Cinelike built in) |
 | Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
 | Auto level control off | Record a clip with loud then quiet sound; on = the quiet part stays quiet (no pumping) | not yet |
-| WB / style while recording | NOVA Fn = WB: Daylight; while recording, press the button: WB should change | **Not working** (14 Dec, Creative Video, no message). Next: read NOVA's Fn counters over USB to see whether the press reaches NOVA |
-| L.Monochrome D in Photo Style | Turn it on, Photo Style = L.Monochrome: a harder, deeper black-and-white | **No visible effect** (14 Dec). Same suspect as Look colour |
+| WB / style while recording | Turn the row on; NOVA Fn = WB: Daylight; while recording, press the button | Fixed: the Fn slot is lost when a recording starts or stops (camera reloads its Fn table), now re-applied. During recording it said "Fn: not possible now": recheck with the row ON |
 | Min. shutter speed, ISO Auto max. (video), Exposure offset adjust, Exposure comp. in M | Set a value and check the camera follows it | not yet |
 | Synchro Scan | Creative Video mode, flickering light | probably works |
 | Screenshot | Test builds only; not in the normal build | — |
