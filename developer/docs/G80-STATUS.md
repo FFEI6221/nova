@@ -41,6 +41,7 @@ Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (
 | Live LUT long-list scrolling | Taken from upstream PR #33. Model-independent. Not yet tried on the camera. |
 | Tone tuner, Colour mixer, WB warmth, WB tint | Verified 14 Dec. |
 | Red frame while recording | Verified 14 Dec. |
+| Operation lock (Lock DISP. / cursor keys / dials) | Verified 14 Dec. There is no on-screen sign that the lock is on; a toast or icon would help. |
 | NOVA Fn (Fn1, WB: Daylight, Style: Vivid, Open NOVA) | Verified 14 Dec after two fixes: Fn table address and the G80's moved mode / WB / style fields. |
 
 ## Untested (ported, needs a camera test)
@@ -49,10 +50,9 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 
 | Row | How to test | Result (14 Dec) |
 |---|---|---|
-| Frame guide, Safe area | Pick a guide; the lines should be solid | **Bug:** lines show dashed, not solid |
-| Night mode | Turn on Monitor in red, then press left/right on Monitor level | **Check:** reported as not adjustable |
-| AF point scope | NOVA Fn A = AF point scope, MF mode, press the button: a magnified view should open | not yet |
-| Operation lock (Lock DISP. / cursor keys / dials) | NOVA Fn B = Operation lock, turn on Lock dials, press the button, turn a dial (nothing happens), press again (dial works) | not yet |
+| Frame guide, Safe area | Works as designed. A line piece hides where it would cover the camera's own pixels, so with the camera's Guide Line on, whole pieces disappear. Possible improvement: shorter pieces, so the gaps get smaller. | Gaps (14 Dec) |
+| Night mode | Turn on Monitor in red; the screen goes red; Monitor level changes it | Fixed: was "firmware bytes differ" (3 checks read the wrong G80 literals). Retest |
+| AF point scope | NOVA Fn A = AF point scope, MF, press Fn1: magnified view | Did not open. Fixed: magnification / position fields moved +0x9c. Retest; report any message |
 | Hue per colour | Colour mixer page: set Red hue to the maximum, shoot something red; it should turn orange or magenta | not clear |
 | Film WB | Load a warm film (Portra 400); toggle Film WB on and off: the picture should warm and cool | not yet |
 | Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | not yet |
