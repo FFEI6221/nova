@@ -714,7 +714,7 @@
      "recipe": [
       {
        "kind": "loader_json",
-       "path": "project/dist/g80/loader_v6_g80.json",
+       "path": "dist/g80/loader_v6_g80.json",
        "component": "program",
        "link_base": "0x20000"
       },
