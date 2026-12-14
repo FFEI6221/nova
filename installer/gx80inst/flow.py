@@ -218,7 +218,8 @@ class Flow:
             if not package_path(prof, name).is_file():
                 self.build_missing(prof, name)
             verify_package(self.t, prof, name)
-        cardmod.test_payload(prof)
+        if "test_payload" in prof:        # GX80/GX85 only; the G80 loader flash writes no test file
+            cardmod.test_payload(prof)
         problems = []
         try:
             check_project_key(self.t)
@@ -703,11 +704,12 @@ class Flow:
         if card is None:
             writes, _ = cardmod.plan_files(self.t, prof, purpose)
             if purpose == "final":
-                self.ui.say("  [dry-run] final card: GX80_V12.bin and the test GX80LDR.BIN moved to GX80HOLD/"
+                moved = prof["card_name"] + (f" and the test {cardmod.LOADER_FILE}" if "test_payload" in prof else "")
+                self.ui.say(f"  [dry-run] final card: {moved} moved to {cardmod.HOLD_DIR}/"
                             + (f", then NOVA release {self.nova_zip.name} installed" if self.nova_zip else ""))
             else:
                 self.ui.say(f"  [dry-run] card layout for {purpose}: " + ", ".join(w[0] for w in writes)
-                            + " in the card root; every other file in the card root moved to GX80HOLD/")
+                            + f" in the card root; every other file in the card root moved to {cardmod.HOLD_DIR}/")
             return
         self._working("Putting NOVA on the card…" if purpose == "final" else "Preparing the SD card…",
                       "Copying and checking the files. Do not remove the card.")

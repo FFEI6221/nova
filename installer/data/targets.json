@@ -792,7 +792,9 @@
      "len": 1024,
      "official": "6596a49023d15a39c8cf770fd8f702d8f4d225425c8f3f89052b4e9e2fb70df5"
     }
-   }
+   },
+   "card_name": "G80__V16.bin",
+   "_card_note": "card_name confirmed from the preserved G80 install cards (firmware/preserved/sdcard, sdcard-loader6: both hold the signed package as G80__V16.bin). The SD loader scans for GX80LDR.BIN (same name as GX80; the G80 loader blob embeds a:\\GX80LDR.BIN). No loader test payload is written on G80 (no test_payload)."
   }
  ]
 }
