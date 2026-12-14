@@ -32,7 +32,13 @@ const char *const G9P_ISOHI[G9P_N_ISOHI] = {"AUTO (3200)", "200", "250", "320", 
     "4000", "5000", "6400", "8000", "10000", "12800", "16000", "20000", "25600"};
 static const u16 ISOHI_V[G9P_N_ISOHI] = {0, 200, 250, 320, 400, 500, 640, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6400, 8000, 10000, 12800, 16000, 20000, 25600};
 
+#ifdef NOVA_G80                                             /* the G80 has five Fn buttons (Fn1..Fn5) and touch Fn6..Fn10 */
+static const char *const FN_BTN[] = {"Off", "Fn1", "Fn2", "Fn3", "Fn4", "Fn5", "Touch Fn6", "Touch Fn7", "Touch Fn8", "Touch Fn9", "Touch Fn10"};
+#define FN_SLOT_MAX 9
+#else
 static const char *const FN_BTN[] = {"Off", "Fn1", "Fn2", "Fn3", "Fn4", "Touch Fn5", "Touch Fn6", "Touch Fn7", "Touch Fn8", "Touch Fn9"};
+#define FN_SLOT_MAX 8
+#endif
 static const char *const FN_FUNC[] = {"None", "AF point scope", "Night mode",
     "WB: AWB", "WB: Daylight", "WB: Cloudy", "WB: Shade", "WB: Incandescent", "WB: Flash", "WB: White set 1", "WB: White set 2", "WB: White set 3", "WB: White set 4", "WB: Colour temp.",
     "Style: Standard", "Style: Vivid", "Style: Natural", "Style: Monochrome", "Style: L.Monochrome", "Style: Scenery", "Style: Portrait", "Style: Custom", "Style: Cinelike D", "Style: Cinelike V",
@@ -123,7 +129,7 @@ static int slot_take(int k, int slot)
     if (fn_slot[k] == slot) return 0;
     slot_release(k);
     if (slot < 0) return 0;
-    if (slot > 8 || slot == fn_slot[k ^ 1]) return G9P_ERR_ARG;                                /* the other assignment */
+    if (slot > FN_SLOT_MAX || slot == fn_slot[k ^ 1]) return G9P_ERR_ARG;                                /* the other assignment */
     u8 m = p_peek8(FN_MIRROR + (u32)slot);
     if (m > 0x67 || (m >= 0x62 && m <= 0x64)) return G9P_ERR_STATE;                            /* not a plain camera function code */
     fn_saved[k] = m; fn_slot[k] = slot;

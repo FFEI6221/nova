@@ -205,3 +205,5 @@ gx80_v13	g80	source
 0x230f5e	0x23cee0	natmenu L2 page 1 handler: tail b.w in the G80 twin of the v1.2 page dispatch (L1 block 0x23fa86 = v1.2 0x233864, L2 0x23fadc..= 0x2338ba..); the resolver had a neighbouring function
 0x230d50	0x23cce4	natmenu L2 page 2 (callers 0x23f18e/0x23fa00 = v1.2 0x232ff8/0x2337ea) handler: tail b.w in the G80 twin of the v1.2 page dispatch (L1 block 0x23fa86 = v1.2 0x233864, L2 0x23fadc..= 0x2338ba..); the resolver had a neighbouring function
 0x2314c4	0x23d494	natmenu L2 page 3 handler: tail b.w in the G80 twin of the v1.2 page dispatch (L1 block 0x23fa86 = v1.2 0x233864, L2 0x23fadc..= 0x2338ba..); the resolver had a neighbouring function
+0x1f6028f	0x1f8b18a	Fn table working copy (REC slots): camera test 14 Dec: 0x1f8b18b put NOVA Fn on Fn2 when Fn1 was chosen -> table starts 1 byte lower (= resolver evidence)
+0x400df	0x400a4	Fn table, saved settings copy: same 1-byte shift as the working copy (read-only sanity check in native.c)

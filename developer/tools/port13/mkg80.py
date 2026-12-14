@@ -66,13 +66,19 @@ class PortReloc:
                         pass
         # g80_override.tsv: hand-verified v13->g80 entries that REPLACE a wrong portmap/extra entry (setdefault above
         # never overrides). Each row is proven on hardware or by an exact structural twin; source column says which.
-        p = os.path.join(HERE, "g80_override.tsv"); self.verified = set()
+        p = os.path.join(HERE, "g80_override.tsv"); self.verified = set(); self.exact = {}
+        ODD_CODE_OK = set()   # (none) odd override keys that are Thumb code pointers would go here
         if os.path.exists(p):
             for ln in open(p).read().splitlines()[1:]:
                 f = ln.split("\t")
                 if len(f) >= 2:
                     try:
-                        self.pm[int(f[0], 16) & ~1] = int(f[1], 16); self.verified.add(int(f[1], 16) & ~1)
+                        k, v = int(f[0], 16), int(f[1], 16)
+                        if k & 1 and not v & 1 and k not in ODD_CODE_OK:   # odd data byte whose G80 twin is even: exact, no low-bit carry
+                            self.exact[k] = v
+                        else:
+                            self.pm[k & ~1] = v
+                        self.verified.add(v & ~1)
                     except ValueError:
                         pass
         # G80 program image, for enc (original-byte) replacement at the g80-relocated site
@@ -106,6 +112,10 @@ class PortReloc:
         if v13["new"] is None or v13["conf"] != "high":
             return dict(addr=a, region=v13["region"], new=None, conf="REFUSE",
                         evidence=f"v12->v13 {v13['conf']}: {v13['evidence']}", leg="v12->v13")
+        if v13["new"] in self.exact:                       # exact byte override (odd data address, see g80_override.tsv)
+            g = self.exact[v13["new"]]
+            return dict(addr=a, region=v13["region"], new=g, conf="high",
+                        evidence=f"v12 {a:#x} -> v13 {v13['new']:#x} -> g80 {g:#x} (exact override)", leg="ok")
         g = self.pm.get(v13["new"] & ~1)
         if g is None:
             return dict(addr=a, region=v13["region"], new=None, conf="REFUSE",
