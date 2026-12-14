@@ -28,7 +28,7 @@ Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (
 | Feature | Notes |
 |---|---|
 | Install (key flash, then loader flash) and SD loader | Two-stage flash. NOVA loads from the card at every boot. |
-| Films, looks and Live LUT | |
+| Films, looks and Live LUT | Films are also in recorded video (verified 14 Dec). The live view during recording may look like the film is off; the file has it. |
 | 29:59 recording limit removed | |
 | Auto ISO limits (`g9_ae`) | ISO caps at the limit you set (tested at 800). |
 | Folder and file name info (`g9_folder`) | |
