@@ -58,7 +58,7 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 
 | Feature | What is missing | Estimate | Notes |
 |---|---|---|---|
-| Camera menu theme | theme2 tables and layout sites (20 addresses), plus a safe RAM home for its 120 KiB image pool | ½–1 day | The pool cannot go in high RAM: that space is live firmware in normal mode. |
+| Camera menu theme (**In progress**) | Found by content in live G80 RAM: palette `PAL_SRC` 0x6f6d34, descriptor 0x6f71f0, widget tables `WTAB_LO` 0xb1f4ec / `WTAB_HI` 0xb213ac (same 0x1ec0 gap as on the GX80). Still open: `SET2`/`SET3` pointer tables, the renderer RAM `PAL_CUR`/`PAL_LIVE`/`PAL_LIVE_PM` (needs a normal-mode RAM read on the camera), and 13 layout code patches in postboot1. The G80 orders that code differently, so each patch site needs finding by hand (for example, the stock word for v1.2 0xa588c4 is at G80 0xa31092, not the portmap's 0xa3107e). Plus a RAM home for the 120 KiB image pool. | ½–1 day left | Plan: port the colours first, then the layout patches. The pool cannot go in high RAM: that space is live firmware in normal mode. |
 | Save / restore camera settings | The layout of the settings block the camera saves to flash | ½–1 day | The block is written to flash, so test carefully. |
 | USB webcam, Webcam: camera HUD | usbcam (13 addresses) and hud | ~1 day | |
 | 4K 24p, Open gate, Ultraviolet | The G80 sensor readout tables (expo.c, 16 addresses) | 1–3 days, uncertain | Upstream PRs #18, #20 and #29 improve Open gate on the GX85 (16:9 full width, Creative Video gate). They become portable once the G80 tables are found. |
