@@ -15,9 +15,9 @@ static const char *const SOON[] = {                                        /* po
     "Save / restore camera settings",                                         /* settings block layout (saved to flash) not mapped */
     "Check file", "Delete file",                                              /* act on the saved settings file: need Save / restore first */
 };
-static const char *const UNTESTED[] = {                                    /* 14 Dec 2026 HW-verified and removed: Tone tuner, Colour mixer, WB warmth, WB tint, Red frame while recording, NOVA Fn, Lock rows (Operation lock), Night mode, AF point scope */
+static const char *const UNTESTED[] = {                                    /* 14 Dec 2026 HW-verified and removed: Tone tuner, Colour mixer, WB warmth, WB tint, Red frame while recording, NOVA Fn, Lock rows (Operation lock), Night mode, AF point scope, Film WB, Apply instantly */
     "Min. shutter speed", "ISO Auto max. (video)", "Exposure offset adjust", "Exposure comp. in M",
-    "Hue per colour", "Film WB", "Look colour", "Apply instantly",
+    "Hue per colour", "Look colour",
     "Texture (video / live)", "L.Monochrome D in Photo Style", "Synchro Scan", "Auto level control off",
     "WB / style while recording",
     "Frame guide", "Safe area", "Screenshot",

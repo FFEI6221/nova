@@ -41,6 +41,7 @@ Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (
 | Live LUT long-list scrolling | Taken from upstream PR #33. Model-independent. Not yet tried on the camera. |
 | Tone tuner, Colour mixer, WB warmth, WB tint | Verified 14 Dec. |
 | Red frame while recording | Verified 14 Dec. |
+| Film WB, Apply instantly | Verified 14 Dec. |
 | Night mode | Verified 14 Dec, after fixing three firmware checks that read the wrong G80 addresses. |
 | AF point scope | Verified 14 Dec, after fixing the magnification / position fields (+0x9c). The magnified view looks brighter than live view: probably the camera's own MF-assist behaviour (it does not simulate exposure); to confirm. |
 | Operation lock (Lock DISP. / cursor keys / dials) | Verified 14 Dec. There is no on-screen sign that the lock is on; a toast or icon would help. |
@@ -54,12 +55,10 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 |---|---|---|
 | Frame guide, Safe area | Works as designed. A line piece hides where it would cover the camera's own pixels, so with the camera's Guide Line on, whole pieces disappear. Possible improvement: shorter pieces, so the gaps get smaller. | Gaps (14 Dec) |
 | Hue per colour | Colour mixer page: set Red hue to the maximum, shoot something red; it should turn orange or magenta | not clear |
-| Film WB | Load a warm film (Portra 400); toggle Film WB on and off: the picture should warm and cool | not yet |
 | Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | not yet |
-| Apply instantly | With a film loaded, toggle it: on = live view shows the look at once | not yet |
 | Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
 | Auto level control off | Record a clip with loud then quiet sound; on = the quiet part stays quiet (no pumping) | not yet |
-| WB / style while recording | NOVA Fn = WB: Daylight; while recording, press the button: WB should change | not yet |
+| WB / style while recording | NOVA Fn = WB: Daylight; while recording, press the button: WB should change | **Not working** (14 Dec): details pending (dial mode, message) |
 | L.Monochrome D in Photo Style | Turn it on, Photo Style = L.Monochrome: a harder, deeper black-and-white | not yet |
 | Min. shutter speed, ISO Auto max. (video), Exposure offset adjust, Exposure comp. in M | Set a value and check the camera follows it | not yet |
 | Synchro Scan | Creative Video mode, flickering light | probably works |
