@@ -55,11 +55,11 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 |---|---|---|
 | Frame guide, Safe area | Works as designed. A line piece hides where it would cover the camera's own pixels, so with the camera's Guide Line on, whole pieces disappear. Possible improvement: shorter pieces, so the gaps get smaller. | Gaps (14 Dec) |
 | Hue per colour | Colour mixer page: set Red hue to the maximum, shoot something red; it should turn orange or magenta | not clear |
-| Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | not yet |
+| Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | **No visible effect** (14 Dec). Suspect: the G80 Photo Style tables hold more styles (Cinelike built in) |
 | Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
 | Auto level control off | Record a clip with loud then quiet sound; on = the quiet part stays quiet (no pumping) | not yet |
 | WB / style while recording | NOVA Fn = WB: Daylight; while recording, press the button: WB should change | **Not working** (14 Dec, Creative Video, no message). Next: read NOVA's Fn counters over USB to see whether the press reaches NOVA |
-| L.Monochrome D in Photo Style | Turn it on, Photo Style = L.Monochrome: a harder, deeper black-and-white | not yet |
+| L.Monochrome D in Photo Style | Turn it on, Photo Style = L.Monochrome: a harder, deeper black-and-white | **No visible effect** (14 Dec). Same suspect as Look colour |
 | Min. shutter speed, ISO Auto max. (video), Exposure offset adjust, Exposure comp. in M | Set a value and check the camera follows it | not yet |
 | Synchro Scan | Creative Video mode, flickering light | probably works |
 | Screenshot | Test builds only; not in the normal build | — |
