@@ -38,6 +38,11 @@ installer/project/tmp/
 installer/project/candidates/
 installer/data/nova/*.zip
 installer/data/nova/*.sha256
+
+# per-model AES-5 content keys (copyright-sensitive): never committed, never bundled. Only the project ECDSA
+# key (gx80_custom_p256.json) is tracked; every *.key stays local. See installer/project/keys/README.md
+installer/project/keys/*.key
+*_aes5.key
 *.zip
 *.sha256
 

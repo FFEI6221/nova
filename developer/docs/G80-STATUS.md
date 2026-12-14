@@ -91,3 +91,20 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | #29 UI and features (C-Log 1, Sim ND, LUT categories…) | Large and GX85 v1.3-specific in places. Not taken yet. |
 | #18, #20 Open gate on the GX85 | Reference for porting Open gate after the G80 sensor tables are found. |
 | #11, #8, #7, #12, #16 | Installer, languages, docs. Not about the G80. |
+
+## Beta install (path B: G80 in the installer app)
+
+Goal: a beta tester installs without the command line, and no copyright-sensitive file is shared. Three tiers of
+shareability: (1) the NOVA payload is the team's own code, freely shared; (2) Panasonic's official G80 firmware the
+tester downloads themselves; (3) the G80 AES content key is sent to each tester privately and never committed or
+bundled.
+
+| Phase | What | State |
+|---|---|---|
+| 1. Per-model key from a local file | A firmware profile with an `aes5` block builds packages with a content key read from a local `*.key` file (git-ignored); `validate_against` checks the key decrypts the official file before building. GX80 family unchanged (built-in public key). Every later camera (TZ90/GX7/GF7) reuses this seam. | Done (installer tests pass) |
+| 2. G80 firmware profile in targets.json | Add the G80 (MC361, v1.6) profile: version word, identity, packages (`key`, `loader6`), routes, settings/battery/block addresses, `aes5` block. Several block SHAs for state classification need live reads. | To do |
+| 3. G80 install flow | The G80 writes the project pubkey into RAM at the update prompt in normal mode (not service mode as GX80): its own flow branch, from `g80_pubkey_patch.py` + the two flash runbooks. | To do, needs camera tests |
+| 4. Uninstall / recovery | Prove the back-to-Panasonic path on the G80 before any tester flashes. | To do, needs camera test |
+
+Key handling audited 14 Dec: no G80 key is committed anywhere; only the public GX80 key is in git; the 32-hex
+strings in targets.json are firmware SHA-256 hashes, not keys. See `installer/project/keys/README.md`.
