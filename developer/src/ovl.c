@@ -7,9 +7,9 @@
  * Sprite memory (all 4-byte aligned, 64 for the large ones):
  *   chip            176 x 28   BSS   19.25 KiB   start-up message, notes while the menu is closed, look
  *   recording frame 18 segments (5 x 144x4 top, 5 bottom, 4 x 4x118 left, 4 right) sharing one 576-word red sprite
- *   frame guides    20 segments (2 lines x 10) sharing a 72x2 sprite (letterbox) or 4x60 sprites (pillarbox)
+ *   frame guides    40 segments (2 lines x 20 / 16) sharing a 72x2 sprite (letterbox) or 4x60 sprites (pillarbox)
  *   darkening       up to 48 solid tiles outside the frame guide (no sprite memory; tiles over native info yield)
- *   safe area       up to 18 solid line segments (90 % / 80 % of the picture)
+ *   safe area       up to 32 solid line segments (90 % / 80 % of the picture)
  * slim (phase 1): the info bar, the scope (histogram / waveform / clipping map) and the audio meters are gone; nothing
  * borrows the menu's band buffer any more (ovl_band_claim stays as a no-op entry point). */
 #include "hud.h"
@@ -20,9 +20,10 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
 #define CHIP_W 176                           /* the HUD's CHIP slot (<= 176 wide: the scope's first place starts at x 384) */
 #define CHIP_H 28
 #define NREC 18
-#define NGUIDE 20
+#define NGUIDE 40                            /* 14 Dec: 20 / 16 shorter pieces per line, so a piece that yields to
+                                              native pixels leaves a smaller gap */
 #define NDIM 48                              /* build 2: darkening tiles outside the frame guide (solid elements) */
-#define NSAFE 18                             /* build 2: safe-area frame segments (solid elements) */
+#define NSAFE 32                             /* build 2: safe-area frame segments (solid elements); 14 Dec: 80 / 60 px pieces */
 static u32 spr_chip[CHIP_W * CHIP_H] __attribute__((aligned(64)));
 static u32 spr_rec[576] __attribute__((aligned(64)));
 static u32 spr_gh[72 * 2] __attribute__((aligned(16))), spr_gvl[4 * 60] __attribute__((aligned(16))), spr_gvr[4 * 60] __attribute__((aligned(16)));
@@ -98,8 +99,8 @@ static void safe_update(void)
     for (int i = 0; i < NSAFE; i++) if (e_safe[i]) e_safe[i]->want = 0;
     if (cfg.safe == 1 || cfg.safe == 2) {
         int pc = cfg.safe == 1 ? 5 : 10, w = x1 - x0, h = y1 - y0, l = x0 + w * pc / 100, r = x1 - w * pc / 100, t = y0 + h * pc / 100, bo = y1 - h * pc / 100;
-        tiles(e_safe, &n, NSAFE, l, t, r, t + 3, 160, 3, c); tiles(e_safe, &n, NSAFE, l, bo - 3, r, bo, 160, 3, c);
-        tiles(e_safe, &n, NSAFE, l, t + 3, l + 4, bo - 3, 4, 120, c); tiles(e_safe, &n, NSAFE, r - 4, t + 3, r, bo - 3, 4, 120, c);
+        tiles(e_safe, &n, NSAFE, l, t, r, t + 3, 80, 3, c); tiles(e_safe, &n, NSAFE, l, bo - 3, r, bo, 80, 3, c);
+        tiles(e_safe, &n, NSAFE, l, t + 3, l + 4, bo - 3, 4, 60, c); tiles(e_safe, &n, NSAFE, r - 4, t + 3, r, bo - 3, 4, 60, c);
     }
     hud_unlock(irq);
 }
@@ -130,17 +131,17 @@ static void guides_update(void)
     u32 irq; hud_lock(&irq);                                             /* re-shape the pool while the hook is out */
     for (int i = 0; i < NGUIDE; i++) if (e_guide[i]) e_guide[i]->want = 0;
     u32 c = osd(feat_guide_colour()); n_guides = 0;
-    if (kind == 1) {                                                    /* letterbox: two horizontal lines, 10 segments each */
-        int lw = x1 - x0, seg = (lw / 10) & ~3; if (seg > 72) seg = 72;
+    if (kind == 1) {                                                    /* letterbox: two horizontal lines, 20 segments each */
+        int lw = x1 - x0, seg = (lw / 20) & ~3; if (seg > 72) seg = 72;
         for (int i = 0; i < 72 * 2; i++) spr_gh[i] = c;
-        for (int l = 0; l < 2; l++) for (int k = 0; k < 10 && n_guides < NGUIDE; k++) { hud_elem *e = e_guide[n_guides++]; if (!e) continue;
-            e->w = seg; e->h = 2; e->spr[0] = e->spr[1] = spr_gh; hud_place(e, x0 + (lw - 10 * seg) / 2 + k * seg, l ? b : a); e->seq++; e->want = 1; }
-    } else if (kind == 2) {                                             /* pillarbox: two vertical lines, 8 segments each */
-        int lh = y1 - y0, seg = lh / 8; if (seg > 60) seg = 60;
+        for (int l = 0; l < 2; l++) for (int k = 0; k < 20 && n_guides < NGUIDE; k++) { hud_elem *e = e_guide[n_guides++]; if (!e) continue;
+            e->w = seg; e->h = 2; e->spr[0] = e->spr[1] = spr_gh; hud_place(e, x0 + (lw - 20 * seg) / 2 + k * seg, l ? b : a); e->seq++; e->want = 1; }
+    } else if (kind == 2) {                                             /* pillarbox: two vertical lines, 16 segments each */
+        int lh = y1 - y0, seg = lh / 16; if (seg > 60) seg = 60;
         for (int i = 0; i < 4 * 60; i++) { spr_gvl[i] = (i & 3) < 2 ? c : 0; spr_gvr[i] = (i & 3) >= 2 ? c : 0; }
         for (int l = 0; l < 2; l++) { int x = l ? b : a, xa = x & ~3; u32 *sp = (x - xa) < 2 ? spr_gvl : spr_gvr;
-            for (int k = 0; k < 8 && n_guides < NGUIDE; k++) { hud_elem *e = e_guide[n_guides++]; if (!e) continue;
-                e->w = 4; e->h = seg; e->spr[0] = e->spr[1] = sp; hud_place(e, xa, y0 + (lh - 8 * seg) / 2 + k * seg); e->seq++; e->want = 1; } }
+            for (int k = 0; k < 16 && n_guides < NGUIDE; k++) { hud_elem *e = e_guide[n_guides++]; if (!e) continue;
+                e->w = 4; e->h = seg; e->spr[0] = e->spr[1] = sp; hud_place(e, xa, y0 + (lh - 16 * seg) / 2 + k * seg); e->seq++; e->want = 1; } }
     }
     hud_unlock(irq);
 }
