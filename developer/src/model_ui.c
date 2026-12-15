@@ -15,13 +15,12 @@ static const char *const SOON[] = {                                        /* po
     "Save / restore camera settings",                                         /* settings block layout (saved to flash) not mapped */
     "Check file", "Delete file",                                              /* act on the saved settings file: need Save / restore first */
 };
-static const char *const UNTESTED[] = {                                    /* 14 Dec 2026 HW-verified and removed: Tone tuner, Colour mixer, WB warmth, WB tint, Red frame while recording, NOVA Fn, Lock rows (Operation lock), Night mode, AF point scope, Film WB, Apply instantly, L.Monochrome D, WB / style while recording, Exposure comp. in M */
+static const char *const UNTESTED[] = {                                    /* 14 Dec 2026 HW-verified and removed: Tone tuner, Colour mixer, WB warmth, WB tint, Red frame while recording, NOVA Fn, Lock rows (Operation lock), Night mode, AF point scope, Film WB, Apply instantly, L.Monochrome D, WB / style while recording, Exposure comp. in M; 15 Dec: USB webcam (1080p30) */
     "Min. shutter speed", "ISO Auto max. (video)", "Exposure offset adjust",
     "Hue per colour", "Look colour",
     "Texture (video / live)", "Synchro Scan", "Auto level control off",
     
     "Frame guide", "Safe area", "Screenshot",
-    "USB webcam",                                                             /* 15 Dec: every address and offset checked by twin; 1080p virtual-HDMI path */
 };
 #define N_HIDE (sizeof HIDE / sizeof HIDE[0])
 #define N_SOON (sizeof SOON / sizeof SOON[0])

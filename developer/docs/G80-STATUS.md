@@ -4,7 +4,7 @@ Last updated: 2026-12-15. Branch `port/signature-resolver`. Published at `github
 
 The one-app installer now installs, boots and removes NOVA end to end on a real G80 (verified 15 Dec): the card-boot
 layout fix (stage-1 `GX80LDR.BIN` + `NOVAG80.BIN`), the layout-aware RAM-key apply, and per-model auto-copy of the
-NOVA card files. 15 Dec: USB webcam ported (Untested, see below).
+NOVA card files. 15 Dec: USB webcam works on a G80 (1920x1080, 30 fps).
 
 Status words:
 
@@ -20,8 +20,8 @@ The menu tags come from `developer/src/model_ui.c`. When a feature's status chan
 
 | Status | Rows |
 |---|---|
-| Done | 12 features |
-| Untested | 30 menu rows |
+| Done | 13 features |
+| Untested | 29 menu rows |
 | Soon | 8 menu rows |
 | Not possible | 1 row, plus 2 behaviours (see below) |
 
@@ -53,6 +53,7 @@ Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (
 | AF point scope | Verified 14 Dec, after fixing the magnification / position fields (+0x9c). The magnified view looks brighter than live view: probably the camera's own MF-assist behaviour (it does not simulate exposure); to confirm. |
 | Operation lock (Lock DISP. / cursor keys / dials) | Verified 14 Dec. There is no on-screen sign that the lock is on; a toast or icon would help. |
 | NOVA Fn (Fn1, WB: Daylight, Style: Vivid, Open NOVA) | Verified 14 Dec after two fixes: Fn table address and the G80's moved mode / WB / style fields. |
+| USB webcam | Verified 15 Dec: 1920x1080 at 30 fps in the NOVA Webcam app (recording mode, live view, no HDMI cable). E2 USB reads reach 30 MB/s at 256 KiB chunks. Notes below. |
 
 ## Untested (ported, needs a camera test)
 
@@ -68,9 +69,8 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | Min. shutter speed, ISO Auto max. (video), Exposure offset adjust | Set a value and check the camera follows it | **Not working** (14 Dec): the patches are written (read live) but the camera does not follow them. Also said "v1.2 only" once (worked after a power cycle). Next: find which G80 code reads the Auto ISO table |
 | Synchro Scan | Creative Video mode, flickering light | probably works |
 | Screenshot | Test builds only; not in the normal build | — |
-| USB webcam | Order: (1) boot NOVA 1.0.2 with the webcam off, expect the same as 1.0.1; (2) run `python webcam/engine/e2bench.py` (read-only); (3) recording mode, plain live view, no HDMI cable, USB cable in: NOVA > Tools > USB webcam On, then start the NOVA Webcam app (1080p). Expect the camera picture on the PC. On error the status line names the cause: "firmware callbacks differ" = callback addresses wrong; "only in plain live view" = the arena guard refused. If the camera freezes, pull the battery and see the risks below | not yet (15 Dec) |
 
-### USB webcam port notes (15 Dec)
+### USB webcam port notes (15 Dec, now Done)
 
 Every address the 1080p path calls, patches or reads was checked against the G80 disassembly (`fwdis.py` / `fwtwin.py`
 / `litvote.py` in `developer/tools/port13`), not taken from the resolver alone. Three resolver results were wrong and
@@ -87,7 +87,9 @@ object at +0x28), condition 2 (raised and cleared by the same TV-attach code, 0x
 second HDMI predicate the state machine uses (0x2a0414 -> 0x233338). That one is NOT G80-only: it is the twin of
 v1.2 0x2895d0 -> 0x21de1a, which the GX80 port never forced either (the G80 version adds one tail check).
 
-Remaining risks for the camera test:
+Camera test 15 Dec: all risks below cleared (stream ran at 1080p30, no freeze).
+
+Risks before the camera test:
 
 - **R1 work area and its uncached alias.** The ring and the 4 MiB output buffer use 0x0c000000.. (written through
   0x1c000000..) as on the GX80. Offline evidence only: the postboot1 memory tables hold the same R1 constants in the
@@ -95,7 +97,8 @@ Remaining risks for the camera test:
   address) stops the stream if the camera claims that memory. If the camera freezes at the first frame, suspect this.
 - **Transport.** The PC reads frames with the firmware's CBW E2 command (G80 handler 0x13b42ae, exact twin) and writes
   commands with op 0x9c. 0x9c is proven in normal mode on the G80 (installer RAM-key step); E2 has not been run on a
-  G80 yet. Read-only check first: `python webcam/engine/e2bench.py` (camera on, NOVA loaded).
+  G80 yet. Read-only check first: `python webcam/engine/e2bench.py` (camera on, NOVA loaded). Ran 15 Dec: 6.3 MB/s at
+  16 KiB chunks, 30.4 MB/s at 256 KiB.
 - **Recovery.** A freeze is RAM-only: battery pull. Pull the SD card to boot stock.
 
 ## Soon (portable, not ported yet)
@@ -104,7 +107,7 @@ Remaining risks for the camera test:
 |---|---|---|---|
 | Camera menu theme (**In progress**) | Found by content in live G80 RAM: palette `PAL_SRC` 0x6f6a00 (verified live), descriptor 0x6f6f00 (320 colours; the GX80 has 303, so colour indices need checking), widget tables `WTAB_LO` 0xb1f4ec / `WTAB_HI` 0xb213ac (same 0x1ec0 gap as on the GX80). Still open: `SET2`/`SET3` pointer tables, the renderer RAM `PAL_CUR`/`PAL_LIVE`/`PAL_LIVE_PM` (needs a normal-mode RAM read on the camera), and 13 layout code patches in postboot1. The G80 orders that code differently, so each patch site needs finding by hand (for example, the stock word for v1.2 0xa588c4 is at G80 0xa31092, not the portmap's 0xa3107e). Plus a RAM home for the 120 KiB image pool. | ½–1 day left | Plan: port the colours first, then the layout patches. The pool cannot go in high RAM: that space is live firmware in normal mode. |
 | Save / restore camera settings (with Check file, Delete file) | The layout of the settings block the camera saves to flash. Check file and Delete file act on the saved file, so they wait for this | ½–1 day | The block is written to flash, so test carefully. |
-| Webcam: camera HUD | The HUD part of the webcam (TV OSD buffers). Waits for the webcam itself to work on a G80 | ½ day after that | |
+| Webcam: camera HUD | The HUD part of the webcam (TV OSD buffers). The webcam itself works on the G80 (15 Dec), so this is unblocked | ½ day after that | |
 | 4K 24p, Open gate, Ultraviolet | The G80 has native 4K 24p, including 24.00p (encoder table in RAM at 0x1d89cfc.., w7 = 4). What is left is full width (no crop) and the 4:3 open gate. Settings fields read live on 14 Dec: Rec Quality S+0x276 (4K 24p = 0x2d, FHD 30p = 0x14, saved copy 0x400fe), Aspect S2+0x3c6 (0x100 = 4:3, 0x300 = 16:9), Rec Format S+0x1f8 (5 = MP4, 0 = AVCHD). Matches on the G80: sensor window movw 0x14321e..0x14323a (byte-identical), 4 timing words. Still missing: the key -> engine mode mapping. The G80 has no (key, mode, mode) table: not in any image, and not in live RAM 0xb60000..0x1200000 (read 14 Dec). Postboot2 loads at 0xd20000 like the GX80, but the G80 replaced the GX80 lookup at pb2 0x2be44 with different code (twin area pb2 0x2b4fc), so this needs decompiling the G80 movie-key path, the timing and LVM rows (the G80 has extra rows, so the indices shift), and 6 code sites that map to unrelated code. The build refuses to patch (commit 6d1b837). | 2–4 days, with several camera tests and some crash risk | Upstream PRs #18, #20 and #29 (GX85 open gate) become usable once these are found. |
 | 4K bitrate (experimental) | Encoder tables | — | Low priority. The same experiment left a GX80 in a lasting failure state. |
 
