@@ -159,6 +159,12 @@ def collect_facts(cam, t: Targets) -> CameraFacts:
     return f
 
 
+def _key_windows(block: bytes, want_sha: str, offsets) -> list:
+    """Offsets (from the given candidates) where the 64-byte window of `block` hashes to want_sha. Pure; for the
+    G80 layout-aware key apply, where the update-verify pubkey sits at one of two RAM offsets by boot layout."""
+    return [o for o in offsets if 0 <= o <= len(block) - 64 and sha(block[o:o + 64]) == want_sha]
+
+
 def ram_key_apply_builtin(cam: "RealCamera", t: Targets, prof: dict, ui) -> int:
     """RAM-only public-key replacement for firmware versions the existing gx80_pubkey_patch.py does not cover
     (it is hard-wired to v1.2). Same method and guards as that script, same transport (gx80_policy_probe.write_word
@@ -171,12 +177,41 @@ def ram_key_apply_builtin(cam: "RealCamera", t: Targets, prof: dict, ui) -> int:
     usbshim.install()
     import gx80_policy_probe  # existing script: halfword write 0x9c with ACK check
     blk = prof["blocks"][prof["ram_key"]["block"]]
-    base, key_addr = h(blk["addr"]), h(prof["ram_key"]["key_addr"])
-    off = key_addr - base
+    rk = prof["ram_key"]
+    base = h(blk["addr"])
     custom = bytes.fromhex(t.public_key_le)
     cam.open()
     try:
         before = cam.read(base, 1024)
+        okey_sha = rk.get("official_key_sha256")
+        if okey_sha:
+            # Layout-aware path (G80): the update-verify pubkey sits at one of several RAM offsets depending on boot
+            # layout (0x1ce snapshot / 0x2ce post-reboot). Locate the official key by its own hash and write the
+            # project key exactly over it, rather than hashing the whole block at one fixed offset (which STOPs in the
+            # layout it was not captured in). Writes only those 64 bytes; the camera's own signature check gates the
+            # flash afterward.
+            offs = [int(o, 16) if isinstance(o, str) else int(o) for o in rk.get("key_offsets", [])]
+            if _key_windows(before, sha(custom), offs) and not _key_windows(before, okey_sha, offs):
+                ui.say("  The project key is already in the camera's RAM; nothing written.")
+                return 0
+            hits = _key_windows(before, okey_sha, offs)
+            if len(hits) != 1:
+                ui.say(f"  STOP: the official key was not found at exactly one expected place (found {len(hits)}); "
+                       "nothing written.")
+                return 3
+            off = hits[0]
+            want = before[:off] + custom + before[off + 64:]
+            for i in range(0, 64, 2):
+                gx80_policy_probe.write_word(cam.usb, 0x80000000 + base + off + i,
+                                             int.from_bytes(custom[i:i + 2], "little"))
+            after = cam.read(base, 1024)
+            ok = after == want and sha(after[off:off + 64]) == sha(custom)
+            ui.say("  full-block verification: "
+                   + (f"OK (only the 64 key bytes changed, at block offset 0x{off:x})" if ok else "MISMATCH"))
+            return 0 if ok else 1
+        # --- GX80 whole-block path (unchanged) ---
+        key_addr = h(rk["key_addr"])
+        off = key_addr - base
         if sha(before) == blk["custom"]:
             ui.say("  The project key is already in the camera's RAM; nothing written.")
             return 0

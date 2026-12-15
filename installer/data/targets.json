@@ -760,7 +760,9 @@
     "mode": "normal-mode-update-prompt",
     "key_addr": "0x0069e1ce",
     "block": "key",
-    "note": "G80 writes the pubkey into RAM at the camera's own update prompt in NORMAL mode, not service mode."
+    "official_key_sha256": "364afa9f8a083f2f84afbad68e62b53b96d5e30d67d757ca6979b5ce16f97bc6",
+    "key_offsets": ["0x1ce", "0x2ce"],
+    "note": "G80 keeps the update-verify pubkey at one of two RAM offsets depending on boot layout: 0x1ce (snapshot) or 0x2ce (post-reboot/update-prompt, see developer notes). official_key_sha256 is the sha256 of the 64-byte official P-256 pubkey; the apply step locates it at whichever of key_offsets holds it and writes the project key exactly there. key_addr is the legacy fixed offset (snapshot layout), kept for reference."
    },
    "header_bump": [
     {
