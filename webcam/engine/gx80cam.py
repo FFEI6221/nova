@@ -1053,6 +1053,8 @@ class UsbSource(Source):
         w, hh = h.osd_pic_wh & 0xffff, h.osd_pic_wh >> 16
         if not (0 < w <= 720 and 0 < hh <= 480 and 0 <= x and 0 <= y):
             x, y, w, hh = 0, 0, 720, 480
+        elif y > 0:                         # letterboxed 16:9 picture (G80 video: 720x404 at y 38): the top and bottom
+            x, y, w, hh = 0, 0, 720, 480    # info rows sit in the bars -> whole OSD, 16 % flatter, nothing clipped
         st = h.osd_stride if 2048 <= h.osd_stride <= 8192 and not h.osd_stride & 3 else 5120   # G80: 4096 (1024x768)
         if x + w > st // 4:
             return None
