@@ -62,3 +62,8 @@ Thumbs.db
 .idea/
 .vscode/
 audioprobe-out/
+
+# local recordings / captures (may contain voices or room video): never commit
+*.wav
+*.mjpeg
+webcam/engine/libusb/
