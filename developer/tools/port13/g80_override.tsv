@@ -210,3 +210,6 @@ gx80_v13	g80	source
 0x2d3770	0x1a7170	night: MTX_STATE literal of the G80 commit fn (ldr r5,[pc,#0x58] at 0x1a7116); read live 14 Dec = 0x1d962a8
 0x2d3774	0x1a7174	night: HW_MTX literal next to it; read live 14 Dec = 0x7c05646c
 0x2b6f10	0x2c7224	night: ACT_OUT literal of the active-output getter (ldr r0,[pc,#0x1b4] at 0x2c706e); read live 14 Dec = 0x1d96a34
+0x2defb0	0x1e7280	usbcam: WLV start callback (bx lr) = word 1 of the G80 cb table 0x6f7ea0 registered by LV_INIT 0x1e74da (exact twin of v12 0x2df15e); the portmap had an unrelated bx lr at 0x1c17f4
+0x2defb2	0x1e7282	usbcam: WLV stop callback (bx lr) = word 2 of the same G80 cb table 0x6f7ea0
+0x1d7ca2c	0x1d9d03c	usbcam: camera-mode condition flags. G80 loads base 0x1d9d004 then adds #0x38 (COND_SET 0x270246, COND_SELECT 0x2701e4); v12 loads 0x1d7ca24 = base 0x1d7c9ec + 0x38 directly, so ram_map paired 0x1d7ca2c with the base

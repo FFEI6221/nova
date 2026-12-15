@@ -212,7 +212,7 @@ static void diag(void)                             /* hdr 0x60..0x78: what the f
     u32 o = cap_disp();
     H->src_obj = o;
     if (o) {
-        H->src_info = (H->src_info & 0x30000u) | (p_peek32(o + UCAM_DISP_IDX_OFF) & 0xffu) | ((p_peek32(o + UCAM_DISP_MODE_OFF) & 0xffu) << 8);
+        H->src_info = (H->src_info & (3u << 16)) | (p_peek32(o + UCAM_DISP_IDX_OFF) & 0xffu) | ((p_peek32(o + UCAM_DISP_MODE_OFF) & 0xffu) << 8);
         H->layer_wh = p_peek32(o + 0x20 + 0x1c); H->layer_handle = p_peek32(o + 0x20 + 8);
         H->layer_rect = p_peek32(o + 0x20 + 0x28); H->out_wh = p_peek32(o + UCAM_DISP_OUTWH_OFF);
     }
@@ -444,7 +444,7 @@ static int lay_start(u32 code, u32 b, u32 user_budget)
     H->host_alive = 0; lay_ha = 0; lay_ha_tick = p_ticks(); tvc_count = 0;
     lay_on = 1;
     p_call(UCAM_FW_ENC_ONOFF | 1u, 1, 0, 0, 0);
-    H->src_info = (H->src_info & 0x300000u) | 0x40000u | 1u;   /* bit 18: layer-encode mode; source TV */
+    H->src_info = (H->src_info & (3u << 20)) | 0x40000u | 1u;   /* bit 18: layer-encode mode; source TV */
     stall_fw = p_peek32(UCAM_FW_ENC + 0x44); stall_tick = p_ticks();
     return 0;
 }
