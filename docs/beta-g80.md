@@ -18,8 +18,7 @@ That's it. There is no code to request and nothing to set up by hand — the app
 
 ## Installing
 
-> The easy one-app version of these steps is still being finished. Until it is ready, installing is done by hand and
-> is only for the people building the project. This page is the guide the finished app will follow.
+The installer app does all of this for you. Start it and follow the screens:
 
 1. Start the app. It looks at your camera and tells you what it found. It does not change anything yet.
 2. It asks for the Panasonic file you downloaded. If you pick the wrong one, it tells you plainly and lets you try
@@ -34,9 +33,27 @@ Start the app and choose **"Remove NOVA"**. It checks the camera, asks for the s
 through one update on the camera. When it finishes, the camera starts with Panasonic's own software again, exactly as
 it came. You can install NOVA again any time.
 
-(Removing is built and rehearsed; we are doing a first real run on a G80 before the test opens to more people.)
+(Install and removal have both been run end to end on a real G80. Disabling NOVA without any flash is even simpler:
+take the memory card out, and the camera starts with Panasonic's software.)
 
-## What works so far
+## What works so far (G80)
 
-The list of what is tested and working, and what is not ready yet, is kept by the developers here:
-[../developer/docs/G80-STATUS.md](../developer/docs/G80-STATUS.md).
+Confirmed on a real G80:
+
+- **Install, start and remove** NOVA with the app; disable any time by taking the card out
+- **Films, looks and Live LUT** (also in recorded video)
+- **Tone, colour mixer, white balance** tweaks, and changing them **while recording**
+- **Auto ISO limits**, extra recording-quality modes, folder/file naming
+- **Night mode, AF point scope, operation lock, NOVA Fn button, recording frame**
+- **Rough grain** (JPEG), **L.Monochrome D**
+- The **29:59 recording limit** is removed
+
+Not ready yet (greyed out or tagged UNTESTED in the menu): the camera menu theme, save/restore camera settings,
+USB webcam, and 4K 24p open gate. Some rows are **ported but not yet camera-tested** — they carry an UNTESTED tag;
+please report what you find.
+
+Not available on the G80 (the camera already has them, or they cannot be done): Cinelike D/V photo style, the Lumix
+grain type (the G80 does Rough grain only), and playing the extra-quality clips back in the camera (they play on a
+computer).
+
+Full technical detail, kept by the developers: [../developer/docs/G80-STATUS.md](../developer/docs/G80-STATUS.md).

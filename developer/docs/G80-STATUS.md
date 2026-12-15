@@ -1,6 +1,10 @@
 # G80 port: feature status
 
-Last updated: 2026-12-14. Branch `port/signature-resolver`.
+Last updated: 2026-12-15. Branch `port/signature-resolver`. Published at `github.com/mockery903/nova`.
+
+The one-app installer now installs, boots and removes NOVA end to end on a real G80 (verified 15 Dec): the card-boot
+layout fix (stage-1 `GX80LDR.BIN` + `NOVAG80.BIN`), the layout-aware RAM-key apply, and per-model auto-copy of the
+NOVA card files. Feature status below is unchanged from 14 Dec (no feature work since; only installer and packaging).
 
 Status words:
 
@@ -94,17 +98,18 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 
 ## Beta install (path B: G80 in the installer app)
 
-Goal: a beta tester installs without the command line, and no copyright-sensitive file is shared. Three tiers of
+Goal: a beta tester installs without the command line, and no copyright-sensitive file is shared. Two tiers of
 shareability: (1) the NOVA payload is the team's own code, freely shared; (2) Panasonic's official G80 firmware the
-tester downloads themselves; (3) the G80 AES content key is sent to each tester privately and never committed or
-bundled.
+tester downloads themselves. The G80 AES content key is now built into the installer (`gx80inst/_modelkeys.py`,
+MC361), a deliberate decision (14 Dec): the key is recoverable from any G80 over USB and upstream already ships the
+GX80 key the same way, so a tester needs no separate code — they supply only Panasonic's own file.
 
 | Phase | What | State |
 |---|---|---|
-| 1. Per-model key from a local file | A firmware profile with an `aes5` block builds packages with a content key read from a local `*.key` file (git-ignored); `validate_against` checks the key decrypts the official file before building. GX80 family unchanged (built-in public key). Every later camera (TZ90/GX7/GF7) reuses this seam. | Done (installer tests pass) |
-| 2. G80 firmware profile in targets.json | Add the G80 (MC361, v1.6) profile: version word, identity, packages (`key`, `loader6`), routes, settings/battery/block addresses, `aes5` block. Several block SHAs for state classification need live reads. | To do |
-| 3. G80 install flow | The G80 writes the project pubkey into RAM at the update prompt in normal mode (not service mode as GX80): its own flow branch, from `g80_pubkey_patch.py` + the two flash runbooks. | To do, needs camera tests |
-| 4. Uninstall / recovery | Prove the back-to-Panasonic path on the G80 before any tester flashes. | To do, needs camera test |
+| 1. Per-model key from a local file | A firmware profile with an `aes5` block builds packages with a content key. The G80 key is now built in (`_modelkeys.py`); other models can still supply a local `*.key`. Every later camera (TZ90/GX7/GF7) reuses this seam. | Done |
+| 2. G80 firmware profile in targets.json | The G80 (MC361, v1.6) profile: version word, identity, packages (`key`, `loader6`), routes, settings/battery/block addresses. Block SHAs captured from live reads. | Done |
+| 3. G80 install flow | The G80 writes the project pubkey into RAM at the update prompt in normal mode. The RAM-key apply locates the official key at either boot-layout offset (0x1ce/0x2ce). | Done, verified on a G80 (15 Dec) |
+| 4. Uninstall / recovery | Back-to-Panasonic path (restore package). | Done, verified on a G80: a full install → boot → remove → stock cycle ran 15 Dec. Pull the card to disable instantly (no flash). |
 
-Key handling audited 14 Dec: no G80 key is committed anywhere; only the public GX80 key is in git; the 32-hex
-strings in targets.json are firmware SHA-256 hashes, not keys. See `installer/project/keys/README.md`.
+G80 key: the MC361 content key is intentionally built into `_modelkeys.py` (14 Dec decision). The 32-hex strings in
+targets.json are firmware SHA-256 hashes, not keys. See `installer/project/keys/README.md`.
