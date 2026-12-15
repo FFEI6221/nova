@@ -1618,6 +1618,37 @@ class AudioHub:
 
 AUDIO = AudioHub()
 
+# /obs: the webcam picture plus the camera microphone for an OBS Browser source ("Control audio via OBS"). The sound is
+# scheduled with Web Audio ~80 ms ahead (re-anchored when it drifts past 350 ms), far below a media player's network
+# buffer. ?delay=MS adds sound delay to line it up with the picture.
+OBS_PAGE = '''<!doctype html><html><head><meta charset="utf-8"><title>NOVA Webcam</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}img{width:100vw;height:100vh;object-fit:contain}
+#m{position:fixed;left:8px;bottom:8px;color:#fff;font:14px sans-serif;opacity:.7}</style></head>
+<body><img src="/" alt=""><div id="m"></div><script>
+const q=new URLSearchParams(location.search), lead=0.08+(+q.get('delay')||0)/1000;
+const ctx=new AudioContext({sampleRate:48000}); let t=0;
+const m=document.getElementById('m');
+function hint(){m.textContent=ctx.state==='running'?'':'click for sound';}
+document.addEventListener('click',()=>ctx.resume().then(hint)); setInterval(hint,1000);
+async function run(){
+  try{
+    const rd=(await fetch('/audio.raw',{cache:'no-store'})).body.getReader(); let rest=new Uint8Array(0);
+    for(;;){
+      const {value,done}=await rd.read(); if(done)break;
+      const b=new Uint8Array(rest.length+value.length); b.set(rest); b.set(value,rest.length);
+      const n=b.length>>2; rest=b.slice(n*4); if(!n)continue;
+      const dv=new DataView(b.buffer,0,n*4), buf=ctx.createBuffer(2,n,48000);
+      const L=buf.getChannelData(0), R=buf.getChannelData(1);
+      for(let i=0;i<n;i++){L[i]=dv.getInt16(4*i,true)/32768; R[i]=dv.getInt16(4*i+2,true)/32768;}
+      const now=ctx.currentTime; if(t<now+0.02||t>now+lead+0.27)t=now+lead;
+      const src=ctx.createBufferSource(); src.buffer=buf; src.connect(ctx.destination); src.start(t); t+=buf.duration;
+    }
+  }catch(e){}
+  setTimeout(run,1000);
+}
+run();
+</script></body></html>'''
+
 
 class HttpMjpegSink:
     """multipart/x-mixed-replace MJPEG server (http://HOST:PORT/) - for OBS 'Media Source'/browser on any OS, e.g. to
@@ -1628,15 +1659,25 @@ class HttpMjpegSink:
         self.cond, self.jpeg, self.n, self.closed = threading.Condition(), None, 0, False
         sink = self
 
-        def audio(s):                                    # endless WAV: the camera microphone (OBS Media Source)
+        def page(s):                                     # picture + low-delay sound in one OBS Browser source
+            body = OBS_PAGE.encode()
             s.send_response(200)
-            s.send_header('Content-Type', 'audio/wav')
+            s.send_header('Content-Type', 'text/html; charset=utf-8')
+            s.send_header('Content-Length', str(len(body)))
+            s.send_header('Cache-Control', 'no-store')
+            s.end_headers()
+            s.wfile.write(body)
+
+        def audio(s, wav=True):                          # endless WAV (players) or raw s16le stereo (the /obs page)
+            s.send_response(200)
+            s.send_header('Content-Type', 'audio/wav' if wav else 'application/octet-stream')
             s.send_header('Cache-Control', 'no-store')
             s.send_header('Connection', 'close')
             s.end_headers()
             try:
                 s.connection.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-                s.wfile.write(AudioHub.wav_header())
+                if wav:
+                    s.wfile.write(AudioHub.wav_header())
                 last = AUDIO.seq                             # start at "now": no backlog, lowest delay
                 while not sink.closed:
                     chunks, last = AUDIO.after(last)
@@ -1652,6 +1693,10 @@ class HttpMjpegSink:
                 path = s.path.split('?', 1)[0]
                 if path in ('/audio', '/audio.wav'):
                     return audio(s)
+                if path == '/audio.raw':
+                    return audio(s, wav=False)
+                if path in ('/obs', '/obs.html'):
+                    return page(s)
                 if path not in ('/', '/stream', '/stream.mjpeg'):
                     s.send_response(204 if path == '/favicon.ico' else 404)
                     s.send_header('Content-Length', '0')
