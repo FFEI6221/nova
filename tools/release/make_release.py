@@ -69,6 +69,14 @@ CARD_FILES = [
     ("NOVALANG.BIN", ["NOVALANG.BIN"], False),
 ]
 
+# G80 dispatcher layout: the camera loads the small stage-1 GX80LDR.BIN (from GX80LDR_s1.BIN), which starts the
+# separate NOVA payload NOVAG80.BIN. (The GX80's own GX80LDR_nova.BIN bundles payload+loader in one file; the G80
+# keeps them apart. Putting the whole payload in GX80LDR.BIN boot-loops the G80.) Overlays are shared (CARD_FILES).
+G80_FILES = [
+    ("GX80LDR.BIN", ["GX80LDR_s1.BIN"], True),
+    ("NOVAG80.BIN", ["NOVAG80.BIN"], True),
+]
+
 # Files that NOVA itself creates on the card. They must never be shipped in a release,
 # because unpacking the archive would overwrite the user's settings.
 USER_STATE_RE = re.compile(r"^(NOVA\.CFG|NOVACS\d\d\.BIN)$", re.IGNORECASE)
@@ -117,8 +125,14 @@ def collect(build_dirs: list[Path], include_luts: bool = False, extras: list[Pat
         if not d.is_dir():
             raise ReleaseError(f"build directory not found: {d}")
     out: dict[str, Path] = {}
+    g80 = bool(find_source(build_dirs, ["NOVAG80.BIN"]))
     dispatcher = bool(find_source(build_dirs, ["NOVA12.BIN", "NOVA13.BIN"]))
-    table = (DISPATCHER_FILES + CARD_FILES[1:]) if dispatcher else CARD_FILES
+    if g80:
+        table = G80_FILES + CARD_FILES[1:]            # stage-1 + NOVAG80 payload, then the shared overlays
+    elif dispatcher:
+        table = DISPATCHER_FILES + CARD_FILES[1:]
+    else:
+        table = CARD_FILES
     for card_name, sources, required in table:
         hits = find_source(build_dirs, sources)
         if not hits:
@@ -132,9 +146,10 @@ def collect(build_dirs: list[Path], include_luts: bool = False, extras: list[Pat
             raise ReleaseError(f"{card_name}: different versions found in several build dirs: "
                                f"{', '.join(str(h) for h in hits)} - pass only the right one")
         out[card_name] = chosen
-    if dispatcher and out["GX80LDR.BIN"].stat().st_size > DISPATCHER_MAX:
-        raise ReleaseError(f"GX80LDR.BIN is {out['GX80LDR.BIN'].stat().st_size} bytes: with NOVA12.BIN / NOVA13.BIN "
-                           f"it must be the card dispatcher (at most {DISPATCHER_MAX} bytes), not a NOVA payload")
+    if (dispatcher or g80) and out["GX80LDR.BIN"].stat().st_size > DISPATCHER_MAX:
+        raise ReleaseError(f"GX80LDR.BIN is {out['GX80LDR.BIN'].stat().st_size} bytes: in a dispatcher layout "
+                           f"(NOVA12.BIN/NOVA13.BIN or NOVAG80.BIN) it must be the small stage-1 loader (at most "
+                           f"{DISPATCHER_MAX} bytes), not a NOVA payload")
     for extra in extras or []:
         if not extra.is_file():
             raise ReleaseError(f"extra file not found: {extra}")
