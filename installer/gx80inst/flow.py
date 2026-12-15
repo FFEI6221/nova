@@ -792,29 +792,42 @@ class Flow:
         target = pkg["result_state"]
         if need_key and self.pending_key_problem:
             raise InstallerError(self.pending_key_problem, EXIT_START)
+        # What this update does, in one phrase, so update 1 and update 2 do not look identical.
+        job = {"keyed": "teach the camera to trust NOVA",
+               "installed": "install NOVA"}.get(target, "update the firmware")
+        title = (f"Update {i} of {n}: {job}") if n > 1 else f"Update: {job}"
 
         if i == 1 and self._modern():
+            if n > 1:
+                steps = ["UPDATE 1 — teach the camera to trust NOVA. Card → camera → the app unlocks the camera over "
+                         "USB → you choose Yes on the camera → it restarts by itself.",
+                         "UPDATE 2 — install NOVA. Same card → camera → Yes, but WITHOUT the USB unlock: after "
+                         "update 1 the camera trusts NOVA by itself. You unplug the cable instead.",
+                         "Both updates are Panasonic's firmware plus a small NOVA change; each card file is different."]
+            else:
+                steps = ["CARD — the app writes the update file to the SD card (card in this computer).",
+                         "CAMERA — you move the card to the camera and press PLAYBACK; the camera offers the update.",
+                         ("APP — the app unlocks the camera over USB (automatic; lasts only while the battery stays "
+                          "in)." if need_key else "Unplug the USB cable; this update does not need it."),
+                         "CAMERA — you choose Yes on the camera; it rewrites its firmware and restarts by itself."]
             self.ui.screen(
-                key="overview", icon="info", headline="How each update works",
+                key="overview", icon="info", headline=("Two updates, two different jobs" if n > 1
+                                                       else "How the update works"),
                 text="An update is a hand-off between this app and the camera. Every screen tells you where to act: "
                      "IN THE APP, on the CARD, or on the CAMERA. You never start an update on the camera yourself — "
                      "the app tells you the exact moment.",
-                actions=["CARD — the app writes the update file to the SD card (card in this computer).",
-                         "CAMERA — you move the card to the camera and press PLAYBACK; the camera offers the update.",
-                         "APP — the app unlocks the camera over USB (automatic; lasts only while the battery stays in).",
-                         "CAMERA — you choose Yes on the camera; it rewrites its firmware and restarts by itself.",
-                         ("Then the same four steps again for update 2 of 2." if n > 1 else "Then the final step.")],
+                actions=steps,
                 button="Got it — start update 1" if n > 1 else "Got it — start")
 
-        self._step(f"prepare the card for firmware update {i} of {n}", phase=1 + i)
+        self._step(f"prepare the card for firmware update {i} of {n} ({job})", phase=1 + i)
         self.prepare_card(prof, f"flash:{name}")
 
-        self._step(f"firmware update {i} of {n}", phase=1 + i)
+        self._step(f"firmware update {i} of {n} ({job})", phase=1 + i)
         if not self._modern():
             self.ui.say("Put the card in the camera. Take the battery out, wait 10 seconds, put it back (a FULLY "
                         "CHARGED battery).")
         d = self._connect_and_check("pre-update check", screen=dict(
-            key=f"prepare-{i}", icon="battery", headline="On the camera — get it ready",
+            key=f"prepare-{i}", icon="battery", headline=f"{title} — on the camera, get it ready",
             text="The card is ready. Now it goes back in the camera. Do these on the CAMERA, not in the app.",
             actions=["Take the SD card out of the computer (the installer has already ejected it safely)."
                      if self.card_ejected else "Eject the SD card from the computer (right-click it, then Eject).",
@@ -848,10 +861,10 @@ class Flow:
         if self._modern():
             r = self.ui.screen(
                 key=f"confirm-{i}", icon="chip", style="danger",
-                headline=("Ready for update %d of %d" % (i, n)) if n > 1 else "Ready to update",
+                headline=f"Ready — {title}",
                 text=("The camera will now rewrite its firmware. This takes a few minutes. "
                       + ("First the installer unlocks the camera over USB (temporary: taking the battery out undoes "
-                         "it). " if need_key else "")
+                         "it). " if need_key else "No USB unlock this time: the camera already trusts NOVA. ")
                       + "If an error appears or the bar stops early, the camera keeps its old firmware."),
                 button="Start the update", secondary="Cancel",
                 checkbox="I understand: until the camera has restarted by itself I will not switch it off, open the "
@@ -885,7 +898,7 @@ class Flow:
                     "else happens, type what you see.")
         if self._modern():
             r = self.ui.screen(
-                key=f"update-{i}", icon="chip", style="warn", lock=True, headline="Start the update on the camera",
+                key=f"update-{i}", icon="chip", style="warn", lock=True, headline=f"{title} — start it on the camera",
                 text="Do not switch the camera off, open the battery or card door, or touch the cable until it has "
                      "restarted by itself.",
                 actions=([] if need_key else ["Unplug the USB cable (this update does not need it)."])
