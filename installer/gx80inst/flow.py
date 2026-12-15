@@ -65,6 +65,7 @@ class Flow:
         self.route_name = route
         self.card = Path(card) if card else None
         self.nova_zip = Path(nova_zip) if nova_zip else None
+        self.nova_explicit = bool(nova_zip)   # given with --nova; otherwise the bundled release is chosen per model
         self.skip_backup = skip_backup
         self.card_finder = card_finder or cardmod.find_cards_mounting
         self.ram_key_fn = ram_key_fn
@@ -477,6 +478,14 @@ class Flow:
             self.result_line = "NOT DONE: this camera cannot be used (see PROBLEM above). Nothing was changed."
             return d.exit_code
         prof = d.profile
+        if not self.nova_explicit:
+            # Choose the bundled NOVA release that matches THIS camera's firmware, now that it is known, so the
+            # final step copies NOVA onto the card itself instead of sending the user to the manual guide.
+            from . import paths
+            self.nova_zip = paths.bundled_nova(prof["label"])
+            if self.nova_zip is not None:
+                self.ui.say(f"NOVA release for firmware {prof['label']}: {self.nova_zip.name} "
+                            "(the installer puts it on the card at the end).")
         installed_start = d.state == "installed"
         if installed_start:
             self.ui.say("The project firmware is already installed on this camera. Nothing will be written to its "

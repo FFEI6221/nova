@@ -203,7 +203,8 @@ def readme_text(version: str, build_date: str, api_level: int) -> str:
     return "\r\n".join(lines)
 
 
-def build_manifest(files: dict[str, bytes], version: str, build_date: str, api_level: int) -> dict:
+def build_manifest(files: dict[str, bytes], version: str, build_date: str, api_level: int,
+                   firmware: list[str] | None = None) -> dict:
     m = {
         "name": "NOVA",
         "format": MANIFEST_FORMAT,
@@ -215,7 +216,9 @@ def build_manifest(files: dict[str, bytes], version: str, build_date: str, api_l
             for p in sorted(files)
         ],
     }
-    if "NOVA12.BIN" in files and "NOVA13.BIN" in files:
+    if firmware:
+        m["firmware"] = list(firmware)                # the installer accepts this release only on these firmwares
+    elif "NOVA12.BIN" in files and "NOVA13.BIN" in files:
         m["firmware"] = list(DISPATCHER_FIRMWARE)     # one release for both firmware versions (card dispatcher)
     return m
 
@@ -238,7 +241,7 @@ def write_zip(entries: dict[str, bytes]) -> bytes:
 
 def make_release(build_dirs: list[Path], version: str, out_dir: Path, api_level: int = DEFAULT_API_LEVEL,
                  build_date: str | None = None, include_luts: bool = False,
-                 extras: list[Path] | None = None) -> tuple[Path, str, dict]:
+                 extras: list[Path] | None = None, firmware: list[str] | None = None) -> tuple[Path, str, dict]:
     check_version(version)
     if int(api_level) < 1:
         raise ReleaseError("--api-level must be a positive integer")
@@ -246,7 +249,7 @@ def make_release(build_dirs: list[Path], version: str, out_dir: Path, api_level:
     data = {p: src.read_bytes() for p, src in sources.items()}
     build_date = check_build_date(build_date) if build_date else default_build_date(list(sources.values()))
     data[README_NAME] = readme_text(version, build_date, api_level).encode("utf-8")
-    manifest = build_manifest(data, version, build_date, api_level)
+    manifest = build_manifest(data, version, build_date, api_level, firmware)
     entries = dict(data)
     entries[MANIFEST_NAME] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
     blob = write_zip(entries)
@@ -270,10 +273,14 @@ def main(argv=None) -> int:
     ap.add_argument("--include-luts", action="store_true", help="also ship BUILD_DIR/LUTS/*.CUB as samples")
     ap.add_argument("--extra", type=Path, action="append", default=[],
                     help="additional card-root file (e.g. a per-language file); repeatable")
+    ap.add_argument("--firmware", action="append", default=[],
+                    help="camera firmware label this release is for, e.g. \"G80 1.6\" (repeatable). The installer "
+                         "accepts the release only on a matching camera. Default: 1.2/1.3 for a card-dispatcher "
+                         "build, else 1.2.")
     a = ap.parse_args(argv)
     try:
         zpath, digest, manifest = make_release(a.build_dirs, a.version, a.out, a.api_level, a.build_date,
-                                               a.include_luts, a.extra)
+                                               a.include_luts, a.extra, a.firmware or None)
     except ReleaseError as e:
         print(f"make_release: ERROR: {e}", file=sys.stderr)
         return 1

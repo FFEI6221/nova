@@ -132,13 +132,21 @@ def cmd_package(t, ui, a) -> int:
 
 
 def nova_zip_arg(a, ui=None):
-    """--nova ZIP, else the release shipped with the installer (data/nova/), else None."""
+    """--nova ZIP, else the release shipped with the installer (data/nova/), else None. Model-agnostic: used by the
+    maintainer `prepare` command, which has no camera. The install/wizard flow instead chooses the bundled release
+    that matches the connected camera's firmware (paths.bundled_nova(label)), so pass explicit_nova(a) there."""
     if getattr(a, "nova", None):
         return Path(a.nova)
     z = paths.bundled_nova()
     if z is not None and ui is not None:
         ui.say(f"NOVA release shipped with the installer: {z.name}")
     return z
+
+
+def explicit_nova(a):
+    """Only the --nova ZIP a maintainer passed, if any. The bundled release is left to the flow to choose per
+    camera model, so a GX80 zip is never offered to a G80 or the other way round."""
+    return Path(a.nova) if getattr(a, "nova", None) else None
 
 
 def cmd_prepare(t, ui, a) -> int:
@@ -161,7 +169,7 @@ def cmd_install(t, ui, a) -> int:
     if a.dry_run:
         ui.box(["DRY RUN: nothing is written to the camera, the card or anywhere else.",
                 "The camera is " + (f"SIMULATED ('{sim}')." if sim else "real, but only read.")])
-    nz = nova_zip_arg(a, ui)
+    nz = explicit_nova(a)
     flow = Flow(t, ui, cam, ScriptRunner(ui, a.dry_run), dry_run=a.dry_run, route=a.route, card=a.card,
                 nova_zip=str(nz) if nz else None, skip_backup=a.skip_backup)
     run = flow.uninstall if getattr(a, "remove", False) else flow.install
@@ -224,7 +232,7 @@ def cmd_wizard(t, ui, a) -> int:
     if selftest(t, ui, quiet=True) != EXIT_OK:
         ui.result = "NOT DONE: this computer is not ready (see PROBLEM above). Nothing was changed."
         return EXIT_START
-    nz = nova_zip_arg(a, ui)
+    nz = explicit_nova(a)
     if getattr(a, "demo", False):
         ui.box(["DEMO: simulated camera and card. Nothing is read from or written to any device."])
         flow = Flow(t, ui, FakeCamera(t, getattr(a, "simulate", None) or "stock"), ScriptRunner(ui, True),
