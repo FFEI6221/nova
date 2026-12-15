@@ -647,14 +647,14 @@ class Flow:
                                      EXIT_VERIFY)
             self.ui.say(f"Saved: {out}")
 
-    def _find_card(self) -> Path:
+    def _find_card(self, why: str = None) -> Path:
         if self.card is not None:
             return self.card
         if self.dry_run:
             return None
         modern = self._modern()
         card_in = dict(key="card-in", icon="card", headline="Put the SD card in this computer",
-                       text="The installer prepares the card for the update.",
+                       text=why or "The installer prepares the card for the update.",
                        actions=["Switch the camera off.", "Take the SD card out of the camera.",
                                 "Put it in the card reader of this computer."],
                        button="The card is in the computer")
@@ -734,7 +734,11 @@ class Flow:
             cards = self.card_finder()                      # "Refresh the list"
 
     def prepare_card(self, prof: dict, purpose: str) -> None:
-        card = self._find_card()
+        why = ("The installer takes the update file off the card and copies NOVA onto it. No more camera updates "
+               "after this." if purpose == "final"
+               else "The installer writes the test file to the card again." if purpose == "loader-test"
+               else "The installer writes this update's firmware file to the card.")
+        card = self._find_card(why)
         if self.demo:
             self.ui.say(f"(demo) The card would be prepared now ({purpose}); nothing is written.")
             self._working("Preparing the SD card…", "(demo) Nothing is written.")
