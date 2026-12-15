@@ -205,7 +205,10 @@ class HudCompositor:
         ycc = np.asarray(ov.convert('RGB') if self.rgb else ov.convert('RGB').convert('YCbCr')).astype(np.uint16)
         T, tiles = self.T, []
         h, w = a.shape
-        any_t = a[:h - h % T, :w - w % T].reshape(h // T, T, w // T, T).max(axis=(1, 3)) > 0
+        hp, wp = -(-h // T) * T, -(-w // T) * T          # include the partial edge tiles (1080 = 33 x 32 + 24:
+        pad = np.zeros((hp, wp), a.dtype)                # the last 24 rows were never blended -> bottom HUD row cut)
+        pad[:h, :w] = a
+        any_t = pad.reshape(hp // T, T, wp // T, T).max(axis=(1, 3)) > 0
         for ty in range(any_t.shape[0]):                # merge each tile row into runs: few, wide boxes
             row, tx = any_t[ty], 0
             while tx < row.size:
