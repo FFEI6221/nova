@@ -120,6 +120,12 @@ def main():
         scored.sort(reverse=True)
         np.savez_compressed(os.path.join(a.out, 'passes.npz'), lo=lo, block=BLOCK, **passes)
 
+        r = np.where(q > 0.5, n / np.maximum(q, 1.0), 0.0)
+        print('\nloosest view: blocks louder in BOTH noise passes by >1.2x: %d, >1.5x: %d. Top 5 ratios:'
+              % (((n > 1.2 * q + 5) & (q > 0.5)).sum(), ((n > 1.5 * q + 5) & (q > 0.5)).sum()))
+        for i in np.argsort(-r)[:5]:
+            print('  %#010x quiet %6.0f %6.0f noise %6.0f %6.0f' % (lo + int(i) * BLOCK, passes['quiet1'][i],
+                  passes['quiet2'][i], passes['noise1'][i], passes['noise2'][i]))
         print('\n%d candidate region(s).' % len(scored))
         if not scored:
             print('RESULT: no block got louder with noise. Live audio is not in %#x..%#x as 16-bit PCM '
