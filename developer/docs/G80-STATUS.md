@@ -4,7 +4,7 @@ Last updated: 2026-12-15. Branch `port/signature-resolver`. Published at `github
 
 The one-app installer now installs, boots and removes NOVA end to end on a real G80 (verified 15 Dec): the card-boot
 layout fix (stage-1 `GX80LDR.BIN` + `NOVAG80.BIN`), the layout-aware RAM-key apply, and per-model auto-copy of the
-NOVA card files. Feature status below is unchanged from 14 Dec (no feature work since; only installer and packaging).
+NOVA card files. 15 Dec: USB webcam ported (Untested, see below).
 
 Status words:
 
@@ -21,8 +21,8 @@ The menu tags come from `developer/src/model_ui.c`. When a feature's status chan
 | Status | Rows |
 |---|---|
 | Done | 12 features |
-| Untested | 29 menu rows |
-| Soon | 9 menu rows |
+| Untested | 30 menu rows |
+| Soon | 8 menu rows |
 | Not possible | 1 row, plus 2 behaviours (see below) |
 
 Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (`developer/tools/port13/g80_gap.tsv`). Most of the unresolved ones belong to the Soon features.
@@ -68,6 +68,30 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | Min. shutter speed, ISO Auto max. (video), Exposure offset adjust | Set a value and check the camera follows it | **Not working** (14 Dec): the patches are written (read live) but the camera does not follow them. Also said "v1.2 only" once (worked after a power cycle). Next: find which G80 code reads the Auto ISO table |
 | Synchro Scan | Creative Video mode, flickering light | probably works |
 | Screenshot | Test builds only; not in the normal build | — |
+| USB webcam | Recording mode, plain live view, no HDMI cable, USB cable in. NOVA > Tools > USB webcam On, then start the NOVA Webcam app (1080p). Expect the camera picture on the PC. On error the status line names the cause: "firmware callbacks differ" = callback addresses wrong; "only in plain live view" = the arena guard refused. If the picture starts and then stops after a few seconds, see the HPD note below | not yet (15 Dec) |
+
+### USB webcam port notes (15 Dec)
+
+Every address the 1080p path calls, patches or reads was checked against the G80 disassembly (`fwdis.py` / `fwtwin.py`
+/ `litvote.py` in `developer/tools/port13`), not taken from the resolver alone. Three resolver results were wrong and
+are fixed in `g80_override.tsv`: the WLV start/stop callbacks (0x1e7281 / 0x1e7283), the condition flags
+(0x1d9d03c = base + 0x38) and two bitmasks that were rewritten as addresses. Found by hand: memory-block list
+0x3e01ea0, allocator vtable 0x6f9f08, HPD site 0x22ee04 (+ byte 0x1f8113d), output-format selector 0x2a1dfa,
+mode-switch follow-up 0x26ffbe. G80 layout differences handled in `usbcam.h` (`UCAM_DSH` etc.): display-object fields
+from 0xa0 sit 8 bytes later, the layer record is one word longer (9-word encoder descriptor, buffer object at +0x30),
+and the patch sites have G80 original bytes. The PC app needs no change (no model check; the header scan covers
+0x822000..).
+
+Open risks for the camera test:
+
+- **Second HDMI predicate.** The G80 state machine also calls a G80-only check (0x2a0414 -> 0x233338) that NOVA does
+  not force. If the virtual cable detaches after a few seconds, that check needs forcing too.
+- **R1 work area.** The ring and the 4 MiB output buffer use 0x0c000000.. as on the GX80. Offline evidence only (the
+  postboot1 memory tables hold the same R1 constants in the same order); the block-list guard (now at the G80 address)
+  stops the stream if the camera claims that memory.
+- **Transport.** The PC reads frames with the firmware's CBW E2 command (G80 handler 0x13b42ae, exact twin) and writes
+  commands with op 0x9c. 0x9c is proven in normal mode on the G80 (installer RAM-key step); E2 has not been run on a
+  G80 yet. Quick read-only check (camera on, NOVA loaded): `python webcam/engine/gx80cam.py --source usb --bench 0x100000`.
 
 ## Soon (portable, not ported yet)
 
@@ -75,7 +99,7 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 |---|---|---|---|
 | Camera menu theme (**In progress**) | Found by content in live G80 RAM: palette `PAL_SRC` 0x6f6a00 (verified live), descriptor 0x6f6f00 (320 colours; the GX80 has 303, so colour indices need checking), widget tables `WTAB_LO` 0xb1f4ec / `WTAB_HI` 0xb213ac (same 0x1ec0 gap as on the GX80). Still open: `SET2`/`SET3` pointer tables, the renderer RAM `PAL_CUR`/`PAL_LIVE`/`PAL_LIVE_PM` (needs a normal-mode RAM read on the camera), and 13 layout code patches in postboot1. The G80 orders that code differently, so each patch site needs finding by hand (for example, the stock word for v1.2 0xa588c4 is at G80 0xa31092, not the portmap's 0xa3107e). Plus a RAM home for the 120 KiB image pool. | ½–1 day left | Plan: port the colours first, then the layout patches. The pool cannot go in high RAM: that space is live firmware in normal mode. |
 | Save / restore camera settings (with Check file, Delete file) | The layout of the settings block the camera saves to flash. Check file and Delete file act on the saved file, so they wait for this | ½–1 day | The block is written to flash, so test carefully. |
-| USB webcam, Webcam: camera HUD | usbcam (13 addresses) and hud | ~1 day | |
+| Webcam: camera HUD | The HUD part of the webcam (TV OSD buffers). Waits for the webcam itself to work on a G80 | ½ day after that | |
 | 4K 24p, Open gate, Ultraviolet | The G80 has native 4K 24p, including 24.00p (encoder table in RAM at 0x1d89cfc.., w7 = 4). What is left is full width (no crop) and the 4:3 open gate. Settings fields read live on 14 Dec: Rec Quality S+0x276 (4K 24p = 0x2d, FHD 30p = 0x14, saved copy 0x400fe), Aspect S2+0x3c6 (0x100 = 4:3, 0x300 = 16:9), Rec Format S+0x1f8 (5 = MP4, 0 = AVCHD). Matches on the G80: sensor window movw 0x14321e..0x14323a (byte-identical), 4 timing words. Still missing: the key -> engine mode mapping. The G80 has no (key, mode, mode) table: not in any image, and not in live RAM 0xb60000..0x1200000 (read 14 Dec). Postboot2 loads at 0xd20000 like the GX80, but the G80 replaced the GX80 lookup at pb2 0x2be44 with different code (twin area pb2 0x2b4fc), so this needs decompiling the G80 movie-key path, the timing and LVM rows (the G80 has extra rows, so the indices shift), and 6 code sites that map to unrelated code. The build refuses to patch (commit 6d1b837). | 2–4 days, with several camera tests and some crash risk | Upstream PRs #18, #20 and #29 (GX85 open gate) become usable once these are found. |
 | 4K bitrate (experimental) | Encoder tables | — | Low priority. The same experiment left a GX80 in a lasting failure state. |
 

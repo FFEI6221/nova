@@ -10,7 +10,7 @@ static const char *const HIDE[] = {                                        /* co
 static const char *const SOON[] = {                                        /* portable, not ported yet: greyed, "Not available yet" */
     "4K 24p", "Open gate", "Ultraviolet",                                     /* sensor readout tables not found on G80 yet */
     "4K bitrate (experimental)",                                              /* encoder tables: off on G80 until verified (risky even on GX80) */
-    "USB webcam", "Webcam: camera HUD (experimental)",                        /* usbcam not ported */
+    "Webcam: camera HUD (experimental)",                                      /* after the webcam itself is verified on a G80 */
     "Camera menu theme",                                                      /* theme2 tables / layout sites not ported yet */
     "Save / restore camera settings",                                         /* settings block layout (saved to flash) not mapped */
     "Check file", "Delete file",                                              /* act on the saved settings file: need Save / restore first */
@@ -21,6 +21,7 @@ static const char *const UNTESTED[] = {                                    /* 14
     "Texture (video / live)", "Synchro Scan", "Auto level control off",
     
     "Frame guide", "Safe area", "Screenshot",
+    "USB webcam",                                                             /* 15 Dec: every address and offset checked by twin; 1080p virtual-HDMI path */
 };
 #define N_HIDE (sizeof HIDE / sizeof HIDE[0])
 #define N_SOON (sizeof SOON / sizeof SOON[0])

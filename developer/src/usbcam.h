@@ -195,13 +195,32 @@ void ucam_jpeg_cb(u32 ctx, u32 frame_no, u32 buf, u32 len);   /* encoder output 
 #define UCAM_FW_LVC            0x01d7c960u   /* LV client state: +4 inited, +0xc capture enable (rec mode), +0x10 running,
                                                 +0x14 display wrapper in use (wrapper+8 = display object)        CERTAIN */
 #define UCAM_FW_ENC_LASTWH_OFF 0x38u         /* [enc+0x38] u16 w, [enc+0x3a] u16 h of the last scaled picture (0x2fb5b0) CERTAIN */
+/* Display object layout. The G80 display object has two 4-byte larger layer slots (0x44 apart, record 0x38 bytes:
+ * one word more at +0x20, buffer object at +0x30 instead of +0x2c), so every field from 0xa0 on sits 8 bytes later
+ * (set_layer 0x1f811c, set_mode 0x1f86b4, 106 matching accesses of +0x114 -> +0x11c); the fields below 0x20 are
+ * unchanged. The G80 encoder job copies the 9-word layer descriptor (0x2e92ea: 0x24 bytes; w|h stays word 7). */
+#ifdef NOVA_G80
+#define UCAM_DSH               8u
+#define UCAM_LAY_WORDS         9u
+#define UCAM_LAY_BUFOBJ_OFF    0x30u
+#define UCAM_LAY_RECT_OFF      0x2cu
+#define UCAM_CI_WH_OFF         0x20u          /* capture info: w|h (listener 0x1e74b6 reads ci+0x24 where v1.2 reads +0x20) */
+#define UCAM_LAY1_OFF          0x44u
+#else
+#define UCAM_DSH               0u
+#define UCAM_LAY_WORDS         8u
+#define UCAM_LAY_BUFOBJ_OFF    0x2cu
+#define UCAM_LAY_RECT_OFF      0x28u
+#define UCAM_CI_WH_OFF         0x1cu
+#define UCAM_LAY1_OFF          0x40u
+#endif
 #define UCAM_DISP_IDX_OFF      0x08u         /* display object: index 0 = LCD, 1 = TV (DYC writer 0x30d116)       CERTAIN */
-#define UCAM_DISP_MODE_OFF     0x118u        /* display object: mode, 1 = virtual monitor (set_mode, vt +0x54)    CERTAIN */
-#define UCAM_DISP_OUTWH_OFF    0x120u        /* display object: virtual monitor size (set_size, vt +0x58)         CERTAIN */
+#define UCAM_DISP_MODE_OFF     (0x118u + UCAM_DSH)        /* display object: mode, 1 = virtual monitor (set_mode, vt +0x54)    CERTAIN */
+#define UCAM_DISP_OUTWH_OFF    (0x120u + UCAM_DSH)        /* display object: virtual monitor size (set_size, vt +0x58)         CERTAIN */
 #define UCAM_FW_MONW_ST        0x01d761a4u   /* AVIO MONW driver state: +8 state, +0x10 in transition, +0x18 prohibited CERTAIN */
 #define UCAM_FW_CAPFLAGS       0x01d7d2c4u   /* capture service flags {active, layer-clip ok, pending, ...}       CERTAIN */
 #define UCAM_FW_WLV_LISTENER   0x002df13bu   /* firmware capture listener of the WLV client (cfg +8)              CERTAIN */
-#define UCAM_DISP_CFGFN_OFF    0x12cu        /* display object: capture cfg copy at +0x124, listener fn at +0x12c CERTAIN */
+#define UCAM_DISP_CFGFN_OFF    (0x12cu + UCAM_DSH)        /* display object: capture cfg copy at +0x124, listener fn at +0x12c CERTAIN */
 #define UCAM_FW_ENC_ONOFF      0x002fb81cu   /* encoder on/off (posts start/stop jobs 0x2fb3d4/0x2fb3ec)          CERTAIN */
 #define UCAM_FW_ENC_JOB        0x002fb77eu   /* job(word0, const desc[8], bufobj, flag): queue a frame for 0x2fb480  CERTAIN */
 #define UCAM_LAY_MIN_MS        30u
@@ -250,7 +269,7 @@ void ucam_jpeg_cb(u32 ctx, u32 frame_no, u32 buf, u32 len);   /* encoder output 
 #define UCAM_VFMT_SETTLE_MS    500u
 #define UCAM_VFMT_TIMEOUT_MS   6000u
 #define UCAM_DISP_SETMODE_VT   0x54u         /* set_mode(obj, v); notifies a re-layout when the mode changes   CERTAIN */
-#define UCAM_DISP_ACTIVE_OFF   0x153u        /* display object: u8, real output active (TV: HDMI)               CERTAIN */
+#define UCAM_DISP_ACTIVE_OFF   (0x153u + UCAM_DSH)        /* display object: u8, real output active (TV: HDMI)               CERTAIN */
 #define UCAM_DISP_OTYPE_OFF    0x18u         /* display object: output spec type (spec +0xc); 3 -> WLV uses the LCD CERTAIN */
 #define UCAM_DISP_SETSIZE_VT   0x58u         /* set_size(obj, const u16 {aspect w, aspect h, w, h}); notifies a re-layout
                                                 (event 3, 0x30e9b0) when mode == 1                                 CERTAIN */

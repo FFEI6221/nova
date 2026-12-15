@@ -213,3 +213,10 @@ gx80_v13	g80	source
 0x2defb0	0x1e7280	usbcam: WLV start callback (bx lr) = word 1 of the G80 cb table 0x6f7ea0 registered by LV_INIT 0x1e74da (exact twin of v12 0x2df15e); the portmap had an unrelated bx lr at 0x1c17f4
 0x2defb2	0x1e7282	usbcam: WLV stop callback (bx lr) = word 2 of the same G80 cb table 0x6f7ea0
 0x1d7ca2c	0x1d9d03c	usbcam: camera-mode condition flags. G80 loads base 0x1d9d004 then adds #0x38 (COND_SET 0x270246, COND_SELECT 0x2701e4); v12 loads 0x1d7ca24 = base 0x1d7c9ec + 0x38 directly, so ram_map paired 0x1d7ca2c with the base
+0x3df9670	0x3e01ea0	usbcam: memory-manager allocated-block list {u8 count; 24-B entries from +4}: literal of 4 twinned postboot1 sites (v12 0x929694/0x92a0d8/0x92a276/0x92a32a -> G80 0x927c90/0x92866e/0x92880c/0x9288c0), image and live dump agree; walk loop identical
+0x6b74fc	0x6f9f08	usbcam: allocator class vtable (allocator 11 at 0x205db6c): the only G80 word holding its first method 0x2e9547 (= twin of v12 0x30a35a), methods follow in the same order
+0x25f97e	0x26ffbe	usbcam: camera-mode switch follow-up (COND_POST), twin 29/30 (only the condition base literal differs)
+0x1f5631c	0x1f8113c	usbcam: HDMI hot-plug state bytes (HPD = +1): literal of the HPD site twin 0x22ee04; same +0x2ae20 shift as the rest of that RAM block
+0x21a110	0x22ee04	usbcam: HPD_SITE 'HDMI sink connected?' twin (ldr =0x1f8113c; ldrb [r0,#1]; cmp #1): 16 BL callers (v12 14), called by the HPD predicate twin 0x2a042e
+0x28d4c4	0x2a1dfa	usbcam: FMT_SITE HDMI output-format selector, the bl target at the state-machine call site 0x29f0ac (twin of v12 0x2882c6, same tbb table). Recompiled on the G80 (entry push.w {r4-r8,lr})
+0x519ce00	0x519ce00	usbcam: SMALL_RING inside the firmware JPEG buffer region: allocator 11 base handle 0x15144500 is unchanged on the G80 (twin 0x2f3296 loads the same literal)

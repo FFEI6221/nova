@@ -19,8 +19,10 @@ def find(a, n=20, k="v12", dst="g80"):
     p = re.compile(pattern(k, a, n), re.S); d = fwd.img(dst); B = fwd.BASE[dst]
     return [m.start()+B for m in p.finditer(d) if (m.start() & 1) == 0]
 if __name__ == "__main__":
-    n = 20
+    n = 20; src, dst = "v12", "g80"
     for s in sys.argv[1:]:
         if s.startswith("n="): n = int(s[2:]); continue
-        a = int(s, 16); h = find(a, n)
+        if s.startswith("src="): src = s[4:]; continue
+        if s.startswith("dst="): dst = s[4:]; continue
+        a = int(s, 16); h = find(a, n, src, dst)
         print("%x -> %s" % (a, " ".join("%x" % x for x in h[:6]) + (" (+%d)" % (len(h)-6) if len(h) > 6 else "")))

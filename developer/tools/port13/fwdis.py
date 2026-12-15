@@ -4,8 +4,13 @@ import sys, struct, capstone
 import os
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "firmware", "preserved") + "/"
 IMG = {"v12": R+"decrypted_v12/program.plaintext.bin", "v13": R+"decrypted_v13/program.plaintext.bin",
-       "g80": R+"g80_decrypted/program.plaintext.bin", "g80ram": R+"g80_ram.bin"}
-BASE = {"v12":0x20000, "v13":0x20000, "g80":0x20000, "g80ram":0x20000}
+       "g80": R+"g80_decrypted/program.plaintext.bin", "g80ram": R+"g80_ram.bin",
+       "v12pb1": R+"decrypted_v12/postboot1.plaintext.bin", "g80pb1": R+"g80_decrypted/postboot1.plaintext.bin",
+       "g80pblive": R+"g80_postboot_live.bin", "g80pbram": R+"g80_postboot_ram.bin",
+       "v12pb2": R+"decrypted_v12/postboot2.plaintext.bin", "g80pb2": R+"g80_decrypted/postboot2.plaintext.bin",
+       "v12pb5": R+"decrypted_v12/postboot5.plaintext.bin", "g80pb5": R+"g80_decrypted/postboot5.plaintext.bin"}
+BASE = {"v12":0x20000, "v13":0x20000, "g80":0x20000, "g80ram":0x20000, "v12pb1":0x920000, "g80pb1":0x920000, "g80pblive":0x920000, "g80pbram":0x920000,
+        "v12pb2":0xd20000, "g80pb2":0xd20000, "v12pb5":0x1360000, "g80pb5":0x1360000}
 _c = {}
 def img(k):
     if k not in _c: _c[k] = open(IMG[k], "rb").read()

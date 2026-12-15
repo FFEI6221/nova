@@ -1058,7 +1058,7 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x6c037d	addr:patch	unhook_tab.inc	9	resolved	0x703209	program_data	ok	v12 0x6c037d -> v13 0x6c0485 -> g80 0x703209
 0x6b9794	addr:patch	unhook_tab.inc	9	resolved	0x6fc378	program_data	ok	v12 0x6b9794 -> v13 0x6b989c -> g80 0x6fc378
 0x6b989c	addr:patch	unhook_tab.inc	11	UNRESOLVED	-	program_data	v13->g80	no g80 portmap entry for v13 0x6b99a4
-0x3df9670	addr:ram	usbcam.c	31	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x3df9670
+0x3df9670	addr:ram	usbcam.c	31	resolved	0x3e01ea0	ram	ok	v12 0x3df9670 -> v13 0x3df9670 -> g80 0x3e01ea0
 0x5000000	addr:ram	usbcam.c	54	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x5000000
 0x5000000	addr:ram	usbcam.c	62	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x5000000
 0x5000000	addr:ram	usbcam.c	405	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x5000000
@@ -1076,21 +1076,21 @@ addr	kind	file	line	status	g80	region	leg	evidence
 0x2fb81c	addr:ref	usbcam.h	205	resolved	0x2e9408	program_code	ok	v12 0x2fb81c -> v13 0x2fb8c8 -> g80 0x2e9408
 0x2fb77e	addr:ref	usbcam.h	206	resolved	0x2e936a	program_code	ok	v12 0x2fb77e -> v13 0x2fb82a -> g80 0x2e936a
 0x2012ff4	addr:ram	usbcam.h	210	resolved	0x205db6c	ram	ok	v12 0x2012ff4 -> v13 0x2012ff4 -> g80 0x205db6c
-0x6b73fc	addr:table	usbcam.h	213	UNRESOLVED	-	program_data	v13->g80	no g80 portmap entry for v13 0x6b74fc
+0x6b73fc	addr:table	usbcam.h	213	resolved	0x6f9f08	program_data	ok	v12 0x6b73fc -> v13 0x6b74fc -> g80 0x6f9f08
 0x58800	addr:ref	usbcam.h	218	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x58800
-0x519ce00	addr:ram	usbcam.h	220	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x519ce00
+0x519ce00	addr:ram	usbcam.h	220	resolved	0x519ce00	ram	ok	v12 0x519ce00 -> v13 0x519ce00 -> g80 0x519ce00
 0x7f000	addr:ref	usbcam.h	222	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x7f000
 0x25fb6e	addr:ref	usbcam.h	224	resolved	0x270246	program_code	ok	v12 0x25fb6e -> v13 0x25fbf2 -> g80 0x270246
 0x25fb18	addr:ref	usbcam.h	225	resolved	0x2701e4	program_code	ok	v12 0x25fb18 -> v13 0x25fb9c -> g80 0x2701e4
 0x25fa9a	addr:ref	usbcam.h	226	resolved	0x270166	program_code	ok	v12 0x25fa9a -> v13 0x25fb1e -> g80 0x270166
-0x25f8fa	addr:ref	usbcam.h	227	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x25f97e
+0x25f8fa	addr:ref	usbcam.h	227	resolved	0x26ffbe	program_code	ok	v12 0x25f8fa -> v13 0x25f97e -> g80 0x26ffbe
 0x1d7ca24	addr:ram	usbcam.h	228	resolved	0x1d9d03c	ram	ok	v12 0x1d7ca24 -> v13 0x1d7ca2c -> g80 0x1d9d03c
 0x3dc3058	addr:ram	usbcam.h	229	resolved	0x3dcb568	ram	ok	v12 0x3dc3058 -> v13 0x3dc3058 -> g80 0x3dcb568
 0x36b1a6	addr:ref	usbcam.h	231	resolved	0x2ec826	program_code	ok	v12 0x36b1a6 -> v13 0x36b286 -> g80 0x2ec826
 0x1f52298	addr:ram	usbcam.h	232	resolved	0x1f734f8	ram	ok	v12 0x1f52298 -> v13 0x1f52298 -> g80 0x1f734f8
-0x1f5631d	addr:ram	usbcam.h	233	UNRESOLVED	-	ram	v13->g80	no g80 portmap entry for v13 0x1f5631d
-0x21a090	addr:patch	usbcam.h	236	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x21a110
-0x28d418	addr:patch	usbcam.h	240	UNRESOLVED	-	program_code	v13->g80	no g80 portmap entry for v13 0x28d4c4
+0x1f5631d	addr:ram	usbcam.h	233	resolved	0x1f8113d	ram	ok	v12 0x1f5631d -> v13 0x1f5631d -> g80 0x1f8113c
+0x21a090	addr:patch	usbcam.h	236	resolved	0x22ee04	program_code	ok	v12 0x21a090 -> v13 0x21a110 -> g80 0x22ee04
+0x28d418	addr:patch	usbcam.h	240	resolved	0x2a1dfa	program_code	ok	v12 0x28d418 -> v13 0x28d4c4 -> g80 0x2a1dfa
 0x3dc3090	addr:ram	usbcam.h	243	resolved	0x3dcb5a0	ram	ok	v12 0x3dc3090 -> v13 0x3dc3090 -> g80 0x3dcb5a0
 0x1d784e4	addr:ram	usbcam.h	244	resolved	0x1d98b14	ram	ok	v12 0x1d784e4 -> v13 0x1d784e4 -> g80 0x1d98b14
 0x2b6bee	addr:ref	usbcam.h	245	resolved	0x2c6fc0	program_code	ok	v12 0x2b6bee -> v13 0x2b6c9a -> g80 0x2c6fc0
