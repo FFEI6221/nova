@@ -8,7 +8,10 @@ while you talk and saved as WAV files to listen to.
 Camera: NOVA loaded, video recording mode, live view, USB cable in, NOVA webcam OFF. Turn on
 "Sound Rec Level Disp." so the microphone path runs.
 
-    python webcam/engine/audioprobe.py [--lo 0x0] [--hi 0x10000000] [--out DIR]
+    python webcam/engine/audioprobe.py [--lo 0x1000000] [--hi 0x4000000] [--out DIR]
+
+Default range = DRAM already read safely on a G80 (firmware data and heaps). Do NOT start at 0: an E2 read of
+0x0..0x40000 wedged the camera's USB on a G80 (15 Dec, battery pull needed). Widen --hi step by step.
 """
 import argparse
 import os
@@ -37,7 +40,13 @@ def read_pass(tr, lo, hi, label):
     a = lo
     while a < hi:
         k = min(CHUNK, hi - a)
-        buf = np.frombuffer(tr.read(a, k), dtype='<i2').astype(np.float32)
+        try:
+            data = tr.read(a, k)
+        except gx80cam.UsbError as e:
+            print('\nUSB read failed at %#x (%s). The camera may need a battery pull; rerun with --hi %#x or a '
+                  'different --lo.' % (a, e, a))
+            raise SystemExit(2)
+        buf = np.frombuffer(data, dtype='<i2').astype(np.float32)
         b = buf.reshape(-1, BLOCK // 2)
         i = (a - lo) // BLOCK
         rms[i:i + b.shape[0]] = np.sqrt((b * b).mean(axis=1))
@@ -78,8 +87,8 @@ def save_wavs(data, base):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--lo', type=lambda s: int(s, 0), default=0x0)
-    ap.add_argument('--hi', type=lambda s: int(s, 0), default=0x10000000)
+    ap.add_argument('--lo', type=lambda s: int(s, 0), default=0x1000000)
+    ap.add_argument('--hi', type=lambda s: int(s, 0), default=0x4000000)
     ap.add_argument('--out', default=os.path.join(os.getcwd(), 'audioprobe-out'))
     ap.add_argument('--top', type=int, default=8)
     a = ap.parse_args()
