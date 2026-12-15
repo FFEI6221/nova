@@ -20,8 +20,8 @@ The menu tags come from `developer/src/model_ui.c`. When a feature's status chan
 
 | Status | Rows |
 |---|---|
-| Done | 13 features |
-| Untested | 30 menu rows |
+| Done | 14 features |
+| Untested | 29 menu rows |
 | Soon | 7 menu rows |
 | Not possible | 1 row, plus 2 behaviours (see below) |
 
@@ -54,6 +54,7 @@ Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (
 | Operation lock (Lock DISP. / cursor keys / dials) | Verified 14 Dec. There is no on-screen sign that the lock is on; a toast or icon would help. |
 | NOVA Fn (Fn1, WB: Daylight, Style: Vivid, Open NOVA) | Verified 14 Dec after two fixes: Fn table address and the G80's moved mode / WB / style fields. |
 | USB webcam | Verified 15 Dec: 1920x1080 at 30 fps in the NOVA Webcam app (recording mode, live view, no HDMI cable). E2 USB reads reach 30 MB/s at 256 KiB chunks. Notes below. |
+| Webcam: camera HUD (experimental) | Verified 15 Dec on NOVA 1.0.3: the rear-screen info (mode, settings row, exposure row, Fn tabs, NOVA menu) over the webcam picture in true colours. The G80 draws no HDMI OSD in webcam mode, so the rear-screen OSD is used: 1024x768 surface, stride 4096 (hdr 0x164, UCAM_CAP_OSDSTR), pixels 0xRRGGBBAA (osd_flags bit 3), picture rectangle at LCD object +0x44/+0x4c. The PC overlays the whole 720x480 OSD when the picture is letterboxed (info rows sit in the bars), so the HUD is ~16 % flatter; edges are slightly cropped. With the NOVA menu open the stream drops to ~11 fps |
 
 ## Untested (ported, needs a camera test)
 
@@ -69,7 +70,6 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | Min. shutter speed, ISO Auto max. (video), Exposure offset adjust | Set a value and check the camera follows it | **Not working** (14 Dec): the patches are written (read live) but the camera does not follow them. Also said "v1.2 only" once (worked after a power cycle). Next: find which G80 code reads the Auto ISO table |
 | Synchro Scan | Creative Video mode, flickering light | probably works |
 | Screenshot | Test builds only; not in the normal build | — |
-| Webcam: camera HUD (experimental) | NOVA 1.0.3. Turn the NOVA row On, start the webcam, tick Camera HUD in the app. Expect the rear-screen info (mode, icons, Fn tabs) over the picture in true colours. G80 differences: no HDMI OSD surface exists in webcam mode (TV screen entry +0x2c = 0), so the rear-screen OSD is used; its surface is 1024x768, stride 4096 (hdr 0x164, UCAM_CAP_OSDSTR), pixels 0xRRGGBBAA (osd_flags bit 3), picture rectangle at LCD object +0x44/+0x4c. Already checked 15 Dec on 1.0.2 with these values injected on the PC side: clean, correct colours; the top info row is cut by the picture rectangle (same crop as the GX80) | not yet on 1.0.3 |
 
 ### USB webcam port notes (15 Dec, now Done)
 
