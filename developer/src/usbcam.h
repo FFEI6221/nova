@@ -88,6 +88,7 @@ enum { UCAM_SZ_640 = 0, UCAM_SZ_320 = 1, UCAM_SZ_1280 = 2, UCAM_SZ_1920 = 3, UCA
 #define UCAM_CAP_DIAG    2u      /* hdr 0x60..0x7b carry the source diagnostics below                              */
 #define UCAM_CAP_V6      16u     /* v6: UCAM_F2_LAYERJPEG                                                           */
 #define UCAM_CAP_SLOT0   32u     /* b38: hdr 0x160 = the TV OSD's +0x10 buffer (the only one the PC may read)       */
+#define UCAM_CAP_OSDSTR  64u     /* hdr 0x164 = the LCD OSD surface stride (G80: 4096, 1024x768 surface)            */
 #define UCAM_CAP_V4      8u      /* v4: UCAM_F2_VFMT, UCAM_F_FORCE_TV, 3840x2160 code                              */
 #define UCAM_CAP_V3      4u      /* v3: size code 4 (960x720), UCAM_F_KEEP_MON, extended diagnostics at 0xc0        */
 
@@ -150,7 +151,8 @@ typedef struct {
     u32 enc_wh, mode, host_alive;                     /* 0xf0; 0xf8 host keep-alive counter (written by the PC, v8)    */
     u32 osd_addr, osd_pic_xy, osd_pic_wh, osd_flags;  /* 0xfc v9 HUD: front OSD buffer (CPU, ARGB 1280x720, stride 5120;
                                                          the LCD shows its top-left 720x480), LCD picture rectangle,
-                                                         flags bit 0 = NOVA option "Webcam: camera HUD (experimental)", bit 1 = valid */
+                                                         flags bit 0 = NOVA option "Webcam: camera HUD (experimental)", bit 1 = valid,
+                                                         bit 2 = TV OSD valid, bit 3 = pixels are 0xRRGGBBAA (G80) */
     u32 exp;                                          /* 0x10c recording experiments (written by the PC before a start):
                                                          bit 0 encode during recording, bit 1 small buffers (no R1 use:
                                                          firmware JPEG buffer 0x15144500, budget 0xb000, 2-slot ring in it),
@@ -167,7 +169,9 @@ typedef struct {
     u32 tvosd_slot0;                                  /* 0x160 b38: the TV OSD record's +0x10 buffer (CPU address), the only
                                                          one the PC may read: E2 reads of the +0x14 buffer stalled the
                                                          encoder feed after ~20 s (exp. 2: +0x10 3 min clean); 0 = none */
-    u32 pad[(UCAM_HDR_SIZE - 0x164) / 4];
+    u32 osd_stride;                                   /* 0x164 LCD OSD surface stride in bytes ([surf+0xc]): 5120 on the GX80,
+                                                         4096 on the G80 (1024x768 surface); 0 = not known (UCAM_CAP_OSDSTR) */
+    u32 pad[(UCAM_HDR_SIZE - 0x168) / 4];
 } ucam_hdr;
 
 /* ---- API (NOVA task context unless stated) ---- */

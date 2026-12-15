@@ -663,7 +663,7 @@ USB_SIZES = {'1920x1080': 3}              # the webcam is 1080p only (owner, b25
 USB_SIZE_DEFAULT = '1920x1080'             # picture (virtual attach + condition 2, ~30 fps). 720p / 2160p and the classic
 USB_SIZES_EXPERIMENTAL = {}                # MONW modes (640x480 / 320x240 / 960x720) were removed (map/webcam.md 9.9)
 USB_HD_CODES = (2, 3, 4, 5)                   # need hdr.caps & CAP_HD (NOVA with usbcam v2); 4 needs CAP_V3
-CAP_HD, CAP_V3, CAP_V4, CAP_V6, CAP_SLOT0 = 1, 4, 8, 16, 32
+CAP_HD, CAP_V3, CAP_V4, CAP_V6, CAP_SLOT0, CAP_OSDSTR = 1, 4, 8, 16, 32, 64
 F2_ATTACH = 0x4000                         # cmd_arg bit 31 (usbcam.h UCAM_F2_ATTACH): HDMI manager's own attach
 F2_TVCOND = 0x1000                         # cmd_arg bit 29 (usbcam.h UCAM_F2_TVCOND, experiment)
 F2_LAYERJPEG = 0x200                       # cmd_arg bit 26 (usbcam.h UCAM_F2_LAYERJPEG, v6)
@@ -724,6 +724,7 @@ class Hdr:
         self.tvosd_wh, self.tvosd_stride, self.tvosd_slot0 = struct.unpack_from('<3I', raw, 0x158)   # 0 on older NOVA
         if not self.caps & CAP_SLOT0:                    # 0x160 had other meanings on test cards
             self.tvosd_slot0 = 0
+        self.osd_stride = struct.unpack_from('<I', raw, 0x164)[0] if self.caps & CAP_OSDSTR else 0
 
     def diag2(self):
         wh = lambda v: '%dx%d' % (v & 0xffff, v >> 16)
@@ -1043,7 +1044,7 @@ class UsbSource(Source):
         return bool(al.size) and (al == 0).mean() >= 0.4
 
     def _read_osd(self):
-        """v9: the camera's HUD = the UI's front OSD buffer (ARGB, stride 5120; the LCD shows its top-left 720x480)
+        """v9: the camera's HUD = the UI's front OSD buffer (ARGB, stride 5120, G80 4096 from hdr 0x164; the LCD shows its top-left 720x480)
         cropped to the LCD picture rectangle -> RGBA numpy array, or None"""
         h = self.ring.hdr()
         if not self._hud_wanted(h) or not (h.osd_flags & 2) or not (0x05000000 <= h.osd_addr < 0x06000000) or np is None:
@@ -1052,8 +1053,13 @@ class UsbSource(Source):
         w, hh = h.osd_pic_wh & 0xffff, h.osd_pic_wh >> 16
         if not (0 < w <= 720 and 0 < hh <= 480 and 0 <= x and 0 <= y):
             x, y, w, hh = 0, 0, 720, 480
-        raw = self.tr.read(h.osd_addr + 5120 * y, 5120 * hh)
-        a = np.frombuffer(raw, np.uint8).reshape(hh, 1280, 4)[:, x:x + w]
+        st = h.osd_stride if 2048 <= h.osd_stride <= 8192 and not h.osd_stride & 3 else 5120   # G80: 4096 (1024x768)
+        if x + w > st // 4:
+            return None
+        raw = self.tr.read(h.osd_addr + st * y, st * hh)
+        a = np.frombuffer(raw, np.uint8).reshape(hh, st // 4, 4)[:, x:x + w]
+        if h.osd_flags & 8:                                         # G80: 0xRRGGBBAA words = bytes A,B,G,R
+            return np.ascontiguousarray(a[:, :, [3, 2, 1, 0]])
         return np.ascontiguousarray(a[:, :, [2, 1, 0, 3]])          # BGRA in memory (0xAARRGGBB words) -> RGBA
 
     def request_probe(self, label, regions=None):

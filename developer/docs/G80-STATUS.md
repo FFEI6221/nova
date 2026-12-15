@@ -21,8 +21,8 @@ The menu tags come from `developer/src/model_ui.c`. When a feature's status chan
 | Status | Rows |
 |---|---|
 | Done | 13 features |
-| Untested | 29 menu rows |
-| Soon | 8 menu rows |
+| Untested | 30 menu rows |
+| Soon | 7 menu rows |
 | Not possible | 1 row, plus 2 behaviours (see below) |
 
 Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (`developer/tools/port13/g80_gap.tsv`). Most of the unresolved ones belong to the Soon features.
@@ -69,6 +69,7 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | Min. shutter speed, ISO Auto max. (video), Exposure offset adjust | Set a value and check the camera follows it | **Not working** (14 Dec): the patches are written (read live) but the camera does not follow them. Also said "v1.2 only" once (worked after a power cycle). Next: find which G80 code reads the Auto ISO table |
 | Synchro Scan | Creative Video mode, flickering light | probably works |
 | Screenshot | Test builds only; not in the normal build | — |
+| Webcam: camera HUD (experimental) | NOVA 1.0.3. Turn the NOVA row On, start the webcam, tick Camera HUD in the app. Expect the rear-screen info (mode, icons, Fn tabs) over the picture in true colours. G80 differences: no HDMI OSD surface exists in webcam mode (TV screen entry +0x2c = 0), so the rear-screen OSD is used; its surface is 1024x768, stride 4096 (hdr 0x164, UCAM_CAP_OSDSTR), pixels 0xRRGGBBAA (osd_flags bit 3), picture rectangle at LCD object +0x44/+0x4c. Already checked 15 Dec on 1.0.2 with these values injected on the PC side: clean, correct colours; the top info row is cut by the picture rectangle (same crop as the GX80) | not yet on 1.0.3 |
 
 ### USB webcam port notes (15 Dec, now Done)
 
@@ -107,7 +108,6 @@ Risks before the camera test:
 |---|---|---|---|
 | Camera menu theme (**In progress**) | Found by content in live G80 RAM: palette `PAL_SRC` 0x6f6a00 (verified live), descriptor 0x6f6f00 (320 colours; the GX80 has 303, so colour indices need checking), widget tables `WTAB_LO` 0xb1f4ec / `WTAB_HI` 0xb213ac (same 0x1ec0 gap as on the GX80). Still open: `SET2`/`SET3` pointer tables, the renderer RAM `PAL_CUR`/`PAL_LIVE`/`PAL_LIVE_PM` (needs a normal-mode RAM read on the camera), and 13 layout code patches in postboot1. The G80 orders that code differently, so each patch site needs finding by hand (for example, the stock word for v1.2 0xa588c4 is at G80 0xa31092, not the portmap's 0xa3107e). Plus a RAM home for the 120 KiB image pool. | ½–1 day left | Plan: port the colours first, then the layout patches. The pool cannot go in high RAM: that space is live firmware in normal mode. |
 | Save / restore camera settings (with Check file, Delete file) | The layout of the settings block the camera saves to flash. Check file and Delete file act on the saved file, so they wait for this | ½–1 day | The block is written to flash, so test carefully. |
-| Webcam: camera HUD | The HUD part of the webcam (TV OSD buffers). The webcam itself works on the G80 (15 Dec), so this is unblocked | ½ day after that | |
 | 4K 24p, Open gate, Ultraviolet | The G80 has native 4K 24p, including 24.00p (encoder table in RAM at 0x1d89cfc.., w7 = 4). What is left is full width (no crop) and the 4:3 open gate. Settings fields read live on 14 Dec: Rec Quality S+0x276 (4K 24p = 0x2d, FHD 30p = 0x14, saved copy 0x400fe), Aspect S2+0x3c6 (0x100 = 4:3, 0x300 = 16:9), Rec Format S+0x1f8 (5 = MP4, 0 = AVCHD). Matches on the G80: sensor window movw 0x14321e..0x14323a (byte-identical), 4 timing words. Still missing: the key -> engine mode mapping. The G80 has no (key, mode, mode) table: not in any image, and not in live RAM 0xb60000..0x1200000 (read 14 Dec). Postboot2 loads at 0xd20000 like the GX80, but the G80 replaced the GX80 lookup at pb2 0x2be44 with different code (twin area pb2 0x2b4fc), so this needs decompiling the G80 movie-key path, the timing and LVM rows (the G80 has extra rows, so the indices shift), and 6 code sites that map to unrelated code. The build refuses to patch (commit 6d1b837). | 2–4 days, with several camera tests and some crash risk | Upstream PRs #18, #20 and #29 (GX85 open gate) become usable once these are found. |
 | 4K bitrate (experimental) | Encoder tables | — | Low priority. The same experiment left a GX80 in a lasting failure state. |
 

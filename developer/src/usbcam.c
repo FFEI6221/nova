@@ -49,12 +49,15 @@ static int inited;
 int ucam_hud_on, ucam_ui_on;                       /* ucam_ui_on: NOVA menu On/Off switch (pages.c), 1 = running */                                   /* v9: NOVA option, saved as webcam_hud in NOVA.CFG (feat.c EXTRA_ITEMS) */
 static void osd_diag(void)                         /* v9: where the PC finds the camera's HUD (read-only, E2 on group A) */
 {
-    u32 f = ucam_hud_on ? 1u : 0u, a = 0;
+    u32 f = ucam_hud_on ? 1u : 0u, a = 0, ost = 0;
     u32 surf = p_peek32(UCAM_FW_OSD_SCREEN + 0x2c);
     if (surf >= 0x01000000u && surf < 0x05000000u && !(surf & 3u)) {
         u32 h = (p_peek16(surf + 0xe) == 1) ? p_peek32(surf + 0x10) : p_peek32(surf + 0x14);
-        if (h >= 0x15000000u && h < 0x16000000u) { a = h & 0x0fffffffu; f |= 2u; }
+        if (h >= 0x15000000u && h < 0x16000000u) { a = h & 0x0fffffffu; f |= 2u; ost = p_peek16(surf + 0xc); }
     }
+#ifdef NOVA_G80
+    f |= 8u;                                       /* G80 OSD pixels are 0xRRGGBBAA words (bytes A,B,G,R); GX80 0xAARRGGBB */
+#endif
     /* b24 final: with an HDMI sink the TV screen entry has its own 1920x1080 surface record (0x03dc2fc0, stride 7680,
      * buffers 0x16xxxxxx in the owner's real-monitor snapshots movhdmi_idle / real_run2); b9-b24 accepted only
      * 0x15xxxxxx handles, so the TV HUD was never offered and the PC fell back to the rear-screen OSD. */
@@ -73,7 +76,9 @@ static void osd_diag(void)                         /* v9: where the PC finds the
     }
     H->tvosd_addr = ta; H->tvosd_wh = twh; H->tvosd_stride = tst; H->tvosd_slot0 = to;
     H->osd_addr = a; H->osd_flags = f;
-    H->osd_pic_xy = lcd ? p_peek32(lcd + 0x40) : 0; H->osd_pic_wh = lcd ? p_peek32(lcd + 0x48) : 0;
+    H->osd_stride = ost;
+    /* LCD picture rectangle = layer 0's position / shown size (0x40 / 0x48 on the GX80, 0x44 / 0x4c on the G80) */
+    H->osd_pic_xy = lcd ? p_peek32(lcd + 0x20 + UCAM_LAY_RECT_OFF - 8u) : 0; H->osd_pic_wh = lcd ? p_peek32(lcd + 0x20 + UCAM_LAY_RECT_OFF) : 0;
 }
 static u32 stall_fw, stall_tick;                  /* v2: last encoder count seen by ucam_poll and when it changed */
 /* v6 layer-encode state */
@@ -150,7 +155,7 @@ int ucam_init(void)
     volatile u32 *w = (volatile u32 *)H;
     for (u32 i = 0; i < UCAM_HDR_SIZE / 4; i++) w[i] = 0;
     H->version = UCAM_VERSION; H->hdr_size = UCAM_HDR_SIZE; H->state = UCAM_ST_OFF; H->latest = NONE;
-    H->caps = UCAM_CAP_HD | UCAM_CAP_DIAG | UCAM_CAP_V3 | UCAM_CAP_V4 | UCAM_CAP_V6 | UCAM_CAP_SLOT0;
+    H->caps = UCAM_CAP_HD | UCAM_CAP_DIAG | UCAM_CAP_V3 | UCAM_CAP_V4 | UCAM_CAP_V6 | UCAM_CAP_SLOT0 | UCAM_CAP_OSDSTR;
     dmb(); H->magic = UCAM_MAGIC;                  /* magic last: the host may scan for it */
     inited = 1;
     return 0;
