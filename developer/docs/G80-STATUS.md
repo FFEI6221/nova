@@ -68,7 +68,7 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | Min. shutter speed, ISO Auto max. (video), Exposure offset adjust | Set a value and check the camera follows it | **Not working** (14 Dec): the patches are written (read live) but the camera does not follow them. Also said "v1.2 only" once (worked after a power cycle). Next: find which G80 code reads the Auto ISO table |
 | Synchro Scan | Creative Video mode, flickering light | probably works |
 | Screenshot | Test builds only; not in the normal build | — |
-| USB webcam | Recording mode, plain live view, no HDMI cable, USB cable in. NOVA > Tools > USB webcam On, then start the NOVA Webcam app (1080p). Expect the camera picture on the PC. On error the status line names the cause: "firmware callbacks differ" = callback addresses wrong; "only in plain live view" = the arena guard refused. If the picture starts and then stops after a few seconds, see the HPD note below | not yet (15 Dec) |
+| USB webcam | Order: (1) boot NOVA 1.0.2 with the webcam off, expect the same as 1.0.1; (2) run `python webcam/engine/e2bench.py` (read-only); (3) recording mode, plain live view, no HDMI cable, USB cable in: NOVA > Tools > USB webcam On, then start the NOVA Webcam app (1080p). Expect the camera picture on the PC. On error the status line names the cause: "firmware callbacks differ" = callback addresses wrong; "only in plain live view" = the arena guard refused. If the camera freezes, pull the battery and see the risks below | not yet (15 Dec) |
 
 ### USB webcam port notes (15 Dec)
 
@@ -82,16 +82,21 @@ from 0xa0 sit 8 bytes later, the layer record is one word longer (9-word encoder
 and the patch sites have G80 original bytes. The PC app needs no change (no model check; the header scan covers
 0x822000..).
 
-Open risks for the camera test:
+Checked on top of the addresses: the encoder job callee (0x2e92ea: job 0x30 bytes, 0x24-byte descriptor copy, buffer
+object at +0x28), condition 2 (raised and cleared by the same TV-attach code, 0x14f23a = v12 0x12e8c2), and the
+second HDMI predicate the state machine uses (0x2a0414 -> 0x233338). That one is NOT G80-only: it is the twin of
+v1.2 0x2895d0 -> 0x21de1a, which the GX80 port never forced either (the G80 version adds one tail check).
 
-- **Second HDMI predicate.** The G80 state machine also calls a G80-only check (0x2a0414 -> 0x233338) that NOVA does
-  not force. If the virtual cable detaches after a few seconds, that check needs forcing too.
-- **R1 work area.** The ring and the 4 MiB output buffer use 0x0c000000.. as on the GX80. Offline evidence only (the
-  postboot1 memory tables hold the same R1 constants in the same order); the block-list guard (now at the G80 address)
-  stops the stream if the camera claims that memory.
+Remaining risks for the camera test:
+
+- **R1 work area and its uncached alias.** The ring and the 4 MiB output buffer use 0x0c000000.. (written through
+  0x1c000000..) as on the GX80. Offline evidence only: the postboot1 memory tables hold the same R1 constants in the
+  same order, and both firmwares load the same spread of 0x1c... literals. The block-list guard (now at the G80
+  address) stops the stream if the camera claims that memory. If the camera freezes at the first frame, suspect this.
 - **Transport.** The PC reads frames with the firmware's CBW E2 command (G80 handler 0x13b42ae, exact twin) and writes
   commands with op 0x9c. 0x9c is proven in normal mode on the G80 (installer RAM-key step); E2 has not been run on a
-  G80 yet. Quick read-only check (camera on, NOVA loaded): `python webcam/engine/gx80cam.py --source usb --bench 0x100000`.
+  G80 yet. Read-only check first: `python webcam/engine/e2bench.py` (camera on, NOVA loaded).
+- **Recovery.** A freeze is RAM-only: battery pull. Pull the SD card to boot stock.
 
 ## Soon (portable, not ported yet)
 
