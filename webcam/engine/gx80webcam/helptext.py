@@ -93,6 +93,8 @@ def obs_help(platform: str | None = None, have_pyvirtualcam: bool = False, port:
            "  2. In OBS: Sources > + > Media Source, untick 'Local File', Input: %s," % url,
            "     Input Format: mpjpeg  (or: Browser Source with that URL, 1280x720).",
            "  3. Click 'Start Virtual Camera' in OBS. Apps then see 'OBS Virtual Camera'.",
+           "  Camera microphone (G80): add a second Media Source, untick 'Local File', Input: %saudio.wav ." % url,
+           "     If lips and voice drift apart: Edit > Advanced Audio Properties > Sync Offset on that source.",
            "  (Route B cannot be used together with route A.)"]
     return "\n".join(direct + [""] + via)
 
