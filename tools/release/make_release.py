@@ -174,27 +174,38 @@ def check_build_date(s: str) -> str:
     return s
 
 
-def readme_text(version: str, build_date: str, api_level: int) -> str:
+def readme_text(version: str, build_date: str, api_level: int, firmware: list[str] | None = None) -> str:
+    fws = list(firmware) if firmware else list(DISPATCHER_FIRMWARE)
+    dispatcher = set(fws) == set(DISPATCHER_FIRMWARE)
     lines = [
-        f"NOVA {version} for the Panasonic Lumix DMC-GX80",
+        f"NOVA {version}",
         f"Build date: {build_date}    Required loader API level: {api_level}",
+        f"For camera firmware: {', '.join(fws)}",
         "",
         "Unofficial community modification. No warranty. Not affiliated with Panasonic.",
         "",
-        "INSTALL / UPDATE",
-        "  Your camera must already be prepared for NOVA (see INSTALL-FIRST-TIME.md).",
-        "  Firmware 1.2 and 1.3: GX80LDR.BIN starts NOVA12.BIN or NOVA13.BIN to match.",
-        "  1. Copy everything in this archive to the ROOT of the SD card",
-        "     (GX80LDR.BIN must end up next to the DCIM folder, not inside a subfolder).",
-        "     Replace existing files when asked. Your NOVA.CFG and LUTS folder are not",
-        "     part of this archive and stay untouched.",
-        "  2. Eject the card safely, put it in the camera, switch on.",
-        "  Or use the helper:  python nova_card.py install NOVA-" + version + ".zip <card>",
+        "WHAT THESE FILES ARE",
+        "  They make the camera run NOVA from the SD card. The camera's own firmware is",
+        "  not changed. GX80LDR.BIN is the loader the camera starts NOVA from; the camera",
+        "  must already be prepared for NOVA (its NOVA firmware installed).",
+    ]
+    if dispatcher:
+        lines.append("  GX80LDR.BIN starts NOVA12.BIN on firmware 1.2 and NOVA13.BIN on firmware 1.3.")
+    lines += [
         "",
         "DISABLE",
         "  Once: hold DISP while switching on.",
         "  Completely: remove the card or delete GX80LDR.BIN - the camera starts stock.",
         "  NOVA never writes to the camera's internal memory.",
+        "",
+        "INSTALL BY HAND (only if you did NOT use the NOVA installer app, which does this",
+        "for you)",
+        "  1. Copy every file in this archive EXCEPT this README and NOVA-MANIFEST.json to",
+        "     the ROOT of the SD card (GX80LDR.BIN next to the DCIM folder, not in a",
+        "     subfolder). Replace existing files when asked. Your NOVA.CFG and LUTS folder",
+        "     are not part of this archive and stay untouched.",
+        "  2. Eject the card safely, put it in the camera, switch on.",
+        "  Or use the helper:  python nova_card.py install NOVA-" + version + ".zip <card>",
         "",
         "Every file's SHA-256 is listed in " + MANIFEST_NAME + ".",
         "Full guide: README.md in the NOVA project.",
@@ -248,7 +259,9 @@ def make_release(build_dirs: list[Path], version: str, out_dir: Path, api_level:
     sources = collect([Path(d) for d in build_dirs], include_luts, extras)
     data = {p: src.read_bytes() for p, src in sources.items()}
     build_date = check_build_date(build_date) if build_date else default_build_date(list(sources.values()))
-    data[README_NAME] = readme_text(version, build_date, api_level).encode("utf-8")
+    fws = firmware if firmware else (list(DISPATCHER_FIRMWARE) if ("NOVA12.BIN" in data and "NOVA13.BIN" in data)
+                                     else None)
+    data[README_NAME] = readme_text(version, build_date, api_level, fws).encode("utf-8")
     manifest = build_manifest(data, version, build_date, api_level, firmware)
     entries = dict(data)
     entries[MANIFEST_NAME] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
