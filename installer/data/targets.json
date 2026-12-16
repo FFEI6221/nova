@@ -777,13 +777,133 @@
     }
    ],
    "areas": {
-    "_comment": "G80 area (market suffix) codes. Only 0x109 seen live on the developer's camera (14 Dec). The full G80 area table (firmware 0x4668a6 region) is not yet transcribed, so other codes are refused until confirmed.",
+    "_comment": "G80 area (market suffix) codes, transcribed from the G80 1.6 firmware's area table (program 0x4853fe; same layout and codes as the GX80 table 0x4668a6, plus 0x128-0x12e). Market model per code follows the GX80 table (GX85 markets -> G85). Only 0x109 seen live (owner's G80, 14 Dec); the rest install with a not-tested note.",
     "tested": [
      "0x109"
     ],
     "known": {
+     "0x100": {
+      "name": "JP",
+      "model": "G8"
+     },
+     "0x001": {
+      "name": "P",
+      "model": "G85"
+     },
+     "0x122": {
+      "name": "PP",
+      "model": "G85"
+     },
+     "0x00c": {
+      "name": "PC",
+      "model": "G80"
+     },
+     "0x103": {
+      "name": "PL",
+      "model": "G80"
+     },
+     "0x102": {
+      "name": "EG",
+      "model": "G80"
+     },
      "0x109": {
-      "name": "EG-area (live)",
+      "name": "EB (live)",
+      "model": "G80"
+     },
+     "0x10b": {
+      "name": "GN",
+      "model": "G85"
+     },
+     "0x104": {
+      "name": "GD",
+      "model": "G85"
+     },
+     "0x105": {
+      "name": "GC",
+      "model": "G85"
+     },
+     "0x106": {
+      "name": "GT",
+      "model": "G85"
+     },
+     "0x107": {
+      "name": "GK",
+      "model": "G85"
+     },
+     "0x108": {
+      "name": "EF",
+      "model": "G80"
+     },
+     "0x10a": {
+      "name": "EE",
+      "model": "G80"
+     },
+     "0x10e": {
+      "name": "GJ",
+      "model": "G80"
+     },
+     "0x10f": {
+      "name": "SG",
+      "model": "G80"
+     },
+     "0x110": {
+      "name": "LB",
+      "model": "G80"
+     },
+     "0x111": {
+      "name": "EC",
+      "model": "G80"
+     },
+     "0x112": {
+      "name": "GH",
+      "model": "G85"
+     },
+     "0x113": {
+      "name": "EP",
+      "model": "G80"
+     },
+     "0x11b": {
+      "name": "GA",
+      "model": "G80"
+     },
+     "0x11d": {
+      "name": "JP (2)",
+      "model": "G8"
+     },
+     "0x015": {
+      "name": "OLY",
+      "model": "G80"
+     },
+     "0x124": {
+      "name": "RE",
+      "model": "G80"
+     },
+     "0x128": {
+      "name": "GC (2)",
+      "model": "G85"
+     },
+     "0x129": {
+      "name": "GA (2)",
+      "model": "G80"
+     },
+     "0x12a": {
+      "name": "EG (2)",
+      "model": "G80"
+     },
+     "0x12b": {
+      "name": "EP (2)",
+      "model": "G80"
+     },
+     "0x12c": {
+      "name": "EF (2)",
+      "model": "G80"
+     },
+     "0x12d": {
+      "name": "EB (2)",
+      "model": "G80"
+     },
+     "0x12e": {
+      "name": "EC (2)",
       "model": "G80"
      }
     }
@@ -815,6 +935,11 @@
     }
    },
    "card_name": "G80__V16.bin",
+   "card_names": {
+    "_comment": "The camera only accepts the update file under its own model's name; the package bytes are the same (tester's G85 accepted the renamed G80 file, 16 Dec).",
+    "DMC-G85": "G85__V16.bin",
+    "DMC-G81": "G81__V16.bin"
+   },
    "battery": {
     "bar_code_addr": "0x1dad9d1",
     "ok_codes": [

@@ -4,17 +4,23 @@ This is a free community project. It is not from Panasonic, and Panasonic does n
 camera's own software. There is a real risk: if the camera loses power while it is updating itself, it can stop
 working for good, with no known way to fix it. Only try this if you are comfortable with that.
 
-Right now this is a small test with a few G80 owners. It is not open to everyone yet.
+Right now this is a small test with a few G80 owners. The G85 and G81 are the same camera inside but are not
+confirmed yet: tell us how it goes. It is not open to everyone yet.
 
 ## Before you start, you need
 
 1. **Panasonic's own update file for your camera.** You download this yourself from Panasonic's website
-   (search for "DMC-G80 firmware" or "DMC-G85 firmware") and unpack it to get the file. We never give you
-   Panasonic's file — you get it straight from them.
-2. **A full battery**, the camera's USB cable plugged **straight into the computer** (not through a hub or dock),
+   (search for "DMC-G80 firmware") and unpack it to get the file `G80__V16.bin`. **G85 and G81 owners use this same
+   G80 file**: the app writes it to the card under your camera's own name (`G85__V16.bin` / `G81__V16.bin`), so you
+   do not rename anything. We never give you Panasonic's file — you get it straight from them.
+2. **The NOVA release for the G80**, `NOVA-1.0.4-g80.zip` (or newer), from the
+   [Releases page](https://github.com/mockery903/nova/releases). Put it in the app's `data/nova/` folder
+   (`installer/data/nova/` in the source). Without it the camera gets ready for NOVA but starts with Panasonic's
+   software. Do not build NOVA yourself: only the released files are tested on a camera.
+3. **A full battery**, the camera's USB cable plugged **straight into the computer** (not through a hub or dock),
    and a memory card you have formatted in the camera.
 
-That's it. There is no code to request and nothing to set up by hand — the app has everything else it needs.
+That's it. There is no code to request and nothing else to set up by hand.
 
 ## Installing
 
@@ -26,6 +32,10 @@ The installer app does all of this for you. Start it and follow the screens:
 3. It gets the update ready on your computer, then guides you through two updates on the camera, one screen at a
    time. **Never unplug or switch off the camera while it is updating.**
 4. When it finishes, it copies NOVA onto the memory card. The camera starts up with NOVA.
+
+**Already did the camera updates but it still starts like a normal camera?** Then the NOVA files are missing from
+the card. Unpack `NOVA-1.0.4-g80.zip` and copy every file except `README.txt` and `NOVA-MANIFEST.json` to the top
+level of the card (next to the `DCIM` folder). Then switch the camera on.
 
 ## Going back to normal
 

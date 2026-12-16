@@ -486,6 +486,13 @@ class Flow:
             if self.nova_zip is not None:
                 self.ui.say(f"NOVA release for firmware {prof['label']}: {self.nova_zip.name} "
                             "(the installer puts it on the card at the end).")
+            else:
+                # a source checkout has no release zip (built releases are not in git): without it the camera gets the
+                # loader but no NOVA, and starts with Panasonic's software
+                self.ui.say(f"NOTE: no NOVA release for firmware {prof['label']} was found next to the installer. "
+                            "Download the NOVA release .zip for this firmware from the project's GitHub Releases "
+                            "page and put it in installer/data/nova/ (or pass --nova <zip>). Do not build NOVA "
+                            "yourself: only the released files are tested on a camera.")
         installed_start = d.state == "installed"
         if installed_start:
             self.ui.say("The project firmware is already installed on this camera. Nothing will be written to its "

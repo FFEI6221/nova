@@ -247,6 +247,10 @@ def decide(t: Targets, facts: CameraFacts) -> Decision:
         man, model = parse_identity(facts.identity)
         d.model = model
         d.notes.append(f"model: {man} {model}")
+        own = prof.get("card_names", {}).get(model)
+        if own:
+            # same package bytes, but the camera only accepts the update file under its own model's name (G85, G81)
+            d.profile = dict(prof, card_name=own)
         if man != ident["manufacturer"] or model not in ident["models"]:
             d.reasons.append(f"This camera reports itself as '{man} {model}', but this firmware version belongs to "
                              f"the {' / '.join(ident['models'])}. The installer will not touch it.")

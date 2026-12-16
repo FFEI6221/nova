@@ -307,6 +307,15 @@ class TestG80(unittest.TestCase):
         self.assertFalse(fl._state_matches(self.prof, "installed", "keyed"))
         self.assertFalse(fl._state_matches(P12, "stock", "keyed"))   # GX80 keeps the key: no such allowance
 
+    def test_card_file_named_for_the_camera_model(self):
+        # same package bytes; a G85 only takes the update file as G85__V16.bin (tester report, 16 Dec)
+        for model, area, want in (("DMC-G80", "0x109", "G80__V16.bin"), ("DMC-G85", "0x001", "G85__V16.bin"),
+                                  ("DMC-G81", "0x102", "G81__V16.bin")):
+            d = decide(T, FakeCamera(T, f"stock,fw=g80-v1.6,model={model},area={area}").facts())
+            self.assertTrue(d.supported, (model, d.reasons))
+            self.assertEqual(d.profile["card_name"], want)
+        self.assertEqual(self.prof["card_name"], "G80__V16.bin")    # the shared profile is not changed
+
     def test_unknown_version_lists_supported_cameras(self):
         d = decide(T, FakeCamera(T, "version=0x0199").facts())
         self.assertIn("DMC-GX80", d.reasons[0])
