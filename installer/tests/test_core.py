@@ -316,6 +316,22 @@ class TestG80(unittest.TestCase):
             self.assertEqual(d.profile["card_name"], want)
         self.assertEqual(self.prof["card_name"], "G80__V16.bin")    # the shared profile is not changed
 
+    def test_g85_named_download_is_accepted(self):
+        # Panasonic's G85/G81 zips hold the G80 file byte for byte, named G85__V16.bin / G81__V16.bin
+        import hashlib, tempfile, zipfile
+        from pathlib import Path
+        from gx80inst.package import find_official
+        data = b"same bytes for every model"
+        prof = {"id": "g80-v1.6", "official_package": {
+            "name": "G80__V16.bin", "also_named": ["G85__V16.bin"], "search": [],
+            "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}}
+        with tempfile.TemporaryDirectory() as td:
+            zp = Path(td) / "G85__V16.zip"
+            with zipfile.ZipFile(zp, "w") as z:
+                z.writestr("G85__V16.bin", data)
+            self.assertEqual(find_official(prof, str(zp)).read_bytes(), data)
+        self.assertIn("G85__V16.bin", self.prof["official_package"]["also_named"])
+
     def test_unknown_version_lists_supported_cameras(self):
         d = decide(T, FakeCamera(T, "version=0x0199").facts())
         self.assertIn("DMC-GX80", d.reasons[0])

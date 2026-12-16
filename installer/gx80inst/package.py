@@ -128,7 +128,8 @@ def find_official(prof: dict, explicit: Optional[str] = None) -> Path:
             import zipfile
             try:
                 with zipfile.ZipFile(p) as z:
-                    member = next((n for n in z.namelist() if n.upper().endswith(o["name"].upper())), None)
+                    names = [x.upper() for x in [o["name"]] + o.get("also_named", [])]
+                    member = next((n for n in z.namelist() if n.upper().endswith(tuple(names))), None)
                     if member is None:
                         continue
                     dst = paths.work_dir() / "official" / o["name"]

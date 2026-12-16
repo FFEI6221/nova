@@ -658,11 +658,20 @@
     "name": "G80__V16.bin",
     "sha256": "49aa4cc9d1a511198749c8de5f1a48212f7bec8739ffe913c0c77b4f7f8c8c6e",
     "size": 76730368,
+    "also_named": [
+     "G81__V16.bin",
+     "G85__V16.bin"
+    ],
+    "_also_named": "Panasonic's G81 and G85 downloads hold the same file byte for byte (same SHA-256, checked 16 Dec), only named for that model.",
     "search": [
      "firmware/G80__V16.bin",
-     "~/Downloads/G80__V16.bin"
+     "firmware/G85__V16.bin",
+     "firmware/G81__V16.bin",
+     "~/Downloads/G80__V16.bin",
+     "~/Downloads/G85__V16.bin",
+     "~/Downloads/G81__V16.bin"
     ],
-    "download": "DMC-G80/G85 body firmware Ver.1.6 (run Panasonic's installer to unpack G80__V16.bin)",
+    "download": "DMC-G80/G81/G85 body firmware Ver.1.6 (unpack it to get G80__V16.bin, G81__V16.bin or G85__V16.bin: same file)",
     "download_site": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/fts/dl/g80_g81_g85.html"
    },
    "calibration_ram": {
@@ -936,7 +945,7 @@
    },
    "card_name": "G80__V16.bin",
    "card_names": {
-    "_comment": "The camera only accepts the update file under its own model's name; the package bytes are the same (tester's G85 accepted the renamed G80 file, 16 Dec).",
+    "_comment": "The camera only accepts the update file under its own model's name; the package bytes are the same (Panasonic's G80/G81/G85 1.6 files share one SHA-256; tester's G85 accepted the renamed G80 file, 16 Dec).",
     "DMC-G85": "G85__V16.bin",
     "DMC-G81": "G81__V16.bin"
    },

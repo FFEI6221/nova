@@ -10,9 +10,10 @@ confirmed yet: tell us how it goes. It is not open to everyone yet.
 ## Before you start, you need
 
 1. **Panasonic's own update file for your camera.** You download this yourself from Panasonic's website
-   (search for "DMC-G80 firmware") and unpack it to get the file `G80__V16.bin`. **G85 and G81 owners use this same
-   G80 file**: the app writes it to the card under your camera's own name (`G85__V16.bin` / `G81__V16.bin`), so you
-   do not rename anything. We never give you Panasonic's file — you get it straight from them.
+   (search for "DMC-G80 firmware", "DMC-G85 firmware" or "DMC-G81 firmware"; version 1.6) and unpack it to get
+   `G80__V16.bin`, `G85__V16.bin` or `G81__V16.bin`. The three are the same file with a different name, so any of
+   them works, and the app writes it to the card under your camera's own name. You do not rename anything. We never
+   give you Panasonic's file — you get it straight from them.
 2. **The NOVA release for the G80**, `NOVA-1.0.4-g80.zip` (or newer), from the
    [Releases page](https://github.com/mockery903/nova/releases). Put it in the app's `data/nova/` folder
    (`installer/data/nova/` in the source). Without it the camera gets ready for NOVA but starts with Panasonic's
