@@ -239,11 +239,14 @@ static void ecm_changed(item *it) { (void)it; feat_apply_ecm(); menu_toast(feat_
 #ifdef NOVA_G80
 extern int sg_menu_on;
 static const char *const SGMODE[] = {"Off", "Auto", "Manual"};
+static const char *const SGGLIDE[] = {"0.25 s", "0.5 s", "1 s", "2 s", "4 s", "8 s"};
+int sg_glide = 2;                                            /* NOVA.CFG smooth_glide */
 #endif
 static item it_expo[] = {
  {"Exposure comp. in M", IT_TOGGLE, FL_EXP, IC_EXPOSURE, &cfg.ecm, 0,0, 0,0,0,0, ecm_changed, 0, "Lets the camera's own exposure compensation work in M (useful with Auto ISO)", 0},
 #ifdef NOVA_G80
  {"Smooth ISO (Creative Video M)", IT_CHOICE, FL_EXP, IC_EXPOSURE, &sg_menu_on, SGMODE, N(SGMODE), 0,0,0,0, 0, 0, "Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400) and shows the real ISO. Manual: your ISO plus exposure compensation, every click glided instead of a jump. Exposure comp. in M sets the EC. With Synchro Scan on, the shutter dial adds EC: 1/hz = 0 EV, one stop slower = +1 EV", 0},
+ {"Glide time (Manual)", IT_CHOICE, FL_EXP, IC_TUNE, &sg_glide, SGGLIDE, N(SGGLIDE), 0,0,0,0, 0, 0, "Smooth ISO Manual: how long one change takes (soft start and stop). Clicks during a glide join the same curve", 0},
 #endif
  G9P_EXPO_ITEMS,   /* G9P */
 };

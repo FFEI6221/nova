@@ -676,22 +676,34 @@ static i32 sg_virtual_ec(i32 tv)
 static int sg_cvm(void) { return p_peek8(CAP_REC) == 0x12 && p_peek8(CAP_REC + 2) == 1; }
 static volatile i32 sg_tot, sg_live;          /* total gain aimed at; 1 once sg_tot is seeded from the camera's gain */
 /* Manual (req 3): no metering. The target is the camera's own gain (the ISO the user set) + EC + the virtual-shutter
- * EC, and the total glides to it at sg_rate per frame: an EC click or an ISO click becomes a smooth ramp. */
+ * EC, and the total glides to it: an EC click or an ISO click becomes a smooth S-curve. Two first-order stages in a
+ * row, time-based (the pipeline runs 24..60 times a second depending on the mode): smooth start and end, and a new
+ * click during a glide just bends the curve. 95 % of a change is reached after sg_glide_ms (= 4.74 time constants). */
+static volatile i32 sg_glide_ms = 1000;
+void sg_set_glide(i32 ms) { sg_glide_ms = ms < 100 ? 100 : ms; }
+static i32 sg_s1q, sg_totq, sg_mlive;          /* gain x256 */
+static u32 sg_t;
 static void sg_manual(i32 gain)
 {
     i32 tv = (i16)p_peek16(G80A(0x1e0, 0xc618)), ec = ((i32)p_peek8(S_EC) - 15) * 256 / 3, vec = sg_virtual_ec(tv);
-    i32 tgt = gain + ec + vec, mx = sg_umax < sg_gmax ? sg_umax : sg_gmax, d;
+    i32 tgt = gain + ec + vec, mx = sg_umax < sg_gmax ? sg_umax : sg_gmax, dt, tau;
+    u32 now = p_ticks();
+    if (!sg_mlive) { sg_s1q = sg_totq = sg_tot << 8; sg_t = now; sg_mlive = 1; }
+    dt = (i32)(now - sg_t); sg_t = now; if (dt < 1) dt = 1; if (dt > 200) dt = 200;
     sg_vec = vec; sg_tgt = ec + vec;
     sg_clamp = tgt < sg_gmin || tgt > mx;
     if (tgt < sg_gmin) tgt = sg_gmin; if (tgt > mx) tgt = mx;
-    d = tgt - sg_tot; sg_err = d;
-    if (d > sg_rate) d = sg_rate; if (d < -sg_rate) d = -sg_rate;
-    sg_tot += d; sg_auto = sg_tot - gain;
+    tau = sg_glide_ms * 100 / 474;
+    sg_s1q += ((tgt << 8) - sg_s1q) * dt / (tau + dt);
+    sg_totq += (sg_s1q - sg_totq) * dt / (tau + dt);
+    sg_tot = (sg_totq + 128) >> 8; sg_err = tgt - sg_tot;
+    sg_auto = sg_tot - gain;
 }
 static void sg_control(i32 gain, int manual)
 {
     if (!sg_live) { sg_tot = gain; sg_live = 1; }
     if (manual) { sg_manual(gain); return; }
+    sg_mlive = 0;
     i32 bv = (i16)p_peek16(G80A(0x1e0, 0xc606)), tv = (i16)p_peek16(G80A(0x1e0, 0xc618));
     i32 av = (i16)p_peek16(G80A(0x1e0, 0xc622));
     i32 ec = ((i32)p_peek8(S_EC) - 15) * 256 / 3;             /* EC index 15 = 0 EV, 1/3 EV steps */
@@ -729,7 +741,7 @@ u32 sg_apply(u32 a, u32 b, i32 gain, u32 lines, u32 e)
 {
     sg_calls++; sg_seen = gain; sg_lines = (i32)lines;
     i32 r = SG_REQ;
-    if (SG_ON(r) && sg_cvm()) sg_control(gain, r == 3); else { sg_auto = 0; sg_errf8 = 0; sg_live = 0; }
+    if (SG_ON(r) && sg_cvm()) sg_control(gain, r == 3); else { sg_auto = 0; sg_errf8 = 0; sg_live = 0; sg_mlive = 0; }
     return ((sg_fn_t)(SG_FN | 1))(a, b, (i32)(i16)(gain + sg_off + sg_auto), lines, e);
 }
 static u32 bl_target(u32 at)               /* Thumb-2 BL (T1) target, 0 if not a BL */
