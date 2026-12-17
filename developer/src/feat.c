@@ -1137,12 +1137,12 @@ int feat_chip_text(char *b)
 #ifdef NOVA_G80
     if (cfg.hud && cfg.sscan) { u32 need = sscan_need_hz();          /* too low for this mode: banding stays */
       if (need) { u32 h = (need + 9) / 10; char *p = s_cat(b, "SS: use "); p += fmt_int(p, (int)(h / 10)); *p++ = '.';
-                  *p++ = (char)('0' + h % 10); s_cat(p, " Hz+"); return 3; } }
+                  *p++ = (char)('0' + h % 10); *p = 0; s_cat(p, " Hz+"); return 3; } }
     { int iso, ec, lim; int sg_hud(int *iso, int *ec, int *lim);          /* NOVA's Auto ISO: the camera shows the set ISO */
       if (cfg.hud && sg_hud(&iso, &ec, &lim)) {
           char *p = s_cat(b, "ISO "); p += fmt_int(p, iso); p = s_cat(p, "  ·  ");
           int t = (ec < 0 ? -ec : ec) * 10 / 256, r = ((ec < 0 ? -ec : ec) * 10 % 256) >= 128; t += r;   /* tenths, rounded */
-          *p++ = t ? (ec < 0 ? '-' : '+') : ' '; if (!t) p--; p += fmt_int(p, t / 10); *p++ = '.'; *p++ = (char)('0' + t % 10); s_cat(p, " EV");
+          *p++ = t ? (ec < 0 ? '-' : '+') : ' '; if (!t) p--; p += fmt_int(p, t / 10); *p++ = '.'; *p++ = (char)('0' + t % 10); *p = 0; s_cat(p, " EV");   /* s_cat appends at the NUL */
           return lim ? 3 : 1; } }
 #endif
     if (cfg.hud && cfg.sscan) { feat_sscan_text(b); if (cfg.look) { s_cat(b, "  ·  "); s_cat(b, look_get(cfg.look)->name); } return 1; }   /* Synchro Scan first: the camera shows the standard Tv */
