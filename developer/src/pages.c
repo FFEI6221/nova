@@ -193,7 +193,21 @@ static const char *const VQN[] = {"Camera menu", "FHD 60p 200M ALL-I", "FHD 30p 
 const char *vq_label(u32 id) { int vq_index_of(u32 id); int k = vq_index_of(id); return k > 0 && k < (int)N(VQN) ? VQN[k] : 0; }   /* S9 Rec Quality: the Hidden quality name (measured bitrate on G80) */
 static const char *const C24[] = {"Off", "24.00p (crop)", "23.98p full width", "24.00p full width"};
 static void sscan_changed(item *it) { (void)it; feat_apply_sscan(); menu_toast(feat_status(), 1800); }
+#ifdef NOVA_G80
+/* presets: 50 Hz mains (EU) lights flicker at 100 Hz, 60 Hz mains (US) at 120 Hz */
+static const char *const SSPRE[] = {"Custom", "100 Hz", "50 Hz", "120 Hz", "60 Hz"};
+static const int SSPRE_HZ[] = {0, 10000, 5000, 12000, 6000};
+static int ss_preset;
+static void ss_preset_sync(void) { ss_preset = 0; for (int i = 1; i < (int)N(SSPRE_HZ); i++) if (cfg.sscan_hz == SSPRE_HZ[i]) ss_preset = i; }
+static void ss_preset_changed(item *it) { (void)it; if (ss_preset > 0) { cfg.sscan_hz = SSPRE_HZ[ss_preset]; if (cfg.sscan) feat_apply_sscan(); } }
+static void sscan_hz_changed(item *it) { (void)it; ss_preset_sync(); if (cfg.sscan) feat_apply_sscan(); }
+static const char *inf_sspre(item *it) { (void)it; ss_preset_sync(); return SSPRE[ss_preset]; }
+#define SS_HELP "Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. " \
+    "50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there"
+#else
 static void sscan_hz_changed(item *it) { (void)it; if (cfg.sscan) feat_apply_sscan(); }
+#define SS_HELP "Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv"
+#endif
 static const char *inf_sshz(item *it) { (void)it; static char b[20]; b[0] = 0; char *p = b + fmt_int(b, cfg.sscan_hz / 100); *p++ = '.'; *p++ = (char)('0' + cfg.sscan_hz / 10 % 10); *p++ = (char)('0' + cfg.sscan_hz % 10); *p = 0; s_cat(p, " Hz"); return b; }
 extern int og_uv; void og_uv_changed(void);
 static void uv_changed(item *it) { (void)it; og_uv_changed(); }
@@ -205,7 +219,10 @@ static item it_video[] = {
  {"4K 24p", IT_CHOICE, FL_EXP, IC_MOVIE_FILTER, &cfg.c24, C24, N(C24), 0,0,0,0, video_changed, 0, "Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality", 0},
  {"Ultraviolet", IT_TOGGLE, FL_EXP, IC_VIGNETTE, &og_uv, 0,0, 0,0,0,0, uv_changed, 0, "Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look", 0},
  {"Synchro Scan", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
- {"Synchro Scan", IT_TOGGLE, FL_EXP, IC_SHUTTER_SPEED, &cfg.sscan, 0,0, 0,0,0,0, sscan_changed, 0, "Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv", 0},
+ {"Synchro Scan", IT_TOGGLE, FL_EXP, IC_SHUTTER_SPEED, &cfg.sscan, 0,0, 0,0,0,0, sscan_changed, 0, SS_HELP, 0},
+#ifdef NOVA_G80
+ {"Preset", IT_CHOICE, FL_EXP, IC_SHUTTER_SPEED, &ss_preset, SSPRE, N(SSPRE), 0,0,0,0, ss_preset_changed, 0, "One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth Auto ISO the shutter dial is exposure compensation: dial at 1/frequency = 0 EV", inf_sspre},
+#endif
  {"Frequency", IT_INT, FL_EXP, IC_TUNE, &cfg.sscan_hz, 0,0, 2400,100000,10,0, sscan_hz_changed, 0, "0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture", inf_sshz},
  {"Audio", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
  {"Auto level control off", IT_TOGGLE, FL_EXP, IC_MIC, &cfg.alc_off, 0,0, 0,0,0,0, assist_changed2, 0, "Fixed microphone gain: no pumping, but watch for clipping", 0},
