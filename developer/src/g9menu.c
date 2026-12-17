@@ -45,7 +45,11 @@ static const char *const FN_FUNC[] = {"None", "AF point scope", "Night mode",
     "WB: AWB", "WB: Daylight", "WB: Cloudy", "WB: Shade", "WB: Incandescent", "WB: Flash", "WB: White set 1", "WB: White set 2", "WB: White set 3", "WB: White set 4", "WB: Colour temp.",
     "Style: Standard", "Style: Vivid", "Style: Natural", "Style: Monochrome", "Style: L.Monochrome", "Style: Scenery", "Style: Portrait", "Style: Custom", "Style: Cinelike D", "Style: Cinelike V",
     "Video record", "Rec / playback switch", "Operation lock",
-    "Open NOVA"};                                           /* slim: replaces the separate "Fn button for NOVA" (Interface); the Rating 1..5 entries (cut) are gone */
+    "Open NOVA"
+#ifdef NOVA_G80
+    , "False colour"                                        /* toggles the Live LUT False colour, back to the LUT (or none) before */
+#endif
+    };                                           /* slim: replaces the separate "Fn button for NOVA" (Interface); the Rating 1..5 entries (cut) are gone */
 #define FN_N N(FN_FUNC)
 int g9p_fn_id(int i)
 {
@@ -54,6 +58,9 @@ int g9p_fn_id(int i)
     if (i <= 13) return G9FN_WB_AWB + (i - 3);
     if (i <= 23) return G9FN_PS_STANDARD + (i - 14);
     if (i <= 26) return G9FN_VIDEO_REC + (i - 24);
+#ifdef NOVA_G80
+    if (i == 28) return G9P_FN_FALSE_COLOUR;
+#endif
     return G9P_FN_OPEN_NOVA;                                /* 27: handled here, not by g9_fn_run */
 }
 
@@ -161,6 +168,9 @@ int g9p_fn_code(int code)                                    /* UI task */
     int id = g9p_fn_id(*FN_FN_V[k]), r;
     if (!id) return 1;
     if (id == G9P_FN_OPEN_NOVA) { nova_request_open(); r = 1; }                                    /* only flags NOVA's task (UI task context) */
+#ifdef NOVA_G80
+    else if (id == G9P_FN_FALSE_COLOUR) { extern volatile int fc_request; fc_request = 1; r = 1; }   /* NOVA's task switches the LUT */
+#endif
     else r = g9_fn_run(id, 1);
     fn_last_id = id; fn_last_r = r; fn_seq++;
     return 1;

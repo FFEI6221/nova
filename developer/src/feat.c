@@ -944,6 +944,21 @@ int feat_lut_preview(int idx, u8 *dst)
     if (!ok) return -1;
     int vb = feat_lut_base(idx); lut_blend(dst, dst, ui_lut_strength, vb); return vb;   /* element-wise: in place is fine */
 }
+#ifdef NOVA_G80
+/* NOVA Fn "False colour": on = the pack LUT named "False colour"; off = whatever Live LUT (or none) was on before.
+ * It is in the picture the camera records (the Live LUT sits in the colour stage that feeds LCD and file alike). */
+volatile int fc_request;
+static int fc_prev;
+static void fc_poll(void)
+{
+    if (!fc_request) return;
+    fc_request = 0;
+    int fc = 0; for (int i = 0; i < n_luts && !fc; i++) { const char *a = lut_name[i], *b = "False colour"; while (*a && *a == *b) { a++; b++; } if (!*a && !*b) fc = i + 1; }
+    if (!fc) { feat_note(tr("No False colour LUT"), 2000); return; }
+    if (cfg.lut == fc) { feat_lut_select(fc_prev); feat_note(tr("False colour off"), 1200); }
+    else { fc_prev = cfg.lut; feat_lut_select(fc); feat_note(tr("False colour on"), 1600); }
+}
+#endif
 /* select a Live LUT (1-based, 0 = off) with the base rules above; also used for the base switch of a card LUT */
 void feat_lut_select(int lut1)
 {
@@ -1502,6 +1517,7 @@ void feat_tick(u32 now, int open)
         { extern int og_fh_poll(void); if (og_fh_poll()) { cfg.open_gate = 0; set_status("Open gate off: 4K Photo selected (shares the sensor window)"); menu_toast(feat_status(), 2500); } }
         sscan_poll(); ecm_poll();
 #ifdef NOVA_G80
+        fc_poll();
         sscan_warn_poll(); { extern void sg_poll(void); extern void sg_set_max(i32 g); int i = cfg.g9_isohiv;
             sg_set_max(i > 0 && i <= 22 ? -256 + ((i - 1) * 256 + 1) / 3 : 768);
             { extern void sg_set_glide(i32 ms); static const short GL[] = {250, 500, 1000, 2000, 4000, 8000};
