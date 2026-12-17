@@ -68,6 +68,11 @@ struct hud_elem {
     u32 solid;                            /* build 2: != 0 = the element is this one colour (no sprite read) */
     u32 force;                            /* 1 = draw over native pixels (no yield): the 4 px recording frame; the G80
                                              draws translucent info panels up to the screen edges */
+#ifdef NOVA_G80
+    u32 dimk;                             /* != 0: no sprite; darken the native pixels in the rect to dimk/256 (empty
+                                             pixels get a translucent box), undone on erase; only over native pixels */
+    u32 over;                             /* 1 = only where a native element is shown (rect not empty) */
+#endif
 };
 
 typedef struct {

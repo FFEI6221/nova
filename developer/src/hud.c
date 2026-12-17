@@ -97,6 +97,34 @@ static u32 rows_write(u32 fb, int x, int y, int w, int r0, int r1, const u32 *sr
     return hsh;
 }
 
+#ifdef NOVA_G80
+/* 18 Dec 2026: dim a native element in place (the camera's ISO, which NOVA's Smooth ISO makes a setting, not the real
+ * ISO). OSD word 0xRRGGBBAA: colour scaled by k/256, alpha kept; empty pixels become a translucent box. undo = the
+ * inverse (box -> empty, colour scaled back up). Returns the hash of the words written, like rows_write. */
+#define DIM_BOX 0x00000078u
+static u32 rows_dim(u32 fb, int x, int y, int w, int h, u32 k, int undo, u32 *any)
+{
+    u32 hsh = HASH0, a = 0;
+    for (int r = 0; r < h; r++) {
+        u32 *d = (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4);
+        DC_CLEAN_INV(d, (u32)w * 4);
+        for (int i = 0; i < w; i++) {
+            u32 v = d[i], al = v & 255u, c[3];
+            if (undo && v == DIM_BOX) v = 0;
+            else if (!undo && !al) v = DIM_BOX;
+            else if (al) {
+                for (int j = 0; j < 3; j++) { u32 q = (v >> (24 - 8 * j)) & 255u; q = undo ? q * 256u / k : q * k >> 8; c[j] = q > 255u ? 255u : q; }
+                v = c[0] << 24 | c[1] << 16 | c[2] << 8 | al;
+            }
+            d[i] = v; a |= v; hsh = (hsh ^ v) * 0x01000193u;
+        }
+        dcache_clean(d, (u32)w * 4);
+    }
+    if (any) *any |= a;
+    return hsh;
+}
+#endif
+
 /* ---------------- visibility ---------------- */
 static int hidden_reason_now(void)
 {
@@ -131,17 +159,39 @@ static int owner(hud_elem *e, u32 fb, int b, int x, int y, int w, int h)
 static void erase_in(hud_elem *e, u32 fb, int b)
 {
     if (!e->bw[b]) return;
-    if (owner(e, fb, b, e->bx[b], e->by[b], e->bw[b], e->bh[b]) == OWN_OURS) rows_write(fb, e->bx[b], e->by[b], e->bw[b], 0, e->bh[b], 0, 0, 0, 0);
+    if (owner(e, fb, b, e->bx[b], e->by[b], e->bw[b], e->bh[b]) == OWN_OURS)
+#ifdef NOVA_G80
+        { if (e->dimk) rows_dim(fb, e->bx[b], e->by[b], e->bw[b], e->bh[b], e->dimk, 1, 0); else
+#endif
+        rows_write(fb, e->bx[b], e->by[b], e->bw[b], 0, e->bh[b], 0, 0, 0, 0);
+#ifdef NOVA_G80
+        }
+#endif
     e->bw[b] = 0; e->bunk[b] = 0;
 }
+#ifdef NOVA_G80
+static void dim_in(hud_elem *e, u32 fb, int b)     /* hook, or the task with the lock: dim once per native redraw */
+{
+    int o = owner(e, fb, b, e->x, e->y, e->w, e->h);
+    if (o != OWN_NATIVE) { if (o == OWN_FREE) e->bw[b] = 0; return; }   /* nothing shown there / already dimmed */
+    u32 any = 0, hs = rows_dim(fb, e->x, e->y, e->w, e->h, e->dimk, 0, &any);
+    e->bx[b] = e->x; e->by[b] = e->y; e->bw[b] = e->w; e->bh[b] = e->h; e->bseq[b] = e->seq; e->bunk[b] = 0; e->bhash[b] = hs;
+}
+#endif
 /* hook path: whole element in one go (GPU idle, buffer not displayed) */
 static void compose_in(hud_elem *e, u32 fb, int b, u32 now)
 {
     int show = e->want && e->placed && (int)(now - e->yield_until) >= 0;
     if (e->bw[b] && (!show || e->bx[b] != e->x || e->by[b] != e->y || e->bw[b] != e->w || e->bh[b] != e->h)) erase_in(e, fb, b);
     if (!show) return;
+#ifdef NOVA_G80
+    if (e->dimk) { dim_in(e, fb, b); return; }
+#endif
     int o = owner(e, fb, b, e->x, e->y, e->w, e->h);
     if (o == OWN_NATIVE && !e->force) { e->yield_until = now + 250; e->n_yield++; ST.yields++; e->bw[b] = 0; return; }
+#ifdef NOVA_G80
+    if (o == OWN_FREE && e->over) { e->bw[b] = 0; return; }
+#endif
     u32 k = e->pub & 1; const u32 *s = e->spr[k];
     u32 sq = e->seq;
     u32 any = 0, hs = rows_write(fb, e->x, e->y, e->w, 0, e->h, e->solid ? 0 : s, HASH0, &any, e->solid);
@@ -239,10 +289,18 @@ static void task_write(hud_elem *e, u32 now)
         lock_rel(); irq_restore(irq);
     }
     if (!show) return;
+#ifdef NOVA_G80
+    if (e->dimk) { u32 irq; if (!task_lock(&irq)) return;              /* one go under the lock: a cut dim would dim twice */
+        if (swaps == s0 && osd_front() == fb) dim_in(e, fb, b);
+        lock_rel(); irq_restore(irq); return; }
+#endif
     if (e->bw[b] && e->bseq[b] == e->seq && e->bx[b] == e->x && e->by[b] == e->y) return;   /* already current */
     /* 2. ownership check (read-only, no lock: the hook never writes the displayed buffer) */
     int o = owner(e, fb, b, e->x, e->y, e->w, e->h);
     if (o == OWN_NATIVE && !e->force) { e->yield_until = now + 250; e->n_yield++; ST.yields++; return; }
+#ifdef NOVA_G80
+    if (o == OWN_FREE && e->over) return;
+#endif
     if (swaps != s0) return;
     /* 3. write in chunks; each chunk under the lock with IRQs off; abort if a swap happened */
     u32 k = e->pub & 1; const u32 *s = e->spr[k]; u32 sq = e->seq, hs = HASH0, any = 0;

@@ -42,6 +42,18 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
 #define SS_Y 419
 static u32 spr_chip[EV_W * EV_H] __attribute__((aligned(64)));   /* >= MSG_W * MSG_H */
 static u32 spr_ss[SS_W * SS_H] __attribute__((aligned(16)));
+/* 18 Dec 2026, mock-up C: with NOVA's Smooth ISO the camera's own ISO is the user's setting, not the real ISO (that is
+ * in the EV readout; writing the real one into the camera's ISO changed its exposure). Its "ISO" label becomes a hollow
+ * "SET" tag and its numerals are dimmed in place. G80 LCD, Creative Video, full info: label 470..511 x 427..447,
+ * numerals 431..512 x 438..474 (webcam frame, 18 Dec). Only over the native field: nothing drawn where it is not shown. */
+#define IST_X 468
+#define IST_Y 427
+#define IST_W 44
+#define IST_H 20
+static u32 spr_ist[IST_W * IST_H] __attribute__((aligned(16)));
+static hud_elem *e_ist, *e_isd[2]; static int ist_on;
+static void d_ist(hud_elem *e, u32 *px, int w, int h, void *u);
+int sg_hud(int *iso, int *ec, int *lim);
 static hud_elem *e_ss; static int chip_mode, chip_mw, ss_on = -1, ss_hz_drawn;
 void feat_draw_tag(int x, int y, int w, int h, const char *t, int hollow);
 static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u);
@@ -78,6 +90,10 @@ static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u)    /* the Synchro 
     int tw = g_text_w(&F_SM, t) + 12; if (tw > w) tw = w;
     feat_draw_tag((w - tw) / 2, 0, tw, h, t, ss_on == 1); g_noclip(); draw_end(px, w, h);
 }
+static void d_ist(hud_elem *e, u32 *px, int w, int h, void *u)
+{
+    (void)e; (void)u; draw_begin(px, w, h); g_clear(0); feat_draw_tag(0, 0, w, h, "SET", 1); draw_end(px, w, h);
+}
 #endif
 
 static void setup(void)
@@ -85,6 +101,11 @@ static void setup(void)
     e_chip = hud_add(1, HUD_SLOT_CHIP, CHIP_W, CHIP_H, spr_chip, 0, d_chip, 0);
 #ifdef NOVA_G80
     e_ss = hud_add(2, HUD_SLOT_FIXED, SS_W, SS_H, spr_ss, 0, d_ss, 0); hud_place(e_ss, SS_X, SS_Y); hud_invalidate(e_ss);
+    e_ist = hud_add(3, HUD_SLOT_FIXED, IST_W, IST_H, spr_ist, 0, d_ist, 0);
+    if (e_ist) { hud_place(e_ist, IST_X, IST_Y); e_ist->force = 1; e_ist->over = 1; }
+    e_isd[0] = hud_add_solid(4, 36, 10, 0xffu); e_isd[1] = hud_add_solid(4, 80, 28, 0xffu);   /* numerals left of the tag / below it */
+    for (int i = 0; i < 2; i++) if (e_isd[i]) { e_isd[i]->solid = 0; e_isd[i]->dimk = 110; e_isd[i]->force = 1; e_isd[i]->over = 1; }
+    hud_place(e_isd[0], 432, 437); hud_place(e_isd[1], 432, 447);
 #endif
     u32 red = osd(RGB(235, 40, 40)); for (int i = 0; i < 576; i++) spr_rec[i] = red;
     for (int i = 0; i < 5; i++) { e_rec[i] = hud_add(10, HUD_SLOT_FIXED, 144, 4, spr_rec, 0, 0, 0); hud_place(e_rec[i], i * 144, 0);
@@ -217,6 +238,8 @@ void ovl_tick(u32 now)
       if (e_ss && s && (cfg.sscan_hz != ss_hz_drawn || s != ss_on)) { ss_hz_drawn = cfg.sscan_hz; ss_on = s; hud_invalidate(e_ss); }
       if (e_ss && (e_ss->want != 0) != (s != 0)) hud_show(e_ss, s != 0);
       ss_on = s; }
+    { int iso, ec, lim, on = cfg.hud && sg_hud(&iso, &ec, &lim) != 0;   /* the camera's ISO is a setting while Smooth ISO runs */
+      if (on != ist_on) { ist_on = on; hud_show(e_ist, on); hud_show(e_isd[0], on); hud_show(e_isd[1], on); } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
     /* recording frame */
