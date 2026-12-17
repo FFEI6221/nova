@@ -538,6 +538,12 @@ u32 sscan_entry(i32 tv, u32 timing)
      * 2026: hook hit with Tv 2560 / 2646 and overriding, banding unchanged). Skipping that routine while the override
      * is active would lift the limit (not done). */
     if (d < 0) d = -d;
+#ifdef NOVA_G80
+    /* G80 (hardware, 17 Dec 2026): turning the Tv dial gave 1..4 frames at the dial's real shutter (dips up to -1.9 EV in
+     * a 4K 24p clip), because sscan_poll re-anchors only ~5-10 times a second. In Creative Video S / M every Tv reaching
+     * here is the dial's, so the override no longer waits for the anchor. */
+    d = 0;
+#endif
     if (hz && d <= 42 && ss_is_cv() && (i16)tv < 0xa00 && ss_submode_ok()) {
         u32 q = 1000000000u / hz, r = 1000000000u % hz;
         u32 ns = q * 100u + (r * 100u) / hz;                  /* exposure in ns, 32-bit only */
