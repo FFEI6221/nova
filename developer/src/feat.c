@@ -451,7 +451,7 @@ int br_dbg[4];
  * marking, 4:3 aspect. The sensor window follows the camera's own Aspect Ratio setting, which must match. */
 int og_state(void); int og_set(int mode); int og_is24(void);
 int c24_set(int mode); int c24_state_get(void); void c24_poll(void); int c24_reason_get(void); int c24_fix_poll(void);   /* expo.c (map/expo-timing.md, map/video-fix.md) */
-int sscan_set(u32 hz_x100); void sscan_off(void); void sscan_poll(void); u32 sscan_need_hz(void);
+int sscan_set(u32 hz_x100); void sscan_off(void); void sscan_poll(void); u32 sscan_need_hz(void); int sscan_locked(void);
 void ecm_set(int on, int autoiso_only); void ecm_poll(void);
 static void gate_apply(void)
 {
@@ -1160,7 +1160,13 @@ int feat_chip_text(char *b)
           *p++ = t ? (ec < 0 ? '-' : '+') : ' '; if (!t) p--; p += fmt_int(p, t / 10); *p++ = '.'; *p++ = (char)('0' + t % 10); *p = 0; s_cat(p, " EV");   /* s_cat appends at the NUL */
           return lim ? 3 : 1; } }
 #endif
+#ifdef NOVA_G80
+    if (cfg.hud && cfg.sscan) { int sl = sscan_locked();    /* the pill names Synchro Scan only while it holds the shutter */
+      if (sl < 0) { s_cat(b, tr("SS off: CV S or M only")); return 3; }
+      if (sl > 0) { feat_sscan_text(b); if (cfg.look) { s_cat(b, "  ·  "); s_cat(b, look_get(cfg.look)->name); } return 1; } }
+#else
     if (cfg.hud && cfg.sscan) { feat_sscan_text(b); if (cfg.look) { s_cat(b, "  ·  "); s_cat(b, look_get(cfg.look)->name); } return 1; }   /* Synchro Scan first: the camera shows the standard Tv */
+#endif
     if (cfg.hud && (cfg.look || (cfg.lut > 0 && cfg.lut <= n_luts) || tone_active() || cfg.rec_limit_off)) {
         s_cat(b, cfg.look ? look_get(cfg.look)->name : (tone_active() ? "Tone" : "")); if (cfg.look && tone_active()) s_cat(b, tr(" +tone"));
         if (cfg.lut > 0 && cfg.lut <= n_luts) { if (b[0]) s_cat(b, "  ·  "); s_cat(b, tr("LUT ")); s_cat(b, lut_name[cfg.lut - 1]); }

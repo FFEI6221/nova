@@ -525,7 +525,7 @@ static u32 fw_lines(i32 tv, u32 timing)  /* exact re-implementation of 0x28498e 
  * 17 Dec 2026: 1080 30p reads the sensor at 60 fps (VD 1001 lines), so 50 Hz (1/50 s) was cut to one frame (~1/60 s)
  * without a word and the banding stayed. sscan_need_hz() lets the UI say so. */
 #ifdef NOVA_G80
-static volatile u32 ss_need;
+static volatile u32 ss_need, ss_hit;     /* ss_hit: tick of the last frame Synchro Scan set the exposure */
 #endif
 u32 sscan_entry(i32 tv, u32 timing)
 {
@@ -558,12 +558,23 @@ u32 sscan_entry(i32 tv, u32 timing)
 #else                                                         /* GX80: image full to the byte (b25), no warning */
         if (vd > mg + k && n > vd - mg) n = vd - mg;          /* never longer than one frame (VD - 2 lines) */
 #endif
+#ifdef NOVA_G80
+        ss_hit = p_ticks();
+#endif
         return n;
     }
     return fw_lines(tv, timing);
 }
 #ifdef NOVA_G80
 u32 sscan_need_hz(void) { return ss_hz ? ss_need : 0; }
+/* 1 = Synchro Scan sets the exposure now, 0 = it is on but not acting (not Creative Video S / M, Tv past 1/1000),
+ * -1 = it is on and the mode is Creative Video but not S / M (the case worth telling the user about) */
+int sscan_locked(void)
+{
+    if (!ss_hz) return 0;
+    if ((u32)(p_ticks() - ss_hit) < 500u) return 1;
+    return ss_is_cv() && !ss_submode_ok() ? -1 : 0;
+}
 #endif
 static void enc_bw(u32 from, u32 to, u8 *o)                   /* Thumb-2 B.W (T4) */
 {
@@ -822,7 +833,12 @@ void sg_poll(void)                         /* slow loop */
     { static i32 snapped;                                     /* wheel to 1/hz once per hold / frequency (Synchro just set, mode change) */
       if (sg_wheel_hold && sg_wheel_on()) {
           i32 anc = sg_anchor_tv();
-          if (anc != snapped) { snapped = anc; if ((i16)p_peek16(S_TV) != anc) p_ui_call(SG_TVSET | 1, (u32)anc, 0, 0, 0); }
+          if (anc != snapped) { snapped = anc;                  /* the setter through p_ui_call rebooted the camera once (120 Hz preset,
+                                                                 * 17 Dec 2026): write the wheel's store as the setter would; the camera
+                                                                 * copies it to S_TV and the display itself (0x2f6cc6, seen 17 Dec) */
+              if ((i16)p_peek16(S_TV) != anc) {
+                  u32 st = p_peek16(G80A(0x4, 0x00b8)) == p_peek16(G80A(0x1f8, 0x82e8)) ? G80A(0x4, 0x00b6) : G80A(0x4, 0x01e2);
+                  p_poke16(st, (u16)anc); p_poke16(S_TV, (u16)anc); } }
       } else snapped = 0; }
     { u32 w = bl_target(SG_TVSITE);                           /* the wheel hook follows Smooth ISO */
       if (SG_REQ && w == SG_TVSET) sg_bl(SG_TVSITE, (u32)sg_tv_click);
