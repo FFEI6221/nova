@@ -21,6 +21,7 @@ import os
 import platform
 import sys
 from pathlib import Path
+from typing import Optional
 
 from . import (EXIT_ABORTED, EXIT_OK, EXIT_REFUSED, EXIT_START, EXIT_VERIFY, EXIT_WRITE, InstallerError,
                __version__, paths, usbshim)
@@ -149,15 +150,36 @@ def explicit_nova(a):
     return Path(a.nova) if getattr(a, "nova", None) else None
 
 
+def card_profile(t, a, nova: Optional[Path] = None) -> dict:
+    """The firmware profile for the card commands (no camera here): --firmware (id or label, e.g. g80-v1.6 or
+    "G80 1.6"), else the firmware the --nova release is built for, else v1.2. --model names the card file for that
+    model (DMC-G85 / G85 -> G85__V16.bin), as the guided flow does from the camera it reads."""
+    fw = getattr(a, "firmware", None)
+    if not fw and nova is not None:
+        tags = paths._nova_zip_firmwares(nova)
+        fw = next((p["id"] for p in t.data["firmware"] if p["label"] in tags), None)
+    prof = t.profile_by_id("v1.2") if not fw else next(
+        (p for p in t.data["firmware"] if fw in (p["id"], p["label"])), None)
+    if prof is None:
+        raise InstallerError(f"no firmware profile {fw!r}; known: "
+                             + ", ".join(f"{p['id']} ({p['label']})" for p in t.data["firmware"]), EXIT_START)
+    model = getattr(a, "model", None)
+    if model:
+        names = prof.get("card_names", {})
+        own = names.get(model) or names.get("DMC-" + model.upper())
+        if own:
+            prof = dict(prof, card_name=own)
+    return prof
+
+
 def cmd_prepare(t, ui, a) -> int:
-    prof = t.profile_by_id("v1.2")
-    return cardmod.prepare(t, prof, Path(a.card), a.purpose, ui, dry_run=a.dry_run, force=a.force,
-                           nova_zip=nova_zip_arg(a, ui) if a.purpose == "final" else None)
+    nova = nova_zip_arg(a, ui) if a.purpose == "final" else None
+    prof = card_profile(t, a, nova)
+    return cardmod.prepare(t, prof, Path(a.card), a.purpose, ui, dry_run=a.dry_run, force=a.force, nova_zip=nova)
 
 
 def cmd_check_card(t, ui, a) -> int:
-    prof = t.profile_by_id("v1.2")
-    return cardmod.check_card(t, prof, Path(a.card), a.purpose, ui)
+    return cardmod.check_card(t, card_profile(t, a), Path(a.card), a.purpose, ui)
 
 
 def cmd_install(t, ui, a) -> int:
@@ -360,6 +382,9 @@ def build_parser() -> argparse.ArgumentParser:
         s.add_argument("card")
         s.add_argument("--for", dest="purpose", required=True,
                        help="flash:key | flash:loader6 | flash:identical | final | restore")
+        s.add_argument("--firmware", help="firmware profile id or label, e.g. g80-v1.6 or 'G80 1.6' (default: the "
+                       "--nova release's firmware, else v1.2)")
+        s.add_argument("--model", help="camera model, names the update file on the card (e.g. DMC-G85 -> G85__V16.bin)")
         if name == "prepare-card":
             s.add_argument("--nova", help="NOVA release .zip to install (with --for final)")
             s.add_argument("--dry-run", action="store_true")

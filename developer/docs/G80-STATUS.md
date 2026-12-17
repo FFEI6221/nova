@@ -1,10 +1,22 @@
 # G80 port: feature status
 
-Last updated: 2026-12-15. Branch `port/signature-resolver`. Published at `github.com/mockery903/nova`.
+Last updated: 2026-12-17. Branch `port/signature-resolver`. Published at `github.com/mockery903/nova`.
 
 The one-app installer now installs, boots and removes NOVA end to end on a real G80 (verified 15 Dec): the card-boot
 layout fix (stage-1 `GX80LDR.BIN` + `NOVAG80.BIN`), the layout-aware RAM-key apply, and per-model auto-copy of the
 NOVA card files. 15 Dec: USB webcam works on a G80 (1920x1080, 30 fps).
+
+17 Dec: **first G85 confirmed.** A tester's DMC-G85 (region PP, 0x122) installed with the installer and runs NOVA 1.0.4
+("NOVA ready", menu on held MENU). Panasonic's G80/G81/G85 1.6 files are one file (same SHA-256); the camera only
+takes it under its own model's name, which the installer now writes.
+
+**Open bug (G85, probably G80 too):** the camera is switched off, the card is taken out and put back, and the camera
+is switched on. NOVA does not start: no chip, MENU opens Panasonic's menu. A battery pull, or one start with DISP held,
+brings NOVA back. Not explained yet; the next data is the content of `NOVA.RUN` on the card after such a start.
+Found while reading the code: `task_alive()` and the journal's TCB pointer use the GX80 task table `0x01d004b4`; the
+G80's is `0x01d204b4` (same 0x144 stride, G80 RAM dump). So on the G80 NOVA never sees its own running task, and a
+card swap **with the camera on** would load NOVA over the running copy. Not yet changed: with the right address, a
+stale task record kept in RAM over a power-off could make NOVA refuse to start, which is this bug's symptom.
 
 Status words:
 

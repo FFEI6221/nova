@@ -332,6 +332,20 @@ class TestG80(unittest.TestCase):
             self.assertEqual(find_official(prof, str(zp)).read_bytes(), data)
         self.assertIn("G85__V16.bin", self.prof["official_package"]["also_named"])
 
+    def test_card_commands_pick_the_g80_profile(self):
+        # prepare-card --for final --nova <g80 zip> used the v1.2 profile and refused the release (G85 tester, 17 Dec)
+        import argparse
+        from gx80inst.cli import card_profile
+        ns = lambda **k: argparse.Namespace(**dict(dict(firmware=None, model=None), **k))
+        self.assertEqual(card_profile(T, ns(firmware="G80 1.6"))["id"], "g80-v1.6")
+        self.assertEqual(card_profile(T, ns(firmware="g80-v1.6", model="DMC-G85"))["card_name"], "G85__V16.bin")
+        self.assertEqual(card_profile(T, ns(firmware="g80-v1.6", model="G81"))["card_name"], "G81__V16.bin")
+        self.assertEqual(card_profile(T, ns())["id"], "v1.2")
+        from gx80inst import paths
+        z = paths.bundled_nova("G80 1.6")
+        if z is not None:
+            self.assertEqual(card_profile(T, ns(), z)["id"], "g80-v1.6")
+
     def test_unknown_version_lists_supported_cameras(self):
         d = decide(T, FakeCamera(T, "version=0x0199").facts())
         self.assertIn("DMC-GX80", d.reasons[0])
