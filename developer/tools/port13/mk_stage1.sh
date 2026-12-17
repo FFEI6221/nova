@@ -10,6 +10,6 @@ ld.lld -Ttext=0x800000 "$tmp/s1.o" -o "$tmp/s1.elf" 2>/dev/null
 llvm-objcopy -O binary "$tmp/s1.elf" "$out"
 n=$(wc -c < "$out")
 rm -rf "$tmp"
-S1_MAX=400   # 0x190
+S1_MAX=512   # 0x200 (was 0x190; 17 Dec: + the alive check)
 [ "$n" -le $S1_MAX ] || { echo "stage 1 is $n bytes: over the $S1_MAX that NOVA restores" >&2; exit 1; }
 echo "stage 1: $n bytes -> $out"

@@ -20,6 +20,14 @@ s1_entry:                           @ 0x800008 (called at 0x800009)
     push {r4, r5, r6, lr}
     sub sp, #0x20                   @ fs_file (0x20 bytes)
     mov r4, r0                      @ the loader's status block, passed on to NOVA
+    bl s1_alive                     @ a NOVA task from this power-on already runs (second card mount)?
+    cbz r0, s1_load
+    add sp, #0x20                   @ yes: no unhook, no load over the running copy. Its own entry (intact at 0x822009)
+    mov r0, r4                      @ puts back the bytes this stub overwrote at 0x800000, sees its task alive and returns
+    ldr r3, =0x822009
+    pop {r4, r5, r6, lr}
+    bx r3
+s1_load:
     bl s1_unhook                    @ first undo the previous NOVA build's patches (RAM survives the power switch)
     mov r0, sp
     adr r1, s1_path
@@ -64,6 +72,46 @@ s1_fail:
     rsbs r0, r0, #0
     add sp, #0x20
     pop {r4, r5, r6, pc}
+@ s1_alive: r0 = 1 if the journal's NOVA task still runs (unhook.h uh_journal_alive: the TCB the journal names carries
+@ 'THRD' and NOVA's task function), else 0. Covers a card mounted again while NOVA runs (card taken out and put back:
+@ a G85 tester's camera then showed no NOVA until a battery pull, 17 Dec). Without this check the stub undid the running
+@ NOVA's hooks and copied the file over its code, and NOVA's entry then saw its task alive and returned: NOVA ran hookless.
+@ A power-off clears the task records (free slots read 0 in the G80 dump), so a stale journal reads "not alive".
+    .thumb_func
+s1_alive:
+    ldr r3, =0x918000               @ nj_hdr: magic, inv, n, tcb, task_fn
+    ldr r0, [r3]
+    ldr r1, =0x314a564e             @ 'NVJ1'
+    cmp r0, r1
+    bne s1a_no
+    ldr r0, [r3, #4]
+    mvns r0, r0
+    cmp r0, r1
+    bne s1a_no
+    ldr r0, [r3, #12]               @ tcb
+    ldr r2, [r3, #16]               @ task_fn
+    cmp r2, #0
+    beq s1a_no
+    ldr r1, =0x01c00000
+    cmp r0, r1
+    blo s1a_no
+    ldr r1, =0x02000000
+    cmp r0, r1
+    bhs s1a_no
+    tst r0, #3
+    bne s1a_no
+    ldr r1, [r0]
+    ldr r3, =0x54485244             @ 'THRD'
+    cmp r1, r3
+    bne s1a_no
+    ldr r1, [r0, #0xd8]
+    cmp r1, r2
+    bne s1a_no
+    movs r0, #1
+    bx lr
+s1a_no:
+    movs r0, #0
+    bx lr
 @ s1_unhook: replay NOVA's run-time journal (unhook.h: nj_hdr at NJ_AT 0x918000, 926 entries of 24 bytes) BEFORE the
 @ load. The power switch keeps RAM, so the previous build's hooks (touch poll every ~10 ms, keys, display, LUT) still
 @ branch into its layout; while fs_read copies the new build over it they ran half-loaded code: frozen live view on the
