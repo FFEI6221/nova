@@ -24,7 +24,31 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
                                               native pixels leaves a smaller gap */
 #define NDIM 48                              /* build 2: darkening tiles outside the frame guide (solid elements) */
 #define NSAFE 32                             /* build 2: safe-area frame segments (solid elements); 14 Dec: 80 / 60 px pieces */
+#ifdef NOVA_G80
+/* 17 Dec 2026: the chip sprite also carries the message box (up to MSG_W x MSG_H, above the centre) and the EV readout
+ * (EV_W x EV_H, above the exposure meter); w / h of the element change with the use. The SS tag (Synchro Scan holds
+ * the shutter) sits on the shutter value like the camera's own ISO tag. Positions: G80 LCD, Creative Video, full info
+ * (bottom row: shutter 211..267, meter labels from y 429, frame line y ~442; an element yields to any native pixel). */
+#define MSG_W 264
+#define MSG_H 30
+#define MSG_Y 140
+#define EV_W 112
+#define EV_H 56
+#define EV_X 324
+#define EV_Y 362
+#define SS_W 28
+#define SS_H 20
+#define SS_X 268
+#define SS_Y 418
+static u32 spr_chip[MSG_W * MSG_H] __attribute__((aligned(64)));
+static u32 spr_ss[SS_W * SS_H] __attribute__((aligned(16)));
+static hud_elem *e_ss; static int chip_mode, chip_mw, ss_on = -1;
+void feat_draw_tag(int x, int y, int w, int h, const char *t);
+static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u);
+int sscan_locked(void);
+#else
 static u32 spr_chip[CHIP_W * CHIP_H] __attribute__((aligned(64)));
+#endif
 static u32 spr_rec[576] __attribute__((aligned(64)));
 static u32 spr_gh[72 * 2] __attribute__((aligned(16))), spr_gvl[4 * 60] __attribute__((aligned(16))), spr_gvr[4 * 60] __attribute__((aligned(16)));
 static hud_elem *e_chip, *e_rec[NREC], *e_guide[NGUIDE], *e_dim[NDIM], *e_safe[NSAFE];
@@ -44,10 +68,16 @@ static void draw_begin(u32 *px, int w, int h) { g_target(px, 0, 0, w, h, w); g_n
 static void draw_end(u32 *px, int w, int h) { g_to_osd(px, w, h, w); ovl_counts[3]++; }
 static void d_chip(hud_elem *e, u32 *px, int w, int h, void *u) { (void)e; (void)u; draw_begin(px, w, h); feat_draw_chip(w, h, chip_txt, chip_kind); draw_end(px, w, h); }
 static u32 osd(u32 c) { u32 a = c >> 24; return a ? (c << 8) | a : 0; }
+#ifdef NOVA_G80
+static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u) { (void)e; (void)u; draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h); feat_draw_tag(0, 0, w, h, "SS"); g_noclip(); draw_end(px, w, h); }
+#endif
 
 static void setup(void)
 {
     e_chip = hud_add(1, HUD_SLOT_CHIP, CHIP_W, CHIP_H, spr_chip, 0, d_chip, 0);
+#ifdef NOVA_G80
+    e_ss = hud_add(2, HUD_SLOT_FIXED, SS_W, SS_H, spr_ss, 0, d_ss, 0); hud_place(e_ss, SS_X, SS_Y); hud_invalidate(e_ss);
+#endif
     u32 red = osd(RGB(235, 40, 40)); for (int i = 0; i < 576; i++) spr_rec[i] = red;
     for (int i = 0; i < 5; i++) { e_rec[i] = hud_add(10, HUD_SLOT_FIXED, 144, 4, spr_rec, 0, 0, 0); hud_place(e_rec[i], i * 144, 0);
                                   e_rec[5 + i] = hud_add(10, HUD_SLOT_FIXED, 144, 4, spr_rec, 0, 0, 0); hud_place(e_rec[5 + i], i * 144, SCR_H - 4); }
@@ -151,6 +181,9 @@ void ovl_tick(u32 now)
     char t[80]; int k = feat_chip_text(t);
     int feat_boot_chip_pending(void);
     int want_any = k || feat_boot_chip_pending() || cfg.guides || cfg.rec_frame2 || cfg.safe;
+#ifdef NOVA_G80
+    want_any |= cfg.hud && cfg.sscan;
+#endif
     if (!ready || !hud_installed()) { if (!want_any || !ovl_init()) return; }
     /* chip */
     int same = k == chip_kind; for (int i = 0; same && (t[i] || chip_txt[i]); i++) if (t[i] != chip_txt[i]) same = 0;
@@ -164,6 +197,17 @@ void ovl_tick(u32 now)
           if (boot) { e_chip->slot = HUD_SLOT_FIXED; hud_place(e_chip, CHIP_BOOT_X, CHIP_BOOT_Y); }
           else { e_chip->slot = HUD_SLOT_CHIP; e_chip->placed = 0; }
           hud_unlock(irq); chip_fixed = boot; if (!boot) hud_layout(); } }
+#ifdef NOVA_G80
+    { int m = (k & 0xff) == 7 ? 1 : (k & 0xff) == 8 ? 2 : 0, mw = 0;           /* 0 chip slot, 1 message, 2 EV readout */
+      if (m == 1) { mw = (g_text_w(&F_MD, t) + 32 + 3) & ~3; if (mw > MSG_W) mw = MSG_W; if (mw < 96) mw = 96; }
+      if (m != chip_mode || mw != chip_mw) { u32 irq; hud_lock(&irq);
+          if (m == 1) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = mw; e_chip->h = MSG_H; hud_place(e_chip, (SCR_W - mw) / 2, MSG_Y); }
+          else if (m == 2) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = EV_W; e_chip->h = EV_H; hud_place(e_chip, EV_X, EV_Y); }
+          else { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = CHIP_W; e_chip->h = CHIP_H; e_chip->placed = 0; }
+          e_chip->seq++; hud_unlock(irq); hud_invalidate(e_chip); chip_mode = m; chip_mw = mw; if (!m) hud_layout(); } }
+    { int s = cfg.hud && cfg.sscan && sscan_locked() > 0;
+      if (e_ss && s != ss_on) { hud_show(e_ss, s); ss_on = s; } }
+#endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
     /* recording frame */
     int rf = cfg.rec_frame2 && p_recording();

@@ -1147,23 +1147,31 @@ int feat_chip_text(char *b)
         if (k == 5) { s_cat(b, tr("NOVA")); b[4] = (char)('0' + bc_steps); b[5] = (char)('a' + a); b[6] = 0; return 5; }   /* hidden chars: redraw per step / frame */
         s_cat(b, tr("NOVA ready"));                        /* the HUD chip slot is 176 px wide: no room for a hint */
         return 6 | (a << 8); } }
+#ifdef NOVA_G80
+    /* 17 Dec 2026 (user): native look. Notes and warnings are a message box above the centre (kind 7) for a few seconds,
+     * NOVA's EV is a readout above the exposure meter (kind 8, the camera's own ISO already shows the real ISO). */
+    if (note_until && (int)(now - note_until) < 0) { s_cat(b, note_txt); return 7; }
+    note_until = 0;
+    { static char wl[48]; static u32 wu; char w[48]; w[0] = 0;
+      if (cfg.hud && cfg.sscan) { u32 need = sscan_need_hz();             /* too low for this mode: banding stays */
+          if (need) { u32 h = (need + 9) / 10; char *p = s_cat(w, "Synchro Scan: "); p += fmt_int(p, (int)(h / 10)); *p++ = '.';
+                      *p++ = (char)('0' + h % 10); *p = 0; s_cat(p, " Hz or more"); }
+          else if (sscan_locked() < 0) s_cat(w, "Synchro Scan: CV S / M only"); }
+      int same = 1; for (int i = 0; same && (w[i] || wl[i]); i++) if (w[i] != wl[i]) same = 0;
+      if (!same) { for (int i = 0; i < 48; i++) { wl[i] = w[i]; if (!w[i]) break; } wu = now + 3000; }               /* a new warning: shown 3 s, like the camera's own */
+      if (w[0] && (int)(now - wu) < 0) { s_cat(b, w); return 7; } }
+    { int iso, ec, lim; int sg_hud(int *iso, int *ec, int *lim);
+      if (cfg.hud && sg_hud(&iso, &ec, &lim)) {
+          int a = ec < 0 ? -ec : ec, t = (a * 10 + 128) / 256; char *p = b;           /* tenths, rounded */
+          if (t) *p++ = ec < 0 ? '-' : '+';
+          p += fmt_int(p, t / 10); *p++ = '.'; *p++ = (char)('0' + t % 10); *p = 0;
+          return 8 | ((lim && (now / 400) % 2) << 8); } }                      /* out of reach: blinks, like the camera's values */
+#else
     if (note_until && (int)(now - note_until) < 0) { s_cat(b, note_txt); return 3; }
     note_until = 0;
-#ifdef NOVA_G80
-    if (cfg.hud && cfg.sscan) { u32 need = sscan_need_hz();          /* too low for this mode: banding stays */
-      if (need) { u32 h = (need + 9) / 10; char *p = s_cat(b, "SS: use "); p += fmt_int(p, (int)(h / 10)); *p++ = '.';
-                  *p++ = (char)('0' + h % 10); *p = 0; s_cat(p, " Hz+"); return 3; } }
-    { int iso, ec, lim; int sg_hud(int *iso, int *ec, int *lim);          /* NOVA's Auto ISO: the camera shows the set ISO */
-      if (cfg.hud && sg_hud(&iso, &ec, &lim)) {
-          char *p = s_cat(b, "ISO "); p += fmt_int(p, iso); p = s_cat(p, "  ·  ");
-          int t = (ec < 0 ? -ec : ec) * 10 / 256, r = ((ec < 0 ? -ec : ec) * 10 % 256) >= 128; t += r;   /* tenths, rounded */
-          *p++ = t ? (ec < 0 ? '-' : '+') : ' '; if (!t) p--; p += fmt_int(p, t / 10); *p++ = '.'; *p++ = (char)('0' + t % 10); *p = 0; s_cat(p, " EV");   /* s_cat appends at the NUL */
-          return lim ? 3 : 1; } }
 #endif
 #ifdef NOVA_G80
-    if (cfg.hud && cfg.sscan) { int sl = sscan_locked();    /* the pill names Synchro Scan only while it holds the shutter */
-      if (sl < 0) { s_cat(b, tr("SS off: CV S or M only")); return 3; }
-      if (sl > 0) { feat_sscan_text(b); if (cfg.look) { s_cat(b, "  ·  "); s_cat(b, look_get(cfg.look)->name); } return 1; } }
+    /* Synchro Scan: the SS tag on the shutter value (ovl.c) says when it holds the shutter */
 #else
     if (cfg.hud && cfg.sscan) { feat_sscan_text(b); if (cfg.look) { s_cat(b, "  ·  "); s_cat(b, look_get(cfg.look)->name); } return 1; }   /* Synchro Scan first: the camera shows the standard Tv */
 #endif
@@ -1180,10 +1188,45 @@ static void chip_alpha(int w, int h, int a)               /* fade: scale the alp
     int y0, y1; g_clip(0, 0, w, h); if (!g_rows(&y0, &y1)) return;
     for (int y = y0; y < y1; y++) { u32 *r = g_row(y); for (int x = 0; x < w; x++) { u32 c = r[x], al = (c >> 24) * (u32)a / 255; r[x] = (c & 0xffffff) | al << 24; } }
 }
+#ifdef NOVA_G80
+/* native-looking parts (17 Dec 2026, mock-ups approved): white label box with dark text like the camera's "ISO" tag,
+ * and outlined numerals shaded white -> light grey like the camera's bottom row */
+void feat_draw_tag(int x, int y, int w, int h, const char *t)
+{
+    g_fill(x, y, w, h, RGB(10, 10, 10)); g_fill(x + 1, y + 1, w - 2, h - 2, RGB(242, 242, 242));
+    g_textb_c(&F_SM, x + w / 2, y + h - 4, t, RGB(15, 15, 15), 0);
+}
+static void ev_digits(int xr, int ytop, const char *s)       /* right edge xr, line top ytop */
+{
+    int tw = g_text_blob(&F_EV, evfont_blob, 0, 0, s, 0, 0), x = xr - tw, y0, y1;
+    for (int dy = -2; dy <= 2; dy++) for (int dx = -2; dx <= 2; dx++)
+        if ((dx || dy) && dx * dx + dy * dy <= 5) g_text_blob(&F_EV, evfont_blob, x + dx, ytop + dy, s, RGB(8, 8, 8), 1);
+    g_text_blob(&F_EV, evfont_blob, x, ytop, s, RGB(255, 255, 255), 1);
+    if (!g_rows(&y0, &y1)) return;
+    int ct = ytop + F_EV.ascent - 37, cb = ytop + F_EV.ascent;              /* cap band: shade 250 -> 205 */
+    for (int y = y0; y < y1; y++) { if (y < ct) continue; u32 *r = g_row(y); int f = 250 - 45 * (y - ct) / (cb - ct > 0 ? cb - ct : 1); if (f < 205) f = 205;
+        for (int i = x - 3; i < xr + 3; i++) { if (i < 0) continue; u32 c = r[i]; if (!(c >> 24)) continue;
+            u32 rr = ((c >> 16) & 255) * (u32)f / 255, gg = ((c >> 8) & 255) * (u32)f / 255, bb = (c & 255) * (u32)f / 255;
+            r[i] = (c & 0xff000000u) | rr << 16 | gg << 8 | bb; } }
+}
+#endif
 void feat_draw_chip(int w, int h, const char *b, int kind)
 {
     g_clear(0); g_clip(0, 0, w, h);
     int y = (h - 24) / 2, k = kind & 0xff;
+#ifdef NOVA_G80
+    if (k == 7) {                                          /* message box, like the camera's own */
+        g_fill(0, 0, w, h, RGBA(20, 20, 20, 215)); g_rframe(0, 0, w, h, 0, 2, RGB(200, 200, 200));
+        g_textb_cfit(&F_MD, w / 2, h / 2 + 7, b, RGB(245, 245, 245), 0, w - 16);
+        g_noclip(); return;
+    }
+    if (k == 8) {                                          /* EV readout: tag top right, numerals below */
+        int tw = g_text_w(&F_SM, "EV") + 12; tw = (tw + 1) & ~1;
+        feat_draw_tag(w - tw, 0, tw, 19, "EV");
+        if (!((kind >> 8) & 1)) ev_digits(w - 6, 15 - (F_EV.ascent - 37), b);
+        g_noclip(); return;
+    }
+#endif
     if (k == 5) {                                          /* NOVA  ● ● ○  starting */
         int steps = b[4] - '0', ph = b[5] - 'a', tx = 12;
         const char *st = tr("starting"); int sw = g_text_w(&F_XS, st), tw = 12 + g_textb_w(&F_SM, "NOVA", 48) + 10 + 3 * 13 + 6 + sw + 12;
