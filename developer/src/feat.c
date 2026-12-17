@@ -1149,7 +1149,7 @@ int feat_chip_text(char *b)
         return 6 | (a << 8); } }
 #ifdef NOVA_G80
     /* 17 Dec 2026 (user): native look. Notes and warnings are a message box above the centre (kind 7) for a few seconds,
-     * NOVA's EV is a readout above the exposure meter (kind 8, the camera's own ISO already shows the real ISO). */
+     * NOVA's EV is a readout above the exposure meter (kind 8, with the real ISO; the camera's own ISO shows the user's setting). */
     if (note_until && (int)(now - note_until) < 0) { s_cat(b, note_txt); return 7; }
     note_until = 0;
     { static char wl[48]; static u32 wu; char w[48]; w[0] = 0;

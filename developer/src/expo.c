@@ -741,7 +741,7 @@ static void sg_manual(i32 gain)
     sg_tot = (sg_totq + 128) >> 8; sg_err = tgt - sg_tot;
     sg_auto = sg_tot - gain;
 }
-static void sg_control(i32 gain, int manual)
+static void sg_control(i32 gain, i32 real, int manual)   /* gain: the user's ISO as live-view gain; real: the camera's gain now */
 {
     if (!sg_live) { sg_tot = gain; sg_live = 1; }
     if (manual) { sg_manual(gain); return; }
@@ -752,7 +752,7 @@ static void sg_control(i32 gain, int manual)
     i32 vec = sg_virtual_ec();
     /* With Synchro on, Bv follows the wheel's Tv (Bv - Tv stays put), so the exposure at 1/hz is metered by
      * Bv - Tv whatever the wheel shows: no hz term, and the wheel's position changes nothing. Without Synchro, Tv is the real shutter and this is the camera's own meter. */
-    i32 err = bv + gain - av - tv + 520 - ec - vec, st, tot;
+    i32 err = bv + real - av - tv + 520 - ec - vec, st, tot;   /* Bv has the camera's real gain taken out */
     sg_vec = vec; sg_tgt = ec + vec;
     sg_err = err; sg_errf8 += err - sg_errf8 / 8;               /* ~8-frame average: the Bv reading is noisy */
     if (sg_errf8 > 64 || sg_errf8 < -64) {                     /* dead zone 1/32 EV: no hunting */
@@ -781,11 +781,20 @@ int sg_hud(int *iso, int *ec, int *lim)
     *ec = sg_tgt; *lim = sg_clamp;
     return SG_REQ == 3 ? 2 : 1;                                    /* 1 Auto, 2 Manual */
 }
+/* Record mode (hardware 18 Dec 2026, Smooth ISO passing through): at ISO 800 the camera passes gain 256 in live view
+ * but 0 while recording (another sensor readout, same picture), and toggles 0 / 256 for about a second as recording
+ * starts. Taken as the user's ISO, that step made Manual glide a stop and the picture drift at every record start and
+ * stop. So the control works on the user's ISO (setting byte S_ISO, as live-view gain: ISO 200 = index 8 = -256) and
+ * the camera's own offset from it (sg_coff: 0 in live view, -256 recording) goes to the sensor unchanged, the same
+ * frame, as the camera does it. S_ISO is no longer written by NOVA: the native display shows the user's ISO, the
+ * NOVA readout the real one. */
+volatile i32 sg_coff;
 u32 sg_apply(u32 a, u32 b, i32 gain, u32 lines, u32 e)
 {
-    sg_calls++; sg_seen = gain; sg_lines = (i32)lines;
-    i32 r = SG_REQ;
-    if (SG_ON(r) && sg_cvm()) sg_control(gain, r == 3); else { sg_auto = 0; sg_errf8 = 0; sg_live = 0; sg_mlive = 0; }
+    i32 r = SG_REQ, base = gain, iso = p_peek8(S_ISO);
+    if (iso >= 4 && iso <= 32) base = (iso - 8) * 256 / 3 - 256;   /* 0 = camera Auto ISO: no user ISO, the gain is it */
+    sg_calls++; sg_seen = base; sg_coff = gain - base; sg_lines = (i32)lines;
+    if (SG_ON(r) && sg_cvm()) sg_control(base, gain, r == 3); else { sg_auto = 0; sg_errf8 = 0; sg_live = 0; sg_mlive = 0; }
     return ((sg_fn_t)(SG_FN | 1))(a, b, (i32)(i16)(gain + sg_off + sg_auto), lines, e);
 }
 static u32 bl_target(u32 at)               /* Thumb-2 BL (T1) target, 0 if not a BL */
@@ -802,36 +811,11 @@ static void sg_bl(u32 at, u32 to)          /* write BL at -> to */
     u8 b[4]; enc_bw(at, to, b); b[3] |= 0x40;   /* B.W (T4) -> BL (T1): bit 14 of the second halfword */
     p_code_patch(at, b, 4);
 }
-/* The camera's ISO display reads the setting byte S_ISO (index, 1/3 EV a step, ISO 200 = 8; hardware 17 Dec 2026:
- * writing 0x0e showed 800) without changing the camera's gain. NOVA keeps it at the real ISO to the nearest 1/3 EV,
- * and puts the user's value back when Smooth Auto ISO stops. If the camera later takes the gain from it, sg_tot makes
- * up the difference in the same frame. */
-/* Also in Manual (hardware 17 Dec 2026): the user's ISO clicks count from the camera's own stored ISO, not from this
- * shown copy, and the camera's gain never followed the copy, so the base stays the user's. When NOVA stops, the copy is
- * set back from the camera's gain (the user may have clicked ISO meanwhile). */
-static int sg_iso_shown;
-static void sg_iso_show(void)
-{
-    if (sg_live && SG_ON(SG_REQ) && sg_state == 1 && sg_cvm()) {
-        i32 g = sg_tot + 256, cur = p_peek8(S_ISO), want;     /* gain from ISO 200, 85.3 a step */
-        sg_iso_shown = 1;
-        want = 8 + (g * 3 + 128) / 256;
-        if (cur >= 8 && cur <= 29) {                           /* hysteresis: keep the shown step within 1/2 + 1/12 EV */
-            i32 d = g - (cur - 8) * 256 / 3; if (d < 0) d = -d;
-            if (d <= 128 / 3 + 21) want = cur;
-        }
-        if (want < 8) want = 8; if (want > 29) want = 29;
-        if (want != cur) p_poke8(S_ISO, (u8)want);
-    } else if (sg_iso_shown) {
-        i32 w = 8 + ((sg_seen + 256) * 3 + 128) / 256;          /* the camera's own ISO, from its gain */
-        if (w < 8) w = 8; if (w > 29) w = 29;
-        p_poke8(S_ISO, (u8)w); sg_iso_shown = 0;
-    }
-}
+/* S_ISO is the user's ISO and stays it: NOVA showed the real ISO there until 18 Dec 2026 (sg_iso_show), but with the
+ * byte written the recording's exposure went a stop off. The real ISO is in the NOVA readout. */
 void sg_poll(void)                         /* slow loop */
 {
     u32 t = bl_target(SG_SITE);
-    sg_iso_show();
     sg_wheel_hold = !sg_wheel_on() ? 0 : sg_live && SG_ON(SG_REQ) && sg_state == 1 && sg_cvm() ? 2 : 1;
     { static i32 snapped;                                     /* wheel to 1/hz once per hold / frequency (Synchro just set, mode change) */
       if (sg_wheel_hold && sg_wheel_on()) {
