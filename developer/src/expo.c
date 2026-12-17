@@ -691,7 +691,7 @@ int sg_ec_rev;                               /* Exposure > Wheel EC direction: 1
 static volatile i32 sg_uclk;                 /* wheel EC in 1/3 EV clicks */
 static i32 sg_ecmax = 9;                     /* clicks (Exposure > Wheel EC range) */
 void sg_set_ecmax(i32 ev) { sg_ecmax = ev * 3; }
-static volatile int sg_wheel_hold;           /* 1 while Smooth ISO runs in CV-M (set by sg_poll) */
+static volatile int sg_wheel_hold;           /* 1 Synchro holds the shutter (CV S / M): wheel at 1/hz; 2 + Smooth ISO runs: clicks are EV */
 static int sg_wheel_on(void) { return ss_hz && ss_submode_ok(); }
 static i32 sg_anchor_tv(void)
 {
@@ -701,10 +701,12 @@ static i32 sg_anchor_tv(void)
 typedef void (*sg_tvset_t)(u32);
 void sg_tv_click(u32 tv)                     /* replaces BL 0x2e2c14 at 0x2f739e (UI task) */
 {
-    if (sg_wheel_hold && sg_wheel_on()) {
+    if (sg_wheel_hold && sg_wheel_on()) {                    /* user 17 Dec: the shutter is locked while Synchro holds it */
         i32 cur = (i16)p_peek16(S_TV), d = (i32)(i16)tv - cur, n;
+        if (sg_wheel_hold < 2) d = 0;                        /* no Smooth ISO: the click does nothing */
         n = d > 0 ? (d * 3 + 128) / 256 : -((-d * 3 + 128) / 256);
         if (!n && d) n = d > 0 ? 1 : -1;
+        if (!d) n = 0;
         if (!sg_ec_rev) n = -n;                              /* slower shutter (lower Tv) = brighter */
         n += sg_uclk; if (n > sg_ecmax) n = sg_ecmax; if (n < -sg_ecmax) n = -sg_ecmax;
         sg_uclk = n;
@@ -830,7 +832,7 @@ void sg_poll(void)                         /* slow loop */
 {
     u32 t = bl_target(SG_SITE);
     sg_iso_show();
-    sg_wheel_hold = sg_live && SG_ON(SG_REQ) && sg_state == 1 && sg_cvm();
+    sg_wheel_hold = !sg_wheel_on() ? 0 : sg_live && SG_ON(SG_REQ) && sg_state == 1 && sg_cvm() ? 2 : 1;
     { static i32 snapped;                                     /* wheel to 1/hz once per hold / frequency (Synchro just set, mode change) */
       if (sg_wheel_hold && sg_wheel_on()) {
           i32 anc = sg_anchor_tv();
@@ -842,8 +844,9 @@ void sg_poll(void)                         /* slow loop */
                   p_poke16(st, (u16)anc); p_poke16(S_TV, (u16)anc); } }
       } else snapped = 0; }
     { u32 w = bl_target(SG_TVSITE);                           /* the wheel hook follows Smooth ISO */
-      if (SG_REQ && w == SG_TVSET) sg_bl(SG_TVSITE, (u32)sg_tv_click);
-      else if (!SG_REQ && w == ((u32)sg_tv_click & ~1u)) sg_bl(SG_TVSITE, SG_TVSET); }
+      int want = SG_REQ || ss_hz;                               /* Smooth ISO or Synchro Scan */
+      if (want && w == SG_TVSET) sg_bl(SG_TVSITE, (u32)sg_tv_click);
+      else if (!want && w == ((u32)sg_tv_click & ~1u)) sg_bl(SG_TVSITE, SG_TVSET); }
     if (SG_REQ) {
         if (t == ((u32)sg_apply & ~1u)) { sg_state = 1; return; }
         if (t != SG_FN) { sg_state = 2; return; }

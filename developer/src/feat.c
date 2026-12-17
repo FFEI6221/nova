@@ -1231,12 +1231,13 @@ void feat_draw_chip(int w, int h, const char *b, int kind)
         while (*p && *p != ' ' && i < 7) ev[i++] = *p++; ev[i] = 0; if (*p) p++;
         while (*p && *p != ' ' && j < 7) iso[j++] = *p++; iso[j] = 0; if (*p) p++;
         const char *mt = *p == 'M' ? "MAN" : "AUTO";
-        int xe = 104, ew = ev_digits(&F_EV, 0, 0, 35, ev, 0), t1 = g_text_w(&F_SM, "EV") + 12;   /* EV right edge at xe */
-        ev_digits(&F_EV, xe - ew, 14, 35, ev, 1); feat_draw_tag(xe + 4 - t1, 0, t1, 17, "EV", 0);
-        int xi = 124, iw = ev_digits(&F_EVS, 0, 0, 30, iso, 0), t2 = g_text_w(&F_SM, mt) + 12;
-        if (!((kind >> 8) & 1)) ev_digits(&F_EVS, xi, 19, 30, iso, 1);
-        if (xi + iw + 4 > w) iw = w - 4 - xi;
-        feat_draw_tag(xi + iw + 4 - t2 > xi ? xi + iw + 4 - t2 : xi, 5, t2, 17, mt, 0);
+        /* fixed fields, numerals right-aligned, tags at the field's right end: nothing moves when a value changes (user 17 Dec) */
+        int xe = 4 + ev_digits(&F_EVS, 0, 0, 30, "-5.0", 0), xi = xe + 18 + ev_digits(&F_EVS, 0, 0, 30, "6400", 0);
+        int ew = ev_digits(&F_EVS, 0, 0, 30, ev, 0), iw = ev_digits(&F_EVS, 0, 0, 30, iso, 0);
+        int t1 = g_text_w(&F_SM, "EV") + 12, t2 = g_text_w(&F_SM, mt) + 12;
+        ev_digits(&F_EVS, xe - ew, 14, 30, ev, 1); feat_draw_tag(xe + 4 - t1, 0, t1, 17, "EV", 0);
+        if (!((kind >> 8) & 1)) ev_digits(&F_EVS, xi - iw, 14, 30, iso, 1);
+        feat_draw_tag(xi + 4 - t2, 0, t2, 17, mt, 0);
         g_noclip(); return;
     }
 #endif
