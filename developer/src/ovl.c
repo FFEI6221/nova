@@ -38,8 +38,8 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
 #define EV_Y 372
 #define SS_W 52                             /* "120Hz" / "50.3" (user: "SS" reads as shutter speed) */
 #define SS_H 17
-#define SS_X 268
-#define SS_Y 421
+#define SS_X 212                             /* centred over the shutter numerals (211..267): right of them the meter's "0" can sit (bright scene, hardware 17 Dec) */
+#define SS_Y 419
 static u32 spr_chip[EV_W * EV_H] __attribute__((aligned(64)));   /* >= MSG_W * MSG_H */
 static u32 spr_ss[SS_W * SS_H] __attribute__((aligned(16)));
 static hud_elem *e_ss; static int chip_mode, chip_mw, ss_on = -1, ss_hz_drawn;
@@ -76,7 +76,7 @@ static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u)    /* the Synchro 
     if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); *p = 0; } else { *p++ = 'H'; *p++ = 'z'; *p = 0; }
     draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h);
     int tw = g_text_w(&F_SM, t) + 12; if (tw > w) tw = w;
-    feat_draw_tag(0, 0, tw, h, t, ss_on == 1); g_noclip(); draw_end(px, w, h);
+    feat_draw_tag((w - tw) / 2, 0, tw, h, t, ss_on == 1); g_noclip(); draw_end(px, w, h);
 }
 #endif
 
