@@ -219,8 +219,14 @@ static item it_over[] = {
  {"Safe area", IT_CHOICE, FL_NEW, IC_CROP_FREE, &cfg.safe, SAFE, N(SAFE), 0,0,0,0, 0, 0, "Broadcast safe-area frame inside the picture (thirds and centre mark: use the camera's Guide Line / Center Marker)", 0},
 };
 static void ecm_changed(item *it) { (void)it; feat_apply_ecm(); menu_toast(feat_status(), 1600); }
+#ifdef NOVA_G80
+extern int sg_menu_on;
+#endif
 static item it_expo[] = {
  {"Exposure comp. in M", IT_TOGGLE, FL_EXP, IC_EXPOSURE, &cfg.ecm, 0,0, 0,0,0,0, ecm_changed, 0, "Lets the camera's own exposure compensation work in M (useful with Auto ISO)", 0},
+#ifdef NOVA_G80
+ {"Smooth Auto ISO (Creative Video M)", IT_TOGGLE, FL_EXP, IC_EXPOSURE, &sg_menu_on, 0,0, 0,0,0,0, 0, 0, "NOVA moves the gain in tiny steps to hold the exposure (ISO 400 to 6400; the ISO shown stays the one set). Exposure comp. in M sets the target. With Synchro Scan on, the shutter dial adds exposure compensation: 1/hz = 0 EV, one stop slower = +1 EV", 0},
+#endif
  G9P_EXPO_ITEMS,   /* G9P */
 };
 static item it_focus[] = {

@@ -626,6 +626,8 @@ void ecm_poll(void)                       /* ~5-10 Hz from NOVA's loop */
  * offset, [2] max step per frame, [3] max total gain. */
 volatile i32 sg_ctl[16] __attribute__((aligned(64))) = { 0, 0, 2, 1024 };
 #define sg_req  sg_ctl[0]
+int sg_menu_on;                            /* Exposure > Smooth Auto ISO (NOVA.CFG smooth_iso); the PC's sg_req wins */
+#define SG_REQ  (sg_req ? sg_req : (sg_menu_on ? 2 : 0))
 #define sg_off  sg_ctl[1]
 #define sg_rate sg_ctl[2]
 #define sg_gmax sg_ctl[3]
@@ -680,7 +682,7 @@ static void sg_control(i32 gain)
 u32 sg_apply(u32 a, u32 b, i32 gain, u32 lines, u32 e)
 {
     sg_calls++; sg_seen = gain; sg_lines = (i32)lines;
-    if (sg_req == 2 && sg_cvm()) sg_control(gain); else { sg_auto = 0; sg_errf8 = 0; }
+    if (SG_REQ == 2 && sg_cvm()) sg_control(gain); else { sg_auto = 0; sg_errf8 = 0; }
     return ((sg_fn_t)(SG_FN | 1))(a, b, (i32)(i16)(gain + sg_off + sg_auto), lines, e);
 }
 static u32 bl_target(u32 at)               /* Thumb-2 BL (T1) target, 0 if not a BL */
@@ -700,7 +702,7 @@ static void sg_bl(u32 at, u32 to)          /* write BL at -> to */
 void sg_poll(void)                         /* slow loop */
 {
     u32 t = bl_target(SG_SITE);
-    if (sg_req) {
+    if (SG_REQ) {
         if (t == ((u32)sg_apply & ~1u)) { sg_state = 1; return; }
         if (t != SG_FN) { sg_state = 2; return; }
         sg_bl(SG_SITE, (u32)sg_apply); sg_state = 1;
