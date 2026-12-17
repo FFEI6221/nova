@@ -33,9 +33,9 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
 #define MSG_H 30
 #define MSG_Y 140
 #define EV_W 220
-#define EV_H 48
+#define EV_H 44
 #define EV_X 324
-#define EV_Y 372
+#define EV_Y 376
 #define SS_W 52                             /* "120Hz" / "50.3" (user: "SS" reads as shutter speed) */
 #define SS_H 17
 #define SS_X 212                             /* centred over the shutter numerals (211..267): right of them the meter's "0" can sit (bright scene, hardware 17 Dec) */
