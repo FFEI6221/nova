@@ -673,8 +673,10 @@ static i32 sg_virtual_ec(i32 tv)
     return log2_256(hz) - 1701 - tv;                            /* Tv of 1/hz (hz x100: minus 256*log2(100)) */
 }
 static int sg_cvm(void) { return p_peek8(CAP_REC) == 0x12 && p_peek8(CAP_REC + 2) == 1; }
+static volatile i32 sg_tot, sg_live;          /* total gain aimed at; 1 once sg_tot is seeded from the camera's gain */
 static void sg_control(i32 gain)
 {
+    if (!sg_live) { sg_tot = gain; sg_live = 1; }
     i32 bv = (i16)p_peek16(G80A(0x1e0, 0xc606)), tv = (i16)p_peek16(G80A(0x1e0, 0xc618));
     i32 av = (i16)p_peek16(G80A(0x1e0, 0xc622));
     i32 ec = ((i32)p_peek8(S_EC) - 15) * 256 / 3;             /* EC index 15 = 0 EV, 1/3 EV steps */
@@ -685,13 +687,14 @@ static void sg_control(i32 gain)
     if (sg_errf8 > 64 || sg_errf8 < -64) {                     /* dead zone 1/32 EV: no hunting */
         st = sg_errf8 / 128; if (st > sg_rate) st = sg_rate; if (st < -sg_rate) st = -sg_rate;
         if (!st) st = sg_errf8 > 0 ? 1 : -1;
-        sg_auto -= st;
+        sg_tot -= st;
     }
-    tot = gain + sg_auto;                                       /* total gain ISO 200 .. 6400 */
+    tot = sg_tot;                                               /* total gain ISO 200 .. ISO Auto max (video) */
     sg_clamp = 0;
-    if (tot < sg_gmin) { sg_auto = sg_gmin - gain; sg_clamp = sg_errf8 > 64; }
+    if (tot < sg_gmin) { sg_tot = sg_gmin; sg_clamp = sg_errf8 > 64; }
     { i32 mx = sg_umax < sg_gmax ? sg_umax : sg_gmax;          /* never past 6400 (sg_gmax): higher is untested */
-      if (tot > mx) { sg_auto = mx - gain; sg_clamp = sg_errf8 < -64; } }
+      if (tot > mx) { sg_tot = mx; sg_clamp = sg_errf8 < -64; } }
+    sg_auto = sg_tot - gain;   /* the TOTAL is the state: a change of the camera's own gain (its ISO setting) is made up in the same frame */
 }
 /* for the HUD chip: 1 while NOVA's Auto ISO runs; *iso = the real ISO, *ec = the EC aimed at (1/256 EV),
  * *lim = 1 while the exposure cannot be reached (ISO held at 200 or 6400) */
@@ -710,7 +713,7 @@ int sg_hud(int *iso, int *ec, int *lim)
 u32 sg_apply(u32 a, u32 b, i32 gain, u32 lines, u32 e)
 {
     sg_calls++; sg_seen = gain; sg_lines = (i32)lines;
-    if (SG_REQ == 2 && sg_cvm()) sg_control(gain); else { sg_auto = 0; sg_errf8 = 0; }
+    if (SG_REQ == 2 && sg_cvm()) sg_control(gain); else { sg_auto = 0; sg_errf8 = 0; sg_live = 0; }
     return ((sg_fn_t)(SG_FN | 1))(a, b, (i32)(i16)(gain + sg_off + sg_auto), lines, e);
 }
 static u32 bl_target(u32 at)               /* Thumb-2 BL (T1) target, 0 if not a BL */
@@ -727,9 +730,31 @@ static void sg_bl(u32 at, u32 to)          /* write BL at -> to */
     u8 b[4]; enc_bw(at, to, b); b[3] |= 0x40;   /* B.W (T4) -> BL (T1): bit 14 of the second halfword */
     p_code_patch(at, b, 4);
 }
+/* The camera's ISO display reads the setting byte S_ISO (index, 1/3 EV a step, ISO 200 = 8; hardware 17 Dec 2026:
+ * writing 0x0e showed 800) without changing the camera's gain. NOVA keeps it at the real ISO to the nearest 1/3 EV,
+ * and puts the user's value back when Smooth Auto ISO stops. If the camera later takes the gain from it, sg_tot makes
+ * up the difference in the same frame. */
+static int sg_iso_saved = -1;
+static void sg_iso_show(void)
+{
+    if (sg_live && SG_REQ == 2 && sg_state == 1 && sg_cvm()) {
+        i32 g = sg_tot + 256, cur = p_peek8(S_ISO), want;     /* gain from ISO 200, 85.3 a step */
+        if (sg_iso_saved < 0) sg_iso_saved = cur;
+        want = 8 + (g * 3 + 128) / 256;
+        if (cur >= 8 && cur <= 29) {                           /* hysteresis: keep the shown step within 1/2 + 1/12 EV */
+            i32 d = g - (cur - 8) * 256 / 3; if (d < 0) d = -d;
+            if (d <= 128 / 3 + 21) want = cur;
+        }
+        if (want < 8) want = 8; if (want > 29) want = 29;
+        if (want != cur) p_poke8(S_ISO, (u8)want);
+    } else if (sg_iso_saved >= 0) {
+        p_poke8(S_ISO, (u8)sg_iso_saved); sg_iso_saved = -1;  /* the user's ISO back */
+    }
+}
 void sg_poll(void)                         /* slow loop */
 {
     u32 t = bl_target(SG_SITE);
+    sg_iso_show();
     if (SG_REQ) {
         if (t == ((u32)sg_apply & ~1u)) { sg_state = 1; return; }
         if (t != SG_FN) { sg_state = 2; return; }
