@@ -652,6 +652,7 @@ typedef u32 (*sg_fn_t)(u32, u32, i32, u32, u32);
 #define G80A(hi, lo) (((u32)(hi) << 16) | (u32)(lo))
 volatile i32 sg_auto, sg_err, sg_errf8;     /* sg_errf8 = 8 x the averaged error */
 volatile i32 sg_vec;                         /* virtual-shutter EC in force (1/256 EV), for the PC and the UI */
+volatile i32 sg_tgt, sg_clamp;               /* total EC aimed at (camera EC + dial); 1 = held at ISO 200 / 6400 */
 /* Virtual shutter: with Synchro Scan on the sensor always exposes 1/hz, so the Tv dial no longer changes the picture
  * (the camera's Bv assumes the dial's Tv, so Bv + gain - Av - Tv is the same whatever the dial says). The dial then
  * acts as exposure compensation through the gain: brightness as if the shutter were the dial's, motion and flicker
@@ -677,7 +678,7 @@ static void sg_control(i32 gain)
     i32 ec = ((i32)p_peek8(S_EC) - 15) * 256 / 3;             /* EC index 15 = 0 EV, 1/3 EV steps */
     i32 vec = sg_virtual_ec(tv);
     i32 err = bv + gain - av - tv + 520 - ec - vec, st, tot;
-    sg_vec = vec;
+    sg_vec = vec; sg_tgt = ec + vec;
     sg_err = err; sg_errf8 += err - sg_errf8 / 8;               /* ~8-frame average: the Bv reading is noisy */
     if (sg_errf8 > 64 || sg_errf8 < -64) {                     /* dead zone 1/32 EV: no hunting */
         st = sg_errf8 / 128; if (st > sg_rate) st = sg_rate; if (st < -sg_rate) st = -sg_rate;
@@ -685,7 +686,23 @@ static void sg_control(i32 gain)
         sg_auto -= st;
     }
     tot = gain + sg_auto;                                       /* total gain ISO 200 .. 6400 */
-    if (tot < sg_gmin) sg_auto = sg_gmin - gain; if (tot > sg_gmax) sg_auto = sg_gmax - gain;
+    sg_clamp = 0;
+    if (tot < sg_gmin) { sg_auto = sg_gmin - gain; sg_clamp = sg_errf8 > 64; }
+    if (tot > sg_gmax) { sg_auto = sg_gmax - gain; sg_clamp = sg_errf8 < -64; }
+}
+/* for the HUD chip: 1 while NOVA's Auto ISO runs; *iso = the real ISO, *ec = the EC aimed at (1/256 EV),
+ * *lim = 1 while the exposure cannot be reached (ISO held at 200 or 6400) */
+int sg_hud(int *iso, int *ec, int *lim)
+{
+    i32 g, f; u32 m, v;
+    if (SG_REQ != 2 || sg_state != 1 || !sg_cvm()) return 0;
+    g = sg_seen + sg_off + sg_auto; f = g & 255;                 /* ISO 800 = gain 256: ISO = 400 * 2^(g/256) */
+    m = 65536u + (u32)(f * 168) + (u32)((f * f * 88) >> 8);    /* 2^(f/256), Q16, within 0.3 % */
+    v = (400u * m) >> 16; g >>= 8;                              /* arithmetic: floor */
+    v = g >= 0 ? v << g : v >> -g;
+    *iso = (int)(v >= 1000 ? (v + 50) / 100 * 100 : (v + 5) / 10 * 10);
+    *ec = sg_tgt; *lim = sg_clamp;
+    return 1;
 }
 u32 sg_apply(u32 a, u32 b, i32 gain, u32 lines, u32 e)
 {
