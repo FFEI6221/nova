@@ -668,35 +668,37 @@ static i32 log2_256(u32 x)                   /* 256 * log2(x), x > 0 */
     return e * 256 + f;
 }
 int sg_ec_rev;                               /* Exposure > Wheel EC direction: 1 = faster shutter brightens (NOVA.CFG smooth_ecdir) */
-/* Wheel EC (hardware 17 Dec 2026): the shutter wheel steps from its own store 0x401e2 (Tv APEX*256; G80 0x2dc1ae
- * reads it, 0x2f6cc6 copies it to S_TV), not from S_TV: writing 1707 there showed 1/100 and one click slower gave
- * 1/80. So each click is counted as 1/3 EV of exposure compensation and the store is put back to the standard step
- * nearest 1/hz: the display shows the Synchro shutter, and the EC range is NOVA's own (+-sg_ecmax EV), not bounded
- * by the wheel's 1/30 .. 1/16000. In the mode whose number 0x400b8 holds, the getter reads 0x400b6 instead. */
+/* Wheel EC (hardware 17 Dec 2026): a rear-wheel click runs 0x2f7340.., which steps the Tv (0x30b0f6) and hands the
+ * result to 0x2e2c14 (b.w 0x2e6cf8, the Tv setter: S_TV + the wheel's store 0x401e2 / 0x400b6, then the display).
+ * With Synchro Scan on, NOVA takes that BL (0x2f739e): the step is counted as 1/3 EV of exposure compensation and
+ * the setter gets the standard step nearest 1/hz instead, so the display stays at the Synchro shutter and the EC
+ * range is NOVA's own (+-sg_ecmax), not bounded by the wheel's 1/30 .. 1/16000. Same task, same moment as the
+ * click: no polling lag, no lost clicks (a 5-10 Hz poll of the store lost clicks and felt slow). */
+#define SG_TVSITE G80A(0x2f, 0x739e)
+#define SG_TVSET  G80A(0x2e, 0x2c14)
 static volatile i32 sg_uclk;                 /* wheel EC in 1/3 EV clicks */
 static i32 sg_ecmax = 9;                     /* clicks (Exposure > Wheel EC range) */
 void sg_set_ecmax(i32 ev) { sg_ecmax = ev * 3; }
-static i32 sg_wanchor;                       /* Tv the wheel is held at, 0 = not holding */
-static u32 sg_wheel_addr(void)
-{
-    return p_peek16(G80A(0x4, 0x00b8)) == p_peek16(G80A(0x1f8, 0x82e8)) ? G80A(0x4, 0x00b6) : G80A(0x4, 0x01e2);
-}
+static volatile int sg_wheel_hold;           /* 1 while Smooth ISO runs in CV-M (set by sg_poll) */
 static int sg_wheel_on(void) { return ss_hz && ss_submode_ok(); }
-static void sg_wheel_poll(void)              /* slow loop, while Smooth ISO runs */
+static i32 sg_anchor_tv(void)
 {
-    u32 a; i32 w, anc, d;
-    if (!sg_wheel_on()) { sg_wanchor = 0; return; }
-    anc = ((log2_256(ss_hz) - 1701) * 3 + 128) / 256;           /* nearest 1/3 step of 1/hz */
-    anc = (anc * 256 + 2) / 3;                                  /* as the camera stores it: 1/100 = 1707, 1/50 = 1451 */
-    a = sg_wheel_addr(); w = (i16)p_peek16(a);
-    if (sg_wanchor == anc && w != anc) {                       /* clicks since the last poll */
-        d = w > anc ? (w - anc) * 3 + 128 : (w - anc) * 3 - 128; d /= 256;
-        if (!sg_ec_rev) d = -d;                                 /* slower shutter (lower Tv) = brighter */
-        d += sg_uclk; if (d > sg_ecmax) d = sg_ecmax; if (d < -sg_ecmax) d = -sg_ecmax;
-        sg_uclk = d;
+    i32 n = ((log2_256(ss_hz) - 1701) * 3 + 128) / 256;     /* nearest 1/3 step of 1/hz */
+    return (n * 256 + 2) / 3;                                /* as the camera stores it: 1/100 = 1707, 1/50 = 1451 */
+}
+typedef void (*sg_tvset_t)(u32);
+void sg_tv_click(u32 tv)                     /* replaces BL 0x2e2c14 at 0x2f739e (UI task) */
+{
+    if (sg_wheel_hold && sg_wheel_on()) {
+        i32 cur = (i16)p_peek16(S_TV), d = (i32)(i16)tv - cur, n;
+        n = d > 0 ? (d * 3 + 128) / 256 : -((-d * 3 + 128) / 256);
+        if (!n && d) n = d > 0 ? 1 : -1;
+        if (!sg_ec_rev) n = -n;                              /* slower shutter (lower Tv) = brighter */
+        n += sg_uclk; if (n > sg_ecmax) n = sg_ecmax; if (n < -sg_ecmax) n = -sg_ecmax;
+        sg_uclk = n;
+        tv = (u32)sg_anchor_tv();
     }
-    if (w != anc) { p_poke16(a, (u16)anc); p_poke16(S_TV, (u16)anc); }   /* first hold: snap, no count */
-    sg_wanchor = anc;
+    ((sg_tvset_t)(SG_TVSET | 1))(tv);
 }
 static i32 sg_virtual_ec(void) { return sg_wheel_on() ? sg_uclk * 256 / 3 : 0; }
 static int sg_cvm(void) { return p_peek8(CAP_REC) == 0x12 && p_peek8(CAP_REC + 2) == 1; }
@@ -735,8 +737,7 @@ static void sg_control(i32 gain, int manual)
     i32 ec = ((i32)p_peek8(S_EC) - 15) * 256 / 3;             /* EC index 15 = 0 EV, 1/3 EV steps */
     i32 vec = sg_virtual_ec();
     /* With Synchro on, Bv follows the wheel's Tv (Bv - Tv stays put), so the exposure at 1/hz is metered by
-     * Bv - Tv whatever the wheel shows: no hz term, and a click caught before sg_wheel_poll puts the wheel back
-     * changes nothing. Without Synchro, Tv is the real shutter and this is the camera's own meter. */
+     * Bv - Tv whatever the wheel shows: no hz term, and the wheel's position changes nothing. Without Synchro, Tv is the real shutter and this is the camera's own meter. */
     i32 err = bv + gain - av - tv + 520 - ec - vec, st, tot;
     sg_vec = vec; sg_tgt = ec + vec;
     sg_err = err; sg_errf8 += err - sg_errf8 / 8;               /* ~8-frame average: the Bv reading is noisy */
@@ -817,7 +818,15 @@ void sg_poll(void)                         /* slow loop */
 {
     u32 t = bl_target(SG_SITE);
     sg_iso_show();
-    if (sg_live && SG_ON(SG_REQ) && sg_state == 1 && sg_cvm()) sg_wheel_poll(); else sg_wanchor = 0;
+    sg_wheel_hold = sg_live && SG_ON(SG_REQ) && sg_state == 1 && sg_cvm();
+    { static i32 snapped;                                     /* wheel to 1/hz once per hold / frequency (Synchro just set, mode change) */
+      if (sg_wheel_hold && sg_wheel_on()) {
+          i32 anc = sg_anchor_tv();
+          if (anc != snapped) { snapped = anc; if ((i16)p_peek16(S_TV) != anc) p_ui_call(SG_TVSET | 1, (u32)anc, 0, 0, 0); }
+      } else snapped = 0; }
+    { u32 w = bl_target(SG_TVSITE);                           /* the wheel hook follows Smooth ISO */
+      if (SG_REQ && w == SG_TVSET) sg_bl(SG_TVSITE, (u32)sg_tv_click);
+      else if (!SG_REQ && w == ((u32)sg_tv_click & ~1u)) sg_bl(SG_TVSITE, SG_TVSET); }
     if (SG_REQ) {
         if (t == ((u32)sg_apply & ~1u)) { sg_state = 1; return; }
         if (t != SG_FN) { sg_state = 2; return; }
