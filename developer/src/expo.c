@@ -764,7 +764,7 @@ static void sg_control(i32 gain, int manual)
       if (tot > mx) { sg_tot = mx; sg_clamp = sg_errf8 < -64; } }
     sg_auto = sg_tot - gain;   /* the TOTAL is the state: a change of the camera's own gain (its ISO setting) is made up in the same frame */
 }
-/* for the HUD chip: 1 while NOVA's Auto ISO runs; *iso = the real ISO, *ec = the EC aimed at (1/256 EV),
+/* for the HUD chip: 1 (Auto) / 2 (Manual) while NOVA's Smooth ISO runs; *iso = the real ISO, *ec = the EC aimed at (1/256 EV),
  * *lim = 1 while the exposure cannot be reached (ISO held at 200 or 6400) */
 int sg_hud(int *iso, int *ec, int *lim)
 {
@@ -776,7 +776,7 @@ int sg_hud(int *iso, int *ec, int *lim)
     v = g >= 0 ? v << g : v >> -g;
     *iso = (int)(v >= 1000 ? (v + 50) / 100 * 100 : (v + 5) / 10 * 10);
     *ec = sg_tgt; *lim = sg_clamp;
-    return 1;
+    return SG_REQ == 3 ? 2 : 1;                                    /* 1 Auto, 2 Manual */
 }
 u32 sg_apply(u32 a, u32 b, i32 gain, u32 lines, u32 e)
 {

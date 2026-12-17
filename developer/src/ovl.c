@@ -32,15 +32,15 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
 #define MSG_W 264
 #define MSG_H 30
 #define MSG_Y 140
-#define EV_W 112
-#define EV_H 56
+#define EV_W 220
+#define EV_H 52
 #define EV_X 324
-#define EV_Y 362
+#define EV_Y 368
 #define SS_W 28
-#define SS_H 20
+#define SS_H 17
 #define SS_X 268
-#define SS_Y 418
-static u32 spr_chip[MSG_W * MSG_H] __attribute__((aligned(64)));
+#define SS_Y 421
+static u32 spr_chip[EV_W * EV_H] __attribute__((aligned(64)));   /* >= MSG_W * MSG_H */
 static u32 spr_ss[SS_W * SS_H] __attribute__((aligned(16)));
 static hud_elem *e_ss; static int chip_mode, chip_mw, ss_on = -1;
 void feat_draw_tag(int x, int y, int w, int h, const char *t);

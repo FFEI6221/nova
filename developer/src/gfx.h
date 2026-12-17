@@ -34,7 +34,7 @@ int  g_textb_fit(const font *f, int x, int y, const char *s, u32 c, int track, i
 void g_upper(char *d, const char *s, int n);                       /* phase 4: translated, upper case (UTF-8, Latin / Cyrillic / Greek) */
 #ifdef NOVA_G80
 int  g_text_blob(const font *f, const u8 *blob, int x, int ytop, const char *s, u32 c, int draw);
-extern const font F_EV; extern const unsigned char evfont_blob[];
+extern const font F_EV, F_EVS; extern const unsigned char evfont_blob[];
 #endif
 int  g_textb_cfit(const font *f, int xc, int y, const char *s, u32 c, int track, int maxw);
 void g_disc(int cx8, int cy8, int r8, u32 c);                     /* anti-aliased; centre and radius in 1/256 px */

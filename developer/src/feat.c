@@ -1161,11 +1161,13 @@ int feat_chip_text(char *b)
       if (!same) { for (int i = 0; i < 48; i++) { wl[i] = w[i]; if (!w[i]) break; } wu = now + 3000; }               /* a new warning: shown 3 s, like the camera's own */
       if (w[0] && (int)(now - wu) < 0) { s_cat(b, w); return 7; } }
     { int iso, ec, lim; int sg_hud(int *iso, int *ec, int *lim);
-      if (cfg.hud && sg_hud(&iso, &ec, &lim)) {
+      int md = cfg.hud ? sg_hud(&iso, &ec, &lim) : 0;
+      if (md) {                                                                /* "EV ISO A|M": +1.0 873 A */
           int a = ec < 0 ? -ec : ec, t = (a * 10 + 128) / 256; char *p = b;           /* tenths, rounded */
           if (t) *p++ = ec < 0 ? '-' : '+';
-          p += fmt_int(p, t / 10); *p++ = '.'; *p++ = (char)('0' + t % 10); *p = 0;
-          return 8 | ((lim && (now / 400) % 2) << 8); } }                      /* out of reach: blinks, like the camera's values */
+          p += fmt_int(p, t / 10); *p++ = '.'; *p++ = (char)('0' + t % 10); *p++ = ' ';
+          p += fmt_int(p, iso); *p++ = ' '; *p++ = md == 2 ? 'M' : 'A'; *p = 0;
+          return 8 | ((lim && (now / 400) % 2) << 8); } }                      /* ISO out of reach: it blinks, like the camera's values */
 #else
     if (note_until && (int)(now - note_until) < 0) { s_cat(b, note_txt); return 3; }
     note_until = 0;
@@ -1196,18 +1198,20 @@ void feat_draw_tag(int x, int y, int w, int h, const char *t)
     g_fill(x, y, w, h, RGB(10, 10, 10)); g_fill(x + 1, y + 1, w - 2, h - 2, RGB(242, 242, 242));
     g_textb_c(&F_SM, x + w / 2, y + h - 4, t, RGB(15, 15, 15), 0);
 }
-static void ev_digits(int xr, int ytop, const char *s)       /* right edge xr, line top ytop */
+static int ev_digits(const font *f, int x, int ctop, int cap, const char *s, int draw)   /* left x, cap top ctop; returns width */
 {
-    int tw = g_text_blob(&F_EV, evfont_blob, 0, 0, s, 0, 0), x = xr - tw, y0, y1;
+    int tw = g_text_blob(f, evfont_blob, 0, 0, s, 0, 0), xr = x + tw, ytop = ctop - (f->ascent - cap), y0, y1;
+    if (!draw) return tw;
     for (int dy = -2; dy <= 2; dy++) for (int dx = -2; dx <= 2; dx++)
-        if ((dx || dy) && dx * dx + dy * dy <= 5) g_text_blob(&F_EV, evfont_blob, x + dx, ytop + dy, s, RGB(8, 8, 8), 1);
-    g_text_blob(&F_EV, evfont_blob, x, ytop, s, RGB(255, 255, 255), 1);
-    if (!g_rows(&y0, &y1)) return;
-    int ct = ytop + F_EV.ascent - 37, cb = ytop + F_EV.ascent;              /* cap band: shade 250 -> 205 */
+        if ((dx || dy) && dx * dx + dy * dy <= 5) g_text_blob(f, evfont_blob, x + dx, ytop + dy, s, RGB(8, 8, 8), 1);
+    g_text_blob(f, evfont_blob, x, ytop, s, RGB(255, 255, 255), 1);
+    if (!g_rows(&y0, &y1)) return tw;
+    int ct = ctop - 2, cb = ctop + cap;                                     /* cap band: shade 250 -> 205 */
     for (int y = y0; y < y1; y++) { if (y < ct) continue; u32 *r = g_row(y); int f = 250 - 45 * (y - ct) / (cb - ct > 0 ? cb - ct : 1); if (f < 205) f = 205;
         for (int i = x - 3; i < xr + 3; i++) { if (i < 0) continue; u32 c = r[i]; if (!(c >> 24)) continue;
             u32 rr = ((c >> 16) & 255) * (u32)f / 255, gg = ((c >> 8) & 255) * (u32)f / 255, bb = (c & 255) * (u32)f / 255;
             r[i] = (c & 0xff000000u) | rr << 16 | gg << 8 | bb; } }
+    return tw;
 }
 #endif
 void feat_draw_chip(int w, int h, const char *b, int kind)
@@ -1220,10 +1224,17 @@ void feat_draw_chip(int w, int h, const char *b, int kind)
         g_textb_cfit(&F_MD, w / 2, h / 2 + 7, b, RGB(245, 245, 245), 0, w - 16);
         g_noclip(); return;
     }
-    if (k == 8) {                                          /* EV readout: tag top right, numerals below */
-        int tw = g_text_w(&F_SM, "EV") + 12; tw = (tw + 1) & ~1;
-        feat_draw_tag(w - tw, 0, tw, 19, "EV");
-        if (!((kind >> 8) & 1)) ev_digits(w - 6, 15 - (F_EV.ascent - 37), b);
+    if (k == 8) {                                          /* EV numerals + tag, then the exact ISO + AUTO / MAN tag (mock-up F) */
+        char ev[8], iso[8]; int i = 0, j = 0; const char *p = b;
+        while (*p && *p != ' ' && i < 7) ev[i++] = *p++; ev[i] = 0; if (*p) p++;
+        while (*p && *p != ' ' && j < 7) iso[j++] = *p++; iso[j] = 0; if (*p) p++;
+        const char *mt = *p == 'M' ? "MAN" : "AUTO";
+        int xe = 104, ew = ev_digits(&F_EV, 0, 0, 35, ev, 0), t1 = g_text_w(&F_SM, "EV") + 12;   /* EV right edge at xe */
+        ev_digits(&F_EV, xe - ew, 14, 35, ev, 1); feat_draw_tag(xe + 4 - t1, 0, t1, 17, "EV");
+        int xi = 124, iw = ev_digits(&F_EVS, 0, 0, 30, iso, 0), t2 = g_text_w(&F_SM, mt) + 12;
+        if (!((kind >> 8) & 1)) ev_digits(&F_EVS, xi, 19, 30, iso, 1);
+        if (xi + iw + 4 > w) iw = w - 4 - xi;
+        feat_draw_tag(xi + iw + 4 - t2 > xi ? xi + iw + 4 - t2 : xi, 5, t2, 17, mt);
         g_noclip(); return;
     }
 #endif
