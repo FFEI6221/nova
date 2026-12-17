@@ -603,7 +603,7 @@ static void sscan_warn_poll(void)
     { static char m[80]; char *p; u32 h = (need + 9) / 10;      /* 0.1 Hz steps, rounded up */
       p = s_cat(m, "Synchro Scan: too low for this mode, use "); p += fmt_int(p, (int)(h / 10)); *p++ = '.';
       *p++ = (char)('0' + h % 10); s_cat(p, " Hz or more");
-      set_status(m); menu_toast(feat_status(), 5000); }
+      set_status(m); if (menu_is_open()) menu_toast(feat_status(), 5000); }   /* closed: the chip says it (fits 176 px) */
 }
 #endif
 int feat_sscan_text(char *b)                     /* "SS 50.00 Hz"; 0 = off */
@@ -1135,6 +1135,9 @@ int feat_chip_text(char *b)
     if (note_until && (int)(now - note_until) < 0) { s_cat(b, note_txt); return 3; }
     note_until = 0;
 #ifdef NOVA_G80
+    if (cfg.hud && cfg.sscan) { u32 need = sscan_need_hz();          /* too low for this mode: banding stays */
+      if (need) { u32 h = (need + 9) / 10; char *p = s_cat(b, "SS: use "); p += fmt_int(p, (int)(h / 10)); *p++ = '.';
+                  *p++ = (char)('0' + h % 10); s_cat(p, " Hz+"); return 3; } }
     { int iso, ec, lim; int sg_hud(int *iso, int *ec, int *lim);          /* NOVA's Auto ISO: the camera shows the set ISO */
       if (cfg.hud && sg_hud(&iso, &ec, &lim)) {
           char *p = s_cat(b, "ISO "); p += fmt_int(p, iso); p = s_cat(p, "  ·  ");
