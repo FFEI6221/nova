@@ -451,7 +451,7 @@ int br_dbg[4];
  * marking, 4:3 aspect. The sensor window follows the camera's own Aspect Ratio setting, which must match. */
 int og_state(void); int og_set(int mode); int og_is24(void);
 int c24_set(int mode); int c24_state_get(void); void c24_poll(void); int c24_reason_get(void); int c24_fix_poll(void);   /* expo.c (map/expo-timing.md, map/video-fix.md) */
-int sscan_set(u32 hz_x100); void sscan_off(void); void sscan_poll(void);
+int sscan_set(u32 hz_x100); void sscan_off(void); void sscan_poll(void); u32 sscan_need_hz(void);
 void ecm_set(int on, int autoiso_only); void ecm_poll(void);
 static void gate_apply(void)
 {
@@ -590,6 +590,22 @@ void feat_apply_sscan(void)
     if (r < 0) { cfg.sscan = 0; set_status("Synchro Scan: frequency out of range"); return; }
     set_status("Synchro Scan on (Creative Video)");
 }
+#ifdef NOVA_G80
+/* Synchro Scan longer than one frame of this video mode: the exposure is cut to the frame time (expo.c), so say which
+ * frequency is the lowest that works here, once per frequency (G80 1080 30p: 60 fps readout -> 50 Hz needs >= ~60 Hz) */
+static void sscan_warn_poll(void)
+{
+    static int warned_hz = -1;
+    u32 need = cfg.sscan ? sscan_need_hz() : 0;
+    if (!need) { if (!cfg.sscan) warned_hz = -1; return; }
+    if (warned_hz == cfg.sscan_hz) return;
+    warned_hz = cfg.sscan_hz;
+    { static char m[80]; char *p; u32 h = (need + 9) / 10;      /* 0.1 Hz steps, rounded up */
+      p = s_cat(m, "Synchro Scan: too low for this mode, use "); p += fmt_int(p, (int)(h / 10)); *p++ = '.';
+      *p++ = (char)('0' + h % 10); s_cat(p, " Hz or more");
+      set_status(m); menu_toast(feat_status(), 5000); }
+}
+#endif
 int feat_sscan_text(char *b)                     /* "SS 50.00 Hz"; 0 = off */
 {
     if (!cfg.sscan) { b[0] = 0; return 0; }
@@ -1467,5 +1483,9 @@ void feat_tick(u32 now, int open)
                                                    : (fx > 0 ? "24.00p file marked playable: " : "24.00p playback mark FAILED: "));
                     s_cat(q, fn); set_status(m); menu_toast(feat_status(), 4000); } }
         { extern int og_fh_poll(void); if (og_fh_poll()) { cfg.open_gate = 0; set_status("Open gate off: 4K Photo selected (shares the sensor window)"); menu_toast(feat_status(), 2500); } }
-        sscan_poll(); ecm_poll(); }
+        sscan_poll(); ecm_poll();
+#ifdef NOVA_G80
+        sscan_warn_poll();
+#endif
+        }
 }

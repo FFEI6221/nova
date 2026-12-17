@@ -56,7 +56,7 @@ Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (
 | Rough grain | Colour is kept. JPEG only. |
 | NOVA status chip | Uses the free-spot search on the G80. |
 | Native WB / ISO / aperture / focus overlays | Work alongside NOVA. |
-| Synchro Scan detects Creative Video | Fixed in 4aa54b4. The row itself is still Untested. |
+| Synchro Scan | Verified 17 Dec (Creative Video M, 1080 30p, 100 Hz against 50 Hz mains): no banding from 1/30 to 1/800. Two fixes: menu 1/125 reaches the camera as 1/120 (now matched within half a 1/3 step), and a frequency longer than one frame (1080 30p reads the sensor at 60 fps, so below about 60 Hz) now shows "too low for this mode, use … Hz or more" instead of being cut silently. Still off from 1/1000 up: the camera recomputes the line count there (G80 0x29b632). |
 | Live LUT long-list scrolling | Taken from upstream PR #33. Model-independent. Not yet tried on the camera. |
 | Tone tuner, Colour mixer, WB warmth, WB tint | Verified 14 Dec. |
 | Red frame while recording | Verified 14 Dec. |
@@ -83,7 +83,7 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
 | Auto level control off | Record a clip with loud then quiet sound; on = the quiet part stays quiet (no pumping) | not yet |
 | Min. shutter speed, ISO Auto max. (video), Exposure offset adjust | Set a value and check the camera follows it | **Not working** (14 Dec): the patches are written (read live) but the camera does not follow them. Also said "v1.2 only" once (worked after a power cycle). Next: find which G80 code reads the Auto ISO table |
-| Synchro Scan | Creative Video mode, flickering light | probably works |
+| Synchro Scan | Creative Video mode, flickering light | **Works** (17 Dec) up to 1/800; see above |
 | Screenshot | Test builds only; not in the normal build | — |
 
 ### USB webcam port notes (15 Dec, now Done)

@@ -521,20 +521,44 @@ static u32 fw_lines(i32 tv, u32 timing)  /* exact re-implementation of 0x28498e 
     u32 k = p_peek16(timing + 0x12);
     return n < k ? k : n;
 }
+/* lowest frequency (Hz x100) that fits in one frame of the current readout, or 0 while the exposure fits. G80 hardware
+ * 17 Dec 2026: 1080 30p reads the sensor at 60 fps (VD 1001 lines), so 50 Hz (1/50 s) was cut to one frame (~1/60 s)
+ * without a word and the banding stayed. sscan_need_hz() lets the UI say so. */
+#ifdef NOVA_G80
+static volatile u32 ss_need;
+#endif
 u32 sscan_entry(i32 tv, u32 timing)
 {
     u32 hz = ss_hz;
-    if (hz && (i16)tv == (i16)ss_anchor && ss_is_cv() && (i16)tv < 0xa00 && ss_submode_ok()) {
+    i32 d = (i32)(i16)tv - (i32)(i16)ss_anchor;
+    /* G80 (hardware, 17 Dec 2026): the Tv reaching this function is not always the menu value: menu 1/125 (S_TV 1792)
+     * arrives as 1768 (= 1/120), while 1/500 arrives exactly. Match within half a 1/3 EV step (85/2) instead of exactly.
+     * Upper bound Tv 10 (1/1024) stays: from Tv 0xa00 up the caller (v12 0x284b16 / G80 0x29b846) runs 0x2848fa
+     * (G80 0x29b632), which recomputes the line count from the Tv and overwrites the override (G80 hardware 17 Dec
+     * 2026: hook hit with Tv 2560 / 2646 and overriding, banding unchanged). Skipping that routine while the override
+     * is active would lift the limit (not done). */
+    if (d < 0) d = -d;
+    if (hz && d <= 42 && ss_is_cv() && (i16)tv < 0xa00 && ss_submode_ok()) {
         u32 q = 1000000000u / hz, r = 1000000000u % hz;
         u32 ns = q * 100u + (r * 100u) / hz;                  /* exposure in ns, 32-bit only */
         u32 n = p_call(0x00284936u | 1, ns, timing, 0, 0);    /* the firmware's ns -> lines (ceil, offset, step) */
         u32 k = p_peek16(timing + 0x12), vd = p_peek16(timing + 4), mg = p_peek16(timing + 0xc);
         if (n < k) n = k;
+#ifdef NOVA_G80
+        if (vd > mg + k && n > vd - mg) {                     /* never longer than one frame (VD - 2 lines) */
+            ss_need = (hz * n + (vd - mg) - 1) / (vd - mg);   /* lines scale with 1/hz: the hz that just fits */
+            n = vd - mg;
+        } else ss_need = 0;
+#else                                                         /* GX80: image full to the byte (b25), no warning */
         if (vd > mg + k && n > vd - mg) n = vd - mg;          /* never longer than one frame (VD - 2 lines) */
+#endif
         return n;
     }
     return fw_lines(tv, timing);
 }
+#ifdef NOVA_G80
+u32 sscan_need_hz(void) { return ss_hz ? ss_need : 0; }
+#endif
 static void enc_bw(u32 from, u32 to, u8 *o)                   /* Thumb-2 B.W (T4) */
 {
     i32 off = (i32)(to & ~1u) - (i32)(from + 4);
@@ -551,6 +575,9 @@ int sscan_set(u32 hz_x100)                /* e.g. 5030 = 1/50.30 s; valid 2400..
     if (!ss_is_cv()) return -2;                  /* Creative Video only (mode code 0x0d, predicate 0x2b211e) */
     if (!ss_submode_ok()) return -3;                         /* ... and its S or M exposure mode */
     ss_anchor = (i16)p_peek16(S_TV);                         /* the camera keeps showing this standard Tv */
+#ifdef NOVA_G80
+    ss_need = 0;
+#endif
     ss_hz = hz_x100;
     if (same(HOOK_AT, HOOK_ORIG, 4)) { enc_bw(HOOK_AT, (u32)sscan_entry, b); p_code_patch(HOOK_AT, b, 4); }
     return 0;
