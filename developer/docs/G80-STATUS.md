@@ -10,13 +10,16 @@ NOVA card files. 15 Dec: USB webcam works on a G80 (1920x1080, 30 fps).
 ("NOVA ready", menu on held MENU). Panasonic's G80/G81/G85 1.6 files are one file (same SHA-256); the camera only
 takes it under its own model's name, which the installer now writes.
 
-**Card mounted again while NOVA runs (G85 tester, 17 Dec; fix built, not yet camera-tested):** after a card swap,
+**Card mounted again while NOVA runs (G85 tester, 17 Dec; FIXED in 1.0.5-g80, verified on the owner's G80 17 Dec):** after a card swap,
 NOVA did not start (no chip, MENU opens Panasonic's menu) until a battery pull or one start with DISP held. Most likely cause, in
 the stage 1 (`src/g80_stage1.S`): on every card mount it undid the running NOVA's hooks and copied `NOVAG80.BIN` over
 it *before* NOVA's entry could see its own task alive, so NOVA kept running without hooks. The stage 1 now checks the
 journal's task first (`s1_alive`, same test as `unhook.h`) and, when NOVA runs, skips the unhook and the load and only
 calls NOVA's entry (which puts back the bytes at 0x800000 and returns). Stage 1 grew to 484 bytes (limit 0x200, also
 in `mkg80.py`'s `g80_s1orig.c`). The GX80 card dispatcher already had this check (`fwdisp.c`, "load NOTHING").
+Verified on the G80 with 1.0.5-g80: normal start, card out and in with the camera on (NOVA keeps running), and card out
+and in with the camera off (NOVA starts). In the last case the camera restarts once by itself before NOVA appears; not
+yet checked whether stock firmware does the same after a card swap.
 
 Status words:
 
