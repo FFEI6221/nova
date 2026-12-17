@@ -633,8 +633,9 @@ void ecm_poll(void)                       /* ~5-10 Hz from NOVA's loop */
  * passes that at ISO 200), 800 = 256, 6400 = 1024. */
 volatile i32 sg_ctl[16] __attribute__((aligned(64))) = { 0, 0, 2, 1024, -256 };
 #define sg_req  sg_ctl[0]
-int sg_menu_on;                            /* Exposure > Smooth Auto ISO (NOVA.CFG smooth_iso); the PC's sg_req wins */
-#define SG_REQ  (sg_req ? sg_req : (sg_menu_on ? 2 : 0))
+int sg_menu_on;                            /* Exposure > Smooth ISO (NOVA.CFG smooth_iso): 0 off, 1 auto, 2 manual; the PC's sg_req wins */
+#define SG_REQ  (sg_req ? sg_req : (sg_menu_on == 1 ? 2 : sg_menu_on == 2 ? 3 : 0))
+#define SG_ON(r) ((r) == 2 || (r) == 3)            /* 2 auto (metered), 3 manual (the user's ISO + EC, glided) */
 #define sg_off  sg_ctl[1]
 #define sg_rate sg_ctl[2]
 #define sg_gmax sg_ctl[3]
@@ -674,9 +675,23 @@ static i32 sg_virtual_ec(i32 tv)
 }
 static int sg_cvm(void) { return p_peek8(CAP_REC) == 0x12 && p_peek8(CAP_REC + 2) == 1; }
 static volatile i32 sg_tot, sg_live;          /* total gain aimed at; 1 once sg_tot is seeded from the camera's gain */
-static void sg_control(i32 gain)
+/* Manual (req 3): no metering. The target is the camera's own gain (the ISO the user set) + EC + the virtual-shutter
+ * EC, and the total glides to it at sg_rate per frame: an EC click or an ISO click becomes a smooth ramp. */
+static void sg_manual(i32 gain)
+{
+    i32 tv = (i16)p_peek16(G80A(0x1e0, 0xc618)), ec = ((i32)p_peek8(S_EC) - 15) * 256 / 3, vec = sg_virtual_ec(tv);
+    i32 tgt = gain + ec + vec, mx = sg_umax < sg_gmax ? sg_umax : sg_gmax, d;
+    sg_vec = vec; sg_tgt = ec + vec;
+    sg_clamp = tgt < sg_gmin || tgt > mx;
+    if (tgt < sg_gmin) tgt = sg_gmin; if (tgt > mx) tgt = mx;
+    d = tgt - sg_tot; sg_err = d;
+    if (d > sg_rate) d = sg_rate; if (d < -sg_rate) d = -sg_rate;
+    sg_tot += d; sg_auto = sg_tot - gain;
+}
+static void sg_control(i32 gain, int manual)
 {
     if (!sg_live) { sg_tot = gain; sg_live = 1; }
+    if (manual) { sg_manual(gain); return; }
     i32 bv = (i16)p_peek16(G80A(0x1e0, 0xc606)), tv = (i16)p_peek16(G80A(0x1e0, 0xc618));
     i32 av = (i16)p_peek16(G80A(0x1e0, 0xc622));
     i32 ec = ((i32)p_peek8(S_EC) - 15) * 256 / 3;             /* EC index 15 = 0 EV, 1/3 EV steps */
@@ -701,7 +716,7 @@ static void sg_control(i32 gain)
 int sg_hud(int *iso, int *ec, int *lim)
 {
     i32 g, f; u32 m, v;
-    if (SG_REQ != 2 || sg_state != 1 || !sg_cvm()) return 0;
+    if (!SG_ON(SG_REQ) || sg_state != 1 || !sg_cvm()) return 0;
     g = sg_seen + sg_off + sg_auto; f = g & 255;                 /* ISO 800 = gain 256: ISO = 400 * 2^(g/256) */
     m = 65536u + (u32)(f * 168) + (u32)((f * f * 88) >> 8);    /* 2^(f/256), Q16, within 0.3 % */
     v = (400u * m) >> 16; g >>= 8;                              /* arithmetic: floor */
@@ -713,7 +728,8 @@ int sg_hud(int *iso, int *ec, int *lim)
 u32 sg_apply(u32 a, u32 b, i32 gain, u32 lines, u32 e)
 {
     sg_calls++; sg_seen = gain; sg_lines = (i32)lines;
-    if (SG_REQ == 2 && sg_cvm()) sg_control(gain); else { sg_auto = 0; sg_errf8 = 0; sg_live = 0; }
+    i32 r = SG_REQ;
+    if (SG_ON(r) && sg_cvm()) sg_control(gain, r == 3); else { sg_auto = 0; sg_errf8 = 0; sg_live = 0; }
     return ((sg_fn_t)(SG_FN | 1))(a, b, (i32)(i16)(gain + sg_off + sg_auto), lines, e);
 }
 static u32 bl_target(u32 at)               /* Thumb-2 BL (T1) target, 0 if not a BL */

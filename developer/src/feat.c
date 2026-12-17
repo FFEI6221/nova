@@ -1241,7 +1241,7 @@ extern int og_uv; void og_uv_changed(void);
 /* settings that are not fields of cfg: {key, variable, min, max, default} */
 #ifdef NOVA_G80
 extern int sg_menu_on;
-#define G80_EXTRA_ITEMS(X) X(smooth_iso, sg_menu_on, 0, 1, 0)
+#define G80_EXTRA_ITEMS(X) X(smooth_iso, sg_menu_on, 0, 2, 0)
 #else
 #define G80_EXTRA_ITEMS(X)
 #endif
