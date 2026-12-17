@@ -1485,7 +1485,7 @@ void feat_tick(u32 now, int open)
         { extern int og_fh_poll(void); if (og_fh_poll()) { cfg.open_gate = 0; set_status("Open gate off: 4K Photo selected (shares the sensor window)"); menu_toast(feat_status(), 2500); } }
         sscan_poll(); ecm_poll();
 #ifdef NOVA_G80
-        sscan_warn_poll();
+        sscan_warn_poll(); { extern void sg_poll(void); sg_poll(); }
 #endif
         }
 }

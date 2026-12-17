@@ -611,3 +611,99 @@ void ecm_poll(void)                       /* ~5-10 Hz from NOVA's loop */
         p_ui_call(FN_EC_SET | 1, p_peek8(S_EC), 0, 0, 0);
     }
 }
+
+/* ------------------------------------------------------------------ 4. smooth gain (G80, experimental) */
+#ifdef NOVA_G80
+/* The exposure pipeline (v12 0x285ad0.. / G80 0x29c822) ends with BL 0x2876fc (G80 0x29e480) = "apply to the sensor"
+ * with r2 = the gain (s16, the pipeline's own unit, see below), r3 = integration lines, [sp] = fine correction.
+ * NOVA replaces that BL with sg_apply, which adds sg_off to the gain before calling the original: an ISO change in
+ * steps far finer than the menu's 1/3 EV. Step 1 (17 Dec 2026): probe only. sg_req / sg_off are set from the PC over
+ * USB; sg_seen / sg_calls show what the camera passes. Units of r2 to be measured on the camera. */
+#define SG_SITE 0x00285b1eu                /* BL 0x2876fc in the pipeline */
+#define SG_FN   0x002876fcu
+/* Written from the PC over USB: a 64-byte block of its own, because a USB write into a cache line the CPU keeps
+ * dirty (counters below) is lost on write-back (seen 17 Dec 2026). [0] req (0 off, 1 hook, 2 auto), [1] manual
+ * offset, [2] max step per frame, [3] max total gain. */
+volatile i32 sg_ctl[16] __attribute__((aligned(64))) = { 0, 0, 2, 1024 };
+#define sg_req  sg_ctl[0]
+#define sg_off  sg_ctl[1]
+#define sg_rate sg_ctl[2]
+#define sg_gmax sg_ctl[3]
+volatile i32 sg_seen, sg_lines;
+volatile u32 sg_calls, sg_state;           /* sg_state: 0 off, 1 hooked, 2 site bytes not the expected BL */
+typedef u32 (*sg_fn_t)(u32, u32, i32, u32, u32);
+/* Auto mode (sg_req == 2): NOVA's own Auto ISO for Creative Video M. AE work values (G80 RAM, hardware 17 Dec 2026,
+ * 1/256 EV each): Bv measured 0x1e0c606 (scene brightness with the camera's own gain taken out, so it follows the
+ * light and our added gain, not the aperture or the ISO setting), Tv 0x1e0c618, Av 0x1e0c622. Sv 0x1e0c61e stays
+ * 1792 whatever ISO is set in CV-M, so the camera's gain passed to the sensor apply stands in for it: exposure
+ * error = Bv + gain - Av - Tv + 520 matches the camera's M meter (0x1e0ff78, 1/3 EV steps, clamped at +-3 EV) at
+ * ISO 1600 and 800, and with +435 of our gain on top. Addresses are G80-native: written as G80A(hi, lo) so the
+ * relocator leaves them alone. */
+#define G80A(hi, lo) (((u32)(hi) << 16) | (u32)(lo))
+volatile i32 sg_auto, sg_err, sg_errf8;     /* sg_errf8 = 8 x the averaged error */
+volatile i32 sg_vec;                         /* virtual-shutter EC in force (1/256 EV), for the PC and the UI */
+/* Virtual shutter: with Synchro Scan on the sensor always exposes 1/hz, so the Tv dial no longer changes the picture
+ * (the camera's Bv assumes the dial's Tv, so Bv + gain - Av - Tv is the same whatever the dial says). The dial then
+ * acts as exposure compensation through the gain: brightness as if the shutter were the dial's, motion and flicker
+ * of 1/hz. Dial at 1/hz = 0 EV, one stop slower = +1 EV. Only below Tv 0xa00, where Synchro Scan applies. */
+static i32 log2_256(u32 x)                   /* 256 * log2(x), x > 0 */
+{
+    i32 e = 31 - __builtin_clz(x), f = 0, i;
+    u32 m = e >= 16 ? x >> (e - 16) : x << (16 - e);           /* Q16 mantissa in [1, 2) */
+    for (i = 0; i < 8; i++) { m = (u32)(((unsigned long long)m * m) >> 16); f <<= 1; if (m >= 0x20000u) { m >>= 1; f |= 1; } }
+    return e * 256 + f;
+}
+static i32 sg_virtual_ec(i32 tv)
+{
+    u32 hz = ss_hz;
+    if (!hz || (i16)tv >= 0xa00 || !ss_submode_ok()) return 0;
+    return log2_256(hz) - 1701 - tv;                            /* Tv of 1/hz (hz x100: minus 256*log2(100)) */
+}
+static int sg_cvm(void) { return p_peek8(CAP_REC) == 0x12 && p_peek8(CAP_REC + 2) == 1; }
+static void sg_control(i32 gain)
+{
+    i32 bv = (i16)p_peek16(G80A(0x1e0, 0xc606)), tv = (i16)p_peek16(G80A(0x1e0, 0xc618));
+    i32 av = (i16)p_peek16(G80A(0x1e0, 0xc622));
+    i32 ec = ((i32)p_peek8(S_EC) - 15) * 256 / 3;             /* EC index 15 = 0 EV, 1/3 EV steps */
+    i32 vec = sg_virtual_ec(tv);
+    i32 err = bv + gain - av - tv + 520 - ec - vec, st, tot;
+    sg_vec = vec;
+    sg_err = err; sg_errf8 += err - sg_errf8 / 8;               /* ~8-frame average: the Bv reading is noisy */
+    if (sg_errf8 > 64 || sg_errf8 < -64) {                     /* dead zone 1/32 EV: no hunting */
+        st = sg_errf8 / 128; if (st > sg_rate) st = sg_rate; if (st < -sg_rate) st = -sg_rate;
+        if (!st) st = sg_errf8 > 0 ? 1 : -1;
+        sg_auto -= st;
+    }
+    tot = gain + sg_auto;                                       /* total gain 0 (camera base) .. sg_gmax */
+    if (tot < 0) sg_auto = -gain; if (tot > sg_gmax) sg_auto = sg_gmax - gain;
+}
+u32 sg_apply(u32 a, u32 b, i32 gain, u32 lines, u32 e)
+{
+    sg_calls++; sg_seen = gain; sg_lines = (i32)lines;
+    if (sg_req == 2 && sg_cvm()) sg_control(gain); else { sg_auto = 0; sg_errf8 = 0; }
+    return ((sg_fn_t)(SG_FN | 1))(a, b, (i32)(i16)(gain + sg_off + sg_auto), lines, e);
+}
+static u32 bl_target(u32 at)               /* Thumb-2 BL (T1) target, 0 if not a BL */
+{
+    u32 h1 = p_peek16(at), h2 = p_peek16(at + 2), s, j1, j2, i1, i2; i32 off;
+    if ((h1 & 0xf800) != 0xf000 || (h2 & 0xd000) != 0xd000) return 0;
+    s = (h1 >> 10) & 1; j1 = (h2 >> 13) & 1; j2 = (h2 >> 11) & 1; i1 = (~(j1 ^ s)) & 1; i2 = (~(j2 ^ s)) & 1;
+    off = (i32)((s << 24) | (i1 << 23) | (i2 << 22) | ((h1 & 0x3ff) << 12) | ((h2 & 0x7ff) << 1));
+    if (s) off -= 1 << 25;
+    return (u32)((i32)at + 4 + off);
+}
+static void sg_bl(u32 at, u32 to)          /* write BL at -> to */
+{
+    u8 b[4]; enc_bw(at, to, b); b[3] |= 0x40;   /* B.W (T4) -> BL (T1): bit 14 of the second halfword */
+    p_code_patch(at, b, 4);
+}
+void sg_poll(void)                         /* slow loop */
+{
+    u32 t = bl_target(SG_SITE);
+    if (sg_req) {
+        if (t == ((u32)sg_apply & ~1u)) { sg_state = 1; return; }
+        if (t != SG_FN) { sg_state = 2; return; }
+        sg_bl(SG_SITE, (u32)sg_apply); sg_state = 1;
+    } else if (t == ((u32)sg_apply & ~1u)) { sg_bl(SG_SITE, SG_FN); sg_state = 0; }
+}
+#endif

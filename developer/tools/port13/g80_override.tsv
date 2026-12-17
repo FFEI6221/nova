@@ -220,3 +220,5 @@ gx80_v13	g80	source
 0x21a110	0x22ee04	usbcam: HPD_SITE 'HDMI sink connected?' twin (ldr =0x1f8113c; ldrb [r0,#1]; cmp #1): 16 BL callers (v12 14), called by the HPD predicate twin 0x2a042e
 0x28d4c4	0x2a1dfa	usbcam: FMT_SITE HDMI output-format selector, the bl target at the state-machine call site 0x29f0ac (twin of v12 0x2882c6, same tbb table). Recompiled on the G80 (entry push.w {r4-r8,lr})
 0x519ce00	0x519ce00	usbcam: SMALL_RING inside the firmware JPEG buffer region: allocator 11 base handle 0x15144500 is unchanged on the G80 (twin 0x2f3296 loads the same literal)
+0x285bca	0x29c8aa	smooth gain: SG_SITE, BL to sensor-apply right after the exposure-apply call (v12 0x285b0a/G80 0x29c896 -> 0x284ad4/0x29b804, sole callers); v12 0x285b1e
+0x2877a8	0x29e480	smooth gain: SG_FN sensor-apply, the BL target at SG_SITE (sole caller on G80); v12 0x2876fc
