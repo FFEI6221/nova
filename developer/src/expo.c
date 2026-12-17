@@ -623,14 +623,16 @@ void ecm_poll(void)                       /* ~5-10 Hz from NOVA's loop */
 #define SG_FN   0x002876fcu
 /* Written from the PC over USB: a 64-byte block of its own, because a USB write into a cache line the CPU keeps
  * dirty (counters below) is lost on write-back (seen 17 Dec 2026). [0] req (0 off, 1 hook, 2 auto), [1] manual
- * offset, [2] max step per frame, [3] max total gain. */
-volatile i32 sg_ctl[16] __attribute__((aligned(64))) = { 0, 0, 2, 1024 };
+ * offset, [2] max step per frame, [3] max total gain, [4] min total gain. Gain 1/256 EV: ISO 200 = -256 (the camera
+ * passes that at ISO 200), 800 = 256, 6400 = 1024. */
+volatile i32 sg_ctl[16] __attribute__((aligned(64))) = { 0, 0, 2, 1024, -256 };
 #define sg_req  sg_ctl[0]
 int sg_menu_on;                            /* Exposure > Smooth Auto ISO (NOVA.CFG smooth_iso); the PC's sg_req wins */
 #define SG_REQ  (sg_req ? sg_req : (sg_menu_on ? 2 : 0))
 #define sg_off  sg_ctl[1]
 #define sg_rate sg_ctl[2]
 #define sg_gmax sg_ctl[3]
+#define sg_gmin sg_ctl[4]
 volatile i32 sg_seen, sg_lines;
 volatile u32 sg_calls, sg_state;           /* sg_state: 0 off, 1 hooked, 2 site bytes not the expected BL */
 typedef u32 (*sg_fn_t)(u32, u32, i32, u32, u32);
@@ -676,8 +678,8 @@ static void sg_control(i32 gain)
         if (!st) st = sg_errf8 > 0 ? 1 : -1;
         sg_auto -= st;
     }
-    tot = gain + sg_auto;                                       /* total gain 0 (camera base) .. sg_gmax */
-    if (tot < 0) sg_auto = -gain; if (tot > sg_gmax) sg_auto = sg_gmax - gain;
+    tot = gain + sg_auto;                                       /* total gain ISO 200 .. 6400 */
+    if (tot < sg_gmin) sg_auto = sg_gmin - gain; if (tot > sg_gmax) sg_auto = sg_gmax - gain;
 }
 u32 sg_apply(u32 a, u32 b, i32 gain, u32 lines, u32 e)
 {
