@@ -569,6 +569,7 @@ u32 sscan_entry(i32 tv, u32 timing)
 u32 sscan_need_hz(void) { return ss_hz ? ss_need : 0; }
 /* 1 = Synchro Scan sets the exposure now, 0 = it is on but not acting (not Creative Video S / M, Tv past 1/1000),
  * -1 = it is on and the mode is Creative Video but not S / M (the case worth telling the user about) */
+int sscan_cv(void) { return ss_is_cv(); }   /* Creative Video: where a Synchro tag means something */
 int sscan_locked(void)
 {
     if (!ss_hz) return 0;

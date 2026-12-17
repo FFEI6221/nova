@@ -1193,8 +1193,10 @@ static void chip_alpha(int w, int h, int a)               /* fade: scale the alp
 #ifdef NOVA_G80
 /* native-looking parts (17 Dec 2026, mock-ups approved): white label box with dark text like the camera's "ISO" tag,
  * and outlined numerals shaded white -> light grey like the camera's bottom row */
-void feat_draw_tag(int x, int y, int w, int h, const char *t)
+void feat_draw_tag(int x, int y, int w, int h, const char *t, int hollow)   /* hollow: on but not acting (greyed, like Lumix) */
 {
+    if (hollow) { g_fill(x, y, w, h, RGB(150, 150, 150)); g_fill(x + 1, y + 1, w - 2, h - 2, RGBA(16, 16, 16, 200));
+                  g_textb_c(&F_SM, x + w / 2, y + h - 4, t, RGB(165, 165, 165), 0); return; }
     g_fill(x, y, w, h, RGB(10, 10, 10)); g_fill(x + 1, y + 1, w - 2, h - 2, RGB(242, 242, 242));
     g_textb_c(&F_SM, x + w / 2, y + h - 4, t, RGB(15, 15, 15), 0);
 }
@@ -1230,11 +1232,11 @@ void feat_draw_chip(int w, int h, const char *b, int kind)
         while (*p && *p != ' ' && j < 7) iso[j++] = *p++; iso[j] = 0; if (*p) p++;
         const char *mt = *p == 'M' ? "MAN" : "AUTO";
         int xe = 104, ew = ev_digits(&F_EV, 0, 0, 35, ev, 0), t1 = g_text_w(&F_SM, "EV") + 12;   /* EV right edge at xe */
-        ev_digits(&F_EV, xe - ew, 14, 35, ev, 1); feat_draw_tag(xe + 4 - t1, 0, t1, 17, "EV");
+        ev_digits(&F_EV, xe - ew, 14, 35, ev, 1); feat_draw_tag(xe + 4 - t1, 0, t1, 17, "EV", 0);
         int xi = 124, iw = ev_digits(&F_EVS, 0, 0, 30, iso, 0), t2 = g_text_w(&F_SM, mt) + 12;
         if (!((kind >> 8) & 1)) ev_digits(&F_EVS, xi, 19, 30, iso, 1);
         if (xi + iw + 4 > w) iw = w - 4 - xi;
-        feat_draw_tag(xi + iw + 4 - t2 > xi ? xi + iw + 4 - t2 : xi, 5, t2, 17, mt);
+        feat_draw_tag(xi + iw + 4 - t2 > xi ? xi + iw + 4 - t2 : xi, 5, t2, 17, mt, 0);
         g_noclip(); return;
     }
 #endif

@@ -43,9 +43,9 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
 static u32 spr_chip[EV_W * EV_H] __attribute__((aligned(64)));   /* >= MSG_W * MSG_H */
 static u32 spr_ss[SS_W * SS_H] __attribute__((aligned(16)));
 static hud_elem *e_ss; static int chip_mode, chip_mw, ss_on = -1, ss_hz_drawn;
-void feat_draw_tag(int x, int y, int w, int h, const char *t);
+void feat_draw_tag(int x, int y, int w, int h, const char *t, int hollow);
 static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u);
-int sscan_locked(void);
+int sscan_locked(void); int sscan_cv(void);
 #else
 static u32 spr_chip[CHIP_W * CHIP_H] __attribute__((aligned(64)));
 #endif
@@ -76,7 +76,7 @@ static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u)    /* the Synchro 
     if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); *p = 0; } else { *p++ = 'H'; *p++ = 'z'; *p = 0; }
     draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h);
     int tw = g_text_w(&F_SM, t) + 12; if (tw > w) tw = w;
-    feat_draw_tag(0, 0, tw, h, t); g_noclip(); draw_end(px, w, h);
+    feat_draw_tag(0, 0, tw, h, t, ss_on == 1); g_noclip(); draw_end(px, w, h);
 }
 #endif
 
@@ -213,9 +213,10 @@ void ovl_tick(u32 now)
           else if (m == 2) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = EV_W; e_chip->h = EV_H; hud_place(e_chip, EV_X, EV_Y); }
           else { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = CHIP_W; e_chip->h = CHIP_H; e_chip->placed = 0; }
           e_chip->seq++; hud_unlock(irq); hud_invalidate(e_chip); chip_mode = m; chip_mw = mw; if (!m) hud_layout(); } }
-    { int s = cfg.hud && cfg.sscan && sscan_locked() > 0;
-      if (e_ss && s && cfg.sscan_hz != ss_hz_drawn) { ss_hz_drawn = cfg.sscan_hz; hud_invalidate(e_ss); }
-      if (e_ss && s != ss_on) { hud_show(e_ss, s); ss_on = s; } }
+    { int s = !(cfg.hud && cfg.sscan) ? 0 : sscan_locked() > 0 ? 2 : sscan_cv() ? 1 : 0;   /* 2 holds the shutter, 1 on but not acting */
+      if (e_ss && s && (cfg.sscan_hz != ss_hz_drawn || s != ss_on)) { ss_hz_drawn = cfg.sscan_hz; ss_on = s; hud_invalidate(e_ss); }
+      if (e_ss && (e_ss->want != 0) != (s != 0)) hud_show(e_ss, s != 0);
+      ss_on = s; } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
     /* recording frame */
