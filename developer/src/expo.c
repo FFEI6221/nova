@@ -652,7 +652,9 @@ typedef u32 (*sg_fn_t)(u32, u32, i32, u32, u32);
 #define G80A(hi, lo) (((u32)(hi) << 16) | (u32)(lo))
 volatile i32 sg_auto, sg_err, sg_errf8;     /* sg_errf8 = 8 x the averaged error */
 volatile i32 sg_vec;                         /* virtual-shutter EC in force (1/256 EV), for the PC and the UI */
-volatile i32 sg_tgt, sg_clamp;               /* total EC aimed at (camera EC + dial); 1 = held at ISO 200 / 6400 */
+volatile i32 sg_tgt, sg_clamp;
+static volatile i32 sg_umax = 768;           /* Exposure > ISO Auto max. (video), as gain: AUTO = 3200 = 768 */
+void sg_set_max(i32 g) { sg_umax = g; }               /* total EC aimed at (camera EC + dial); 1 = held at ISO 200 / 6400 */
 /* Virtual shutter: with Synchro Scan on the sensor always exposes 1/hz, so the Tv dial no longer changes the picture
  * (the camera's Bv assumes the dial's Tv, so Bv + gain - Av - Tv is the same whatever the dial says). The dial then
  * acts as exposure compensation through the gain: brightness as if the shutter were the dial's, motion and flicker
@@ -688,7 +690,8 @@ static void sg_control(i32 gain)
     tot = gain + sg_auto;                                       /* total gain ISO 200 .. 6400 */
     sg_clamp = 0;
     if (tot < sg_gmin) { sg_auto = sg_gmin - gain; sg_clamp = sg_errf8 > 64; }
-    if (tot > sg_gmax) { sg_auto = sg_gmax - gain; sg_clamp = sg_errf8 < -64; }
+    { i32 mx = sg_umax < sg_gmax ? sg_umax : sg_gmax;          /* never past 6400 (sg_gmax): higher is untested */
+      if (tot > mx) { sg_auto = mx - gain; sg_clamp = sg_errf8 < -64; } }
 }
 /* for the HUD chip: 1 while NOVA's Auto ISO runs; *iso = the real ISO, *ec = the EC aimed at (1/256 EV),
  * *lim = 1 while the exposure cannot be reached (ISO held at 200 or 6400) */
