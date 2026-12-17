@@ -667,11 +667,12 @@ static i32 log2_256(u32 x)                   /* 256 * log2(x), x > 0 */
     for (i = 0; i < 8; i++) { m = (u32)(((unsigned long long)m * m) >> 16); f <<= 1; if (m >= 0x20000u) { m >>= 1; f |= 1; } }
     return e * 256 + f;
 }
+int sg_ec_rev;                               /* Exposure > Wheel EC direction: 1 = faster shutter brightens (NOVA.CFG smooth_ecdir) */
 static i32 sg_virtual_ec(i32 tv)
 {
     u32 hz = ss_hz;
     if (!hz || (i16)tv >= 0xa00 || !ss_submode_ok()) return 0;
-    return log2_256(hz) - 1701 - tv;                            /* Tv of 1/hz (hz x100: minus 256*log2(100)) */
+    return (log2_256(hz) - 1701 - tv) * (sg_ec_rev ? -1 : 1);  /* Tv of 1/hz (hz x100: minus 256*log2(100)) */
 }
 static int sg_cvm(void) { return p_peek8(CAP_REC) == 0x12 && p_peek8(CAP_REC + 2) == 1; }
 static volatile i32 sg_tot, sg_live;          /* total gain aimed at; 1 once sg_tot is seeded from the camera's gain */
@@ -762,12 +763,15 @@ static void sg_bl(u32 at, u32 to)          /* write BL at -> to */
  * writing 0x0e showed 800) without changing the camera's gain. NOVA keeps it at the real ISO to the nearest 1/3 EV,
  * and puts the user's value back when Smooth Auto ISO stops. If the camera later takes the gain from it, sg_tot makes
  * up the difference in the same frame. */
-static int sg_iso_saved = -1;
+/* Also in Manual (hardware 17 Dec 2026): the user's ISO clicks count from the camera's own stored ISO, not from this
+ * shown copy, and the camera's gain never followed the copy, so the base stays the user's. When NOVA stops, the copy is
+ * set back from the camera's gain (the user may have clicked ISO meanwhile). */
+static int sg_iso_shown;
 static void sg_iso_show(void)
 {
-    if (sg_live && SG_REQ == 2 && sg_state == 1 && sg_cvm()) {
+    if (sg_live && SG_ON(SG_REQ) && sg_state == 1 && sg_cvm()) {
         i32 g = sg_tot + 256, cur = p_peek8(S_ISO), want;     /* gain from ISO 200, 85.3 a step */
-        if (sg_iso_saved < 0) sg_iso_saved = cur;
+        sg_iso_shown = 1;
         want = 8 + (g * 3 + 128) / 256;
         if (cur >= 8 && cur <= 29) {                           /* hysteresis: keep the shown step within 1/2 + 1/12 EV */
             i32 d = g - (cur - 8) * 256 / 3; if (d < 0) d = -d;
@@ -775,8 +779,10 @@ static void sg_iso_show(void)
         }
         if (want < 8) want = 8; if (want > 29) want = 29;
         if (want != cur) p_poke8(S_ISO, (u8)want);
-    } else if (sg_iso_saved >= 0) {
-        p_poke8(S_ISO, (u8)sg_iso_saved); sg_iso_saved = -1;  /* the user's ISO back */
+    } else if (sg_iso_shown) {
+        i32 w = 8 + ((sg_seen + 256) * 3 + 128) / 256;          /* the camera's own ISO, from its gain */
+        if (w < 8) w = 8; if (w > 29) w = 29;
+        p_poke8(S_ISO, (u8)w); sg_iso_shown = 0;
     }
 }
 void sg_poll(void)                         /* slow loop */
