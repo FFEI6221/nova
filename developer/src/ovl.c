@@ -36,13 +36,13 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
 #define EV_H 52
 #define EV_X 324
 #define EV_Y 368
-#define SS_W 28
+#define SS_W 52                             /* "120Hz" / "50.3" (user: "SS" reads as shutter speed) */
 #define SS_H 17
 #define SS_X 268
 #define SS_Y 421
 static u32 spr_chip[EV_W * EV_H] __attribute__((aligned(64)));   /* >= MSG_W * MSG_H */
 static u32 spr_ss[SS_W * SS_H] __attribute__((aligned(16)));
-static hud_elem *e_ss; static int chip_mode, chip_mw, ss_on = -1;
+static hud_elem *e_ss; static int chip_mode, chip_mw, ss_on = -1, ss_hz_drawn;
 void feat_draw_tag(int x, int y, int w, int h, const char *t);
 static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u);
 int sscan_locked(void);
@@ -69,7 +69,15 @@ static void draw_end(u32 *px, int w, int h) { g_to_osd(px, w, h, w); ovl_counts[
 static void d_chip(hud_elem *e, u32 *px, int w, int h, void *u) { (void)e; (void)u; draw_begin(px, w, h); feat_draw_chip(w, h, chip_txt, chip_kind); draw_end(px, w, h); }
 static u32 osd(u32 c) { u32 a = c >> 24; return a ? (c << 8) | a : 0; }
 #ifdef NOVA_G80
-static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u) { (void)e; (void)u; draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h); feat_draw_tag(0, 0, w, h, "SS"); g_noclip(); draw_end(px, w, h); }
+static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u)    /* the Synchro frequency as a tag on the shutter value */
+{
+    (void)e; (void)u; char t[12], *p = t; int hz = cfg.sscan_hz;               /* Hz x100 */
+    p += fmt_int(p, hz / 100);
+    if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); *p = 0; } else { *p++ = 'H'; *p++ = 'z'; *p = 0; }
+    draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h);
+    int tw = g_text_w(&F_SM, t) + 12; if (tw > w) tw = w;
+    feat_draw_tag(0, 0, tw, h, t); g_noclip(); draw_end(px, w, h);
+}
 #endif
 
 static void setup(void)
@@ -206,6 +214,7 @@ void ovl_tick(u32 now)
           else { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = CHIP_W; e_chip->h = CHIP_H; e_chip->placed = 0; }
           e_chip->seq++; hud_unlock(irq); hud_invalidate(e_chip); chip_mode = m; chip_mw = mw; if (!m) hud_layout(); } }
     { int s = cfg.hud && cfg.sscan && sscan_locked() > 0;
+      if (e_ss && s && cfg.sscan_hz != ss_hz_drawn) { ss_hz_drawn = cfg.sscan_hz; hud_invalidate(e_ss); }
       if (e_ss && s != ss_on) { hud_show(e_ss, s); ss_on = s; } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
