@@ -668,12 +668,37 @@ static i32 log2_256(u32 x)                   /* 256 * log2(x), x > 0 */
     return e * 256 + f;
 }
 int sg_ec_rev;                               /* Exposure > Wheel EC direction: 1 = faster shutter brightens (NOVA.CFG smooth_ecdir) */
-static i32 sg_virtual_ec(i32 tv)
+/* Wheel EC (hardware 17 Dec 2026): the shutter wheel steps from its own store 0x401e2 (Tv APEX*256; G80 0x2dc1ae
+ * reads it, 0x2f6cc6 copies it to S_TV), not from S_TV: writing 1707 there showed 1/100 and one click slower gave
+ * 1/80. So each click is counted as 1/3 EV of exposure compensation and the store is put back to the standard step
+ * nearest 1/hz: the display shows the Synchro shutter, and the EC range is NOVA's own (+-sg_ecmax EV), not bounded
+ * by the wheel's 1/30 .. 1/16000. In the mode whose number 0x400b8 holds, the getter reads 0x400b6 instead. */
+static volatile i32 sg_uclk;                 /* wheel EC in 1/3 EV clicks */
+static i32 sg_ecmax = 9;                     /* clicks (Exposure > Wheel EC range) */
+void sg_set_ecmax(i32 ev) { sg_ecmax = ev * 3; }
+static i32 sg_wanchor;                       /* Tv the wheel is held at, 0 = not holding */
+static u32 sg_wheel_addr(void)
 {
-    u32 hz = ss_hz;
-    if (!hz || (i16)tv >= 0xa00 || !ss_submode_ok()) return 0;
-    return (log2_256(hz) - 1701 - tv) * (sg_ec_rev ? -1 : 1);  /* Tv of 1/hz (hz x100: minus 256*log2(100)) */
+    return p_peek16(G80A(0x4, 0x00b8)) == p_peek16(G80A(0x1f8, 0x82e8)) ? G80A(0x4, 0x00b6) : G80A(0x4, 0x01e2);
 }
+static int sg_wheel_on(void) { return ss_hz && ss_submode_ok(); }
+static void sg_wheel_poll(void)              /* slow loop, while Smooth ISO runs */
+{
+    u32 a; i32 w, anc, d;
+    if (!sg_wheel_on()) { sg_wanchor = 0; return; }
+    anc = ((log2_256(ss_hz) - 1701) * 3 + 128) / 256;           /* nearest 1/3 step of 1/hz */
+    anc = (anc * 256 + 2) / 3;                                  /* as the camera stores it: 1/100 = 1707, 1/50 = 1451 */
+    a = sg_wheel_addr(); w = (i16)p_peek16(a);
+    if (sg_wanchor == anc && w != anc) {                       /* clicks since the last poll */
+        d = w > anc ? (w - anc) * 3 + 128 : (w - anc) * 3 - 128; d /= 256;
+        if (!sg_ec_rev) d = -d;                                 /* slower shutter (lower Tv) = brighter */
+        d += sg_uclk; if (d > sg_ecmax) d = sg_ecmax; if (d < -sg_ecmax) d = -sg_ecmax;
+        sg_uclk = d;
+    }
+    if (w != anc) { p_poke16(a, (u16)anc); p_poke16(S_TV, (u16)anc); }   /* first hold: snap, no count */
+    sg_wanchor = anc;
+}
+static i32 sg_virtual_ec(void) { return sg_wheel_on() ? sg_uclk * 256 / 3 : 0; }
 static int sg_cvm(void) { return p_peek8(CAP_REC) == 0x12 && p_peek8(CAP_REC + 2) == 1; }
 static volatile i32 sg_tot, sg_live;          /* total gain aimed at; 1 once sg_tot is seeded from the camera's gain */
 /* Manual (req 3): no metering. The target is the camera's own gain (the ISO the user set) + EC + the virtual-shutter
@@ -686,7 +711,7 @@ static i32 sg_s1q, sg_totq, sg_mlive;          /* gain x256 */
 static u32 sg_t;
 static void sg_manual(i32 gain)
 {
-    i32 tv = (i16)p_peek16(G80A(0x1e0, 0xc618)), ec = ((i32)p_peek8(S_EC) - 15) * 256 / 3, vec = sg_virtual_ec(tv);
+    i32 ec = ((i32)p_peek8(S_EC) - 15) * 256 / 3, vec = sg_virtual_ec();
     i32 tgt = gain + ec + vec, mx = sg_umax < sg_gmax ? sg_umax : sg_gmax, dt, tau;
     u32 now = p_ticks();
     if (!sg_mlive) { sg_s1q = sg_totq = sg_tot << 8; sg_t = now; sg_mlive = 1; }
@@ -708,7 +733,10 @@ static void sg_control(i32 gain, int manual)
     i32 bv = (i16)p_peek16(G80A(0x1e0, 0xc606)), tv = (i16)p_peek16(G80A(0x1e0, 0xc618));
     i32 av = (i16)p_peek16(G80A(0x1e0, 0xc622));
     i32 ec = ((i32)p_peek8(S_EC) - 15) * 256 / 3;             /* EC index 15 = 0 EV, 1/3 EV steps */
-    i32 vec = sg_virtual_ec(tv);
+    i32 vec = sg_virtual_ec();
+    /* With Synchro on, Bv follows the wheel's Tv (Bv - Tv stays put), so the exposure at 1/hz is metered by
+     * Bv - Tv whatever the wheel shows: no hz term, and a click caught before sg_wheel_poll puts the wheel back
+     * changes nothing. Without Synchro, Tv is the real shutter and this is the camera's own meter. */
     i32 err = bv + gain - av - tv + 520 - ec - vec, st, tot;
     sg_vec = vec; sg_tgt = ec + vec;
     sg_err = err; sg_errf8 += err - sg_errf8 / 8;               /* ~8-frame average: the Bv reading is noisy */
@@ -789,6 +817,7 @@ void sg_poll(void)                         /* slow loop */
 {
     u32 t = bl_target(SG_SITE);
     sg_iso_show();
+    if (sg_live && SG_ON(SG_REQ) && sg_state == 1 && sg_cvm()) sg_wheel_poll(); else sg_wanchor = 0;
     if (SG_REQ) {
         if (t == ((u32)sg_apply & ~1u)) { sg_state = 1; return; }
         if (t != SG_FN) { sg_state = 2; return; }

@@ -221,7 +221,7 @@ static item it_video[] = {
  {"Synchro Scan", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
  {"Synchro Scan", IT_TOGGLE, FL_EXP, IC_SHUTTER_SPEED, &cfg.sscan, 0,0, 0,0,0,0, sscan_changed, 0, SS_HELP, 0},
 #ifdef NOVA_G80
- {"Preset", IT_CHOICE, FL_EXP, IC_SHUTTER_SPEED, &ss_preset, SSPRE, N(SSPRE), 0,0,0,0, ss_preset_changed, 0, "One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth Auto ISO the shutter dial is exposure compensation: dial at 1/frequency = 0 EV", inf_sspre},
+ {"Preset", IT_CHOICE, FL_EXP, IC_SHUTTER_SPEED, &ss_preset, SSPRE, N(SSPRE), 0,0,0,0, ss_preset_changed, 0, "One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter wheel is exposure compensation and the display stays at 1/frequency", inf_sspre},
 #endif
  {"Frequency", IT_INT, FL_EXP, IC_TUNE, &cfg.sscan_hz, 0,0, 2400,100000,10,0, sscan_hz_changed, 0, "0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture", inf_sshz},
  {"Audio", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
@@ -243,12 +243,15 @@ static const char *const SGGLIDE[] = {"0.25 s", "0.5 s", "1 s", "2 s", "4 s", "8
 int sg_glide = 2;                                            /* NOVA.CFG smooth_glide */
 extern int sg_ec_rev;
 static const char *const SGDIR[] = {"Like the shutter", "Reversed"};
+static const char *const SGECR[] = {"1 EV", "2 EV", "3 EV", "4 EV", "5 EV"};
+int sg_ecrange = 2;                                          /* NOVA.CFG smooth_ecmax */
 #endif
 static item it_expo[] = {
  {"Exposure comp. in M", IT_TOGGLE, FL_EXP, IC_EXPOSURE, &cfg.ecm, 0,0, 0,0,0,0, ecm_changed, 0, "Lets the camera's own exposure compensation work in M (useful with Auto ISO)", 0},
 #ifdef NOVA_G80
- {"Smooth ISO (Creative Video M)", IT_CHOICE, FL_EXP, IC_EXPOSURE, &sg_menu_on, SGMODE, N(SGMODE), 0,0,0,0, 0, 0, "Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400) and shows the real ISO. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. With Synchro Scan on, the shutter dial adds EC: 1/hz = 0 EV, one stop slower = +1 EV", 0},
+ {"Smooth ISO (Creative Video M)", IT_CHOICE, FL_EXP, IC_EXPOSURE, &sg_menu_on, SGMODE, N(SGMODE), 0,0,0,0, 0, 0, "Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400) and shows the real ISO. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. With Synchro Scan on, the shutter wheel adds EC (1/3 EV a click) and the shutter display stays at 1/hz", 0},
  {"Shutter wheel EC direction", IT_CHOICE, FL_EXP, IC_TUNE, &sg_ec_rev, SGDIR, N(SGDIR), 0,0,0,0, 0, 0, "With Synchro Scan on, the shutter wheel is exposure compensation. Like the shutter: slower = brighter. Reversed: match a camera set to turn the other way for EC", 0},
+ {"Shutter wheel EC range", IT_CHOICE, FL_EXP, IC_TUNE, &sg_ecrange, SGECR, N(SGECR), 0,0,0,0, 0, 0, "With Synchro Scan on: how far the shutter wheel's EC goes either way. The wheel is put back to 1/hz after every click, so its 1/30 end no longer limits it", 0},
  {"Transition time (Manual)", IT_CHOICE, FL_EXP, IC_TUNE, &sg_glide, SGGLIDE, N(SGGLIDE), 0,0,0,0, 0, 0, "Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve", 0},
 #endif
  G9P_EXPO_ITEMS,   /* G9P */

@@ -1255,8 +1255,8 @@ void feat_screenshot(void)
 extern int og_uv; void og_uv_changed(void);
 /* settings that are not fields of cfg: {key, variable, min, max, default} */
 #ifdef NOVA_G80
-extern int sg_menu_on, sg_glide, sg_ec_rev;
-#define G80_EXTRA_ITEMS(X) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_ecdir, sg_ec_rev, 0, 1, 0)
+extern int sg_menu_on, sg_glide, sg_ec_rev, sg_ecrange;
+#define G80_EXTRA_ITEMS(X) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2)
 #else
 #define G80_EXTRA_ITEMS(X)
 #endif
@@ -1522,6 +1522,7 @@ void feat_tick(u32 now, int open)
             sg_set_max(i > 0 && i <= 22 ? -256 + ((i - 1) * 256 + 1) / 3 : 768);
             { extern void sg_set_glide(i32 ms); static const short GL[] = {250, 500, 1000, 2000, 4000, 8000};
               sg_set_glide(GL[sg_glide >= 0 && sg_glide <= 5 ? sg_glide : 2]); }
+            { extern void sg_set_ecmax(i32 ev); sg_set_ecmax(sg_ecrange >= 0 && sg_ecrange <= 4 ? sg_ecrange + 1 : 3); }
             sg_poll(); }   /* ISO 200 = -256, 1/3 EV a step; AUTO = 3200 */
 #endif
         }
