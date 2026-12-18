@@ -21,12 +21,21 @@ Verified on the G80 with 1.0.5-g80: normal start, card out and in with the camer
 and in with the camera off (NOVA starts). In the last case the camera restarts once by itself before NOVA appears; not
 yet checked whether stock firmware does the same after a card swap.
 
-**G80 service mode (18 Dec):** hold **DISPLAY + AF/AE LOCK + RIGHT** while switching on (the GX80's PLAYBACK + AF/AE LOCK +
-RIGHT does not work on the G80). The USB service interface `04da:2370` then appears. Holding DISPLAY also starts the camera
-without NOVA. A start with init_state 1 also clears 0x40416 (0xffff = service USB on a normal start; the unlock save AF/AE LOCK + UP at
-power-off writes it back, diffed 18 Dec). Frame rates now writes 0xffff there when switching back to 30p / 60p.
-Keeping 0xffff while 25p / 50p is on does not work: the next start drops back to 30p / 60p (tested 18 Dec). So with 25p / 50p
-on, NOVA Installer and NOVA Webcam need the DISPLAY start.
+**G80 service mode (18 Dec):** mode dial on **P**, hold **DISPLAY + AF/AE LOCK + RIGHT** while switching on (the GX80's
+PLAYBACK + AF/AE LOCK + RIGHT does not work on the G80, and on another dial position the combo gives normal USB). The USB
+service interface `04da:2370` then appears. Holding DISPLAY also starts the camera without NOVA. On a normal start
+`2370` appears only with init_state 0x40426 = 0 (region unlocked); with 25p / 50p on (state 1) it is `2372`, so the NOVA
+Installer needs the DISPLAY start and NOVA Webcam needs 30p / 60p. A DISPLAY start with state 1 turns it into 2 (0x178dc0);
+the unlock save (PLAYBACK, hold AF/AE LOCK + UP, switch off) then sets 0 (0x314e52).
+
+**Settings block (G80):** 0x40000 (0x4800 bytes) plus a slot image at 0x44800, from two flash slots (0x40c20000 /
+0x40c40000, writer 0x32591a). Start-up (0x2daa40) keeps 0x40000 when its generation token 0x40416 matches the slot's,
+otherwise copies the slot over it. 0x40416 is that token, not a USB flag: an earlier note here (and builds 8cc2887 /
+fr3-fr5) wrote it and made the camera load the other copy. Do not write it.
+
+**NOVA journal gotcha:** `p_poke16` / `p_poke8` note the old value in the warm-restart journal, and the next NOVA start
+writes it back. For a camera setting that has to survive power-off (like init_state), use a plain store. That cost a
+day of Frame rates tests on 18 Dec. Other U-area writes through `p_poke*` need the same check.
 
 Status words:
 
@@ -76,7 +85,7 @@ Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (
 | Operation lock (Lock DISP. / cursor keys / dials) | Verified 14 Dec. There is no on-screen sign that the lock is on; a toast or icon would help. |
 | NOVA Fn (Fn1, WB: Daylight, Style: Vivid, Open NOVA) | Verified 14 Dec after two fixes: Fn table address and the G80's moved mode / WB / style fields. |
 | USB webcam | Verified 15 Dec: 1920x1080 at 30 fps in the NOVA Webcam app (recording mode, live view, no HDMI cable). E2 USB reads reach 30 MB/s at 256 KiB chunks. Camera microphone (15 Dec): with the virtual HDMI attach the firmware's audio monitor (0xa0678 -> mon_out_rec_start) DMAs 48 kHz s16 stereo into ring 0x150f4500 (0x18000 B, write pointer 0x01d96da0); the PC follows it and serves http://127.0.0.1:8080/audio.wav, and picture + sound together at http://127.0.0.1:8080/obs for an OBS Browser source ("Control audio via OBS", ~0.1 s sound buffer). Verified in OBS 15 Dec. No camera code; no sound while recording. Notes below. |
-| Frame rates: 30p/60p or + 25p/50p (Video page) | Verified 18 Dec on an EG body (area 0x109). The camera picks its system frequency once at boot (0x178b98 -> word0 of 0x1d9c51c, read by the quality check 0x2e410c: 0 = list 0x662248, 1 = 0x66226a with 4K 25p, FHD 50p/25p, HD 25p). Word0 = 1 when the saved initial-settings state 0x40426 is not 0 and the area is one of the 24 PAL areas of 0xbf3f6. The row writes that state (0 or 1) and asks for a restart. Files checked: FHD 25.00 / 50.00 / 29.97 fps and 4K 25.00 fps, full length. With + 25p/50p AVCHD offers the PAL set only, and the USB service interface needs the PLAYBACK + AF/AE LOCK + RIGHT start. Changing word0 at run time is not enough: the sensor timing is set at boot (a Hidden-quality 25p id recorded 59.94 fps and stopped after 270 frames). |
+| Frame rates: 30p/60p or + 25p/50p (Video page) | Verified 18 Dec on an EG body (area 0x109). The camera picks its system frequency once at boot (0x178b98 -> word0 of 0x1d9c51c, read by the quality check 0x2e410c: 0 = list 0x662248, 1 = 0x66226a with 4K 25p, FHD 50p/25p, HD 25p). Word0 = 1 when the saved initial-settings state 0x40426 is not 0 and the area is one of the 24 PAL areas of 0xbf3f6. The row writes that state (0 or 1) and asks for a restart. Files checked: FHD 25.00 / 50.00 / 29.97 fps and 4K 25.00 fps, full length. With + 25p/50p AVCHD offers the PAL set only, the USB service interface needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p. The row writes the state with a plain store (not `p_poke16`, whose journal undid it at the next start); round trip both ways verified 18 Dec. Changing word0 at run time is not enough: the sensor timing is set at boot (a Hidden-quality 25p id recorded 59.94 fps and stopped after 270 frames). |
 | Webcam: camera HUD (experimental) | Verified 15 Dec on NOVA 1.0.3: the rear-screen info (mode, settings row, exposure row, Fn tabs, NOVA menu) over the webcam picture in true colours. The G80 draws no HDMI OSD in webcam mode, so the rear-screen OSD is used: 1024x768 surface, stride 4096 (hdr 0x164, UCAM_CAP_OSDSTR), pixels 0xRRGGBBAA (osd_flags bit 3), picture rectangle at LCD object +0x44/+0x4c. The PC overlays the whole 720x480 OSD when the picture is letterboxed (info rows sit in the bars), so the HUD is ~16 % flatter. Nothing is cropped: the camera draws its bottom bar to the LCD edge (OSD rows 424..474). The 1024x768 surface is the EVF size; rows/columns outside 720x480 hold stale EVF screens. With the eye at the EVF the layout is 1024x768 and the PC still shows only 720x480 (not handled). With the NOVA menu open the stream drops to ~11 fps |
 
 ## Untested (ported, needs a camera test)

@@ -5,6 +5,9 @@
 #include "lutgroups.h"
 #include "g9menu.h"   /* G9P */
 #include "i18n.h"
+#ifdef NOVA_G80
+#include "gx80.h"                                    /* dcache_clean for the Frame rates write */
+#endif
 #define N(a) (int)(sizeof(a) / sizeof(a[0]))
 #ifndef NOVA_VERSION
 #define NOVA_VERSION "slim 1"
@@ -214,12 +217,13 @@ extern int og_uv; void og_uv_changed(void);
 /* Frame rates (G80, 18 Dec 2026): the camera picks its system frequency once at boot (0x178b98 -> word0 of 0x1d9c51c,
  * read by the quality check 0x2e410c). With the saved initial-settings state (0x40426) not 0 and a PAL area, word0 = 1
  * and the camera's own Rec Quality list holds 25p/50p next to 30p/60p (verified: FHD 25/50/29.97p, 4K 25p files).
- * State 0 (regional rules off) gives 30p/60p only. The camera saves the state at power-off; it applies at the next start.
- * Cost of state 1: the USB service interface needs the DISPLAY + AF/AE LOCK + RIGHT start. A state-1 start also clears
- * 0x40416 (0xffff = service USB on a normal start), so going back to 30p / 60p writes it again (owner's G80, 18 Dec). */
+ * State 0 (regional rules off, the "region unlock") gives 30p/60p only. The camera saves the state at power-off; it
+ * applies at the next start. Cost of state 1: the USB service interface (04da:2370) only appears with the
+ * DISPLAY + AF/AE LOCK + RIGHT start (dial on P), so NOVA Webcam needs 30p / 60p. Round trip verified on the owner's G80.
+ * Do not touch 0x40416: it is the generation token of the two settings copies (0x40000 / slot image 0x44800, chosen
+ * at start-up by 0x2daa40), not a USB flag; writing it makes the camera load the other copy. */
 #define FR_STATE (((u32)0x40u << 12) | 0x426u)      /* in two parts: kept out of the v1.2 address rewrite */
 #define FR_AREA  (((u32)0x40u << 12) | 0x428u)
-#define FR_USB   (((u32)0x40u << 12) | 0x416u)      /* 0xffff = service USB (04da:2370) on a normal start; a state-1 start clears it */
 static int fr_sel, fr_init;
 static int fr_pal_area(void)                         /* the areas G80 0xbf3f6 turns into 50 Hz (0x15 -> 0x109, 0x11d -> 0x100) */
 {
@@ -234,8 +238,11 @@ static void fr_changed(item *it)
 {
     (void)it;
     if (fr_sel && !fr_pal_area()) { fr_sel = 0; menu_toast(tr("25p / 50p: not offered for this camera's region"), 2200); return; }
-    p_poke16(FR_STATE, (u16)(fr_sel ? 1 : 0));
-    if (!fr_sel) p_poke16(FR_USB, 0xffffu);          /* as the unlock save (AF/AE LOCK + UP at power-off) does, 18 Dec */
+    /* A plain store, not p_poke16: p_poke16 notes the old value in the warm-restart journal and the next NOVA start
+     * writes it back, which undid every change (owner's G80, 18 Dec). The D-cache clean makes sure the power-off save
+     * sees the new value. */
+    *(volatile u16 *)FR_STATE = (u16)(fr_sel ? 1 : 0);
+    dcache_clean((void *)(FR_STATE & ~0x3fu), 0x40);
     menu_toast(tr("Switch the camera off and on to apply"), 2400);
 }
 static const char *const FRN[] = {"30p / 60p", "+ 25p / 50p"};
@@ -252,7 +259,7 @@ static item it_video[] = {
  {"4K 24p", IT_CHOICE, FL_EXP, IC_MOVIE_FILTER, &cfg.c24, C24, N(C24), 0,0,0,0, video_changed, 0, "Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality", 0},
 #endif
 #ifdef NOVA_G80
- {"Frame rates", IT_CHOICE, 0, IC_MOVIE_FILTER, &fr_sel, FRN, 2, 0,0,0,0, fr_changed, 0, "+ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then NOVA Installer and NOVA Webcam need the DISPLAY + AF/AE LOCK + RIGHT start", 0},
+ {"Frame rates", IT_CHOICE, 0, IC_MOVIE_FILTER, &fr_sel, FRN, 2, 0,0,0,0, fr_changed, 0, "+ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p", 0},
 #endif
  {"Ultraviolet", IT_TOGGLE, FL_EXP, IC_VIGNETTE, &og_uv, 0,0, 0,0,0,0, uv_changed, 0, "Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look", 0},
  {"Synchro Scan", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
