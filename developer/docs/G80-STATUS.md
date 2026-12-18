@@ -1,6 +1,6 @@
 # G80 port: feature status
 
-Last updated: 2026-12-17. Branch `port/signature-resolver`. Published at `github.com/mockery903/nova`.
+Last updated: 2026-12-18. Latest release: `v1.0.6-g80` (Auto ISO in Creative Video M, wheel EC, Synchro Scan presets). Branch `port/signature-resolver`. Published at `github.com/mockery903/nova`.
 
 The one-app installer now installs, boots and removes NOVA end to end on a real G80 (verified 15 Dec): the card-boot
 layout fix (stage-1 `GX80LDR.BIN` + `NOVAG80.BIN`), the layout-aware RAM-key apply, and per-model auto-copy of the
@@ -35,9 +35,9 @@ The menu tags come from `developer/src/model_ui.c`. When a feature's status chan
 
 | Status | Rows |
 |---|---|
-| Done | 14 features |
-| Untested | 29 menu rows |
-| Soon | 7 menu rows |
+| Done | 24 features |
+| Untested | 10 menu rows, plus False colour and Live LUT long-list scrolling |
+| Soon | 8 menu rows |
 | Not possible | 1 row, plus 2 behaviours (see below) |
 
 Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (`developer/tools/port13/g80_gap.tsv`). Most of the unresolved ones belong to the Soon features.
@@ -58,7 +58,6 @@ Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (
 | Native WB / ISO / aperture / focus overlays | Work alongside NOVA. |
 | Synchro Scan | Verified 17 Dec (Creative Video M, 1080 30p, 100 Hz against 50 Hz mains): no banding from 1/30 to 1/800. Two fixes: menu 1/125 reaches the camera as 1/120 (now matched within half a 1/3 step), and a frequency longer than one frame (1080 30p reads the sensor at 60 fps, so below about 60 Hz) now shows "too low for this mode, use … Hz or more" instead of being cut silently. Still off from 1/1000 up: the camera recomputes the line count there (G80 0x29b632). |
 | Smooth ISO (Creative Video M) | Verified 18 Dec. Auto (NOVA meters, ISO 200 up to ISO Auto max.) and Manual (your ISO + EC, every click a smooth S-curve). With Synchro Scan the rear wheel is EC (1/3 EV a click, range set in the menu) and the shutter display holds 1/hz. EV and real ISO readout above the meter; the camera's own ISO is your setting, shown dimmed with a hollow SET tag. Recording: the camera's gain is 1 EV lower in record mode at the same ISO; NOVA passes that through in the same frame, so starting and stopping a recording changes nothing (siso28/29). |
-| Live LUT long-list scrolling | Taken from upstream PR #33. Model-independent. Not yet tried on the camera. |
 | Tone tuner, Colour mixer, WB warmth, WB tint | Verified 14 Dec. |
 | Red frame while recording | Verified 14 Dec. |
 | Film WB, Apply instantly | Verified 14 Dec. |
@@ -84,7 +83,8 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
 | Auto level control off | Record a clip with loud then quiet sound; on = the quiet part stays quiet (no pumping) | not yet |
 | Min. shutter speed, ISO Auto max. (video), Exposure offset adjust | Set a value and check the camera follows it | **Not working** (14 Dec): the patches are written (read live) but the camera does not follow them. Also said "v1.2 only" once (worked after a power cycle). Next: find which G80 code reads the Auto ISO table |
-| Synchro Scan | Creative Video mode, flickering light | **Works** (17 Dec) up to 1/800; see above |
+| False colour (NOVA Fn action) | Put False colour on a Fn button, press it: the Live LUT switches to false colour; press again: the LUT from before comes back | not yet |
+| Live LUT long-list scrolling | Taken from upstream PR #33, model-independent. Put more LUTs on the card than fit on one screen; scroll to the last one | not yet |
 | Screenshot | Test builds only; not in the normal build | — |
 
 ### USB webcam port notes (15 Dec, now Done)
@@ -122,7 +122,7 @@ Risks before the camera test:
 
 | Feature | What is missing | Estimate | Notes |
 |---|---|---|---|
-| Camera menu theme (**In progress**) | Found by content in live G80 RAM: palette `PAL_SRC` 0x6f6a00 (verified live), descriptor 0x6f6f00 (320 colours; the GX80 has 303, so colour indices need checking), widget tables `WTAB_LO` 0xb1f4ec / `WTAB_HI` 0xb213ac (same 0x1ec0 gap as on the GX80). Still open: `SET2`/`SET3` pointer tables, the renderer RAM `PAL_CUR`/`PAL_LIVE`/`PAL_LIVE_PM` (needs a normal-mode RAM read on the camera), and 13 layout code patches in postboot1. The G80 orders that code differently, so each patch site needs finding by hand (for example, the stock word for v1.2 0xa588c4 is at G80 0xa31092, not the portmap's 0xa3107e). Plus a RAM home for the 120 KiB image pool. | ½–1 day left | Plan: port the colours first, then the layout patches. The pool cannot go in high RAM: that space is live firmware in normal mode. |
+| Camera menu theme | Found by content in live G80 RAM: palette `PAL_SRC` 0x6f6a00 (verified live), descriptor 0x6f6f00 (320 colours; the GX80 has 303, so colour indices need checking), widget tables `WTAB_LO` 0xb1f4ec / `WTAB_HI` 0xb213ac (same 0x1ec0 gap as on the GX80). Still open: `SET2`/`SET3` pointer tables, the renderer RAM `PAL_CUR`/`PAL_LIVE`/`PAL_LIVE_PM` (needs a normal-mode RAM read on the camera), and 13 layout code patches in postboot1. The G80 orders that code differently, so each patch site needs finding by hand (for example, the stock word for v1.2 0xa588c4 is at G80 0xa31092, not the portmap's 0xa3107e). Plus a RAM home for the 120 KiB image pool. | ½–1 day left | Plan: port the colours first, then the layout patches. The pool cannot go in high RAM: that space is live firmware in normal mode. |
 | Save / restore camera settings (with Check file, Delete file) | The layout of the settings block the camera saves to flash. Check file and Delete file act on the saved file, so they wait for this | ½–1 day | The block is written to flash, so test carefully. |
 | 4K 24p, Open gate, Ultraviolet | The G80 has native 4K 24p, including 24.00p (encoder table in RAM at 0x1d89cfc.., w7 = 4). What is left is full width (no crop) and the 4:3 open gate. Settings fields read live on 14 Dec: Rec Quality S+0x276 (4K 24p = 0x2d, FHD 30p = 0x14, saved copy 0x400fe), Aspect S2+0x3c6 (0x100 = 4:3, 0x300 = 16:9), Rec Format S+0x1f8 (5 = MP4, 0 = AVCHD). Matches on the G80: sensor window movw 0x14321e..0x14323a (byte-identical), 4 timing words. Still missing: the key -> engine mode mapping. The G80 has no (key, mode, mode) table: not in any image, and not in live RAM 0xb60000..0x1200000 (read 14 Dec). Postboot2 loads at 0xd20000 like the GX80, but the G80 replaced the GX80 lookup at pb2 0x2be44 with different code (twin area pb2 0x2b4fc), so this needs decompiling the G80 movie-key path, the timing and LVM rows (the G80 has extra rows, so the indices shift), and 6 code sites that map to unrelated code. The build refuses to patch (commit 6d1b837). | 2–4 days, with several camera tests and some crash risk | Upstream PRs #18, #20 and #29 (GX85 open gate) become usable once these are found. |
 | Camera ISO display shows the real ISO (Smooth ISO) | Hook the code that DRAWS the native ISO numerals and give it NOVA's real ISO. Writing the setting byte S_ISO (S+0x1ee) is not an option: the camera adopts it into its exposure (hardware 18 Dec: written 1600 at a set 800, live gain went to 1600 until the camera restored it). Setter 0x2f79b0 writes 0x40076 and S_ISO. S_ISO readers in the image: 0x241dd0, 0x2a4fe4, 0x2decc4, 0x2e2b9c, 0x2f7002, 0x39f680, 0x39fdb2, 0x3b1616, 0x3b175c, 0x3b17c4, 0x243b1c, 0x38d3e2, 0x39d6ac, 0x3b1650, 0x3b193e, 0x3b195a, 0x3dd1e2, 0x3eacf0. 0x3eacf0 sits in 0x3eab9e (a switch on an item id, callers 0x3d85bc..0x3dc7b4): looks like Quick-menu code, not the live view. The draw path is not found yet. Interim: the camera's ISO is dimmed with a hollow SET tag (mock-up C, 18 Dec). | 2–4 h of disassembly, 2–3 camera tests | Backlog (user, 18 Dec). |
