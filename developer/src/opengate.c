@@ -161,9 +161,13 @@ static og_w W[] = {
     { GA(0x127,0x970), 4, 0x2074f640u, 0x4018f640u },     /*                  4:3 raw height 3096 */
     { GA(0x127,0x976), 4, 0x51f0f640u, 0x0120f241u },     /*                  4:3 raw width 4128 */
     { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV size switch: 3840x2160 -> 3328x2496 */
+    { GA(0x271,0x386), 4, 0xf8e1f001u, 0 /* bl og_lv_fmt */ },   /* LV format: the standby chooser's bl 0x27254c (upstream PR #18 on
+                                                            the GX85). A plain movw 0x123 here froze the picture at record start
+                                                            (hardware 18 Dec, lcd1): 4:3 only while not recording */
 };
 #define NA(a) (sizeof (a) / sizeof (a)[0])
 #define W_NREC 12
+#define W_LV (NA(W) - 1)
 static u32 nrec[0x3c / 4], nsub[0x154 / 4];
 static int armed, applied;
 volatile u32 og24_allow = 6;
@@ -175,6 +179,21 @@ static int stock(void)
 {
     for (u32 i = 0; i < NA(W); i++) if (rd(&W[i]) != W[i].o) return 0;
     return p_peek32(GA(0x6fd,0x56c)) == 0xb;              /* timing row 23 is still the terminator */
+}
+/* the camera's live-view format chooser calls this instead of 0x27254c (0x123 = 4:3 family, 0x315 = 16:9): the 4:3
+ * picture in standby, the camera's own answer while recording or in 4K Photo (flag 0x20bd43c), as on the GX85 */
+static u32 og_lv_fmt(void)
+{
+    if (!p_recording() && p_peek8(GA(0x20bd,0x43c)) == 0) return 0x123;
+    return ((u32 (*)(void))(GA(0x272,0x54c) | 1u))();
+}
+static u32 bl_word(u32 from, u32 to)
+{
+    i32 off = (i32)((to & ~1u) - (from + 4));
+    u32 s = ((u32)off >> 24) & 1, i1 = ((u32)off >> 23) & 1, i2 = ((u32)off >> 22) & 1;
+    u32 j1 = (~(i1 ^ s)) & 1, j2 = (~(i2 ^ s)) & 1;
+    u32 hi = 0xf000 | (s << 10) | (((u32)off >> 12) & 0x3ff), lo = 0xd000 | (j1 << 13) | (j2 << 11) | (((u32)off >> 1) & 0x7ff);
+    return hi | lo << 16;
 }
 static void build_nrec(void)
 {
@@ -189,6 +208,7 @@ static void build_nrec(void)
     set16(nrec, 0x08, 770); set16(nrec, 0x0a, 1100); set16(nrec, 0x0c, 3571);
     nrec[0x1c / 4] = (u32)nsub;
     W[W_NREC].v = (u32)nrec;
+    W[W_LV].v = bl_word(W[W_LV].a, (u32)og_lv_fmt);
 }
 static int og_apply(void)
 {
