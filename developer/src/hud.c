@@ -468,11 +468,23 @@ static void g80_chip_place(hud_elem *e)
 }
 static void g80_chip_tick(u32 now)
 {
-    static u32 t_last, ny_last;
+    static u32 t_last, ny_last[HUD_MAX];                                 /* per element: the chip and the Open gate tag */
+    /* back on live view (after the camera's menu, Q.MENU, playback): its own OSD comes back over a few frames. Wait for
+     * it before placing, and forget the spots blocked during the change (hardware 18 Dec: the Open gate tag flickered
+     * from spot to spot for seconds after a Rec Quality change) */
+    static int was_hidden = 1; int hid = hidden_reason_now() != 0;
+    if (was_hidden && !hid) {
+        for (int i = 0; i < G80_NBLK; i++) g80_blk[i].until = now;
+        u32 irq; hud_lock(&irq);
+        for (int i = 0; i < n_elem; i++) if (E[i].slot == HUD_SLOT_CHIP) { E[i].yield_until = now + 600; ny_last[i] = E[i].n_yield; }
+        hud_unlock(irq);
+        t_last = now - 100;                                              /* the periodic placement runs once it has settled */
+    }
+    was_hidden = hid;
     for (int i = 0; i < n_elem; i++) if (E[i].slot == HUD_SLOT_CHIP) {
         hud_elem *e = &E[i];
-        if (e->n_yield != ny_last) {                                     /* gave way: block that spot, move now */
-            ny_last = e->n_yield;
+        if (e->n_yield != ny_last[i]) {                                  /* gave way: block that spot, move now */
+            ny_last[i] = e->n_yield;
             if (e->placed) g80_block(e->y, e->h, now);
             if (e->want) { g80_chip_place(e); t_last = now; }
         }

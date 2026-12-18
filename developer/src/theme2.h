@@ -33,7 +33,9 @@
 #define T2_POOL_BYTES (120u * 1024u)    /* THEMEDCW 74,172 B + THEME2UI 42,356 B = 116,528 B (+16-byte alignment): was 160 KiB,
                                            cut for the HUD sprites (mod integration). --latin-ext (136 KiB DCW) would not fit: raise */
 #endif
+#ifndef T2_MAX_PATCH                    /* port13 G80: mkg80 shrinks it (the theme is not ported there) */
 #define T2_MAX_PATCH  1024            /* build 3: level 5 journals 706 words (emu); 1600 -> 1024 frees 9 KiB for the image */
+#endif
 
 /* returns number of journalled words (>= 0) or < 0: -1 firmware check, -2 blob missing/corrupt, -3 pool, -4 journal,
  * -5 UI-task call unavailable (font part); on error everything already applied is rolled back. */

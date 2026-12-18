@@ -11,7 +11,7 @@
  *   darkening       up to 48 solid tiles outside the frame guide (no sprite memory; tiles over native info yield)
  *   safe area       up to 32 solid line segments (90 % / 80 % of the picture)
  * slim (phase 1): the info bar, the scope (histogram / waveform / clipping map) and the audio meters are gone; nothing
- * borrows the menu's band buffer any more (ovl_band_claim stays as a no-op entry point). */
+ * borrows the menu's band buffer any more (ovl_band_claim stays as a no-op entry point), except the G80's Open gate tag. */
 #include "hud.h"
 #include "feat.h"
 #include "menu.h"
@@ -29,7 +29,7 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
  * (EV_W x EV_H, above the exposure meter); w / h of the element change with the use. The SS tag (Synchro Scan holds
  * the shutter) sits on the shutter value like the camera's own ISO tag. Positions: G80 LCD, Creative Video, full info
  * (bottom row: shutter 211..267, meter labels from y 429, frame line y ~442; an element yields to any native pixel). */
-#define MSG_W 264
+#define MSG_W 320                            /* 320 x 30 still fits spr_chip (EV_W x EV_H = 9680 px) */
 #define MSG_H 30
 #define MSG_Y 140
 #define EV_W 220
@@ -52,6 +52,17 @@ static u32 spr_ss[SS_W * SS_H] __attribute__((aligned(16)));
 #define IST_H 20
 static u32 spr_ist[IST_W * IST_H] __attribute__((aligned(16)));
 static hud_elem *e_ist, *e_isd[2]; static int ist_on;
+/* 18 Dec 2026 (mock-up agreed): Open gate tag, top centre below the camera's top row: what will be recorded, amber
+ * when Open gate is on but paused (Rec Quality not 4K 24p). */
+#define OGT_W 296                            /* two lines (mock-up agreed 18 Dec): mode, then sensor area -> file */
+#define OGT_H 40
+/* placed like the chip (hud.c g80_chip_place): the highest free spot in the top centre, re-placed when native OSD comes
+ * (hardware 18 Dec: fixed at y 90 it flickered and was partly covered) */
+/* the sprite lives in the menu's band buffer (fw.c, 138 KiB; no BSS room on the G80): lent while the menu is closed,
+ * taken back by ovl_band_claim() before any p_scratch() user or menu frame writes it; all of those run in NOVA's task */
+static hud_elem *e_ogt; static int ogt_on = -1;
+static void d_ogt(hud_elem *e, u32 *px, int w, int h, void *u);
+int og_paused(void);
 static void d_ist(hud_elem *e, u32 *px, int w, int h, void *u);
 int sg_hud(int *iso, int *ec, int *lim);
 static hud_elem *e_ss; static int chip_mode, chip_mw, ss_on = -1, ss_hz_drawn;
@@ -90,6 +101,18 @@ static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u)    /* the Synchro 
     int tw = g_text_w(&F_SM, t) + 12; if (tw > w) tw = w;
     feat_draw_tag((w - tw) / 2, 0, tw, h, t, ss_on == 1); g_noclip(); draw_end(px, w, h);
 }
+static void d_ogt(hud_elem *e, u32 *px, int w, int h, void *u)
+{
+    (void)e; (void)u; int p = ogt_on == 2;
+    const char *t1 = p ? "OPEN GATE paused  ·  set 4K 24p" : "OPEN GATE 4:3  ·  24p  ·  crop 1.11";
+    const char *t2 = p ? "recording normal 16:9" : "4128×3096 › 3328×2496  ·  oversampled";   /* sensor area > file; Barlow has no '→' (drew its box) */
+    draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h);
+    int a = g_text_w(&F_SM, t1), b = g_text_w(&F_SM, t2), tw = (a > b ? a : b) + 16; if (tw > w) tw = w; int x = (w - tw) / 2;
+    g_fill(x, 0, tw, h, RGBA(16, 16, 16, 200));
+    g_textb_c(&F_SM, w / 2, 17, t1, p ? RGB(255, 176, 32) : RGB(242, 242, 242), 0);
+    g_textb_c(&F_SM, w / 2, 35, t2, p ? RGB(214, 150, 40) : RGB(190, 190, 190), 0);
+    g_noclip(); draw_end(px, w, h);
+}
 static void d_ist(hud_elem *e, u32 *px, int w, int h, void *u)
 {
     (void)e; (void)u; draw_begin(px, w, h); g_clear(0); feat_draw_tag(0, 0, w, h, "SET", 1); draw_end(px, w, h);
@@ -101,6 +124,7 @@ static void setup(void)
     e_chip = hud_add(1, HUD_SLOT_CHIP, CHIP_W, CHIP_H, spr_chip, 0, d_chip, 0);
 #ifdef NOVA_G80
     e_ss = hud_add(2, HUD_SLOT_FIXED, SS_W, SS_H, spr_ss, 0, d_ss, 0); hud_place(e_ss, SS_X, SS_Y); hud_invalidate(e_ss);
+    { u32 bl; u32 *bp = nova_band(&bl); if (bl >= OGT_W * OGT_H * 4u) e_ogt = hud_add(5, HUD_SLOT_CHIP, OGT_W, OGT_H, bp, 0, d_ogt, 0); }
     e_ist = hud_add(3, HUD_SLOT_FIXED, IST_W, IST_H, spr_ist, 0, d_ist, 0);
     if (e_ist) { hud_place(e_ist, IST_X, IST_Y); e_ist->force = 1; e_ist->over = 1; }
     e_isd[0] = hud_add_solid(4, 36, 10, 0xffu); e_isd[1] = hud_add_solid(4, 80, 28, 0xffu);   /* numerals left of the tag / below it */
@@ -178,7 +202,11 @@ int ovl_init(void)
     return 1;
 }
 int ovl_refused(void) { return refused; }
+#ifdef NOVA_G80
+void ovl_band_claim(void) { if (e_ogt) { if (e_ogt->want) hud_show_sync(e_ogt, 0); ogt_on = -1; } }   /* the Open gate tag's sprite */
+#else
 void ovl_band_claim(void) {}                /* slim: no element borrows the band buffer any more */
+#endif
 /* frame guide segments for the current picture rect and setting (rebuilt only when something changed) */
 static void guides_update(void)
 {
@@ -211,7 +239,7 @@ void ovl_tick(u32 now)
     int feat_boot_chip_pending(void);
     int want_any = k || feat_boot_chip_pending() || cfg.guides || cfg.rec_frame2 || cfg.safe;
 #ifdef NOVA_G80
-    want_any |= cfg.hud && cfg.sscan;
+    want_any |= (cfg.hud && cfg.sscan) || cfg.open_gate;
 #endif
     if (!ready || !hud_installed()) { if (!want_any || !ovl_init()) return; }
     /* chip */
@@ -240,6 +268,8 @@ void ovl_tick(u32 now)
       ss_on = s; }
     { int iso, ec, lim, on = cfg.hud && sg_hud(&iso, &ec, &lim) != 0;   /* the camera's ISO is a setting while Smooth ISO runs */
       if (on != ist_on) { ist_on = on; hud_show(e_ist, on); hud_show(e_isd[0], on); hud_show(e_isd[1], on); } }
+    { int o = !cfg.open_gate ? 0 : og_paused() ? 2 : 1;                 /* Open gate tag: 1 active, 2 paused */
+      if (e_ogt && o != ogt_on) { ogt_on = o; if (o) hud_invalidate(e_ogt); hud_show(e_ogt, o != 0); } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
     /* recording frame */

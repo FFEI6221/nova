@@ -1565,7 +1565,7 @@ void feat_tick(u32 now, int open)
         /* [video-fix 3] 24p open gate re-points readout + encoder entry 13: undo if Rec Quality leaves 4K 24p */
 #ifdef NOVA_G80
         { extern int og_poll(void); int r = og_poll();  /* G80: pause / resume with Rec Quality; Open gate stays on */
-          if (r) { set_status(r > 0 ? "Open gate 4:3 24p active: 3328x2496, crop 1.11" : "Open gate paused: set Rec Quality 4K 24p"); menu_toast(feat_status(), 2500); } }
+          if (r) { set_status(r > 0 ? "Open gate active: 3328x2496" : "Open gate paused: set 4K 24p"); menu_toast(feat_status(), 4000); } }
 #else
         if (og_is24() && !p_recording() && p_peek8(S_BASE + 0x1db) != 0x28) { og_set(0); cfg.open_gate = 0; set_status("Open gate off: Rec Quality was changed"); menu_toast(feat_status(), 2500); }
 #endif

@@ -220,7 +220,7 @@ G80_LAYOUT = [
     # natmenu str_ptr signature: G80 str_ptr starts movw r1,#0x2062 (live RAM), the v1.2 word is movw r1,#0x1fd6 (the
     # word rewrite only swaps words of the same instruction)
     ("src/natmenu.c", "{0x00a0a380u, 0x71d6f641u}", "{0x00a0a380u, 0x0162f242u}", 1),
-    ("build.sh", "-O3 ", "-Oz -DT2_POOL_BYTES=16u ", 1),
+    ("build.sh", "-O3 ", "-Oz -DT2_POOL_BYTES=16u -DT2_MAX_PATCH=16 ", 1),
     ("build.sh", 'LIST="fw ', 'LIST="fw aeabi_rt ', 1),
     ("nova.ld", ".far 0x7dd300 ", ".far 0x913000 ", 1),
     ("nova.ld", "__far_end <= 0x800000", "__far_end <= 0x918000", 1),

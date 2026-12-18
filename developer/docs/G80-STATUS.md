@@ -145,7 +145,7 @@ Risks before the camera test:
 | Camera ISO display shows the real ISO (Smooth ISO) | Hook the code that DRAWS the native ISO numerals and give it NOVA's real ISO. Writing the setting byte S_ISO (S+0x1ee) is not an option: the camera adopts it into its exposure (hardware 18 Dec: written 1600 at a set 800, live gain went to 1600 until the camera restored it). Setter 0x2f79b0 writes 0x40076 and S_ISO. S_ISO readers in the image: 0x241dd0, 0x2a4fe4, 0x2decc4, 0x2e2b9c, 0x2f7002, 0x39f680, 0x39fdb2, 0x3b1616, 0x3b175c, 0x3b17c4, 0x243b1c, 0x38d3e2, 0x39d6ac, 0x3b1650, 0x3b193e, 0x3b195a, 0x3dd1e2, 0x3eacf0. 0x3eacf0 sits in 0x3eab9e (a switch on an item id, callers 0x3d85bc..0x3dc7b4): looks like Quick-menu code, not the live view. The draw path is not found yet. Interim: the camera's ISO is dimmed with a hollow SET tag (mock-up C, 18 Dec). | 2–4 h of disassembly, 2–3 camera tests | Backlog (user, 18 Dec). |
 | 4K bitrate (experimental) | Encoder tables | — | Low priority. The same experiment left a GX80 in a lasting failure state. |
 
-## Open gate port map (18 Dec 2026, offline; nothing tested on the camera yet)
+## Open gate port map (18 Dec 2026, offline map; working chain tested on the camera, see "Open gate limits")
 
 G80 keys are not mapped by code: a key record table at 0x5363f4 (0xbb rows of 64 bytes: +0 key, +4 class, +8 rate code
 0 = 23.976 / 1 = 29.97 / 2 = 59.94 / 5 = 24.00, +0x24 size class 6 = 4:3 / 8 = UHD / 9 = FHD, +0x30 / +0x34 engine mode,
@@ -176,6 +176,45 @@ key stopped after ~4 s. Still to port: the 4K Photo drive check (v12 0x2b19bc, S
 Acceptance (issue frxncyyy/nova#40: a squeezed 16:9 is not open gate): same scene, tripod, native 4K 16:9 vs open gate.
 Pass only if a round object stays round (ratio within 2 %), the open gate frame shows scene above and below the 16:9 edge
 marks (expected ~30 % more height), at least the same width, and the file is 3328x2496, SAR 1:1, steady fps, full length.
+
+## Open gate limits (18 Dec 2026, tested on the camera)
+
+Working now: 4:3 at 24p. The sensor reads 4128x3096 (crop 1.11 against the full 4592x3448), and the file is 3328x2496.
+Clip P1080217 had all 132 of 132 frames clean.
+
+Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
+
+- **Encoder frame size.** H.264 level 5.1/5.2 allows at most 36,864 macroblocks (16x16) per frame, about 9.4 MP.
+  4128x3096 is 258x194 = 50,052 macroblocks, over the limit. 3328x2496 is 208x156 = 32,448, inside it.
+  Stock 4K 3840x2160 is 32,400.
+- **Fixed output sizes.** The resizer only knows the sizes in the YUV size switch 0x18d838: 640x480, 1280x720,
+  1920x1080, 3840x2160, 3504x2336, 3328x2496, 2880x2880 and 4096x2160. 3328x2496 (the 4K Photo 4:3 size) is the largest
+  4:3 entry.
+- **Downscaling is the better result.** The resize averages 4128 sensor pixels into 3328 file pixels. The picture is
+  sharper and less noisy than a 3328x2496 read straight off the sensor.
+- **Larger 4:3 file.** About 3520x2640 (220x165 = 36,300 macroblocks) is the largest 4:3 size inside the encoder limit,
+  +6 % per side. It is not in the size table. Getting it means patching a new resizer entry, and whether the hardware
+  accepts it is unknown (work order step 7, "Native").
+
+Why the crop is 1.11 and not the full sensor: the readout and processing path handles about 300 Mpx/s.
+
+| Readout | Rate | Result |
+|---|---|---|
+| Stock 4K 30p | 287 Mpx/s | clean |
+| 4K Photo 30p, 3568x2676 | 286 Mpx/s | clean |
+| 4128x3096 @ 24p | 307 Mpx/s | clean |
+| 4592x3448 @ 24p (full sensor) | 380 Mpx/s | bottom quarter torn in 61 of 95 frames (og15) |
+
+The 4K Photo mode is cropped for the same reason. Full-sensor 4:3 is only possible with a reduced readout (FHD path,
+about 1800x1352 raw), which is planned as Image Area "Full".
+
+The camera cannot play open gate clips back yet; they play on a computer. After recording, the GX80 "24.00p" repair
+(expo.c c24_fix_poll) still runs and rewrites the clip. The clips still decode cleanly; this is to be revisited at step 9
+(playback).
+
+Live view tag: two lines at the top centre, for example `OPEN GATE 4:3 · 24p · crop 1.11` over
+`4128×3096 › 3328×2496 · oversampled`, amber when paused. Its sprite borrows the menu's band buffer (no BSS room left on
+the G80), and it uses the chip's free-spot placement. The Barlow font has no '→' glyph: use '›'.
 
 ## Not possible
 
