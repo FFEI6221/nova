@@ -14,7 +14,7 @@ confirmed yet: tell us how it goes. It is not open to everyone yet.
    `G80__V16.bin`, `G85__V16.bin` or `G81__V16.bin`. The three are the same file with a different name, so any of
    them works, and the app writes it to the card under your camera's own name. You do not rename anything. We never
    give you Panasonic's file — you get it straight from them.
-2. **The NOVA release for the G80**, `NOVA-1.0.5-g80.zip` (or newer), from the
+2. **The NOVA release for the G80**, `NOVA-1.0.6-g80.zip` (or newer), from the
    [Releases page](https://github.com/mockery903/nova/releases). Put it in the app's `data/nova/` folder
    (`installer/data/nova/` in the source). Without it the camera gets ready for NOVA but starts with Panasonic's
    software. Do not build NOVA yourself: only the released files are tested on a camera.
