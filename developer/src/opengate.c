@@ -219,7 +219,8 @@ static int og_apply(void)
     applied = 1; return 0;
 }
 static void og_restore(void) { for (u32 i = NA(W); i-- > 0;) wr(&W[i], W[i].o); applied = 0; }
-static int og_ready(void) { return p_peek8(G80_QUALITY) == 0x2d && p_peek8(G80_FORMAT) == 5; }
+static int og_ready(void)                                 /* 4K Photo pauses it (hardware 18 Dec: its 4:3 readout became 4128x3096 = torn) */
+{ return p_peek8(G80_QUALITY) == 0x2d && p_peek8(G80_FORMAT) == 5 && p_peek8(GA(0x20bd,0x43c)) == 0; }
 
 int og_state(void) { return armed ? OG_43 : OG_OFF; }
 int og_is24(void) { return applied; }
