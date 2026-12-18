@@ -22,6 +22,7 @@ enum { OG_OFF = 0, OG_43 = 1 };
 int c24_fw_raw(int on, int exact24); extern int c24_full;
 int c24_state_get(void);
 
+#ifndef NOVA_G80
 typedef struct { u32 addr; u8 n; u8 orig[4]; u8 val[4]; } og_w;
 static int og_match(u32 a, const u8 *b, u32 n) { for (u32 i = 0; i < n; i++) if (p_peek8(a + i) != b[i]) return 0; return 1; }
 static void og_put(u32 a, const u8 *b, u32 n) { if (!og_match(a, b, n)) p_code_patch(a, b, n); }
@@ -87,10 +88,6 @@ int og_set(int mode)
 {
     if (mode == OG_OFF) { if (!applied) return 0; if (p_recording()) return -2; restore_all(); return 0; }
     if (applied) return 0;
-#ifdef NOVA_G80
-    /* G80: none of these sites is verified yet (several map to unrelated code whose own bytes would pass the guard). */
-    return -1;
-#endif
     if (p_recording()) return -2;
     if (p_peek8(0x01f600c8 + 0x15c) != 5) return -3;                       /* Rec Format MP4 */
     if (drive_4kphoto()) return -4;                                          /* case 5 belongs to 4K Photo then */
@@ -117,3 +114,121 @@ int og_set(int mode)
 void og_uv_changed(void) { if (applied && kind >= 6 && !p_recording() && fh_ok()) fh_write(); }
 /* slow loop: never leave case 5 patched in stock 4K Photo */
 int og_fh_poll(void) { if (applied && !p_recording() && drive_4kphoto()) { restore_all(); return 1; } return 0; }
+#else /* NOVA_G80 */
+/* G80 1.6 open gate 4:3 24p (18 Dec 2026, camera-verified: clip P1080217 3328x2496 24p AAC, 132/132 frames clean).
+ * Same sensor as the GX80 (timing sub-tables byte-identical; G80 mode 10 = GX80 mode 9), so the GX80 full-height chain
+ * ports 1:1; the G80 needs three extra sites because its movie pipeline sizes its buffers itself:
+ *  - qid 0x2d (Rec Quality 4K 24p) -> key 0x96 (3328x2496 4:3 24.00p, size class 6, twin of GX80 0x94); class 3 -> 1 (AAC)
+ *  - movie aspect 4:3 for qid 0x2d (0x33461a); capture window 16:9 -> 4:3 index (0x1289d2)
+ *  - sensor: rows {2,18,24,24} and {0xb,18,24,24} LVM 24 -> 36; LVM 36 = sensor mode 1 (full height), 24p, drive 0x40000024;
+ *    timing row 22 = (mode 1, 2398, NREC) with NREC/NSUB built from the mode-10 29.97 record + GX80 full_height values;
+ *    sensor window movw block 0x14321e.. (rows 0x23..0xde3, N 0xdce, = GX80 0x1091fa..)
+ *  - capture request 4128x3096 (0x12793e / 0x127ace)
+ *  - raw size picker 0x127846: video takes the aspect branch (NOPs 0x12795a, 0x12796c), 4:3 = 4128x3096 (0x127970/76)
+ *  - YUV size switch 0x18d838: 3840x2160 (index 3) -> 3328x2496 code (index 5): tbb byte 0x18d865
+ * The last two are global while applied (they would make FHD 4:3 and 4K 16:9 wrong), so the patches are only in place
+ * while Rec Quality is 4K 24p: og_poll() applies / pauses them (never while recording). 4592x3448 (full sensor) tears
+ * the bottom of most frames at 24p (pipeline throughput, as on the GX80): 4128x3096 is the clean maximum. */
+#define GA(h, l) (((u32)(h) << 12) | (u32)(l))           /* G80 address in two parts: kept out of the v1.2 address rewrite */
+#define G80_S         0x01f600c8u
+#define G80_QUALITY   (G80_S + 0x276u)                    /* Rec Quality: 0x2d = 4K 24p */
+#define G80_FORMAT    (G80_S + 0x1f8u)                    /* Rec Format: 5 = MP4 */
+typedef struct { u32 a; u8 n; u32 o, v; } og_w;
+static og_w W[] = {
+    { GA(0x2cf,0x1b6), 2, 0x2079, 0x2096 },               /* qid 0x2d -> key 0x96 */
+    { GA(0x536,0xdb8), 4, 3, 1 },                         /* key 0x96 class 3 -> 1 (AAC, as GX80 0x2d734a) */
+    { GA(0x334,0x61a), 2, 0x284f, 0x282d },               /* movie aspect 4:3 for qid 0x2d */
+    { GA(0x128,0x9d2), 2, 0x2002, 0x2000 },               /* capture window 16:9 -> 4:3 */
+    { GA(0x6f8,0x734), 4, 0xffff, 1 },                    /* LVM 36: sensor mode 1 */
+    { GA(0x6f8,0x7d4), 2, 0xffff, 24 },                   /*         nominal fps */
+    { GA(0x6f8,0x848), 2, 0xffff, 0x95e },                /*         fps x100 */
+    { GA(0x6f8,0x994), 4, 0xffff, 3 },
+    { GA(0x6f8,0x998), 4, 0xffff, 1 },
+    { GA(0x6f8,0xad4), 4, 0xffff, 0x40000024 },           /*         sensor drive id */
+    { GA(0x6fd,0x560), 4, 0xb, 1 },                       /* timing row 22: mode 1 */
+    { GA(0x6fd,0x564), 4, 0, 0x95e },                     /*                2398 */
+    { GA(0x6fd,0x568), 4, 0x006fc378, 0 },                /*                -> nrec (filled in og_apply) */
+    { GA(0x6f8,0x404), 4, 0x18, 0x24 },                   /* row {0xb,18,24,24}: LVM 24 -> 36 */
+    { GA(0x6f8,0x378), 4, 0x18, 0x24 },                   /* row {2,18,24,24}: LVM 24 -> 36 */
+    { GA(0x143,0x21e), 4, 0x10a1f240u, 0x0023f240u },     /* sensor window: first row 0x23 */
+    { GA(0x143,0x224), 4, 0x4055f640u, 0x50e3f640u },     /*                last row 0xde3 */
+    { GA(0x143,0x22e), 4, 0x21c5f640u, 0x51cdf640u },     /*                N-1 0xdcd */
+    { GA(0x143,0x23a), 4, 0x27c6f640u, 0x57cef640u },     /*                N 0xdce */
+    { GA(0x127,0x93e), 4, 0x17f0f241u, 0x0720f241u },     /* capture request width 4128 (movw r7) */
+    { GA(0x127,0xace), 4, 0x5078f640u, 0x4018f640u },     /* capture request height 3096 (movw r0) */
+    { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },               /* raw size picker: video takes the aspect branch */
+    { GA(0x127,0x96c), 2, 0xd00c, 0xbf00 },               /*                  16:9 index also -> 4:3 sizes */
+    { GA(0x127,0x970), 4, 0x2074f640u, 0x4018f640u },     /*                  4:3 raw height 3096 */
+    { GA(0x127,0x976), 4, 0x51f0f640u, 0x0120f241u },     /*                  4:3 raw width 4128 */
+    { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV size switch: 3840x2160 -> 3328x2496 */
+};
+#define NA(a) (sizeof (a) / sizeof (a)[0])
+#define W_NREC 12
+static u32 nrec[0x3c / 4], nsub[0x154 / 4];
+static int armed, applied;
+volatile u32 og24_allow = 6;
+int og_uv;
+static void set16(u32 *base, u32 off, u16 v) { u16 *h = (u16 *)((u8 *)base + off); *h = v; }
+static u32 rd(const og_w *w) { return w->n == 2 ? p_peek16(w->a) : p_peek32(w->a); }
+static void wr(const og_w *w, u32 v) { u8 b[4] = { (u8)v, (u8)(v >> 8), (u8)(v >> 16), (u8)(v >> 24) }; if (rd(w) != v) p_code_patch(w->a, b, w->n); }
+static int stock(void)
+{
+    for (u32 i = 0; i < NA(W); i++) if (rd(&W[i]) != W[i].o) return 0;
+    return p_peek32(GA(0x6fd,0x56c)) == 0xb;              /* timing row 23 is still the terminator */
+}
+static void build_nrec(void)
+{
+    static const u16 ro[] = { 0x10, 0x1a, 0x1c, 0x1e, 0x2a, 0x34, 0x46, 0x4a, 0xea, 0xf4, 0x100, 0x108 };
+    for (u32 i = 0; i < NA(nsub); i++) nsub[i] = p_peek32(GA(0x6fd,0x138) + 4 * i);       /* mode-10 29.97 sub-table */
+    for (u32 i = 0; i < NA(ro); i++) set16(nsub, ro[i], p_peek16(GA(0x6fc,0xf44) + ro[i]));  /* 24p rate fields (mode 9 23.98) */
+    set16(nsub, 0x46, 892); set16(nsub, 0x108, 892);
+    set16(nsub, 0x06, 18); set16(nsub, 0x0c, 3488); set16(nsub, 0x24, 244);               /* GX80 full_height_patch */
+    set16(nsub, 0x106, 872); set16(nsub, 0x13c, 872); set16(nsub, 0x10e, 2);
+    set16(nsub, 0x110, 878); set16(nsub, 0x112, 3166);
+    for (u32 i = 0; i < NA(nrec); i++) nrec[i] = p_peek32(GA(0x6fd,0x3e0) + 4 * i);
+    set16(nrec, 0x08, 770); set16(nrec, 0x0a, 1100); set16(nrec, 0x0c, 3571);
+    nrec[0x1c / 4] = (u32)nsub;
+    W[W_NREC].v = (u32)nrec;
+}
+static int og_apply(void)
+{
+    if (applied) return 0;
+    if (!stock()) return -1;
+    build_nrec();
+    for (u32 i = 0; i < NA(W); i++) wr(&W[i], W[i].v);
+    applied = 1; return 0;
+}
+static void og_restore(void) { for (u32 i = NA(W); i-- > 0;) wr(&W[i], W[i].o); applied = 0; }
+static int og_ready(void) { return p_peek8(G80_QUALITY) == 0x2d && p_peek8(G80_FORMAT) == 5; }
+
+int og_state(void) { return armed ? OG_43 : OG_OFF; }
+int og_is24(void) { return applied; }
+int og_is24c(void) { return 0; }                          /* the GX80 24.00p playback mark (expo.c) is not ported */
+int og_is24c23(void) { return 0; }
+int og_fh_active(void) { return applied; }
+int og_paused(void) { return armed && !applied; }
+
+/* mode: OG_OFF disarms and restores. On: arms; the patches go in when Rec Quality is 4K 24p (og_poll).
+ * Returns 0 ok, <0 refused (nothing written). */
+int og_set(int mode)
+{
+    if (p_recording()) return -2;
+    if (mode == OG_OFF) { armed = 0; if (applied) og_restore(); return 0; }
+    if (!applied && !stock()) return -1;
+    armed = 1;
+    if (og_ready() && og_apply() < 0) { armed = 0; return -1; }
+    return 0;
+}
+/* slow loop: patches in while Rec Quality is 4K 24p, out (paused) otherwise; never while recording.
+ * Returns +1 applied, -1 paused, 0 no change. */
+int og_poll(void)
+{
+    if (!armed || p_recording()) return 0;
+    int want = og_ready();
+    if (want && !applied) return og_apply() == 0 ? 1 : 0;
+    if (!want && applied) { og_restore(); return -1; }
+    return 0;
+}
+void og_uv_changed(void) { }
+int og_fh_poll(void) { return 0; }
+#endif /* NOVA_G80 */
