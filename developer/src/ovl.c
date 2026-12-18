@@ -123,8 +123,92 @@ static void d_ist(hud_elem *e, u32 *px, int w, int h, void *u)
 }
 #endif
 
+#ifdef NOVA_G80
+/* 19 Dec TEST nat1: draw frame guides inside the camera's own GUI draw pass, like its native Guide Line (pb1 0x9f896e,
+ * called early in every live-view screen draw, before the icons). The entry (push {r1-r7,lr}; mov r4,r0) becomes a
+ * b.w to nat_guide_tramp, which draws ours with the GUI's fill_rect (pb1 0x9fb9f8: a0, a1, b0, b1, colour, mode;
+ * likely a = y, b = x; colour = palette index, 0x19 = the native guide colour) and replays the two instructions. */
+#define NGA(h, l) (((u32)(h) << 12) | (u32)(l))
+u32 nat_cont;                                                            /* read by the tramp: 0x9f8972 | 1 */
+static int nat_hooked;
+/* guide rectangles in GUI units (360x240: one unit = 2 LCD px): {a0, a1, b0, b1} = {y0, y1, x0, x1}, end exclusive.
+ * Built by NOVA's task (nat_build), read by the GUI task while it draws: a new list is published by its count. */
+#define NAT_MAX 64
+static volatile short nat_r[NAT_MAX][4]; static volatile int nat_n;
+#define NAT_SLOT 0x1f0u                                                  /* free GUI palette slot (0x10b..0x1ff are zero) */
+static volatile u32 nat_col = NAT_SLOT, nat_rgba;                        /* nat_rgba = NOVA guide colour, exact marker bits, opaque */
+static void nat_pal(void) { if (nat_rgba) *(volatile u32 *)(NGA(0x3dec, 0x718) + NAT_SLOT * 4u) = nat_rgba; }
+typedef void (*nat_fr_t)(int, int, int, int, u32, u32);
+#define NAT_FR ((nat_fr_t)(NGA(0x9fb, 0x9f8) | 1u))
+void nat_guides_draw(void)
+{
+    int n = nat_n; u32 c = nat_col; nat_pal();
+    for (int i = 0; i < n; i++) NAT_FR(nat_r[i][0], nat_r[i][1], nat_r[i][2], nat_r[i][3], c, 0);
+}
+/* the camera redraws one icon: clears its rect, redraws the guide clipped to it (pb1 0xa2cdbc), draws the icon. Ours
+ * follow the same way, clipped, on the same layer condition as the camera's ([0x3e056c0+0x451] == 1 vs the arg). */
+void nat_clip_wrap(int a0, int a1, int b0, int b1, u32 col, u32 layer)
+{
+    ((nat_fr_t)(NGA(0xa2c, 0xdbc) | 1u))(a0, a1, b0, b1, col, layer);
+    u32 f = p_peek8(NGA(0x3e05, 0x6c0) + 0x451) == 1; if (layer != f) return;
+    int n = nat_n; u32 c = nat_col; nat_pal();
+    for (int i = 0; i < n; i++) {
+        int y0 = nat_r[i][0] > a0 ? nat_r[i][0] : a0, y1 = nat_r[i][1] < a1 ? nat_r[i][1] : a1;
+        int x0 = nat_r[i][2] > b0 ? nat_r[i][2] : b0, x1 = nat_r[i][3] < b1 ? nat_r[i][3] : b1;
+        if (y0 < y1 && x0 < x1) NAT_FR(y0, y1, x0, x1, c, 0);
+    }
+}
+static int nat_add(int k, int x0, int y0, int x1, int y1)               /* LCD px rect -> GUI units */
+{
+    if (k >= NAT_MAX) return k;
+    int a0 = y0 / 2, a1 = (y1 + 1) / 2, b0 = x0 / 2, b1 = (x1 + 1) / 2;
+    if (a1 <= a0) a1 = a0 + 1; if (b1 <= b0) b1 = b0 + 1;
+    nat_r[k][0] = (short)a0; nat_r[k][1] = (short)a1; nat_r[k][2] = (short)b0; nat_r[k][3] = (short)b1; return k + 1;
+}
+/* the same geometry as guides_update, as rectangles: 2 px lines, 12 px dashes */
+static int nat_build(int kind, int x0, int y0, int x1, int y1, int a, int b, int ca, int cb)
+{
+    int k = 0;
+    if (kind == 1 || kind == 3) { k = nat_add(k, x0, a, x1, a + 2); k = nat_add(k, x0, b, x1, b + 2); }
+    if (kind == 2) { k = nat_add(k, a, y0, a + 2, y1); k = nat_add(k, b, y0, b + 2, y1); }
+    if (kind == 3) for (int l = 0; l < 2; l++) { int x = l ? cb : ca;
+        for (int y = y0; y < y1 && k < NAT_MAX; y += 24) { if ((y <= a + 2 && y + 12 >= a) || (y <= b + 2 && y + 12 >= b)) continue;
+            k = nat_add(k, x, y, x + 2, y + 12 < y1 ? y + 12 : y1); } }
+    return k;
+}
+__asm__(
+    "  .syntax unified\n  .thumb\n  .text\n"
+    "  .global nat_guide_tramp\n  .type nat_guide_tramp, %function\n  .thumb_func\n"
+    "nat_guide_tramp:\n"
+    "  push {r0, r1, r2, r3, r4, r5, r6, lr}\n"
+    "  bl nat_guides_draw\n"
+    "  pop {r0, r1, r2, r3, r4, r5, r6, lr}\n"
+    "  push {r1, r2, r3, r4, r5, r6, r7, lr}\n"
+    "  mov r4, r0\n"
+    "  ldr ip, =nat_cont\n  ldr ip, [ip]\n  bx ip\n"
+    "  .ltorg\n");
+void nat_guide_tramp(void);
+static void nat_hook(void)
+{
+    u32 at = NGA(0x9f8, 0x96e); if (nat_hooked) return;
+    if (p_peek8(at) != 0xfe || p_peek8(at + 1) != 0xb5 || p_peek8(at + 2) != 0x04 || p_peek8(at + 3) != 0x46) { nat_hooked = -1; return; }
+    nat_cont = NGA(0x9f8, 0x972) | 1u;
+    int off = (int)(((u32)nat_guide_tramp & ~1u) - (at + 4)); u32 o = (u32)off, s = (o >> 24) & 1, i1 = (o >> 23) & 1, i2 = (o >> 22) & 1;
+    u16 h1 = (u16)(0xf000 | (s << 10) | ((o >> 12) & 0x3ff)), h2 = (u16)(0x9000 | (((~(i1 ^ s)) & 1) << 13) | (((~(i2 ^ s)) & 1) << 11) | ((o >> 1) & 0x7ff));
+    u8 b[4] = { (u8)h1, (u8)(h1 >> 8), (u8)h2, (u8)(h2 >> 8) };
+    p_code_patch(at, b, 4); nat_hooked = 1;
+    u32 cs = NGA(0xa2c, 0xfd0);                                          /* bl 0xa2cdbc -> bl nat_clip_wrap */
+    if (p_peek8(cs) == 0xff && p_peek8(cs + 1) == 0xf7 && p_peek8(cs + 2) == 0xf4 && p_peek8(cs + 3) == 0xfe) {
+        off = (int)(((u32)nat_clip_wrap & ~1u) - (cs + 4)); o = (u32)off; s = (o >> 24) & 1; i1 = (o >> 23) & 1; i2 = (o >> 22) & 1;
+        h1 = (u16)(0xf000 | (s << 10) | ((o >> 12) & 0x3ff)); h2 = (u16)(0xd000 | (((~(i1 ^ s)) & 1) << 13) | (((~(i2 ^ s)) & 1) << 11) | ((o >> 1) & 0x7ff));
+        u8 c2[4] = { (u8)h1, (u8)(h1 >> 8), (u8)h2, (u8)(h2 >> 8) }; p_code_patch(cs, c2, 4); }
+}
+#endif
 static void setup(void)
 {
+#ifdef NOVA_G80
+    nat_hook();
+#endif
     e_chip = hud_add(1, HUD_SLOT_CHIP, CHIP_W, CHIP_H, spr_chip, 0, d_chip, 0);
 #ifdef NOVA_G80
     e_ss = hud_add(2, HUD_SLOT_FIXED, SS_W, SS_H, spr_ss, 0, d_ss, 0); hud_place(e_ss, SS_X, SS_Y); hud_invalidate(e_ss);
@@ -224,6 +308,14 @@ static void guides_update(void)
 #endif
     int key = kind | cfg.guides << 2 | cfg.guide_color << 6 | x0 << 9 | y0 << 19;
     if (key == g_key) return;
+#ifdef NOVA_G80
+    if (nat_hooked == 1) {                                               /* 19 Dec: drawn by the camera's own GUI pass */
+        nat_n = 0; __asm volatile("dmb ish" ::: "memory");
+        { u32 m = (osd(feat_guide_colour()) & 0xfefefe00u) | 0x000100ffu; nat_rgba = m; hud_set_under_mark(m); }   /* readouts draw over these */
+        int n = nat_build(kind, x0, y0, x1, y1, a, b, ca, cb); __asm volatile("dmb ish" ::: "memory"); nat_n = n;
+        kind = 0;                                                        /* NOVA's own pieces off */
+    }
+#endif
     g_key = key; ovl_counts[2]++;
     u32 irq; hud_lock(&irq);                                             /* re-shape the pool while the hook is out */
     for (int i = 0; i < NGUIDE; i++) if (e_guide[i]) e_guide[i]->want = 0;

@@ -94,6 +94,20 @@ static u32 rect_hash(u32 fb, int x, int y, int w, int h, int *zero)
 static u32 rows_write(u32 fb, int x, int y, int w, int r0, int r1, const u32 *src, u32 hsh, u32 *any, u32 solid)
 {
     u32 a = 0;
+#ifdef NOVA_G80
+    if (under_mark && !solid) {                                          /* 19 Dec: guide pixels (the mark colour, drawn by the
+                                           camera's GUI pass) stay where the sprite is transparent, and survive an erase */
+        for (int r = r0; r < r1; r++) {
+            u32 *d = (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4); const u32 *s = src ? src + r * w : 0;
+            DC_CLEAN_INV(d, (u32)w * 4);
+            for (int i = 0; i < w; i++) { u32 v = s ? s[i] : 0; if (!v && d[i] == under_mark) { hsh = hsh * 0x01000193u; continue; }
+                d[i] = v; a |= v; hsh = (hsh ^ v) * 0x01000193u; }
+            dcache_clean(d, (u32)w * 4);
+        }
+        if (any) *any |= a;
+        return hsh;
+    }
+#endif
     for (int r = r0; r < r1; r++) {
         u32 *d = (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4);
         if (src) { const u32 *s = src + r * w; for (int i = 0; i < w; i++) { u32 v = s[i]; d[i] = v; a |= v; hsh = (hsh ^ v) * 0x01000193u; } }
@@ -215,6 +229,7 @@ static int behind(const hud_elem *e)
         if (e->x < f->x + f->w && f->x < e->x + e->w && e->y < f->y + f->h && f->y < e->y + e->h) return 1; }
     return 0;
 }
+void hud_set_under_mark(u32 m) { under_mark = m; }
 static int info_off;                                                     /* DISP "no info" view: info elements hide */
 int hud_disp_mode(void) { return p_peek8(DISP_MODE); }
 #define NOT_BEHIND(e) && !behind(e) && !(e->info && info_off)

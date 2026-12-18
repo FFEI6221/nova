@@ -84,7 +84,8 @@ struct hud_elem {
 #endif
 };
 #ifdef NOVA_G80
-int hud_disp_mode(void);                  /* the camera's DISP. view (S+0x197 / G80 S+0x237) */
+int hud_disp_mode(void);
+void hud_set_under_mark(u32 m);           /* 19 Dec: OSD word of the guide lines the camera's GUI pass draws for NOVA */
 #define HUD_UNDER_MARK(c) (((c) & 0xfefefe00u) | 0x000100fdu)   /* a colour no native/NOVA pixel is likely to have exactly */
 #endif
 
