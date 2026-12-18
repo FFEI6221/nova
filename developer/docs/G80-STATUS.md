@@ -23,8 +23,8 @@ yet checked whether stock firmware does the same after a card swap.
 
 **G80 service mode (18 Dec):** hold **DISPLAY + AF/AE LOCK + RIGHT** while switching on (the GX80's PLAYBACK + AF/AE LOCK +
 RIGHT does not work on the G80). The USB service interface `04da:2370` then appears. Holding DISPLAY also starts the camera
-without NOVA. After the Frame rates round trip (init_state 1 then 0) a normal start enumerated as `04da:2372` again, so the
-row does not yet restore the service USB; being investigated.
+without NOVA. A start with init_state 1 also clears 0x40416 (0xffff = service USB on a normal start; the unlock save AF/AE LOCK + UP at
+power-off writes it back, diffed 18 Dec). Frame rates now writes 0xffff there when switching back to 30p / 60p.
 
 Status words:
 

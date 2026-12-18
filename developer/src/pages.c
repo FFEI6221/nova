@@ -215,9 +215,11 @@ extern int og_uv; void og_uv_changed(void);
  * read by the quality check 0x2e410c). With the saved initial-settings state (0x40426) not 0 and a PAL area, word0 = 1
  * and the camera's own Rec Quality list holds 25p/50p next to 30p/60p (verified: FHD 25/50/29.97p, 4K 25p files).
  * State 0 (regional rules off) gives 30p/60p only. The camera saves the state at power-off; it applies at the next start.
- * Cost of state 1: the USB service interface needs the PLAYBACK + AF/AE LOCK + RIGHT start again. */
+ * Cost of state 1: the USB service interface needs the DISPLAY + AF/AE LOCK + RIGHT start. A state-1 start also clears
+ * 0x40416 (0xffff = service USB on a normal start), so going back to 30p / 60p writes it again (owner's G80, 18 Dec). */
 #define FR_STATE (((u32)0x40u << 12) | 0x426u)      /* in two parts: kept out of the v1.2 address rewrite */
 #define FR_AREA  (((u32)0x40u << 12) | 0x428u)
+#define FR_USB   (((u32)0x40u << 12) | 0x416u)      /* 0xffff = service USB (04da:2370) on a normal start; a state-1 start clears it */
 static int fr_sel, fr_init;
 static int fr_pal_area(void)                         /* the areas G80 0xbf3f6 turns into 50 Hz (0x15 -> 0x109, 0x11d -> 0x100) */
 {
@@ -233,6 +235,7 @@ static void fr_changed(item *it)
     (void)it;
     if (fr_sel && !fr_pal_area()) { fr_sel = 0; menu_toast(tr("25p / 50p: not offered for this camera's region"), 2200); return; }
     p_poke16(FR_STATE, (u16)(fr_sel ? 1 : 0));
+    if (!fr_sel) p_poke16(FR_USB, 0xffffu);          /* as the unlock save (AF/AE LOCK + UP at power-off) does, 18 Dec */
     menu_toast(tr("Switch the camera off and on to apply"), 2400);
 }
 static const char *const FRN[] = {"30p / 60p", "+ 25p / 50p"};
@@ -249,7 +252,7 @@ static item it_video[] = {
  {"4K 24p", IT_CHOICE, FL_EXP, IC_MOVIE_FILTER, &cfg.c24, C24, N(C24), 0,0,0,0, video_changed, 0, "Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality", 0},
 #endif
 #ifdef NOVA_G80
- {"Frame rates", IT_CHOICE, 0, IC_MOVIE_FILTER, &fr_sel, FRN, 2, 0,0,0,0, fr_changed, 0, "+ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then NOVA Installer and NOVA Webcam need the PLAYBACK + AF/AE LOCK + RIGHT start", 0},
+ {"Frame rates", IT_CHOICE, 0, IC_MOVIE_FILTER, &fr_sel, FRN, 2, 0,0,0,0, fr_changed, 0, "+ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then NOVA Installer and NOVA Webcam need the DISPLAY + AF/AE LOCK + RIGHT start", 0},
 #endif
  {"Ultraviolet", IT_TOGGLE, FL_EXP, IC_VIGNETTE, &og_uv, 0,0, 0,0,0,0, uv_changed, 0, "Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look", 0},
  {"Synchro Scan", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
