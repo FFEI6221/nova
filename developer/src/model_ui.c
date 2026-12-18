@@ -8,7 +8,7 @@ static const char *const HIDE[] = {                                        /* co
     "Cinelike D / V in Photo Style",                                          /* the G80 has Cinelike D / V built in; NOVA's pointer rewrite range covers G80 firmware data */
 };
 static const char *const SOON[] = {                                        /* portable, not ported yet: greyed, "Not available yet" */
-    "4K 24p", "Open gate", "Ultraviolet",                                     /* sensor readout tables not found on G80 yet */
+    "4K 24p full width", "Open gate", "Ultraviolet",                          /* sensor readout tables not found on G80 yet; the G80 has its own 4K 24p */
     "4K bitrate (experimental)",                                              /* encoder tables: off on G80 until verified (risky even on GX80) */
     "Camera menu theme",                                                      /* theme2 tables / layout sites not ported yet */
     "Save / restore camera settings",                                         /* settings block layout (saved to flash) not mapped */

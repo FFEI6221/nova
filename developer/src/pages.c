@@ -210,13 +210,47 @@ static void sscan_hz_changed(item *it) { (void)it; if (cfg.sscan) feat_apply_ssc
 #endif
 static const char *inf_sshz(item *it) { (void)it; static char b[20]; b[0] = 0; char *p = b + fmt_int(b, cfg.sscan_hz / 100); *p++ = '.'; *p++ = (char)('0' + cfg.sscan_hz / 10 % 10); *p++ = (char)('0' + cfg.sscan_hz % 10); *p = 0; s_cat(p, " Hz"); return b; }
 extern int og_uv; void og_uv_changed(void);
+#ifdef NOVA_G80
+/* Frame rates (G80, 18 Dec 2026): the camera picks its system frequency once at boot (0x178b98 -> word0 of 0x1d9c51c,
+ * read by the quality check 0x2e410c). With the saved initial-settings state (0x40426) not 0 and a PAL area, word0 = 1
+ * and the camera's own Rec Quality list holds 25p/50p next to 30p/60p (verified: FHD 25/50/29.97p, 4K 25p files).
+ * State 0 (regional rules off) gives 30p/60p only. The camera saves the state at power-off; it applies at the next start.
+ * Cost of state 1: the USB service interface needs the PLAYBACK + AF/AE LOCK + RIGHT start again. */
+#define FR_STATE (((u32)0x40u << 12) | 0x426u)      /* in two parts: kept out of the v1.2 address rewrite */
+#define FR_AREA  (((u32)0x40u << 12) | 0x428u)
+static int fr_sel, fr_init;
+static int fr_pal_area(void)                         /* the areas G80 0xbf3f6 turns into 50 Hz (0x15 -> 0x109, 0x11d -> 0x100) */
+{
+    static const u16 A[] = { 0x102, 0x105, 0x107, 0x108, 0x109, 0x10a, 0x10b, 0x10e, 0x10f, 0x111, 0x112, 0x113, 0x114, 0x118,
+                             0x11b, 0x120, 0x124, 0x128, 0x129, 0x12a, 0x12b, 0x12c, 0x12d, 0x12e };
+    u32 a = p_peek16(FR_AREA); if (a == 0x15) a = 0x109;
+    for (u32 i = 0; i < sizeof A / sizeof A[0]; i++) if (a == A[i]) return 1;
+    return 0;
+}
+void fr_poll(void) { if (!menu_is_open() || !fr_init) { fr_sel = p_peek16(FR_STATE) != 0; fr_init = 1; } }
+static void fr_changed(item *it)
+{
+    (void)it;
+    if (fr_sel && !fr_pal_area()) { fr_sel = 0; menu_toast(tr("25p / 50p: not offered for this camera's region"), 2200); return; }
+    p_poke16(FR_STATE, (u16)(fr_sel ? 1 : 0));
+    menu_toast(tr("Switch the camera off and on to apply"), 2400);
+}
+static const char *const FRN[] = {"30p / 60p", "+ 25p / 50p"};
+#endif
 static void uv_changed(item *it) { (void)it; og_uv_changed(); }
 static item it_video[] = {
  {"Remove 29:59 limit", IT_TOGGLE, FL_EXP, IC_TIMER, &cfg.rec_limit_off, 0,0, 0,0,0,0, limit_changed, 0, "Patches the limit check in RAM; reverts at power cycle", 0},
  {"Hidden quality", IT_CHOICE, FL_EXP, IC_MOVIE_FILTER, &cfg.vq, VQN, N(VQN), 0,0,0,0, video_changed, 0, "Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off", 0},
  {"4K bitrate (experimental)", IT_CHOICE, FL_EXP, IC_SPEED, &cfg.br4k, BR4K, N(BR4K), 0,0,0,0, video_changed, 0, "4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start", 0},
  {"Open gate", IT_CHOICE, FL_EXP, IC_ASPECT_RATIO, &cfg.open_gate, GATE, N(GATE), 0,0,0,0, video_changed, 0, "Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo", 0},
+#ifdef NOVA_G80
+ {"4K 24p full width", IT_CHOICE, FL_EXP, IC_MOVIE_FILTER, &cfg.c24, C24, N(C24), 0,0,0,0, video_changed, 0, "Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality", 0},
+#else
  {"4K 24p", IT_CHOICE, FL_EXP, IC_MOVIE_FILTER, &cfg.c24, C24, N(C24), 0,0,0,0, video_changed, 0, "Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality", 0},
+#endif
+#ifdef NOVA_G80
+ {"Frame rates", IT_CHOICE, 0, IC_MOVIE_FILTER, &fr_sel, FRN, 2, 0,0,0,0, fr_changed, 0, "+ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then NOVA Installer and NOVA Webcam need the PLAYBACK + AF/AE LOCK + RIGHT start", 0},
+#endif
  {"Ultraviolet", IT_TOGGLE, FL_EXP, IC_VIGNETTE, &og_uv, 0,0, 0,0,0,0, uv_changed, 0, "Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look", 0},
  {"Synchro Scan", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
  {"Synchro Scan", IT_TOGGLE, FL_EXP, IC_SHUTTER_SPEED, &cfg.sscan, 0,0, 0,0,0,0, sscan_changed, 0, SS_HELP, 0},
