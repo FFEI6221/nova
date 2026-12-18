@@ -129,6 +129,38 @@ Risks before the camera test:
 | Camera ISO display shows the real ISO (Smooth ISO) | Hook the code that DRAWS the native ISO numerals and give it NOVA's real ISO. Writing the setting byte S_ISO (S+0x1ee) is not an option: the camera adopts it into its exposure (hardware 18 Dec: written 1600 at a set 800, live gain went to 1600 until the camera restored it). Setter 0x2f79b0 writes 0x40076 and S_ISO. S_ISO readers in the image: 0x241dd0, 0x2a4fe4, 0x2decc4, 0x2e2b9c, 0x2f7002, 0x39f680, 0x39fdb2, 0x3b1616, 0x3b175c, 0x3b17c4, 0x243b1c, 0x38d3e2, 0x39d6ac, 0x3b1650, 0x3b193e, 0x3b195a, 0x3dd1e2, 0x3eacf0. 0x3eacf0 sits in 0x3eab9e (a switch on an item id, callers 0x3d85bc..0x3dc7b4): looks like Quick-menu code, not the live view. The draw path is not found yet. Interim: the camera's ISO is dimmed with a hollow SET tag (mock-up C, 18 Dec). | 2–4 h of disassembly, 2–3 camera tests | Backlog (user, 18 Dec). |
 | 4K bitrate (experimental) | Encoder tables | — | Low priority. The same experiment left a GX80 in a lasting failure state. |
 
+## Open gate port map (18 Dec 2026, offline; nothing tested on the camera yet)
+
+G80 keys are not mapped by code: a key record table at 0x5363f4 (0xbb rows of 64 bytes: +0 key, +4 class, +8 rate code
+0 = 23.976 / 1 = 29.97 / 2 = 59.94 / 5 = 24.00, +0x24 size class 6 = 4:3 / 8 = UHD / 9 = FHD, +0x30 / +0x34 engine mode,
++0x38 tag) read by 0x24d710 and accessors 0x24d78e..0x24d822. Most open gate changes become data patches.
+
+| GX80 v1.2 | G80 1.6 | Confidence |
+|---|---|---|
+| aspect 0x36bc7a | 0x33461a (ids +5) | verified |
+| capture window 0xfa7fa | 0x1289d2 | verified |
+| sensor window movw 0x1091fa / 0x109200 / 0x10920a / 0x109216 | 0x14321e / 0x143224 / 0x14322e / 0x14323a | byte-identical |
+| capture width 0xf97a4 / height 0xf98dc | 0x12793e / 0x127ace | verified |
+| qid -> key 0x32b508 (qid 0x28 -> 0x79) | 0x2cf1b6 (qid 0x2d -> 0x79), function 0x2cf080 | verified |
+| key 0x94 (3328x2496 24.00p, mode 41) | key 0x96 (row 0x536db4, "FB") | structural |
+| key 0x94 at 23.976 (patch 41 -> 46) | key 0x97 (row 0x536df4, mode 46), native | structural |
+| key -> mode lookup pb2 0xd4be3c, table 0x1037a3c | pb2 0xd3e7f4 -> 0x24d822 -> record +0x30 / +0x34 | verified |
+| "pro" range 0x2d734a (AAC) | class word 0x536db8 3 -> 1 (0x536df8 for 0x97); predicates 0x24dac0.. | structural, effect a guess |
+| camera id 0x280a00 (0xb -> 0xd) | 0x2975be | structural |
+| row 14 LVM / fps 0x6b5a28 / 0x6b5a2c | 0x6f8508 (34 -> 36) / 0x6f850c | verified data |
+| LVM 35 arrays | LVM 36: 0x6f8734 / 0x6f87d4 / 0x6f8848 / 0x6f8994 / 0x6f8ad4 | verified data |
+| sensor mode 9 | mode 10 (GX80 modes 6..9 = G80 7..10) | verified |
+| timing row 21 0x6ba8d0.. | row 22 0x6fd560 / 64 / 68, terminator 0x6fd56c == 0xb | verified data |
+| record 0x6ba75c, subtables 0x6ba4b4 / 0x6ba2c0 | 0x6fd3e0, 0x6fd138 / 0x6fcf44 | byte-identical |
+| mode 1 / mode 9 descriptors 0x6b8d44 / 0x6ba450 | 0x6fb928 / 0x6fd0d4 | verified |
+
+Also native: keys 0x7d "QS4" (mode 41) and 0x7e "QS3" (mode 46), class 1, size 6 (4K Photo 4:3 24p?). On the GX80 a 4K Photo
+key stopped after ~4 s. Still to port: the 4K Photo drive check (v12 0x2b19bc, S+0x170) and the c24 full-width sensor set.
+
+Acceptance (issue frxncyyy/nova#40: a squeezed 16:9 is not open gate): same scene, tripod, native 4K 16:9 vs open gate.
+Pass only if a round object stays round (ratio within 2 %), the open gate frame shows scene above and below the 16:9 edge
+marks (expected ~30 % more height), at least the same width, and the file is 3328x2496, SAR 1:1, steady fps, full length.
+
 ## Not possible
 
 | Item | Why |
