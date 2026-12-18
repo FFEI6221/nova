@@ -235,6 +235,26 @@ Live view tag: two lines at the top centre, for example `OPEN GATE 4:3 · 24p ·
 `4128×3096 › 3328×2496 · oversampled`, amber when paused. Its sprite borrows the menu's band buffer (no BSS room left on
 the G80), and it uses the chip's free-spot placement. The Barlow font has no '→' glyph: use '›'.
 
+## Frame guides on the G80 (18–19 Dec 2026, tested on the camera)
+
+- With Open gate active the guides follow the 4:3 picture (40,0..680,480). New option "16:9 + 9:16" (G80 only): solid
+  16:9 lines, dashed 9:16 lines (12 px dash / 12 px gap) over the full picture height.
+- **Drawn "under" the icons, inside the UI plane.** Guide pixels go only where the OSD is empty (alpha < 16) or already
+  holds a guide pixel; camera icons and NOVA readouts stay on top, cut to their own pixels. Guide pixels carry their own
+  colour code (`HUD_UNDER_MARK`), so removing them never touches a camera pixel, and other NOVA elements treat them as
+  empty. They are added to each finished frame in the swap hook; the frame on screen is written only after 150 ms
+  without a swap. Writing it every tick (under1) fought the camera's redraws: flicker, ISO numerals covered.
+- DISP: in the camera's "no info" views (0, 10, 11, and the G80-only 14 = no info + histogram) NOVA hides its
+  information (chip, Open gate tag, ISO/EV tag, 100Hz label); guides, darkening, safe area and recording frame stay.
+  Seen on the G80: 3 = info + histogram, 13 = info + level gauge + histogram (same values as the GX80).
+- **A real layer between live view and UI: not usable.** The display block has video planes PIC1/PIC2 and graphics
+  planes A, B, C, D (= UI, id 6), E (id 7, the UI on HDMI) and F (id 8). F is never sourced or enabled by the firmware.
+  Test (pf1–pf4): plane F set up through `0x1984be` with the plane-E struct (bus address needs bit 0x10000000, like the
+  UI plane's `0x1564ed00`), enabled through v[9] in the visibility hook. Registers read back correct (shadow block
+  0x1db3c78 + 0x1e0..0x20c), but the strip never showed as a layer, also with the live picture off. Its colours only
+  appeared inside NOVA's opaque white EV/ISO numerals, away from its position (red/yellow flashes). Dead end; test code
+  removed. Planes A–C are above the UI (A = histogram/level gauge).
+
 ## Not possible
 
 | Item | Why |

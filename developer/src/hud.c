@@ -215,7 +215,9 @@ static int behind(const hud_elem *e)
         if (e->x < f->x + f->w && f->x < e->x + e->w && e->y < f->y + f->h && f->y < e->y + e->h) return 1; }
     return 0;
 }
-#define NOT_BEHIND(e) && !behind(e)
+static int info_off;                                                     /* DISP "no info" view: info elements hide */
+int hud_disp_mode(void) { return p_peek8(DISP_MODE); }
+#define NOT_BEHIND(e) && !behind(e) && !(e->info && info_off)
 #else
 #define NOT_BEHIND(e)
 #endif
@@ -229,7 +231,7 @@ static void under_in(hud_elem *e, u32 fb, int b, int show)
     under_mark = e->under;
     int hx[8][4], nh = 0;
     for (int i = 0; i < hi_end && nh < 8; i++) { const hud_elem *f = &E[i]; if (f->id >= HUD_LOW_ID || f == e) continue;
-        if (f->want && f->placed && e->x < f->x + f->w && f->x < e->x + e->w && e->y < f->y + f->h && f->y < e->y + e->h)
+        if (f->want && f->placed && !f->over && !(f->info && info_off) && e->x < f->x + f->w && f->x < e->x + e->w && e->y < f->y + f->h && f->y < e->y + e->h)
             { hx[nh][0] = f->x; hx[nh][1] = f->y; hx[nh][2] = f->x + f->w; hx[nh][3] = f->y + f->h; nh++; }
         if (nh < 8 && f->bw[b] && e->x < f->bx[b] + f->bw[b] && f->bx[b] < e->x + e->w && e->y < f->by[b] + f->bh[b] && f->by[b] < e->y + e->h)
             { hx[nh][0] = f->bx[b]; hx[nh][1] = f->by[b]; hx[nh][2] = f->bx[b] + f->bw[b]; hx[nh][3] = f->by[b] + f->bh[b]; nh++; } }
@@ -238,7 +240,9 @@ static void under_in(hud_elem *e, u32 fb, int b, int show)
         int y = e->y + r; u32 *d = (u32 *)(fb + (u32)y * OSD_STRIDE + (u32)e->x * 4); int ch = 0;
         DC_CLEAN_INV(d, (u32)e->w * 4);
         for (int i = 0; i < e->w; i++) {
-            u32 v = d[i]; if (v && v != m && v != old) continue;             /* native or another element: it stays on top */
+            u32 v = d[i]; if ((v & 255u) >= 16u && v != m && v != old) continue;   /* native or another element: it stays on top.
+                                           (Almost) transparent pixels count as empty: in the clean DISP view the camera leaves
+                                           invisible words where its exposure row was (seen 18 Dec: gaps in the bottom line) */
             u32 nv = s[r * e->w + i] ? m : 0; if (nv == v) continue;
             int x = e->x + i, in = 0;
             for (int k = 0; k < nh; k++) if (x >= hx[k][0] && x < hx[k][2] && y >= hx[k][1] && y < hx[k][3]) { in = 1; break; }
@@ -443,6 +447,9 @@ int hud_style(void)
     if (m == 0 || m == 10 || m == 11) st |= HUD_ST_INFO_OFF;
     if (m == 11 || m == 12 || m == 13) st |= HUD_ST_GAUGE;
     if (m == 3 || m == 13) st |= HUD_ST_HIST;
+#ifdef NOVA_G80
+    if (m == 14) st |= HUD_ST_INFO_OFF | HUD_ST_HIST;                    /* G80-only view (18 Dec): no info + histogram */
+#endif
     if (m == 10) return 0;                                               /* monitor-info black screen: no live view */
 #ifdef NOVA_G80
     u8 mode = p_peek8(S2_BASE + 0x3c0);                                 /* port13 G80: S2 mode field moved (+0x78) */
@@ -688,6 +695,7 @@ void hud_tick(u32 now)
     int st = hud_style();
     if (st != cur_style) { cur_style = st; hud_layout(); }
 #ifdef NOVA_G80
+    info_off = (st & HUD_ST_INFO_OFF) != 0;
     g80_chip_tick(now);
 #endif
     for (int i = 0; i < n_elem; i++) {

@@ -141,6 +141,9 @@ static void setup(void)
     for (int i = 0; i < 4; i++) { e_rec[10 + i] = hud_add(10, HUD_SLOT_FIXED, 4, 118, spr_rec, 0, 0, 0); hud_place(e_rec[10 + i], 0, 4 + i * 118);
                                   e_rec[14 + i] = hud_add(10, HUD_SLOT_FIXED, 4, 118, spr_rec, 0, 0, 0); hud_place(e_rec[14 + i], SCR_W - 4, 4 + i * 118); }
     for (int i = 0; i < NREC; i++) if (e_rec[i]) { e_rec[i]->seq = 1; e_rec[i]->dirty = 0; e_rec[i]->force = 1; }
+#ifdef NOVA_G80
+    { hud_elem *inf[] = { e_chip, e_ss, e_ogt, e_ist, e_isd[0], e_isd[1] }; for (unsigned i = 0; i < sizeof inf / sizeof inf[0]; i++) if (inf[i]) inf[i]->info = 1; }
+#endif
     for (int i = 0; i < NGUIDE; i++) { e_guide[i] = hud_add(20, HUD_SLOT_FIXED, 72, 2, spr_gh, 0, 0, 0); if (e_guide[i]) { e_guide[i]->seq = 1; e_guide[i]->dirty = 0; } }
     for (int i = 0; i < NDIM; i++) e_dim[i] = hud_add_solid(30, 4, 4, 0xffu);
     for (int i = 0; i < NSAFE; i++) e_safe[i] = hud_add_solid(31, 4, 4, 0xffu);
@@ -263,6 +266,9 @@ static void guides_update(void)
 /* NOVA task, menu closed, every loop (~30 ms): decide what is visible, redraw what changed, let the HUD write it */
 void ovl_tick(u32 now)
 {
+#ifdef NOVA_G80
+    { static int dm = -1; int m = hud_disp_mode(); if (m != dm) { static char t[24]; if (dm >= 0 && m != 0 && m != 1 && m != 3 && m != 10 && m != 11 && m != 12 && m != 13 && m != 14) { { const char *q = "DISP view "; for (int j = 0; j < 10; j++) t[j] = q[j]; } t[10] = (char)('0' + m / 10 % 10); t[11] = (char)('0' + m % 10); t[12] = 0; menu_toast(t, 2000); } dm = m; } }   /* G80: DISP values seen 3, 13 = GX80 enum (18 Dec); an unknown value shows a toast */
+#endif
     char t[80]; int k = feat_chip_text(t);
     int feat_boot_chip_pending(void);
     int want_any = k || feat_boot_chip_pending() || cfg.guides || cfg.rec_frame2 || cfg.safe;

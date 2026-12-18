@@ -76,12 +76,15 @@ struct hud_elem {
     u32 dimk;                             /* != 0: no sprite; darken the native pixels in the rect to dimk/256 (empty
                                              pixels get a translucent box), undone on erase; only over native pixels */
     u32 over;                             /* 1 = only where a native element is shown (rect not empty) */
+    u32 info;                             /* 18 Dec: 1 = information (chip, tags, readouts): hidden in the camera's
+                                             "no info" DISP view; composition aids (guides, frame) stay */
     u32 under;                            /* 18 Dec: != 0 = drawn UNDER everything: sprite pixels go only where the OSD is
                                              empty (or already this mark), every frame; camera icons and NOVA readouts stay
                                              on top pixel-exact. Value = the mark colour (HUD_UNDER_MARK) the sprite uses */
 #endif
 };
 #ifdef NOVA_G80
+int hud_disp_mode(void);                  /* the camera's DISP. view (S+0x197 / G80 S+0x237) */
 #define HUD_UNDER_MARK(c) (((c) & 0xfefefe00u) | 0x000100fdu)   /* a colour no native/NOVA pixel is likely to have exactly */
 #endif
 
