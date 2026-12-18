@@ -255,6 +255,15 @@ the G80), and it uses the chip's free-spot placement. The Barlow font has no 'â†
   appeared inside NOVA's opaque white EV/ISO numerals, away from its position (red/yellow flashes). Dead end; test code
   removed. Planes Aâ€“C are above the UI (A = histogram/level gauge).
 
+## Known issues (open)
+
+- **EV/ISO readout flashes yellow/red while the back wheel turns** (seen 19 Dec; also on build 7577696, so older than
+  the frame guide work; more often with frame guides on). Yellow/red are the camera's own exposure-popup colours
+  (value changing / out of range). Tried without effect: the readout on top of native UI pixels (`force`), and kept
+  visible during the firmware's message state. Likely the camera draws that popup on an overlay plane above the UI
+  plane (A/B/C, see "Frame guides on the G80"), which NOVA cannot cover from the UI plane. Next: find which plane
+  carries it and mask it in `disp_vis_hook` while the readout shows, or move the readout.
+
 ## Not possible
 
 | Item | Why |
