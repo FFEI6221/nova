@@ -21,6 +21,11 @@ Verified on the G80 with 1.0.5-g80: normal start, card out and in with the camer
 and in with the camera off (NOVA starts). In the last case the camera restarts once by itself before NOVA appears; not
 yet checked whether stock firmware does the same after a card swap.
 
+**G80 service mode (18 Dec):** hold **DISPLAY + AF/AE LOCK + RIGHT** while switching on (the GX80's PLAYBACK + AF/AE LOCK +
+RIGHT does not work on the G80). The USB service interface `04da:2370` then appears. Holding DISPLAY also starts the camera
+without NOVA. After the Frame rates round trip (init_state 1 then 0) a normal start enumerated as `04da:2372` again, so the
+row does not yet restore the service USB; being investigated.
+
 Status words:
 
 - **Done**: works on a real G80.

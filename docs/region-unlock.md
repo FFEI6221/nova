@@ -41,6 +41,9 @@ Before you start: insert a charged battery and an SD card, and switch the camera
 
 ### 1. Enter temporary service mode
 
+> **Lumix G80 / G85 / G81:** the buttons differ. Hold **DISPLAY + AF/AE LOCK + RIGHT** (not PLAYBACK) while
+> switching on (found by a tester on a G80, 18 Dec 2026). Holding DISPLAY also starts the camera without NOVA.
+
 1. Turn the mode dial to **P**.
 2. Press and hold all three buttons at the same time:
    - **PLAYBACK**
