@@ -1283,9 +1283,20 @@ static const struct { int w, h; } GUIDE[] = { {0,0}, {2390,1000}, {2000,1000}, {
 u32 feat_guide_colour(void) { return GUIDE_COL[cfg.guide_color < 0 || cfg.guide_color > 4 ? 0 : cfg.guide_color]; }
 /* guide lines inside the picture rect (x0,y0)-(x1,y1): returns 1 = two horizontal lines at *a, *b (letterbox),
  * 2 = two vertical lines at x *a, *b (pillarbox), 0 = none */
+#ifdef NOVA_G80
+/* 18 Dec 2026 (mock-up agreed): "16:9 + 9:16" = the 16:9 letterbox lines (ha, hb) and the 9:16 pillarbox lines (va, vb)
+ * of the picture rect at once, for a landscape and a social cut from one take (best on the 4:3 open gate frame) */
+int feat_guide_combo(int x0, int y0, int x1, int y1, int *ha, int *hb, int *va, int *vb)
+{
+    if (cfg.guides != 9) return 0;
+    int lw = x1 - x0, lh = y1 - y0, h = lw * 9 / 16, w = lh * 9 / 16;
+    if (h >= lh - 2 || w >= lw - 2) return 0;
+    *ha = y0 + (lh - h) / 2; *hb = *ha + h - 2; *va = x0 + (lw - w) / 2; *vb = *va + w - 2; return 1;
+}
+#endif
 int feat_guide_lines(int x0, int y0, int x1, int y1, int *a, int *b)
 {
-    if (cfg.guides <= 0 || cfg.guides > 8) return 0;
+    if (cfg.guides <= 0 || cfg.guides > 8) return 0;                    /* 9 (G80) = 16:9 + 9:16: two guides, no darkening */
     int gw = GUIDE[cfg.guides].w, gh = GUIDE[cfg.guides].h, lw = x1 - x0, lh = y1 - y0, h = lw * gh / gw;
     if (h < lh - 2) { int y = y0 + (lh - h) / 2; *a = y; *b = y + h - 2; return 1; }
     int w = lh * gw / gh; if (w >= lw - 2) return 0;
@@ -1313,7 +1324,12 @@ void feat_screenshot(void)
  *   - safely: the text goes to NOVA.NEW first and is read back, then NOVA.CFG is rewritten and read back, then NOVA.NEW is
  *     removed. A v2 file must end with the line "end": a cut-off file is rejected and NOVA.NEW (if valid) is used instead.
  * What is re-applied at start-up: feat_boot_apply() below. */
-#define CFG_ITEMS(X) X(look,0,400) X(look_strength,0,100) X(look_sat,-100,60) X(look_colour,0,1) X(rec_limit_off,0,1) X(guides,0,8) X(guide_color,0,4) X(guide_dim,0,5) \
+#ifdef NOVA_G80
+#define GUIDES_MAX 9                                             /* + "16:9 + 9:16" */
+#else
+#define GUIDES_MAX 8
+#endif
+#define CFG_ITEMS(X) X(look,0,400) X(look_strength,0,100) X(look_sat,-100,60) X(look_colour,0,1) X(rec_limit_off,0,1) X(guides,0,GUIDES_MAX) X(guide_color,0,4) X(guide_dim,0,5) \
     X(safe,0,2) X(theme,0,3) X(opacity,60,100) X(open_combo,0,2) \
     X(t_contrast,-50,50) X(t_shadows,-50,50) X(t_highlights,-50,50) X(t_black,0,30) X(t_white,0,30) X(t_mid,-50,50) X(hud,0,1) X(splash,0,3) X(rec_frame2,0,1) \
     X(cm_s0,-100,100) X(cm_s1,-100,100) X(cm_s2,-100,100) X(cm_s3,-100,100) X(cm_s4,-100,100) X(cm_s5,-100,100) X(cm_s6,-100,100) X(cm_s7,-100,100) \

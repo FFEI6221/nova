@@ -275,7 +275,11 @@ static item it_video[] = {
  {"Audio", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
  {"Auto level control off", IT_TOGGLE, FL_EXP, IC_MIC, &cfg.alc_off, 0,0, 0,0,0,0, assist_changed2, 0, "Fixed microphone gain: no pumping, but watch for clipping", 0},
 };
-static const char *const GUIDES[] = {"Off", "2.39:1", "2:1", "1.85:1", "16:9", "4:3", "1:1", "4:5", "9:16"};
+static const char *const GUIDES[] = {"Off", "2.39:1", "2:1", "1.85:1", "16:9", "4:3", "1:1", "4:5", "9:16"
+#ifdef NOVA_G80
+    , "16:9 + 9:16"
+#endif
+};
 static const char *const DIM[] = {"Off", "20%", "40%", "60%", "80%", "Black"};
 static const char *const SAFE[] = {"Off", "90% (action)", "80% (title)"};
 static item it_over[] = {

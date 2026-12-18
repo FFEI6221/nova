@@ -20,8 +20,12 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
 #define CHIP_W 176                           /* the HUD's CHIP slot (<= 176 wide: the scope's first place starts at x 384) */
 #define CHIP_H 28
 #define NREC 18
+#ifdef NOVA_G80
+#define NGUIDE 80                            /* 18 Dec: "16:9 + 9:16" = 2x20 line pieces + 2x20 short dashes */
+#else
 #define NGUIDE 40                            /* 14 Dec: 20 / 16 shorter pieces per line, so a piece that yields to
                                               native pixels leaves a smaller gap */
+#endif
 #define NDIM 48                              /* build 2: darkening tiles outside the frame guide (solid elements) */
 #define NSAFE 32                             /* build 2: safe-area frame segments (solid elements); 14 Dec: 80 / 60 px pieces */
 #ifdef NOVA_G80
@@ -212,12 +216,19 @@ static void guides_update(void)
 {
     int x0, y0, x1, y1, a = 0, b = 0; hud_image_rect(&x0, &y0, &x1, &y1);
     int kind = feat_guide_lines(x0, y0, x1, y1, &a, &b);
+#ifdef NOVA_G80
+    int ca = 0, cb = 0; { int feat_guide_combo(int, int, int, int, int *, int *, int *, int *); if (feat_guide_combo(x0, y0, x1, y1, &a, &b, &ca, &cb)) kind = 3; }
+#endif
     int key = kind | cfg.guides << 2 | cfg.guide_color << 6 | x0 << 9 | y0 << 19;
     if (key == g_key) return;
     g_key = key; ovl_counts[2]++;
     u32 irq; hud_lock(&irq);                                             /* re-shape the pool while the hook is out */
     for (int i = 0; i < NGUIDE; i++) if (e_guide[i]) e_guide[i]->want = 0;
     u32 c = osd(feat_guide_colour()); n_guides = 0;
+#ifdef NOVA_G80
+    c = HUD_UNDER_MARK(c);                                               /* 18 Dec: guides are drawn under icons/readouts */
+    for (int i = 0; i < NGUIDE; i++) if (e_guide[i]) e_guide[i]->under = c;
+#endif
     if (kind == 1) {                                                    /* letterbox: two horizontal lines, 20 segments each */
         int lw = x1 - x0, seg = (lw / 20) & ~3; if (seg > 72) seg = 72;
         for (int i = 0; i < 72 * 2; i++) spr_gh[i] = c;
@@ -230,6 +241,23 @@ static void guides_update(void)
             for (int k = 0; k < 16 && n_guides < NGUIDE; k++) { hud_elem *e = e_guide[n_guides++]; if (!e) continue;
                 e->w = 4; e->h = seg; e->spr[0] = e->spr[1] = sp; hud_place(e, xa, y0 + (lh - 16 * seg) / 2 + k * seg); e->seq++; e->want = 1; } }
     }
+#ifdef NOVA_G80
+    else if (kind == 3) {                                               /* 16:9 + 9:16: solid 16:9 lines (20 pieces each, as
+                                           kind 1), dashed 9:16 (12 px dash / 12 px gap); a dash that would cross a 16:9 line
+                                           is left out (two own pieces on one spot make one of them yield) */
+        int lw = x1 - x0, seg = (lw / 20) & ~3; if (seg > 72) seg = 72;
+        for (int i = 0; i < 72 * 2; i++) spr_gh[i] = c;
+        for (int l = 0; l < 2; l++) for (int k = 0; k < 20 && n_guides < NGUIDE; k++) { hud_elem *e = e_guide[n_guides++]; if (!e) continue;
+            e->w = seg; e->h = 2; e->spr[0] = e->spr[1] = spr_gh; hud_place(e, x0 + (lw - 20 * seg) / 2 + k * seg, l ? b : a); e->seq++; e->want = 1; }
+        int lh = y1 - y0, vs = lh / 40, nd = 20; if (vs > 60) vs = 60;
+        for (int i = 0; i < 4 * 60; i++) { spr_gvl[i] = (i & 3) < 2 ? c : 0; spr_gvr[i] = (i & 3) >= 2 ? c : 0; }
+        for (int l = 0; l < 2; l++) { int x = l ? cb : ca, xa = x & ~3; u32 *sp = (x - xa) < 2 ? spr_gvl : spr_gvr;
+            for (int k = 0; k < nd && n_guides < NGUIDE; k++) { int y = y0 + (lh - 2 * nd * vs) / 2 + 2 * k * vs;
+                if ((y <= a + 2 && y + vs >= a - 1) || (y <= b + 2 && y + vs >= b - 1)) continue;
+                hud_elem *e = e_guide[n_guides++]; if (!e) continue;
+                e->w = 4; e->h = vs; e->spr[0] = e->spr[1] = sp; hud_place(e, xa, y); e->seq++; e->want = 1; } }
+    }
+#endif
     hud_unlock(irq);
 }
 /* NOVA task, menu closed, every loop (~30 ms): decide what is visible, redraw what changed, let the HUD write it */

@@ -71,13 +71,21 @@ static int bufidx(u32 fb) { return fb == OSD1; }
 
 #define HASH0 0x811c9dc5u
 /* hash + 'all transparent' test of a rect in an OSD buffer (cache lines cleaned+invalidated first) */
+#ifdef NOVA_G80
+static u32 under_mark;                                                   /* the current mark of the under elements */
+static u32 swap_t;                                                       /* tick of the last LCD OSD swap */
+#endif
 static u32 rect_hash(u32 fb, int x, int y, int w, int h, int *zero)
 {
     u32 hsh = HASH0, any = 0;
     for (int r = 0; r < h; r++) {
         u32 *p = (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4);
         DC_CLEAN_INV(p, (u32)w * 4);
-        for (int i = 0; i < w; i++) { u32 v = p[i]; any |= v; hsh = (hsh ^ v) * 0x01000193u; }
+        for (int i = 0; i < w; i++) { u32 v = p[i];
+#ifdef NOVA_G80
+            if (v == under_mark) v = 0;                                  /* under-drawn guide pixels: free for everyone */
+#endif
+            any |= v; hsh = (hsh ^ v) * 0x01000193u; }
     }
     *zero = any == 0; return hsh;
 }
@@ -156,9 +164,24 @@ static int owner(hud_elem *e, u32 fb, int b, int x, int y, int w, int h)
     return OWN_NATIVE;
 }
 /* erase what e left in buffer b, if it is still ours */
+#ifdef NOVA_G80
+/* under elements: clear only our own mark pixels (m1 now, m2 the mark last written there) */
+static void under_clear(u32 fb, int x, int y, int w, int h, u32 m1, u32 m2)
+{
+    for (int r = 0; r < h; r++) {
+        u32 *d = (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4); int ch = 0;
+        DC_CLEAN_INV(d, (u32)w * 4);
+        for (int i = 0; i < w; i++) { u32 v = d[i]; if (v && (v == m1 || v == m2)) { d[i] = 0; ch = 1; } }
+        if (ch) dcache_clean(d, (u32)w * 4);
+    }
+}
+#endif
 static void erase_in(hud_elem *e, u32 fb, int b)
 {
     if (!e->bw[b]) return;
+#ifdef NOVA_G80
+    if (e->under) { under_clear(fb, e->bx[b], e->by[b], e->bw[b], e->bh[b], e->under, e->bhash[b]); e->bw[b] = 0; e->bunk[b] = 0; return; }
+#endif
     if (owner(e, fb, b, e->bx[b], e->by[b], e->bw[b], e->bh[b]) == OWN_OURS)
 #ifdef NOVA_G80
         { if (e->dimk) rows_dim(fb, e->bx[b], e->by[b], e->bw[b], e->bh[b], e->dimk, 1, 0); else
@@ -178,10 +201,62 @@ static void dim_in(hud_elem *e, u32 fb, int b)     /* hook, or the task with the
     e->bx[b] = e->x; e->by[b] = e->y; e->bw[b] = e->w; e->bh[b] = e->h; e->bseq[b] = e->seq; e->bunk[b] = 0; e->bhash[b] = hs;
 }
 #endif
+#ifdef NOVA_G80
+/* 18 Dec: guide lines, darkening tiles and safe-area lines (id >= 20) step aside for NOVA's own readouts (id < 20:
+ * ISO/EV tag, chip, Open gate tag, recording frame) where their rects overlap. Without this the two see each other as
+ * native pixels and whichever was drawn first keeps the spot (a guide piece won over the Auto ISO readout). */
+#define HUD_LOW_ID 20
+static int hi_end;                                                       /* elements [0, hi_end) hold every id < 20 */
+static int behind(const hud_elem *e)
+{
+    if (e->id < HUD_LOW_ID) return 0;
+    for (int i = 0; i < hi_end; i++) { const hud_elem *f = &E[i];
+        if (f->id >= HUD_LOW_ID || !f->want || !f->placed) continue;
+        if (e->x < f->x + f->w && f->x < e->x + e->w && e->y < f->y + f->h && f->y < e->y + e->h) return 1; }
+    return 0;
+}
+#define NOT_BEHIND(e) && !behind(e)
+#else
+#define NOT_BEHIND(e)
+#endif
+#ifdef NOVA_G80
+/* draw an under element into buffer b: its sprite pixels only where the OSD is empty or holds a mark of ours, never
+ * inside a shown NOVA readout (id < 20, whose transparent pixels must stay empty for its own bookkeeping) */
+static void under_in(hud_elem *e, u32 fb, int b, int show)
+{
+    if (e->bw[b] && (!show || e->bx[b] != e->x || e->by[b] != e->y || e->bw[b] != e->w || e->bh[b] != e->h)) erase_in(e, fb, b);
+    if (!show) return;
+    under_mark = e->under;
+    int hx[8][4], nh = 0;
+    for (int i = 0; i < hi_end && nh < 8; i++) { const hud_elem *f = &E[i]; if (f->id >= HUD_LOW_ID || f == e) continue;
+        if (f->want && f->placed && e->x < f->x + f->w && f->x < e->x + e->w && e->y < f->y + f->h && f->y < e->y + e->h)
+            { hx[nh][0] = f->x; hx[nh][1] = f->y; hx[nh][2] = f->x + f->w; hx[nh][3] = f->y + f->h; nh++; }
+        if (nh < 8 && f->bw[b] && e->x < f->bx[b] + f->bw[b] && f->bx[b] < e->x + e->w && e->y < f->by[b] + f->bh[b] && f->by[b] < e->y + e->h)
+            { hx[nh][0] = f->bx[b]; hx[nh][1] = f->by[b]; hx[nh][2] = f->bx[b] + f->bw[b]; hx[nh][3] = f->by[b] + f->bh[b]; nh++; } }
+    u32 m = e->under, old = e->bw[b] ? e->bhash[b] : m; const u32 *s = e->spr[e->pub & 1];
+    for (int r = 0; r < e->h; r++) {
+        int y = e->y + r; u32 *d = (u32 *)(fb + (u32)y * OSD_STRIDE + (u32)e->x * 4); int ch = 0;
+        DC_CLEAN_INV(d, (u32)e->w * 4);
+        for (int i = 0; i < e->w; i++) {
+            u32 v = d[i]; if (v && v != m && v != old) continue;             /* native or another element: it stays on top */
+            u32 nv = s[r * e->w + i] ? m : 0; if (nv == v) continue;
+            int x = e->x + i, in = 0;
+            for (int k = 0; k < nh; k++) if (x >= hx[k][0] && x < hx[k][2] && y >= hx[k][1] && y < hx[k][3]) { in = 1; break; }
+            if (in && nv) continue;
+            d[i] = nv; ch = 1;
+        }
+        if (ch) dcache_clean(d, (u32)e->w * 4);
+    }
+    e->bx[b] = e->x; e->by[b] = e->y; e->bw[b] = e->w; e->bh[b] = e->h; e->bseq[b] = e->seq; e->bunk[b] = 0; e->bhash[b] = m;
+}
+#endif
 /* hook path: whole element in one go (GPU idle, buffer not displayed) */
 static void compose_in(hud_elem *e, u32 fb, int b, u32 now)
 {
-    int show = e->want && e->placed && (int)(now - e->yield_until) >= 0;
+#ifdef NOVA_G80
+    if (e->under) { under_in(e, fb, b, e->want && e->placed); return; }
+#endif
+    int show = e->want && e->placed && (int)(now - e->yield_until) >= 0 NOT_BEHIND(e);
     if (e->bw[b] && (!show || e->bx[b] != e->x || e->by[b] != e->y || e->bw[b] != e->w || e->bh[b] != e->h)) erase_in(e, fb, b);
     if (!show) return;
 #ifdef NOVA_G80
@@ -219,6 +294,9 @@ void hud_swap_begin(u32 fb)
     if (!fb || (fb != OSD0 && fb != OSD1)) return;
     ST.swaps++;
     int b = bufidx(fb); ST.last_back = fb;
+#ifdef NOVA_G80
+    swap_t = p_ticks();
+#endif
     if (!any_shown(b)) return;                                           /* nothing of ours: leave the frame alone, no GPU wait */
     u32 t0 = p_ticks();
     if (sync_on) ((u32 (*)(void))EGL_WAIT_CLIENT)();                     /* GPU has finished the back buffer */
@@ -279,9 +357,18 @@ static void task_write(hud_elem *e, u32 now)
     u32 fb = osd_front(); if (!fb) return;
     if ((p_peek32(SHADOW_D) & ~0x10000000u) != fb) { ST.front_mismatch++; return; }   /* scan-out is not where we think: write nothing */
     int b = bufidx(fb);
-    int show = e->want && e->placed && !hidden_reason_now() && (int)(now - e->yield_until) >= 0;
+    int show = e->want && e->placed && !hidden_reason_now() && (int)(now - e->yield_until) >= 0 NOT_BEHIND(e);
     u32 s0 = swaps;
     if (hook_busy) return;                                               /* the hook will (re)compose this frame */
+#ifdef NOVA_G80
+    /* under2: only into a frame the camera has stopped drawing (no swap for 150 ms); while it redraws, the swap hook
+     * adds the lines to each finished frame. Writing the shown frame every tick fought the camera's own redraws
+     * (it clears an icon's area, NOVA refilled the line: flicker, ISO numerals covered) */
+    if (e->under) { if ((u32)(now - swap_t) < 150u) return;
+        u32 irq; if (!task_lock(&irq)) return;                           /* small (<= 72x2 / 4x60): one go under the lock */
+        if (swaps == s0 && osd_front() == fb) under_in(e, fb, b, show);
+        lock_rel(); irq_restore(irq); return; }
+#endif
     /* 1. erase a stale rect of ours in the front buffer (moved / hidden) */
     if (e->bw[b] && (!show || e->bx[b] != e->x || e->by[b] != e->y || e->bw[b] != e->w || e->bh[b] != e->h)) {
         u32 irq; if (!task_lock(&irq)) return;
@@ -374,6 +461,9 @@ int hud_style(void)
 }
 void hud_image_rect(int *x0, int *y0, int *x1, int *y1)
 {
+#ifdef NOVA_G80
+    { extern int og_is24(void); if (og_is24()) { *x0 = 40; *y0 = 0; *x1 = 680; *y1 = 480; return; } }   /* open gate: the 4:3 frame (LCD, step 2) */
+#endif
     u16 asp = p_peek16(S2_BASE + 0x67c);                                 /* 0x100 4:3, 0x200 3:2, 0x300 16:9, 0x400 1:1 */
     switch (asp) {                                                       /* monitor style (px, from the table at 0x3dfc1ac) */
     case 0x200: *x0 = 0;   *y0 = 0;  *x1 = 720; *y1 = 480; break;
@@ -433,7 +523,7 @@ static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
     for (int r = y0; r < y1; r++) {
         u32 *p = (u32 *)(fb + (u32)r * OSD_STRIDE);
         DC_CLEAN_INV(p + x0, (u32)(x1 - x0) * 4);
-        for (int i = x0; i < x1; i++) if (p[i]) {
+        for (int i = x0; i < x1; i++) if (p[i] && p[i] != under_mark) {
             if (self->bw[b] && i >= self->bx[b] && i < self->bx[b] + self->bw[b] && r >= self->by[b] && r < self->by[b] + self->bh[b]) continue;
             /* our own chip where it stands now also counts as free in a buffer whose bookkeeping says otherwise (a write
              * cut by a swap): seen on the camera as "no spot" -> chip hidden -> found again -> shown, i.e. flashing */
@@ -561,6 +651,9 @@ hud_elem *hud_add(int id, int slot, int w, int h, u32 *spr0, u32 *spr1, hud_draw
     e->draw = draw; e->user = user; e->dirty = 1;
     if (draw) { p_memset(spr0, 0, (u32)(w * h) * 4); if (spr1) p_memset(spr1, 0, (u32)(w * h) * 4); }   /* draw == 0: static sprite owned/filled by the caller (may be shared) */
     DMB(); n_elem++;
+#ifdef NOVA_G80
+    if (id < HUD_LOW_ID) hi_end = n_elem;
+#endif
     cur_style = -1;                                                      /* re-flow at the next tick */
     return e;
 }
