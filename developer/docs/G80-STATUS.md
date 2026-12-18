@@ -25,6 +25,8 @@ yet checked whether stock firmware does the same after a card swap.
 RIGHT does not work on the G80). The USB service interface `04da:2370` then appears. Holding DISPLAY also starts the camera
 without NOVA. A start with init_state 1 also clears 0x40416 (0xffff = service USB on a normal start; the unlock save AF/AE LOCK + UP at
 power-off writes it back, diffed 18 Dec). Frame rates now writes 0xffff there when switching back to 30p / 60p.
+Keeping 0xffff while 25p / 50p is on does not work: the next start drops back to 30p / 60p (tested 18 Dec). So with 25p / 50p
+on, NOVA Installer and NOVA Webcam need the DISPLAY start.
 
 Status words:
 
