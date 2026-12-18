@@ -1278,9 +1278,14 @@ void feat_draw_chip(int w, int h, const char *b, int kind)
     g_noclip();
 }
 /* frame guides: aspect ratio as w:h (index cfg.guides) */
-static const u32 GUIDE_COL[] = { RGB(255,255,255), RGB(255,196,0), RGB(255,60,60), RGB(60,220,120), RGB(60,200,255) };
+static const u32 GUIDE_COL[] = { RGB(255,255,255), RGB(255,196,0), RGB(255,60,60), RGB(60,220,120), RGB(60,200,255)
+#ifdef NOVA_G80
+    , RGB(150,150,150)                                                   /* 19 Dec: grey, close to the camera's own guide */
+#endif
+};
+#define GUIDE_COL_MAX ((int)(sizeof GUIDE_COL / sizeof GUIDE_COL[0]) - 1)
 static const struct { int w, h; } GUIDE[] = { {0,0}, {2390,1000}, {2000,1000}, {1850,1000}, {16,9}, {4,3}, {1,1}, {4,5}, {9,16} };
-u32 feat_guide_colour(void) { return GUIDE_COL[cfg.guide_color < 0 || cfg.guide_color > 4 ? 0 : cfg.guide_color]; }
+u32 feat_guide_colour(void) { return GUIDE_COL[cfg.guide_color < 0 || cfg.guide_color > GUIDE_COL_MAX ? 0 : cfg.guide_color]; }
 /* guide lines inside the picture rect (x0,y0)-(x1,y1): returns 1 = two horizontal lines at *a, *b (letterbox),
  * 2 = two vertical lines at x *a, *b (pillarbox), 0 = none */
 #ifdef NOVA_G80
@@ -1329,7 +1334,7 @@ void feat_screenshot(void)
 #else
 #define GUIDES_MAX 8
 #endif
-#define CFG_ITEMS(X) X(look,0,400) X(look_strength,0,100) X(look_sat,-100,60) X(look_colour,0,1) X(rec_limit_off,0,1) X(guides,0,GUIDES_MAX) X(guide_color,0,4) X(guide_dim,0,5) \
+#define CFG_ITEMS(X) X(look,0,400) X(look_strength,0,100) X(look_sat,-100,60) X(look_colour,0,1) X(rec_limit_off,0,1) X(guides,0,GUIDES_MAX) X(guide_color,0,GUIDE_COL_MAX) X(guide_dim,0,5) \
     X(safe,0,2) X(theme,0,3) X(opacity,60,100) X(open_combo,0,2) \
     X(t_contrast,-50,50) X(t_shadows,-50,50) X(t_highlights,-50,50) X(t_black,0,30) X(t_white,0,30) X(t_mid,-50,50) X(hud,0,1) X(splash,0,3) X(rec_frame2,0,1) \
     X(cm_s0,-100,100) X(cm_s1,-100,100) X(cm_s2,-100,100) X(cm_s3,-100,100) X(cm_s4,-100,100) X(cm_s5,-100,100) X(cm_s6,-100,100) X(cm_s7,-100,100) \

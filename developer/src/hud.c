@@ -73,6 +73,9 @@ static int bufidx(u32 fb) { return fb == OSD1; }
 /* hash + 'all transparent' test of a rect in an OSD buffer (cache lines cleaned+invalidated first) */
 #ifdef NOVA_G80
 static u32 under_mark;                                                   /* the current mark of the under elements */
+u32 nat_bg(int x, int y);                                                /* ovl.c: the camera-drawn line/band word at an LCD pixel, or 0 */
+static u32 dim_mark;                                                     /* 19 Dec: OSD word of the darkening the camera's GUI pass draws */
+#define IS_MARK(v) ((v) && ((v) == under_mark || (v) == dim_mark))
 static u32 swap_t;                                                       /* tick of the last LCD OSD swap */
 #endif
 static u32 rect_hash(u32 fb, int x, int y, int w, int h, int *zero)
@@ -83,7 +86,7 @@ static u32 rect_hash(u32 fb, int x, int y, int w, int h, int *zero)
         DC_CLEAN_INV(p, (u32)w * 4);
         for (int i = 0; i < w; i++) { u32 v = p[i];
 #ifdef NOVA_G80
-            if (v == under_mark) v = 0;                                  /* under-drawn guide pixels: free for everyone */
+            if (IS_MARK(v)) v = 0;                                  /* under-drawn guide pixels: free for everyone */
 #endif
             any |= v; hsh = (hsh ^ v) * 0x01000193u; }
     }
@@ -95,12 +98,17 @@ static u32 rows_write(u32 fb, int x, int y, int w, int r0, int r1, const u32 *sr
 {
     u32 a = 0;
 #ifdef NOVA_G80
-    if (under_mark && !solid) {                                          /* 19 Dec: guide pixels (the mark colour, drawn by the
+    if ((under_mark || dim_mark) && !solid) {                                          /* 19 Dec: guide pixels (the mark colour, drawn by the
                                            camera's GUI pass) stay where the sprite is transparent, and survive an erase */
         for (int r = r0; r < r1; r++) {
             u32 *d = (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4); const u32 *s = src ? src + r * w : 0;
             DC_CLEAN_INV(d, (u32)w * 4);
-            for (int i = 0; i < w; i++) { u32 v = s ? s[i] : 0; if (!v && d[i] == under_mark) { hsh = hsh * 0x01000193u; continue; }
+            for (int i = 0; i < w; i++) { u32 v = s ? s[i] : 0, o = d[i], bg = IS_MARK(o) ? o : nat_bg(x + i, y + r);
+                if (!v && bg) { if (o != bg) d[i] = bg; hsh = hsh * 0x01000193u; continue; }   /* the camera's line/band shows through */
+                if (v && bg && (v & 0xffu) < 0xffu) {                       /* premultiplied: sprite over the line/band */
+                    u32 k = 255u - (v & 0xffu), t = 0;
+                    for (int sh = 0; sh < 32; sh += 8) { u32 c = ((v >> sh) & 0xffu) + (((bg >> sh) & 0xffu) * k + 127u) / 255u; t |= (c > 255u ? 255u : c) << sh; }
+                    v = t; }
                 d[i] = v; a |= v; hsh = (hsh ^ v) * 0x01000193u; }
             dcache_clean(d, (u32)w * 4);
         }
@@ -230,6 +238,7 @@ static int behind(const hud_elem *e)
     return 0;
 }
 void hud_set_under_mark(u32 m) { under_mark = m; }
+void hud_set_dim_mark(u32 m) { dim_mark = m; }
 static int info_off;                                                     /* DISP "no info" view: info elements hide */
 int hud_disp_mode(void) { return p_peek8(DISP_MODE); }
 #define NOT_BEHIND(e) && !behind(e) && !(e->info && info_off)
@@ -545,7 +554,7 @@ static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
     for (int r = y0; r < y1; r++) {
         u32 *p = (u32 *)(fb + (u32)r * OSD_STRIDE);
         DC_CLEAN_INV(p + x0, (u32)(x1 - x0) * 4);
-        for (int i = x0; i < x1; i++) if (p[i] && p[i] != under_mark) {
+        for (int i = x0; i < x1; i++) if (p[i] && !IS_MARK(p[i])) {
             if (self->bw[b] && i >= self->bx[b] && i < self->bx[b] + self->bw[b] && r >= self->by[b] && r < self->by[b] + self->bh[b]) continue;
             /* our own chip where it stands now also counts as free in a buffer whose bookkeeping says otherwise (a write
              * cut by a swap): seen on the camera as "no spot" -> chip hidden -> found again -> shown, i.e. flashing */

@@ -137,12 +137,16 @@ static int nat_hooked;
 static volatile short nat_r[NAT_MAX][4]; static volatile int nat_n;
 #define NAT_SLOT 0x1f0u                                                  /* free GUI palette slot (0x10b..0x1ff are zero) */
 static volatile u32 nat_col = NAT_SLOT, nat_rgba;                        /* nat_rgba = NOVA guide colour, exact marker bits, opaque */
-static void nat_pal(void) { if (nat_rgba) *(volatile u32 *)(NGA(0x3dec, 0x718) + NAT_SLOT * 4u) = nat_rgba; }
+#define NAT_DSLOT 0x1f1u                                                 /* the darkening outside the frame guide */
+static volatile short nat_d[4][4]; static volatile int nat_dn; static volatile u32 nat_drgba;
+static void nat_pal(void) { if (nat_rgba) *(volatile u32 *)(NGA(0x3dec, 0x718) + NAT_SLOT * 4u) = nat_rgba;
+    if (nat_drgba) *(volatile u32 *)(NGA(0x3dec, 0x718) + NAT_DSLOT * 4u) = nat_drgba; }
 typedef void (*nat_fr_t)(int, int, int, int, u32, u32);
 #define NAT_FR ((nat_fr_t)(NGA(0x9fb, 0x9f8) | 1u))
 void nat_guides_draw(void)
 {
     int n = nat_n; u32 c = nat_col; nat_pal();
+    for (int i = 0, m = nat_dn; i < m; i++) NAT_FR(nat_d[i][0], nat_d[i][1], nat_d[i][2], nat_d[i][3], NAT_DSLOT, 0);
     for (int i = 0; i < n; i++) NAT_FR(nat_r[i][0], nat_r[i][1], nat_r[i][2], nat_r[i][3], c, 0);
 }
 /* the camera redraws one icon: clears its rect, redraws the guide clipped to it (pb1 0xa2cdbc), draws the icon. Ours
@@ -152,6 +156,11 @@ void nat_clip_wrap(int a0, int a1, int b0, int b1, u32 col, u32 layer)
     ((nat_fr_t)(NGA(0xa2c, 0xdbc) | 1u))(a0, a1, b0, b1, col, layer);
     u32 f = p_peek8(NGA(0x3e05, 0x6c0) + 0x451) == 1; if (layer != f) return;
     int n = nat_n; u32 c = nat_col; nat_pal();
+    for (int i = 0, m = nat_dn; i < m; i++) {
+        int y0 = nat_d[i][0] > a0 ? nat_d[i][0] : a0, y1 = nat_d[i][1] < a1 ? nat_d[i][1] : a1;
+        int x0 = nat_d[i][2] > b0 ? nat_d[i][2] : b0, x1 = nat_d[i][3] < b1 ? nat_d[i][3] : b1;
+        if (y0 < y1 && x0 < x1) NAT_FR(y0, y1, x0, x1, NAT_DSLOT, 0);
+    }
     for (int i = 0; i < n; i++) {
         int y0 = nat_r[i][0] > a0 ? nat_r[i][0] : a0, y1 = nat_r[i][1] < a1 ? nat_r[i][1] : a1;
         int x0 = nat_r[i][2] > b0 ? nat_r[i][2] : b0, x1 = nat_r[i][3] < b1 ? nat_r[i][3] : b1;
@@ -247,17 +256,43 @@ static int tiles(hud_elem **pool, int *n, int max, int xs, int ys, int xe, int y
     }
     return k;
 }
+#ifdef NOVA_G80
+/* the word the camera's pass left at LCD pixel (x,y): a guide line over a band, or 0 (NOVA's readouts blend onto it) */
+u32 nat_bg(int x, int y)
+{
+    int ux = x >> 1, uy = y >> 1;
+    for (int i = 0, n = nat_n; i < n; i++) if (uy >= nat_r[i][0] && uy < nat_r[i][1] && ux >= nat_r[i][2] && ux < nat_r[i][3]) return nat_rgba;
+    for (int i = 0, n = nat_dn; i < n; i++) if (uy >= nat_d[i][0] && uy < nat_d[i][1] && ux >= nat_d[i][2] && ux < nat_d[i][3]) return nat_drgba;
+    return 0;
+}
+#endif
 static void dim_update(void)
 {
     static const u8 A[6] = { 0, 51, 102, 153, 204, 255 };
     int x0, y0, x1, y1, a = 0, b = 0; hud_image_rect(&x0, &y0, &x1, &y1);
     int kind = cfg.guide_dim > 0 && cfg.guide_dim <= 5 ? feat_guide_lines(x0, y0, x1, y1, &a, &b) : 0;
+#ifdef NOVA_G80
+    int fx0 = x0, fy0 = y0, fx1 = x1, fy1 = y1;                          /* the camera's pass draws to the picture edge */
+#endif
     if (x0 < 8) x0 = 8; if (y0 < 8) y0 = 8; if (x1 > SCR_W - 8) x1 = SCR_W - 8; if (y1 > SCR_H - 8) y1 = SCR_H - 8;   /* the 0..7 px margin is the recording frame's */
     int key = kind | cfg.guides << 2 | cfg.guide_dim << 6 | x0 << 9 | y0 << 19;
     if (key == d_key) return;
     d_key = key;
     u32 irq; hud_lock(&irq); int n = 0; u32 col = A[cfg.guide_dim > 5 ? 5 : cfg.guide_dim < 0 ? 0 : cfg.guide_dim];
     for (int i = 0; i < NDIM; i++) if (e_dim[i]) e_dim[i]->want = 0;
+#ifdef NOVA_G80
+    if (nat_hooked == 1) {                                               /* 19 Dec: drawn by the camera's GUI pass, under its icons */
+        nat_dn = 0; __asm volatile("dmb ish" ::: "memory");
+        u32 m = col >= 255u ? 0x000100ffu : col;                         /* the camera drops the marker green on a see-through */
+        nat_drgba = m; hud_set_dim_mark(m);                              /* colour (19 Dec: wrote 00000066 for 00010066) */
+        int k = 0; short (*d)[4] = (short (*)[4])nat_d;
+        #define NAT_D(X0, Y0, X1, Y1) if ((X1) > (X0) && (Y1) > (Y0)) { d[k][0] = (short)((Y0) / 2); d[k][1] = (short)(((Y1) + 1) / 2); d[k][2] = (short)((X0) / 2); d[k][3] = (short)(((X1) + 1) / 2); k++; }
+        if (kind == 1) { NAT_D(fx0, fy0, fx1, a) NAT_D(fx0, b + 2, fx1, fy1) }
+        else if (kind == 2) { NAT_D(fx0, fy0, a, fy1) NAT_D(b + 2, fy0, fx1, fy1) }
+        #undef NAT_D
+        __asm volatile("dmb ish" ::: "memory"); nat_dn = col ? k : 0; kind = 0;
+    }
+#endif
     if (kind == 1) { tiles(e_dim, &n, NDIM, x0, y0, x1, a, 160, 64, col); tiles(e_dim, &n, NDIM, x0, b + 2, x1, y1, 160, 64, col); }
     else if (kind == 2) { tiles(e_dim, &n, NDIM, x0, y0, a, y1, 120, 64, col); tiles(e_dim, &n, NDIM, b + 2, y0, x1, y1, 120, 64, col); }
     hud_unlock(irq);

@@ -281,9 +281,15 @@ static const char *const GUIDES[] = {"Off", "2.39:1", "2:1", "1.85:1", "16:9", "
 #endif
 };
 static const char *const DIM[] = {"Off", "20%", "40%", "60%", "80%", "Black"};
+#ifdef NOVA_G80
+static const char *const GCOL[] = {"White", "Amber", "Red", "Green", "Blue", "Grey"};
+#endif
 static const char *const SAFE[] = {"Off", "90% (action)", "80% (title)"};
 static item it_over[] = {
  {"Frame guide", IT_CHOICE, FL_NEW, IC_CROP_FREE, &cfg.guides, GUIDES, N(GUIDES), 0,0,0,0, 0, 0, "Cinema and social-format frame lines over live view", 0},
+#ifdef NOVA_G80
+ {"Guide colour", IT_CHOICE, FL_NEW, IC_PALETTE, &cfg.guide_color, GCOL, N(GCOL), 0,0,0,0, 0, 0, "Colour of the frame guide and safe-area lines", 0},
+#endif
  {"Outside the frame", IT_CHOICE, FL_NEW, IC_VIGNETTE, &cfg.guide_dim, DIM, N(DIM), 0,0,0,0, 0, 0, "Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there", 0},
  {"Safe area", IT_CHOICE, FL_NEW, IC_CROP_FREE, &cfg.safe, SAFE, N(SAFE), 0,0,0,0, 0, 0, "Broadcast safe-area frame inside the picture (thirds and centre mark: use the camera's Guide Line / Center Marker)", 0},
 };
