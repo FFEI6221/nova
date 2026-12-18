@@ -66,4 +66,17 @@ audioprobe-out/
 # local recordings / captures (may contain voices or room video): never commit
 *.wav
 *.mjpeg
+*.mp4
+*.mov
+*.mts
+*.m2ts
+*.avi
+*.rw2
+*.heic
+*.mp3
+*.m4a
+*.aac
+*.flac
+DCIM/
+P[0-9][0-9][0-9][0-9][0-9][0-9][0-9].*
 webcam/engine/libusb/
