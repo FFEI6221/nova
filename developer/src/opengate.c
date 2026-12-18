@@ -161,6 +161,8 @@ static og_w W[] = {
     { GA(0x127,0x970), 4, 0x2074f640u, 0x4018f640u },     /*                  4:3 raw height 3096 */
     { GA(0x127,0x976), 4, 0x51f0f640u, 0x0120f241u },     /*                  4:3 raw width 4128 */
     { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV size switch: 3840x2160 -> 3328x2496 */
+    { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* movie display ratio {16,9} -> {4,3}: the LCD frame while recording
+                                                            is fitted to it (720x404 -> 640x480); format stays 0x315 */
     { GA(0x271,0x386), 4, 0xf8e1f001u, 0 /* bl og_lv_fmt */ },   /* LV format: the standby chooser's bl 0x27254c (upstream PR #18 on
                                                             the GX85). A plain movw 0x123 here froze the picture at record start
                                                             (hardware 18 Dec, lcd1): 4:3 only while not recording */

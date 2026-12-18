@@ -212,6 +212,25 @@ The camera cannot play open gate clips back yet; they play on a computer. After 
 (expo.c c24_fix_poll) still runs and rewrites the clip. The clips still decode cleanly; this is to be revisited at step 9
 (playback).
 
+LCD shape (step 2, tested on the camera, clip P1080251: 3328x2496, 4:3, 264 frames clean): with open gate the LCD
+showed the 4:3 picture stretched into the 16:9 window. Two changes, both only while open gate is applied:
+
+- **Before recording:** the live-view format chooser's call at 0x271386 goes to NOVA. It returns 0x123 (the 4:3 family)
+  when the camera is not recording and not in 4K Photo, otherwise the camera's own answer. This is the G80 twin of
+  upstream PR #18 (GX85).
+- **While recording:** the movie display ratio at 0x13d162 changes from {16,9} to {4,3}. The LCD frame is fitted to that
+  ratio (720x404 becomes 640x480), and the record format stays 0x315.
+
+Dead ends, all tested on the camera:
+
+| Change | Result |
+|---|---|
+| Format 0x123 during movie recording (plain patch, or record start reusing the standby format) | the picture froze, battery pull |
+| LCD layer display size 640x480 through set_layer | no scaling: the image was drawn 1:1 with garbage rows |
+| Format 0x30d -> 0x11a at 0x1ef726 | no effect |
+
+The LCD buffer size comes from the display-ratio fit in 0x18d8de -> 0x26f7be.
+
 Live view tag: two lines at the top centre, for example `OPEN GATE 4:3 · 24p · crop 1.11` over
 `4128×3096 › 3328×2496 · oversampled`, amber when paused. Its sprite borrows the menu's band buffer (no BSS room left on
 the G80), and it uses the chip's free-spot placement. The Barlow font has no '→' glyph: use '›'.
