@@ -468,7 +468,7 @@ static void build_nrec(void)
       W24S[W24S_NREC].v = (u32)rf; }
     { static u32 r30[0x3c / 4], s30[0x154 / 4];                                         /* og30m4a */
       for (u32 i = 0; i < NA(r30); i++) r30[i] = p_peek32(GA(0x6fb,0xedc) + 4 * i);      /* FHD 24p record */
-      set16(r30, 0x0c, 2988); set16(r30, 0x0a, 781);                                     /* mode 4's 29.97 VMAX / 0x0a */
+      set16(r30, 0x0c, 2988);   /* og30m4e bisect: 0x0a stays 792 (FHD 24p's) */                                     /* mode 4's 29.97 VMAX / 0x0a */
       for (u32 i = 0; i < NA(s30); i++) s30[i] = p_peek32(GA(0x6fb,0xd10) + 4 * i);      /* FHD 24p sub-table */
       set16(s30, 0x0c, 1716);
       static const u16 f30[] = { 0x2a, 0x34, 0xea, 0xf4, 0x100 };
