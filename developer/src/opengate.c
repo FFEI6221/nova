@@ -214,26 +214,45 @@ static og_w W34[] __attribute__((unused)) = {
     { GA(0x536,0xd78), 4, 3, 1 },                         /* key 0x95 class 3 -> 1 (AAC) */
     { GA(0x334,0x61a), 2, 0x284f, 0x2828 },               /* movie aspect 4:3 for qid 0x28 */
     { GA(0x128,0x9d2), 2, 0x2002, 0x2000 },               /* capture window 16:9 -> 4:3 */
+#ifndef OG34_SPLIT
     { GA(0x6f8,0x738), 4, 0xffff, 4 },                    /* LVM 37: sensor mode 4 (whole sensor 2x2) */
     { GA(0x6f8,0x7d6), 2, 0xffff, 30 },                   /*         nominal fps */
     { GA(0x6f8,0x84a), 2, 0xffff, 0xbb5 },                /*         fps x100 (2997) */
+#else                                                     /* og34s split test: LVM 37 = a copy of FHD LVM 26 */
+    { GA(0x6f8,0x738), 4, 0xffff, 2 },                    /* LVM 37: sensor mode 2 (FHD 2x2 strip) */
+    { GA(0x6f8,0x7d6), 2, 0xffff, 60 },
+    { GA(0x6f8,0x84a), 2, 0xffff, 5994 },
+#endif
     { GA(0x6f8,0x99c), 4, 0xffff, 3 },                    /*         movie class, as LVM 22 / 34 */
     { GA(0x6f8,0x9a0), 4, 0xffff, 1 },
+#ifndef OG34_SPLIT
     { GA(0x6f8,0xad8), 4, 0xffff, 0x40000024 },           /*         movie drive id (mode 10's) */
+#else
+    { GA(0x6f8,0xad8), 4, 0xffff, 0x40000005 },           /*         FHD 60p drive (LVM 26's) */
+#endif
     { GA(0x6f8,0x260), 4, 0x16, 0x25 },                   /* row {2,18,22,30}: LVM 22 -> 37 */
     { GA(0x6f8,0x3f0), 4, 0x16, 0x25 },                   /* row {0xa,18,22,30}: LVM 22 -> 37 */
     { GA(0x6f8,0x508), 4, 0x22, 0x25 },                   /* row {0xd,18,34,30}: LVM 34 -> 37 */
     { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },               /* raw size picker: video takes the aspect branch */
     { GA(0x127,0x96c), 2, 0xd00c, 0xbf00 },               /*                  16:9 index also -> 4:3 sizes */
+#ifndef OG34_SPLIT
     { GA(0x127,0x970), 4, 0x2074f640u, 0x60a8f240u },     /*                  4:3 raw height 2676 -> 1704 */
+#else
+    { GA(0x127,0x970), 4, 0x2074f640u, 0x5000f240u },     /*                  4:3 raw height 2676 -> 1280 (mode 2 rows) */
+#endif
     { GA(0x127,0x976), 4, 0x51f0f640u, 0x01e0f640u },     /*                  4:3 raw width 3568 -> 2272 */
     { GA(0x127,0x93e), 4, 0x17f0f241u, 0x07e0f640u },     /* capture request width 4592 -> 2272 */
+#ifndef OG34_SPLIT
     { GA(0x127,0xace), 4, 0x5078f640u, 0x60a8f240u },     /* capture request 4:3 height 3448 -> 1704 */
+#else
+    { GA(0x127,0xace), 4, 0x5078f640u, 0x5000f240u },     /* capture request 4:3 height 3448 -> 1280 */
+#endif
     { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV size switch: 3840x2160 -> 3328x2496 */
     { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* movie display ratio {16,9} -> {4,3} */
     { GA(0x6fd,0x4f0), 4, 0x006fc4ccu, 0 },               /* timing row 12 (mode 4, 2997) -> nrec4 (filled in og_apply) */
 };
 #define W34_NREC (NA(W34) - 1)
+#define OG34_SPLIT 1                                      /* og34s: does the 4K path take 2x2 data at all (stock FHD mode 2)? */
 #ifndef OG30_SET
 #define OG30_SET W34                                      /* W32 = 3:2 tall (og32d); W34 = mode-4 test og34c */
 #endif
@@ -297,7 +316,11 @@ static void build_nrec(void)
     for (u32 i = 0; i < NA(nrec4); i++) nrec4[i] = p_peek32(GA(0x6fc,0x4cc) + 4 * i);     /* stock mode 4 29.97 record */
     nrec4[0x1c / 4] = (u32)nsub4;
     set16(nrec4, 0x24, 1); set16(nrec4, 0x28, 1); set16(nrec4, 0x36, 2);                 /* mode 2's movie fields */
+#ifndef OG34_SPLIT
     W34[W34_NREC].v = (u32)nrec4;
+#else
+    W34[W34_NREC].v = W34[W34_NREC].o;                    /* og34s: mode 2 keeps its stock timing */
+#endif
 }
 /* 19 Dec diagnostic: the LVM -> sensor mode accessor 0x297e72 (cbz r0; ldr r0,[r0,#0x24]; ldr r1,=0x6f86a4;
  * ldr r0,[r1,r0,lsl #2]; bx lr), used by every sensor setup (0x1119c4..0x111a44), becomes a b.w to og_lvm_hook, which
