@@ -481,6 +481,23 @@ Live view tag: two lines at the top centre, for example `OPEN GATE 4:3 · 24p ·
 `4128×3096 › 3328×2496 · oversampled`, amber when paused. Its sprite borrows the menu's band buffer (no BSS room left on
 the G80), and it uses the chip's free-spot placement. The Barlow font has no '→' glyph: use '›'.
 
+### Picture shape on LCD / HDMI / EVF (19 Dec 2026, tested on the camera, build isod2)
+
+Round lens cap in frame, HDMI through an Elgato capture.
+
+| Mode | HDMI standby | HDMI recording | LCD standby + recording | EVF |
+|---|---|---|---|---|
+| 4:3 Crop 24p | 4:3 pillarbox, round | same | 4:3, round | 4:3, HUD wrong (below) |
+| 4:3 Full Sensor 30p | 4:3, round, but the **crop view** (about 1.11x tighter) | full sensor | full sensor, same view in both | not checked |
+| 3:2 Crop 30p | correct | correct | correct | not checked |
+| Off 30p | correct | correct | correct | not checked |
+
+Open:
+- **EVF: NOVA HUD drawn in LCD coordinates** on the 1024x768 EVF surface: the red recording frame and the tag sit
+  small, at the top left.
+- **HDMI standby in Full Sensor shows the crop view**; at record start it widens to the full sensor. The LCD shows
+  the full sensor in both, so only the HDMI standby path crops.
+
 ## Frame guides on the G80 (18–19 Dec 2026, tested on the camera)
 
 - With Open gate active the guides follow the 4:3 picture (40,0..680,480). New option "16:9 + 9:16" (G80 only): solid
@@ -524,6 +541,8 @@ NOVA's frame guides and the darkening outside them are now drawn by the camera's
   - The LV full repaint itself is pb1 0x9e7e26, reached from the GUI state handler 0xa0ebd8 (case 4).
 
 ## Known issues (open)
+
+- **EVF HUD in LCD coordinates** and **HDMI standby crop view in Full Sensor**: see "Picture shape on LCD / HDMI / EVF".
 
 - **EV/ISO readout flashes yellow/red while the back wheel turns** (seen 19 Dec; also on build 7577696, so older than
   the frame guide work; more often with frame guides on). Yellow/red are the camera's own exposure-popup colours
