@@ -16,6 +16,7 @@
 #include "feat.h"
 #include "menu.h"
 #include "gfx.h"
+#include "opengate.h"
 u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB) */
 #define CHIP_W 176                           /* the HUD's CHIP slot (<= 176 wide: the scope's first place starts at x 384) */
 #define CHIP_H 28
@@ -58,7 +59,7 @@ static u32 spr_ist[IST_W * IST_H] __attribute__((aligned(16)));
 static hud_elem *e_ist, *e_isd[2]; static int ist_on;
 /* 18 Dec 2026 (mock-up agreed): Open gate tag, top centre below the camera's top row: what will be recorded, amber
  * when Open gate is on but paused (Rec Quality not 4K 24p). */
-#define OGT_W 296                            /* two lines (mock-up agreed 18 Dec): mode, then sensor area -> file */
+#define OGT_W 380                            /* two lines (mock-up agreed 18 Dec): mode, then sensor area -> file */
 #define OGT_H 40
 /* placed like the chip (hud.c g80_chip_place): the highest free spot in the top centre, re-placed when native OSD comes
  * (hardware 18 Dec: fixed at y 90 it flickered and was partly covered) */
@@ -107,17 +108,8 @@ static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u)    /* the Synchro 
 }
 static void d_ogt(hud_elem *e, u32 *px, int w, int h, void *u)
 {
-    (void)e; (void)u; int p = ogt_on == 2; extern int og_fps(void); int f30 = og_fps() == 30; extern int og_mode4(void); int m4 = f30 && og_mode4();
-    int f25 = og_fps() == 25;
-    const char *t1 = p ? "OPEN GATE paused  ·  set 4K 24p / 30p" : f25 ? "OPEN GATE 4:3  ·  25p  ·  full sensor 2×2" : m4 ? "OPEN GATE 4:3  ·  30p  ·  full sensor 2×2" : f30 ? "3:2 TALL  ·  30p  ·  crop 1.21" : "OPEN GATE 4:3  ·  24p  ·  crop 1.11";
-    const char *t2 = p ? "recording normal 16:9" : f25 ? "2296×1722 › 3328×2496  ·  upscaled TEST" : m4 ? "2304×1728 › 3328×2496  ·  upscaled TEST" : f30 ? "3792×2528 › 3504×2336  ·  oversampled" : "4128×3096 › 3328×2496  ·  oversampled";   /* sensor area > file; Barlow has no '→' (drew its box) */   /* sensor area > file; Barlow has no '→' (drew its box) */
-    char dbg[64]; extern const int og_diag; if (!p && og_diag) {                           /* 19 Dec diagnostic: LVMs (not 0) the camera took since apply, mode in () */
-        extern volatile u32 og_lvm_n, og_lvm_seen[2]; char *q = dbg; int k = 0;
-        *q++ = 'L'; *q++ = 'V'; *q++ = 'M';
-        for (u32 l = 1; l < 64 && k < 5; l++) if (og_lvm_seen[l >> 5] & (1u << (l & 31))) {
-            *q++ = ' '; q += fmt_int(q, (int)l); *q++ = '('; q += fmt_int(q, (int)p_peek32(((0x6f8u << 12) | 0x6a4u) + 4 * l)); *q++ = ')'; k++; }
-        if (!k) { *q++ = ' '; *q++ = '-'; }
-        *q++ = ' '; *q++ = ' '; *q++ = 'n'; q += fmt_int(q, (int)(og_lvm_n > 999 ? 999 : og_lvm_n)); *q = 0; t2 = dbg; }
+    (void)e; (void)u; og_info_t o; char t1[64], t2[64];       /* 19 Dec: the same numbers as the toast and menu (opengate.c) */
+    og_info(-1, 0, &o); int p = og_text(&o, t1, t2, 1);
     draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h);
     int a = g_text_w(&F_SM, t1), b = g_text_w(&F_SM, t2), tw = (a > b ? a : b) + 16; if (tw > w) tw = w; int x = (w - tw) / 2;
     g_fill(x, 0, tw, h, RGBA(16, 16, 16, 200));
@@ -442,11 +434,9 @@ void ovl_tick(u32 now)
       ss_on = s; }
     { int iso, ec, lim, on = cfg.hud && sg_hud(&iso, &ec, &lim) != 0;   /* the camera's ISO is a setting while Smooth ISO runs */
       if (on != ist_on) { ist_on = on; hud_show(e_ist, on); hud_show(e_isd[0], on); hud_show(e_isd[1], on); } }
-    { extern int og_fps(void);
-      int o = !cfg.open_gate ? 0 : og_paused() ? 2 : og_fps() == 30 ? 3 : 1;   /* Open gate tag: 1 active 24p, 3 active 30p, 2 paused */
-      if (e_ogt && o != ogt_on) { ogt_on = o; if (o) hud_invalidate(e_ogt); hud_show(e_ogt, o != 0); }
-      { extern volatile u32 og_lvm_n, og_lvm_seen[2]; static u32 s0 = 1, s1, sn; u32 n = og_lvm_n > 999 ? 999 : og_lvm_n;   /* diagnostic redraw */
-        extern const int og_diag; if (og_diag && e_ogt && o && (og_lvm_seen[0] != s0 || og_lvm_seen[1] != s1 || n != sn)) { s0 = og_lvm_seen[0]; s1 = og_lvm_seen[1]; sn = n; hud_invalidate(e_ogt); } } }
+    { og_info_t oi; int o = 0;                            /* Open gate tag: redrawn when what it says changes */
+      if (cfg.open_gate) { og_info(-1, 0, &oi); o = 1 + (oi.set + 1) + 8 * oi.why + 64 * oi.area + 256 * oi.asp; }
+      if (e_ogt && o != ogt_on) { ogt_on = o; if (o) hud_invalidate(e_ogt); hud_show(e_ogt, o != 0); } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
     /* recording frame */

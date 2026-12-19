@@ -5,6 +5,9 @@
 #include "natmenu.h"
 #include "feat.h"
 #include "ui.h"
+#ifdef NOVA_G80
+#include "opengate.h"
+#endif
 /* phase 4: s9names.inc (Italian S9 names) is no longer compiled in: lang/it.txt carries it (gen/mkstrings.py, gen/mklang.py) */
 
 /* ------------------------------------------------------------------ geometry (720x480; S9 manual art x 1.846, SPEC.md) */
@@ -78,6 +81,12 @@ static const char *toast_msg;
 static int ov, ov_sel, ov_scroll, ov_n, ov_row, ov_t0;
 static int num_val, num_orig; static item *num_it;
 static const char *msg_text; static char msg_buf[160];
+#ifdef NOVA_G80
+static const int *help_val;   /* the item the help is for (open gate diagram) */
+#define HELP_VAL(v) (help_val = (v))
+#else
+#define HELP_VAL(v) ((void)0)
+#endif
 static int cf_kind, cf_arg; static item *cf_item; static char cf_text[160];
 typedef struct { int kind; const page *pg; int sel, scroll, grab, grab_orig; const char *title; } sscreen;
 static sscreen ss[4]; static int ssp = -1;
@@ -693,7 +702,7 @@ static void key_screen(u32 k)
         else if (s->kind == SS_DEL) { char b[64]; my_label(s->sel, b, 64); (void)b; confirm(CF_MYDEL, s->sel, 0, L2("Delete this menu item?")); }
         else if (s->kind == SS_DELCHOICE) { if (s->sel == 0) { ss[ssp].kind = SS_DEL; ss[ssp].sel = 0; ss[ssp].title = ("Delete Item"); } else confirm(CF_MYDELALL, 0, 0, L2("Delete all My Menu items?")); }
     }
-    if (k & K_DISP && s->kind == SS_PAGE) { item *it = screen_item(s, s->sel); if (it && it->help) { s_cpy(msg_buf, it->help, sizeof msg_buf); ov_row = -1; ov = OV_HELP; } }
+    if (k & K_DISP && s->kind == SS_PAGE) { item *it = screen_item(s, s->sel); if (it && it->help) { s_cpy(msg_buf, it->help, sizeof msg_buf); HELP_VAL(it->val); ov_row = -1; ov = OV_HELP; } }
 }
 static int help_from_screen;
 void s9_key(u32 k, u32 held)
@@ -744,7 +753,7 @@ void s9_key(u32 k, u32 held)
         if (k & K_UP) move_row(-1); if (k & K_DOWN) move_row(1);
         if (k & K_LEFT) focus = F_SUB;
         if (k & (K_RIGHT | K_MENU)) activate_row(cur_rowp(), sel_row() % PAGE);
-        if (k & K_DISP) { const row_t *r = cur_rowp(); if (r) { msg_buf[0] = 0;
+        if (k & K_DISP) { const row_t *r = cur_rowp(); if (r) { msg_buf[0] = 0; HELP_VAL(r->kind == RK_NOVA ? nv[r->ref]->val : 0);
             if (r->kind == RK_NAT) nm_help(r->ref, msg_buf, sizeof msg_buf); else if (r->kind == RK_NOVA && nv[r->ref]->help) s_cpy(msg_buf, nv[r->ref]->help, sizeof msg_buf);
             else if (r->kind == RK_FILM) s_cpy(msg_buf, L2("Film stocks and looks on a shelf:\nload one, then fine-tune it"), sizeof msg_buf);
             else if (r->kind == RK_LUT) s_cpy(msg_buf, L2("Apply a 3D LUT in the camera's\nown colour stage"), sizeof msg_buf);
@@ -1044,6 +1053,18 @@ static void draw_help(void)
     if (y0 < 46) y0 = 46;
     if (!band_hit(y0, y0 + h)) return;
     g_fill(x0, y0, x1 - x0, h, C9_BG); frame9(x0, y0, x1 - x0, h, 0, 2, C9_FRAME);
+#ifdef NOVA_G80
+    if (help_val && (help_val == &cfg.open_gate || help_val == &og_area)) {   /* 19 Dec: sensor diagram (opengate.c) */
+        og_info_t o; char l1[64], l2[64], t[40]; og_info(cfg.open_gate ? cfg.open_gate : 1, og_area, &o);
+        og_diagram(x0 + 14, y0 + 16, 176, 132, &o);
+        int tx = x0 + 204, ty = y0 + 40;
+        if (og_text(&o, l1, l2, 0)) draw_lines(l2, tx, ty, x1 - tx - 12, 34, RGB(255, 176, 32), 0, SX_SMALL);
+        else { t[0] = 0; char *q = s_cat(t, "Sensor "); q += fmt_int(q, o.sw); q = s_cat(q, "x"); fmt_int(q, o.sh); small(tx, ty, t, C9_TEXT);
+               if (o.x2) small(tx, ty + 30, "read 2x2", C9_TEXT);
+               t[0] = 0; q = s_cat(t, "File "); q += fmt_int(q, o.fw); q = s_cat(q, "x"); fmt_int(q, o.fh); small(tx, ty + 60, t, C9_TEXT);
+               small(tx, ty + 90, o.x2 ? "upscaled" : "oversampled", C9_TEXT); }
+    } else
+#endif
     draw_lines(msg_buf, x0 + 12, y0 + 38, x1 - x0 - 24, 42, C9_TEXT, 0, 256);
     frame9(x1 - 86, y0 + h - 34, 80, 28, 0, 2, C9_FRAME); small(x1 - 80, y0 + h - 13, "DISP.", C9_TEXT);
     g_line(x1 - 26, y0 + h - 27, x1 - 14, y0 + h - 13, 2, C9_TEXT); g_line(x1 - 26, y0 + h - 13, x1 - 14, y0 + h - 27, 2, C9_TEXT);

@@ -14,6 +14,9 @@
 #include "feat.h"
 #include "lutgroups.h"
 #include "s9menu.h"                                 /* S9: */
+#ifdef NOVA_G80
+#include "opengate.h"
+#endif
 theme T = { RGBA(16,16,19,246), RGB(24,24,28), RGB(30,30,35), RGB(48,48,56), RGB(242,242,245), RGB(150,150,160),
             RGB(255,196,0), RGB(20,16,0), RGB(255,122,69), RGB(95,211,141), RGB(58,58,66) };
 int menu_smooth = 1, ui_lut_strength = 100;
@@ -932,6 +935,19 @@ static void preview_item(const vrow *v)
     if (!b[0]) s_cat(b, tr(it->type == IT_SUB ? "Open" : it->type == IT_ACTION ? "Run" : it->label));
     g_textb_cfit(&F_LG, cx, PV_Y + 112, b, C_TEXT, 0, PV_W - 24);
     int hy = PV_Y + 146;
+#ifdef NOVA_G80
+    if (it->val == &cfg.open_gate || it->val == &og_area) {   /* 19 Dec: sensor diagram + Sensor / File (opengate.c og_info) */
+        og_info_t o; char l1[64], l2[64], t[40]; og_info(cfg.open_gate ? cfg.open_gate : 1, og_area, &o);
+        int dh = (PV_W - 28) * 3448 / 4592; og_diagram(PV_X + 14, hy, PV_W - 28, dh, &o); hy += dh + 26;
+        if (og_text(&o, l1, l2, 1)) { ui_wrap(&F_SM, l2, PV_X + 14, hy, PV_W - 28, 22, RGB(255, 176, 32), 1, 3); hy += 3 * 22; }
+        else { t[0] = 0; char *q = s_cat(t, "Sensor "); q += fmt_int(q, o.sw); q = s_cat(q, "×"); fmt_int(q, o.sh); if (o.x2) s_cat(q, " (2×2)");
+               g_textb_cfit(&F_SM, cx, hy, t, C_TEXT2, 0, PV_W - 20); hy += 22;
+               t[0] = 0; q = s_cat(t, "File "); q += fmt_int(q, o.fw); q = s_cat(q, "×"); fmt_int(q, o.fh);
+               g_textb_cfit(&F_SM, cx, hy, t, C_TEXT2, 0, PV_W - 20); hy += 22;
+               g_textb_cfit(&F_SM, cx, hy, o.x2 ? "upscaled" : "oversampled", C_TEXT3, 0, PV_W - 20); hy += 30; }
+        if (hy > PV_Y + PV_H - 70) hy = PV_Y + PV_H;
+    } else
+#endif
     if (it->type == IT_CHOICE && it->val && it->choices && !(it->flags & FL_RESEARCH)) {          /* the choices around the current one */
         int cur = clampi(*it->val, 0, it->nch - 1), first = clampi(cur - 2, 0, it->nch > 5 ? it->nch - 5 : 0);
         for (int k = 0; k < 5 && first + k < it->nch; k++) { int c = first + k; g_textb_cfit(&F_SM, cx, hy + k * 22, it->choices[c], c == cur ? C_ACCENT : C_TEXT3, 0, PV_W - 28); }

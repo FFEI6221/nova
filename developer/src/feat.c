@@ -453,20 +453,34 @@ int og_state(void); int og_set(int mode); int og_is24(void);
 int c24_set(int mode); int c24_state_get(void); void c24_poll(void); int c24_reason_get(void); int c24_fix_poll(void);   /* expo.c (map/expo-timing.md, map/video-fix.md) */
 int sscan_set(u32 hz_x100); void sscan_off(void); void sscan_poll(void); u32 sscan_need_hz(void); int sscan_locked(void);
 void ecm_set(int on, int autoiso_only); void ecm_poll(void);
+#ifdef NOVA_G80
+#include "opengate.h"
+static void gate_status(void)                             /* the toast: the same numbers as the tag (opengate.c og_text) */
+{
+    static char st[128]; char l1[64], l2[64]; og_info_t o;
+    if (!cfg.open_gate) { set_status("Open gate off"); return; }
+    og_info(-1, 0, &o); og_text(&o, l1, l2, 0);
+    st[0] = 0; char *p = s_cat(st, l1); p = s_cat(p, ": "); s_cat(p, l2); set_status(st);
+}
+#endif
 static void gate_apply(void)
 {
     /* [video-fix 23] one choice: 4:3 24p from the full-height sensor readout, 4128x3096 window (opengate.c) */
     static const char *const ERR[] = {"", "firmware bytes differ: not applied", "not while recording", "needs Rec Format MP4", "leave 4K Photo drive mode first",
         "", "set the camera's Aspect Ratio to 4:3 first", "set Rec Quality 4K 24p first", "", "switch 4K 24p off first", "disabled (og24_allow)", "window values invalid (og_fh_* / og_win_*)"};
     static char msg[80];
+#ifdef NOVA_G80
+    { static int area_set = -1; int st = og_state();      /* G80: Open Gate (0 / 1 4:3 / 2 3:2) x Image Area; the set goes in */
+      if (st == cfg.open_gate && area_set == og_area) return;   /* when Rec Quality matches (opengate.c og_poll) */
+      area_set = og_area;
+      if (st != cfg.open_gate) { int r = og_set(cfg.open_gate);
+          if (r < 0) { msg[0] = 0; char *q = s_cat(msg, tr("Open gate: ")); s_cat(q, ERR[-r <= 11 && ERR[-r][0] ? -r : 1]); cfg.open_gate = st; set_status(msg); return; } }
+      else { extern int og_poll(void); og_poll(); }
+      gate_status(); return; }
+#endif
     int cur = og_state(); if (cur == (cfg.open_gate ? 1 : 0)) return;
     int r = og_set(cfg.open_gate ? 1 : 0);
     if (r < 0) { msg[0] = 0; char *q = s_cat(msg, tr("Open gate: ")); s_cat(q, ERR[-r <= 11 && ERR[-r][0] ? -r : 1]); cfg.open_gate = cur; set_status(msg); return; }
-#ifdef NOVA_G80
-    { extern int og_paused(void); extern int og_fps(void);   /* G80: armed; in place only while Rec Quality is 4K 24p (opengate.c og_poll) */
-      set_status(!cfg.open_gate ? "Open gate off" : og_paused() ? "Open gate on: waits for Rec Quality 4K 24p / 30p"
-                                                                : og_fps() == 30 ? "3:2 tall 30p on: 3792x2528 > 3504x2336, crop 1.21" : "Open gate 4:3 24p on: 3328x2496, crop 1.11"); return; }
-#endif
     extern int og_is24c(void);
     set_status(!cfg.open_gate ? "Open gate off" : og_is24c() ? "Open gate 4:3 24.00p on: re-enter movie mode" : "Open gate 4:3 23.98p on: re-enter movie mode");
 }
@@ -1335,8 +1349,10 @@ void feat_screenshot(void)
  *     removed. A v2 file must end with the line "end": a cut-off file is rejected and NOVA.NEW (if valid) is used instead.
  * What is re-applied at start-up: feat_boot_apply() below. */
 #ifdef NOVA_G80
+#define OG_MAXV 2                                                /* Open Gate: Off / 4:3 / 3:2 */
 #define GUIDES_MAX 9                                             /* + "16:9 + 9:16" */
 #else
+#define OG_MAXV 1
 #define GUIDES_MAX 8
 #endif
 #define CFG_ITEMS(X) X(look,0,400) X(look_strength,0,100) X(look_sat,-100,60) X(look_colour,0,1) X(rec_limit_off,0,1) X(guides,0,GUIDES_MAX) X(guide_color,0,GUIDE_COL_MAX) X(guide_dim,0,GUIDE_DIM_MAX) \
@@ -1345,12 +1361,12 @@ void feat_screenshot(void)
     X(cm_s0,-100,100) X(cm_s1,-100,100) X(cm_s2,-100,100) X(cm_s3,-100,100) X(cm_s4,-100,100) X(cm_s5,-100,100) X(cm_s6,-100,100) X(cm_s7,-100,100) \
     X(film_var,0,4) X(grain,0,4) X(grain_type,0,1) X(lmonod,0,1) X(sscan_hz,2400,100000) X(cm_h0,-24,24) X(cm_h1,-24,24) X(cm_h2,-24,24) X(cm_h3,-24,24) X(cm_h4,-24,24) X(cm_h5,-24,24) X(cm_h6,-24,24) X(cm_h7,-24,24) \
     X(lut,0,MAXLUT) X(live,0,1) X(texture,0,3) X(cinelike,0,1) X(alc_off,0,1) X(ecm,0,1) X(cam_accent,0,5) \
-    X(vq,0,8) X(br4k,0,3) X(open_gate,0,1) X(c24,0,3) X(sscan,0,1) X(lang,0,NOVA_LANG_MAX)
+    X(vq,0,8) X(br4k,0,3) X(open_gate,0,OG_MAXV) X(c24,0,3) X(sscan,0,1) X(lang,0,NOVA_LANG_MAX)
 extern int og_uv; void og_uv_changed(void);
 /* settings that are not fields of cfg: {key, variable, min, max, default} */
 #ifdef NOVA_G80
-extern int sg_menu_on, sg_glide, sg_ec_rev, sg_ecrange;
-#define G80_EXTRA_ITEMS(X) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2)
+extern int sg_menu_on, sg_glide, sg_ec_rev, sg_ecrange, og_area;
+#define G80_EXTRA_ITEMS(X) X(og_area, og_area, 0, 2, 0) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2)
 #else
 #define G80_EXTRA_ITEMS(X)
 #endif
@@ -1591,7 +1607,7 @@ void feat_tick(u32 now, int open)
         /* [video-fix 3] 24p open gate re-points readout + encoder entry 13: undo if Rec Quality leaves 4K 24p */
 #ifdef NOVA_G80
         { extern int og_poll(void); int r = og_poll();  /* G80: pause / resume with Rec Quality; Open gate stays on */
-          if (r) { extern int og_fps(void); set_status(r < 0 ? "Open gate paused: set 4K 24p / 30p" : og_fps() == 30 ? "3:2 30p test active: 3504x2336" : "Open gate active: 3328x2496"); menu_toast(feat_status(), 4000); } }
+          if (r) { gate_status(); menu_toast(feat_status(), 4000); } }
 #else
         if (og_is24() && !p_recording() && p_peek8(S_BASE + 0x1db) != 0x28) { og_set(0); cfg.open_gate = 0; set_status("Open gate off: Rec Quality was changed"); menu_toast(feat_status(), 2500); }
 #endif

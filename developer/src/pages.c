@@ -183,7 +183,9 @@ static item it_looks[] = {
 };
 static const char *const BR4K[] = {"Camera (100)", "125 Mbps", "150 Mbps", "200 Mbps"};
 #ifdef NOVA_G80
-static const char *const GATE[] = {"Off", "4:3"};       /* 19 Dec: 24p or 30p, from Rec Quality */
+static const char *const GATE[] = {"Off", "4:3", "3:2"};   /* 19 Dec: rate from Rec Quality, area from Image Area */
+static const char *const AREA[] = {"Auto", "Crop", "Full Sensor"};
+extern int og_area;
 #else
 static const char *const GATE[] = {"Off", "4:3 24p"};
 #endif   /* [video-fix 6] owner: one option only; 30p and 16:9 removed */
@@ -251,13 +253,16 @@ static void fr_changed(item *it)
 }
 static const char *const FRN[] = {"30p / 60p", "+ 25p / 50p"};
 #endif
+#ifndef NOVA_G80
 static void uv_changed(item *it) { (void)it; og_uv_changed(); }
+#endif
 static item it_video[] = {
  {"Remove 29:59 limit", IT_TOGGLE, FL_EXP, IC_TIMER, &cfg.rec_limit_off, 0,0, 0,0,0,0, limit_changed, 0, "Patches the limit check in RAM; reverts at power cycle", 0},
  {"Hidden quality", IT_CHOICE, FL_EXP, IC_MOVIE_FILTER, &cfg.vq, VQN, N(VQN), 0,0,0,0, video_changed, 0, "Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off", 0},
  {"4K bitrate (experimental)", IT_CHOICE, FL_EXP, IC_SPEED, &cfg.br4k, BR4K, N(BR4K), 0,0,0,0, video_changed, 0, "4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start", 0},
 #ifdef NOVA_G80
- {"Open gate", IT_CHOICE, FL_EXP, IC_ASPECT_RATIO, &cfg.open_gate, GATE, N(GATE), 0,0,0,0, video_changed, 0, "Taller 4:3 video: 3328x2496 24p from 4128x3096 of the sensor (crop 1.11, +37% height vs 4K 16:9). Active while Rec Quality is 4K 24p, paused otherwise; the Aspect setting is not used. Clips play on a computer", 0},
+ {"Open gate", IT_CHOICE, FL_EXP, IC_ASPECT_RATIO, &cfg.open_gate, GATE, N(GATE), 0,0,0,0, video_changed, 0, "Taller video in 4K: 4:3 (3328x2496) at 24/25/30p, 3:2 (3504x2336) at 30p. Frame rate from Rec Quality 4K (MP4); the Aspect setting is not used. Clips play on a computer", 0},
+ {"Image Area", IT_CHOICE, FL_EXP, IC_ASPECT_RATIO, &og_area, AREA, N(AREA), 0,0,0,0, video_changed, 0, "Crop: 1.11x, oversampled, full detail (4:3 24p, 3:2 30p). Full Sensor: the whole sensor at 2x2, upscaled. Auto: Crop where possible, else Full Sensor", 0},
 #else
  {"Open gate", IT_CHOICE, FL_EXP, IC_ASPECT_RATIO, &cfg.open_gate, GATE, N(GATE), 0,0,0,0, video_changed, 0, "Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo", 0},
 #endif
@@ -269,7 +274,9 @@ static item it_video[] = {
 #ifdef NOVA_G80
  {"Frame rates", IT_CHOICE, 0, IC_MOVIE_FILTER, &fr_sel, FRN, 2, 0,0,0,0, fr_changed, 0, "+ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p", 0},
 #endif
+#ifndef NOVA_G80
  {"Ultraviolet", IT_TOGGLE, FL_EXP, IC_VIGNETTE, &og_uv, 0,0, 0,0,0,0, uv_changed, 0, "Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look", 0},
+#endif
  {"Synchro Scan", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
  {"Synchro Scan", IT_TOGGLE, FL_EXP, IC_SHUTTER_SPEED, &cfg.sscan, 0,0, 0,0,0,0, sscan_changed, 0, SS_HELP, 0},
 #ifdef NOVA_G80
