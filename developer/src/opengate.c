@@ -271,7 +271,9 @@ static og_w W34[] __attribute__((unused)) = {
  * normal colour, stops normally; the bottom 12 % repeats its last line (valid ~2270 of 2584 window rows). og24m4e: only
  * sub-table 0x0c (rows) 1316 -> 1716. Result (P1080313 + full-sensor photo P1080314): no change. Against the photo:
  * window 99.9 % of sensor width, placed at sensor rows ~806..3390; readable only to 3157 = the last row of the sensor
- * window case at 0x14321e (0x1a1..0xc55). og24m4f: that case widened to 0x23..0xde3, as W does. */
+ * window case at 0x14321e (0x1a1..0xc55). og24m4f: that case widened to 0x23..0xde3, as W does. Result (P1080316): tear
+ * unchanged (sensor row ~3179): mode 4 does not use that case (mode -> case table 0x6ff3e0 is filled at run time; case 2
+ * = the 1324-row Extra Tele strip). Likely the FHD drive's 16:9 row window. og24m4g: mode 4's own drive 0x1000000d. */
 #define OG24_M4 1
 static og_w W24S[] __attribute__((unused)) = {
     { GA(0x2cf,0x1b6), 2, 0x2079, 0x2096 },               /* qid 0x2d -> key 0x96 */
@@ -290,7 +292,11 @@ static og_w W24S[] __attribute__((unused)) = {
     { GA(0x6f8,0x848), 2, 0xffff, 0x95e },
     { GA(0x6f8,0x994), 4, 0xffff, 3 },
     { GA(0x6f8,0x998), 4, 0xffff, 1 },
+#ifndef OG24_M4
     { GA(0x6f8,0xad4), 4, 0xffff, 0x40000008 },           /*         FHD 24p drive (LVM 28's) */
+#else
+    { GA(0x6f8,0xad4), 4, 0xffff, 0x1000000d },           /*         og24m4g: mode 4's own drive (photo live view 30p, LVM 18) */
+#endif
     { GA(0x6f8,0x404), 4, 0x18, 0x24 },                   /* row {0xb,18,24,24}: LVM 24 -> 36 */
 #ifdef OG24_M4
     { GA(0x143,0x21e), 4, 0x10a1f240u, 0x0023f240u },     /* og24m4f: sensor window first row 0x1a1 -> 0x23 (as W) */
