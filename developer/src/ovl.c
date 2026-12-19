@@ -41,6 +41,7 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
 #define EV_H 44
 #define EV_X 324
 #define EV_Y 376
+#define EV_Y_CLEAN 414                       /* 19 Dec (hardware photo): clean view, numerals level with the camera's F / shutter popup */
 #define SS_W 52                             /* "120Hz" / "50.3" (user: "SS" reads as shutter speed) */
 #define SS_H 17
 #define SS_X 212                             /* centred over the shutter numerals (211..267): right of them the meter's "0" can sit (bright scene, hardware 17 Dec) */
@@ -484,15 +485,16 @@ void ovl_tick(u32 now)
           else { e_chip->slot = HUD_SLOT_CHIP; e_chip->placed = 0; }
           hud_unlock(irq); chip_fixed = boot; if (!boot) hud_layout(); } }
 #ifdef NOVA_G80
-    { int m = (k & 0xff) == 7 ? 1 : (k & 0xff) == 8 ? 2 : (k & 0xff) == 9 ? 3 : 0, mw = 0;   /* 0 chip slot, 1 message, 2 EV readout, 3 ISO alone */
+    { int m = (k & 0xff) == 7 ? 1 : (k & 0xff) == 8 ? (clean ? 4 : 2) : (k & 0xff) == 9 ? 3 : 0, mw = 0;   /* 0 chip slot, 1 message, 2 EV readout, 3 ISO alone, 4 EV readout in the clean view's bottom row */
       if (m == 1) { mw = (g_text_w(&F_MD, t) + 32 + 3) & ~3; if (mw > MSG_W) mw = MSG_W; if (mw < 96) mw = 96; }
       if (m != chip_mode || mw != chip_mw) { u32 irq; hud_lock(&irq);
           if (m == 1) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = mw; e_chip->h = MSG_H; hud_place(e_chip, (SCR_W - mw) / 2, MSG_Y); }
           else if (m == 2) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = EV_W; e_chip->h = EV_H; hud_place(e_chip, EV_X, EV_Y); }
+          else if (m == 4) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = EV_W; e_chip->h = EV_H; hud_place(e_chip, EV_X, EV_Y_CLEAN); }
           else if (m == 3) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = ISO_W; e_chip->h = ISO_H; hud_place(e_chip, ISO_X, ISO_Y); }
           else { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = CHIP_W; e_chip->h = CHIP_H; e_chip->placed = 0; }
           e_chip->seq++; hud_unlock(irq); hud_invalidate(e_chip); chip_mode = m; chip_mw = mw; if (!m) hud_layout(); }
-      e_chip->info = (m == 2 && act) || m == 3 ? 0 : 1; }
+      e_chip->info = (m == 4 && act) || m == 3 ? 0 : 1; }
     { u32 inf = act ? 0 : 1; if (e_ss) e_ss->info = inf; if (e_ist) e_ist->info = inf; for (int i = 0; i < 2; i++) if (e_isd[i]) e_isd[i]->info = inf; }
     { int s = !(cfg.hud && cfg.sscan) ? 0 : sscan_locked() > 0 ? 2 : sscan_cv() ? 1 : 0;   /* 2 holds the shutter, 1 on but not acting */
       if (e_ss && s && (cfg.sscan_hz != ss_hz_drawn || s != ss_on)) { ss_hz_drawn = cfg.sscan_hz; ss_on = s; hud_invalidate(e_ss); }
