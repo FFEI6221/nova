@@ -212,8 +212,8 @@ a file larger than that is upscaled.
 | Stock 4K 16:9 24/30p | 4128x2322 | 4128x2322 (9.6 Mpx) | 3840x2160 | 1.11 | stock, measured (P1080278/279) |
 | Stock FHD 16:9 | ~4592x2583 (whole width) | ~1765x993 (reduced ~2.6x) | 1920x1080 (slightly upscaled) | ~1.00 | stock, estimated |
 | Full Sensor 4:3, 4K file | 4592x3444 (whole, 2x2) | 2296x1722 (4.0 Mpx) | 3328x2496 (upscaled 1.45x) | 1.00 | works 24/25/30p (P1080344..354) |
-| Full Sensor 4:3, Native | 4592x3444 (whole, 2x2) | 2296x1722 | ~2304x1728 (144x108 = 15,552 MB) | 1.00 | planned (Resolution: Native) |
-| Crop 4:3, Native | 4128x3096 | 4128x3096 (12.8 Mpx) | 4128x3096 (258x194 = 50,052 MB, 1.38x the ~36,300 MB limit) | 1.11 | planned, user wants it tested; likely over the encoder limit |
+| Full Sensor 4:3, Native | 4592x3444 (whole, 2x2) | 2296x1722 | ~2304x1728 (144x108 = 15,552 MB) | 1.00 | parked: encoder engine hangs on a non-stock size |
+| Crop 4:3, Native | 4128x3096 | 4128x3096 (12.8 Mpx) | 4128x3096 (258x194 = 50,052 MB, 1.38x the ~36,300 MB limit) | 1.11 | parked with Full Sensor Native (same encoder blocker) |
 | Full 4:3, FHD file | 4592x3448 | ~1765x1324 | 1440x1080 (downscaled) | 1.00 | planned, least useful |
 | Full sensor, full detail 24p | 4592x3448 | 4592x3448 (380 Mpx/s) | - | 1.00 | tears (og15) |
 
@@ -264,6 +264,9 @@ hand-off blx 0xdd9c84 (5, ARM). Markers 6-9 (callers of the whitelist 0xd4f2fe) 
 movie path, so nat4's whitelist patch was moot. Conclusion: the setup path completes identically; the hang is after
 the hand-off, inside the ARM encoder engine (0xdd9c84 onwards), which has its own size handling or buffers. A known
 size (1920x1080) gets further there (recording dot) than 2304x1728.
+**Native parked (19 Dec, user decision).** Full Sensor records 3328x2496 (upscaled). Resume point: the ARM encoder
+engine after the hand-off 0xd2f48e -> 0xdd9c84 (postboot2); test code in opengate.c behind OG_NATIVE_TEST (1 nat,
+2 encoder only, 3 caller log, 4 enc3, 5 mk1 markers), all off.
 
 "Estimated" rows come from the throughput, not a direct measurement.
 
