@@ -140,7 +140,7 @@ static volatile short nat_r[NAT_MAX][4]; static volatile int nat_n;
 #define NAT_SLOT 0x1f0u                                                  /* free GUI palette slot (0x10b..0x1ff are zero) */
 static volatile u32 nat_col = NAT_SLOT, nat_rgba;                        /* nat_rgba = NOVA guide colour, exact marker bits, opaque */
 #define NAT_DSLOT 0x1f1u                                                 /* the darkening outside the frame guide */
-static volatile short nat_d[4][4]; static volatile int nat_dn; static volatile u32 nat_drgba;
+static volatile short nat_d[8][4]; static volatile int nat_dn; static volatile u32 nat_drgba;
 static void nat_pal(void) { if (nat_rgba) *(volatile u32 *)(NGA(0x3dec, 0x718) + NAT_SLOT * 4u) = nat_rgba;
     if (nat_drgba) *(volatile u32 *)(NGA(0x3dec, 0x718) + NAT_DSLOT * 4u) = nat_drgba; }
 typedef void (*nat_fr_t)(int, int, int, int, u32, u32);
@@ -285,12 +285,15 @@ static void dim_update(void)
 #ifdef NOVA_G80
     if (nat_hooked == 1) {                                               /* 19 Dec: drawn by the camera's GUI pass, under its icons */
         nat_dn = 0; __asm volatile("dmb ish" ::: "memory");
+        extern int og_is24(void); extern int og_fps(void); int pv = og_is24() && !p_recording() && og_fps() == 30;  /* 19 Dec: open gate preview: darken what the rate will not record */
+        if (pv && !col) col = 153;                                       /* 60 % when Outside the frame is off */
         u32 m = col >= 255u ? 0x000100ffu : col;                         /* the camera drops the marker green on a see-through */
         nat_drgba = m; hud_set_dim_mark(m);                              /* colour (19 Dec: wrote 00000066 for 00010066) */
         int k = 0; short (*d)[4] = (short (*)[4])nat_d;
         #define NAT_D(X0, Y0, X1, Y1) if ((X1) > (X0) && (Y1) > (Y0)) { d[k][0] = (short)((Y0) / 2); d[k][1] = (short)(((Y1) + 1) / 2); d[k][2] = (short)((X0) / 2); d[k][3] = (short)(((X1) + 1) / 2); k++; }
         if (kind == 1) { NAT_D(fx0, fy0, fx1, a) NAT_D(fx0, b + 2, fx1, fy1) }
         else if (kind == 2) { NAT_D(fx0, fy0, a, fy1) NAT_D(b + 2, fy0, fx1, fy1) }
+        if (pv) { NAT_D(40, 0, 680, fy0) NAT_D(40, fy1, 680, 480) NAT_D(40, fy0, fx0, fy1) NAT_D(fx1, fy0, 680, fy1) }   /* LCD 4:3 frame minus the recorded area */
         #undef NAT_D
         __asm volatile("dmb ish" ::: "memory"); nat_dn = col ? k : 0; kind = 0; nat_redraw = 1;
     }
