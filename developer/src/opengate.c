@@ -269,7 +269,9 @@ static og_w W34[] __attribute__((unused)) = {
  * size, the readout window in sensor pixels (FHD 16:9: 4128 x 2322 at 0x127988); r7 / sb there are only scale references
  * for types 7 / 8. og24m4d: window 4592 x 2584 (285 Mpx/s even at 1:1). Result (P1080312): 111.6 % of native width,
  * normal colour, stops normally; the bottom 12 % repeats its last line (valid ~2270 of 2584 window rows). og24m4e: only
- * sub-table 0x0c (rows) 1316 -> 1716. */
+ * sub-table 0x0c (rows) 1316 -> 1716. Result (P1080313 + full-sensor photo P1080314): no change. Against the photo:
+ * window 99.9 % of sensor width, placed at sensor rows ~806..3390; readable only to 3157 = the last row of the sensor
+ * window case at 0x14321e (0x1a1..0xc55). og24m4f: that case widened to 0x23..0xde3, as W does. */
 #define OG24_M4 1
 static og_w W24S[] __attribute__((unused)) = {
     { GA(0x2cf,0x1b6), 2, 0x2079, 0x2096 },               /* qid 0x2d -> key 0x96 */
@@ -290,6 +292,12 @@ static og_w W24S[] __attribute__((unused)) = {
     { GA(0x6f8,0x998), 4, 0xffff, 1 },
     { GA(0x6f8,0xad4), 4, 0xffff, 0x40000008 },           /*         FHD 24p drive (LVM 28's) */
     { GA(0x6f8,0x404), 4, 0x18, 0x24 },                   /* row {0xb,18,24,24}: LVM 24 -> 36 */
+#ifdef OG24_M4
+    { GA(0x143,0x21e), 4, 0x10a1f240u, 0x0023f240u },     /* og24m4f: sensor window first row 0x1a1 -> 0x23 (as W) */
+    { GA(0x143,0x224), 4, 0x4055f640u, 0x50e3f640u },     /*          last row 0xc55 -> 0xde3: the tear sat at 3157 */
+    { GA(0x143,0x22e), 4, 0x21c5f640u, 0x51cdf640u },
+    { GA(0x143,0x23a), 4, 0x27c6f640u, 0x57cef640u },
+#endif
     { GA(0x6f8,0x378), 4, 0x18, 0x24 },                   /* row {2,18,24,24}: LVM 24 -> 36 */
 #ifndef OG24_M4
     { GA(0x127,0x93e), 4, 0x17f0f241u, 0x1700f640u },     /* capture request width 2304 */
