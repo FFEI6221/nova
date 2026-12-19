@@ -263,6 +263,25 @@ the way the 24p LVM 36 is built (sensor mode 4, 29.97, a994 {3,1}, movie drive 0
 at it. Sensor setup reads its mode through 0x297e72 (LVM struct +0x24 -> 0x6f86a4 table), callers 0x1119c4..0x111a44;
 the camera id comes from 0x297704 (0xa/0xb/0xd = 4K rows).
 
+Mode 4 / 2x2 record tests, 19 Dec (live LVM readout on the Open gate tag: a b.w hook on 0x297e72 lists every LVM
+other than 0 used since apply; live view itself uses LVM 4 (mode 5) and 6 (mode 7), the record LVM appears at start):
+
+| Build | Path, LVM | Result |
+|---|---|---|
+| og34b | 4K 30p, LVM 37 = mode 4, movie drive 0x40000024, stock mode-4 timing | 37(4) engaged; purple, crash ~20 s, stop dead |
+| og34c | same + guessed mode-4 movie record/sub-table at 29.97 | greyscale then purple, crash ~20 s |
+| og34s2 | 4K 30p, LVM 37 = stock FHD mode 2 at 59.94 (drive 0x40000005) | 37(2); glitches 30 s, crash 35 s (60 fps into a 30p path) |
+| og24s | 4K 24p, LVM 36 = stock FHD mode 2 at 23.98 (drive 0x40000008) | 36(2); 45 s clean, stops (P1080306) |
+| og24m4 | 4K 24p, LVM 36 = mode 4, new timing row (4, 2398), mode-4 record + FHD 24p sub | clean stop, blue = 0 (P1080307) |
+| og24m4b | same, FHD 24p record 0x6fbedc as is | normal colour, clean stop (P1080309) |
+| og24m4c | same, capture 4592x2584, raw 2296x1292 | same view (P1080311) |
+
+Findings: mode-4 timing records (rows 4 / 12) have no movie sub-table (record +0x1c = 0); the record field set of
+the FHD 24p record fixes colour. Field of view (P1080311 vs native P1080308, 69 SIFT inliers, full affine): 55.8 % x
+55.7 % of native, stretched 1.34x vertically = the raw size 2296x1292 in 1:1 sensor pixels. The capture request change
+did nothing. So in the 4K record chain the readout is 1:1 whatever the sensor mode; the 2x2 reduction of FHD comes from
+the FHD chain (quality key / engine modes), not from the sensor mode number.
+
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
 
 - **Encoder frame size.** H.264 level 5.1/5.2 allows at most 36,864 macroblocks (16x16) per frame, about 9.4 MP.
