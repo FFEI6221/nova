@@ -188,7 +188,11 @@ static const og_w P_CROP[] = {                            /* 1:1 window 4128x309
 static const og_w P_FULL[] = {                            /* whole-sensor window (sensor pixels; mode 4 delivers half) */
     { P4(0x127,0x970), 0x2074f640u, 0x5074f640u },        /* height 3444 */
     { P4(0x127,0x976), 0x51f0f640u, 0x11f0f241u },        /* width 4592 */
-#if OG_NATIVE_TEST                                        /* YUV size index 3 -> the 640x480 case, made 2304x1728 (aspect pair 4:3) */
+#if OG_NATIVE_TEST == 2                                   /* diagnostic: encoder size only, resizer stays 3328x2496 */
+    { P2(0x18d,0x864), 0x043b, 0x143b },
+    { P4(0x24d,0x9a4), 0x5000f640u, 0x1000f640u },
+    { P4(0x24d,0x9aa), 0x10c0f640u, 0x60c0f240u },
+#elif OG_NATIVE_TEST                                      /* YUV size index 3 -> the 640x480 case, made 2304x1728 (aspect pair 4:3) */
     { P2(0x18d,0x864), 0x043b, 0x2b3b },
     { P4(0x18d,0x8b8), 0x2080f240u, 0x1000f640u },        /* movw r0, #2304 */
     { P4(0x18d,0x8be), 0x10e0f240u, 0x60c0f240u },        /* movw r0, #1728 */
