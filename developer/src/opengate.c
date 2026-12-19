@@ -227,7 +227,7 @@ static og_w W34[] __attribute__((unused)) = {
     { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* movie display ratio {16,9} -> {4,3} */
 };
 #ifndef OG30_SET
-#define OG30_SET W34                                      /* W32 = 3:2 tall (og32d); W34 = mode-4 test og34b */
+#define OG30_SET W32                                      /* W32 = 3:2 tall (og32d); W34 = mode-4 test og34b */
 #endif
 int og_mode4(void);
 #define NA(a) (sizeof (a) / sizeof (a)[0])
