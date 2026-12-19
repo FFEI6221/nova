@@ -167,11 +167,29 @@ static og_w W[] = {
                                                             the GX85). A plain movw 0x123 here froze the picture at record start
                                                             (hardware 18 Dec, lcd1): 4:3 only while not recording */
 };
+/* 19 Dec: 4:3 29.97p (Rec Quality 4K 30p, qid 0x28). The camera's own key 0x95 (3328x2496 29.97p, engine modes 0x1f/0x20
+ * = the 4K Photo 4:3 30p readout, 3568x2676, 286 Mpx/s, clean) carries its sensor set with it: no LVM / timing / window
+ * patches, only the routing the 24p set proves. qid 0x28 and 0x29 (25p) share the chooser 0x2ceff0; this set is in place
+ * only while Rec Quality is 0x28. Crop 4592/3568 = 1.29. */
+static og_w W30[] = {
+    { GA(0x2ce,0xffa), 2, 0x2478, 0x2495 },               /* 4K 30p/25p chooser default key 0x78 -> 0x95 */
+    { GA(0x536,0xd78), 4, 3, 1 },                         /* key 0x95 class 3 -> 1 (AAC) */
+    { GA(0x334,0x61a), 2, 0x284f, 0x2828 },               /* movie aspect 4:3 for qid 0x28 */
+    { GA(0x128,0x9d2), 2, 0x2002, 0x2000 },               /* capture window 16:9 -> 4:3 */
+    { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },               /* raw size picker: video takes the aspect branch (stock 4:3 3568x2676) */
+    { GA(0x127,0x96c), 2, 0xd00c, 0xbf00 },
+    { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV size switch: 3840x2160 -> 3328x2496 */
+    { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* movie display ratio {16,9} -> {4,3} */
+    { GA(0x271,0x386), 4, 0xf8e1f001u, 0 /* bl og_lv_fmt */ },
+};
 #define NA(a) (sizeof (a) / sizeof (a)[0])
 #define W_NREC 12
 #define W_LV (NA(W) - 1)
+typedef struct { og_w *w; u32 n; u8 q; u8 fps; } og_rate_t;
+static const og_rate_t RATES[] = { { W, NA(W), 0x2d, 24 }, { W30, NA(W30), 0x28, 30 } };
+#define NR (sizeof RATES / sizeof RATES[0])
 static u32 nrec[0x3c / 4], nsub[0x154 / 4];
-static int armed, applied;
+static int armed, applied, cur = -1;                      /* cur: the RATES entry in place */
 volatile u32 og24_allow = 6;
 int og_uv;
 static void set16(u32 *base, u32 off, u16 v) { u16 *h = (u16 *)((u8 *)base + off); *h = v; }
@@ -179,7 +197,7 @@ static u32 rd(const og_w *w) { return w->n == 2 ? p_peek16(w->a) : p_peek32(w->a
 static void wr(const og_w *w, u32 v) { u8 b[4] = { (u8)v, (u8)(v >> 8), (u8)(v >> 16), (u8)(v >> 24) }; if (rd(w) != v) p_code_patch(w->a, b, w->n); }
 static int stock(void)
 {
-    for (u32 i = 0; i < NA(W); i++) if (rd(&W[i]) != W[i].o) return 0;
+    for (u32 r = 0; r < NR; r++) for (u32 i = 0; i < RATES[r].n; i++) if (rd(&RATES[r].w[i]) != RATES[r].w[i].o) return 0;
     return p_peek32(GA(0x6fd,0x56c)) == 0xb;              /* timing row 23 is still the terminator */
 }
 /* the camera's live-view format chooser calls this instead of 0x27254c (0x123 = 4:3 family, 0x315 = 16:9): the 4:3
@@ -211,18 +229,25 @@ static void build_nrec(void)
     nrec[0x1c / 4] = (u32)nsub;
     W[W_NREC].v = (u32)nrec;
     W[W_LV].v = bl_word(W[W_LV].a, (u32)og_lv_fmt);
+    W30[NA(W30) - 1].v = bl_word(W30[NA(W30) - 1].a, (u32)og_lv_fmt);
 }
-static int og_apply(void)
+static int og_apply(int r)
 {
     if (applied) return 0;
     if (!stock()) return -1;
     build_nrec();
-    for (u32 i = 0; i < NA(W); i++) wr(&W[i], W[i].v);
-    applied = 1; return 0;
+    for (u32 i = 0; i < RATES[r].n; i++) wr(&RATES[r].w[i], RATES[r].w[i].v);
+    applied = 1; cur = r; return 0;
 }
-static void og_restore(void) { for (u32 i = NA(W); i-- > 0;) wr(&W[i], W[i].o); applied = 0; }
-static int og_ready(void)                                 /* 4K Photo pauses it (hardware 18 Dec: its 4:3 readout became 4128x3096 = torn) */
-{ return p_peek8(G80_QUALITY) == 0x2d && p_peek8(G80_FORMAT) == 5 && p_peek8(GA(0x20bd,0x43c)) == 0; }
+static void og_restore(void) { if (cur >= 0) for (u32 i = RATES[cur].n; i-- > 0;) wr(&RATES[cur].w[i], RATES[cur].w[i].o); applied = 0; cur = -1; }
+static int og_ready(void)                                 /* the RATES entry for the current Rec Quality, or -1. 4K Photo pauses it */
+{                                                         /* (hardware 18 Dec: its 4:3 readout became 4128x3096 = torn) */
+    if (p_peek8(G80_FORMAT) != 5 || p_peek8(GA(0x20bd,0x43c)) != 0) return -1;
+    u32 q = p_peek8(G80_QUALITY);
+    for (u32 r = 0; r < NR; r++) if (RATES[r].q == q) return (int)r;
+    return -1;
+}
+int og_fps(void) { return cur >= 0 ? RATES[cur].fps : 0; }
 
 int og_state(void) { return armed ? OG_43 : OG_OFF; }
 int og_is24(void) { return applied; }
@@ -239,7 +264,7 @@ int og_set(int mode)
     if (mode == OG_OFF) { armed = 0; if (applied) og_restore(); return 0; }
     if (!applied && !stock()) return -1;
     armed = 1;
-    if (og_ready() && og_apply() < 0) { armed = 0; return -1; }
+    { int r = og_ready(); if (r >= 0 && og_apply(r) < 0) { armed = 0; return -1; } }
     return 0;
 }
 /* slow loop: patches in while Rec Quality is 4K 24p, out (paused) otherwise; never while recording.
@@ -248,9 +273,10 @@ int og_poll(void)
 {
     if (!armed || p_recording()) return 0;
     int want = og_ready();
-    if (want && !applied) return og_apply() == 0 ? 1 : 0;
-    if (!want && applied) { og_restore(); return -1; }
-    return 0;
+    if (want == cur) return 0;
+    if (applied) og_restore();
+    if (want >= 0) return og_apply(want) == 0 ? 1 : 0;                  /* a refused apply retries quietly */
+    return -1;
 }
 void og_uv_changed(void) { }
 int og_fh_poll(void) { return 0; }

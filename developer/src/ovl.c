@@ -108,8 +108,9 @@ static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u)    /* the Synchro 
 static void d_ogt(hud_elem *e, u32 *px, int w, int h, void *u)
 {
     (void)e; (void)u; int p = ogt_on == 2;
-    const char *t1 = p ? "OPEN GATE paused  ·  set 4K 24p" : "OPEN GATE 4:3  ·  24p  ·  crop 1.11";
-    const char *t2 = p ? "recording normal 16:9" : "4128×3096 › 3328×2496  ·  oversampled";   /* sensor area > file; Barlow has no '→' (drew its box) */
+    extern int og_fps(void); int f30 = og_fps() == 30;                         /* 19 Dec: 24p or 30p set in place */
+    const char *t1 = p ? "OPEN GATE paused  ·  set 4K 24p or 30p" : f30 ? "OPEN GATE 4:3  ·  30p  ·  crop 1.29" : "OPEN GATE 4:3  ·  24p  ·  crop 1.11";
+    const char *t2 = p ? "recording normal 16:9" : f30 ? "3568×2676 › 3328×2496  ·  oversampled" : "4128×3096 › 3328×2496  ·  oversampled";   /* sensor area > file; Barlow has no '→' (drew its box) */
     draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h);
     int a = g_text_w(&F_SM, t1), b = g_text_w(&F_SM, t2), tw = (a > b ? a : b) + 16; if (tw > w) tw = w; int x = (w - tw) / 2;
     g_fill(x, 0, tw, h, RGBA(16, 16, 16, 200));
@@ -434,7 +435,7 @@ void ovl_tick(u32 now)
       ss_on = s; }
     { int iso, ec, lim, on = cfg.hud && sg_hud(&iso, &ec, &lim) != 0;   /* the camera's ISO is a setting while Smooth ISO runs */
       if (on != ist_on) { ist_on = on; hud_show(e_ist, on); hud_show(e_isd[0], on); hud_show(e_isd[1], on); } }
-    { int o = !cfg.open_gate ? 0 : og_paused() ? 2 : 1;                 /* Open gate tag: 1 active, 2 paused */
+    { extern int og_fps(void); int o = !cfg.open_gate ? 0 : og_paused() ? 2 : og_fps() == 30 ? 3 : 1;   /* Open gate tag: 1 active 24p, 3 active 30p, 2 paused */
       if (e_ogt && o != ogt_on) { ogt_on = o; if (o) hud_invalidate(e_ogt); hud_show(e_ogt, o != 0); } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
