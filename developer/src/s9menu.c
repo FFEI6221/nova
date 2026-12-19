@@ -1055,10 +1055,10 @@ static void draw_help(void)
     g_fill(x0, y0, x1 - x0, h, C9_BG); frame9(x0, y0, x1 - x0, h, 0, 2, C9_FRAME);
 #ifdef NOVA_G80
     if (help_val && (help_val == &cfg.open_gate || help_val == &og_area)) {   /* 19 Dec: sensor diagram (opengate.c) */
-        og_info_t o; char l1[64], l2[64], t[40]; og_info(cfg.open_gate ? cfg.open_gate : 1, og_area, &o);
+        og_info_t o; char l1[64], l2[64], t[40]; og_info(cfg.open_gate, og_area, &o); int tk;
         og_diagram(x0 + 14, y0 + 16, 176, 132, &o);
         int tx = x0 + 204, ty = y0 + 40;
-        if (og_text(&o, l1, l2, 0)) draw_lines(l2, tx, ty, x1 - tx - 12, 34, RGB(255, 176, 32), 0, SX_SMALL);
+        if ((tk = og_text(&o, l1, l2, 0)) != 0) draw_lines(l2, tx, ty, x1 - tx - 12, 34, tk == 1 ? RGB(255, 176, 32) : C9_TEXT, 0, SX_SMALL);
         else { t[0] = 0; char *q = s_cat(t, "Sensor "); q += fmt_int(q, o.sw); q = s_cat(q, "x"); fmt_int(q, o.sh); small(tx, ty, t, C9_TEXT);
                if (o.x2) small(tx, ty + 30, "read 2x2", C9_TEXT);
                t[0] = 0; q = s_cat(t, "File "); q += fmt_int(q, o.fw); q = s_cat(q, "x"); fmt_int(q, o.fh); small(tx, ty + 60, t, C9_TEXT);

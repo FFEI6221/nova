@@ -109,7 +109,7 @@ static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u)    /* the Synchro 
 static void d_ogt(hud_elem *e, u32 *px, int w, int h, void *u)
 {
     (void)e; (void)u; og_info_t o; char t1[64], t2[64];       /* 19 Dec: the same numbers as the toast and menu (opengate.c) */
-    og_info(-1, 0, &o); int p = og_text(&o, t1, t2, 1);
+    og_info(-1, 0, &o); int p = og_text(&o, t1, t2, 1) == 1;
     draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h);
     int a = g_text_w(&F_SM, t1), b = g_text_w(&F_SM, t2), tw = (a > b ? a : b) + 16; if (tw > w) tw = w; int x = (w - tw) / 2;
     g_fill(x, 0, tw, h, RGBA(16, 16, 16, 200));

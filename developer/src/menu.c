@@ -937,9 +937,9 @@ static void preview_item(const vrow *v)
     int hy = PV_Y + 146;
 #ifdef NOVA_G80
     if (it->val == &cfg.open_gate || it->val == &og_area) {   /* 19 Dec: sensor diagram + Sensor / File (opengate.c og_info) */
-        og_info_t o; char l1[64], l2[64], t[40]; og_info(cfg.open_gate ? cfg.open_gate : 1, og_area, &o);
+        og_info_t o; char l1[64], l2[64], t[40]; og_info(cfg.open_gate, og_area, &o); int tk;
         int dh = (PV_W - 28) * 3448 / 4592; og_diagram(PV_X + 14, hy, PV_W - 28, dh, &o); hy += dh + 26;
-        if (og_text(&o, l1, l2, 1)) { ui_wrap(&F_SM, l2, PV_X + 14, hy, PV_W - 28, 22, RGB(255, 176, 32), 1, 3); hy += 3 * 22; }
+        if ((tk = og_text(&o, l1, l2, 1)) != 0) { ui_wrap(&F_SM, l2, PV_X + 14, hy, PV_W - 28, 22, tk == 1 ? RGB(255, 176, 32) : C_TEXT2, 1, 3); hy += 3 * 22; }
         else { t[0] = 0; char *q = s_cat(t, "Sensor "); q += fmt_int(q, o.sw); q = s_cat(q, "×"); fmt_int(q, o.sh); if (o.x2) s_cat(q, " (2×2)");
                g_textb_cfit(&F_SM, cx, hy, t, C_TEXT2, 0, PV_W - 20); hy += 22;
                t[0] = 0; q = s_cat(t, "File "); q += fmt_int(q, o.fw); q = s_cat(q, "×"); fmt_int(q, o.fh);

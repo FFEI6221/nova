@@ -361,6 +361,14 @@ Follow-up, same scene and lights: P1080348 (open gate 30p) and P1080349 (native 
 report it.
 Also open: one boot freeze on the "!" screen.
 
+Open gate menu (19 Dec, b2f7b2c): rows Open Gate (Off / 4:3 / 3:2) and Image Area (Auto / Crop / Full Sensor); tag, toast,
+menu preview and S9 help built from one descriptor; sensor diagram drawn from numbers. Run 1 (menu1 build):
+P1080350 3:2 Auto -> Crop 1.21x 30p, 3504x2336 29.97p, 65 s, 1950 frames. P1080351 4:3 Full Sensor 24p, 3328x2496
+24.00p, 49 s, 1176 frames. P1080352 4:3 Full Sensor 30p, 3328x2496 29.97p, 53 s, 1575 frames. All frame counts match
+the length. Image Area Crop <-> Full Sensor without reboot: tag follows. 25p not run (needs Frame rates + 25p / 50p
+and a restart). Bug: with Open Gate Off the preview still drew the 4:3 set; fixed in menu2 (Off = dashed 4K 16:9 box,
+"OPEN GATE OFF").
+
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
 
 - **Encoder frame size.** H.264 level 5.1/5.2 allows at most 36,864 macroblocks (16x16) per frame, about 9.4 MP.

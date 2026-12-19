@@ -356,8 +356,8 @@ static char *wxh(char *p, int w, int h, int u) { p = num(p, w); p = put(p, u ? "
 /* for asp / area (the menu's values, or the live ones with asp < 0): fills o; returns the set or -1 (o->why) */
 int og_info(int asp, int area, og_info_t *o)
 {
-    if (asp < 0) { asp = og_asp; area = og_area; }
-    int w, r = og_pick(asp, area, &w); o->why = w; o->asp = asp; o->area = area; o->set = r;
+    if (asp < 0) { asp = armed ? og_asp : 0; area = og_area; }
+    int w = OGW_OFF, r = asp ? og_pick(asp, area, &w) : -1; o->why = w; o->asp = asp; o->area = area; o->set = r;
     if (r < 0) { o->sw = o->sh = o->fw = o->fh = 0; o->fps = 0; o->x2 = 0; o->used = 0; return -1; }
     const og_set_t *s = &OGS[r];
     o->sw = s->sw; o->sh = s->sh; o->fw = s->fw; o->fh = s->fh; o->fps = s->fps; o->x2 = s->mode == 4; o->used = s->area;
@@ -367,6 +367,7 @@ int og_info(int asp, int area, og_info_t *o)
 int og_text(const og_info_t *o, char *l1, char *l2, int u)
 {
     const char *dot = u ? "  ·  " : " - ", *gt = u ? " › " : " > ";
+    if (o->why == OGW_OFF) { put(l1, "OPEN GATE OFF"); put(l2, "normal 4K 16:9 (dashed box)"); return 2; }
     char *p = put(l1, "OPEN GATE "); p = put(p, o->asp == 2 ? "3:2" : "4:3");
     if (o->set < 0) {
         p = put(p, dot); put(p, "PAUSED");
@@ -391,7 +392,7 @@ void og_diagram(int x, int y, int w, int h, const og_info_t *o)
 {
     int sw = w * 3448 / 4592 <= h ? w : h * 4592 / 3448, sh = sw * 3448 / 4592;
     x += (w - sw) / 2; y += (h - sh) / 2;
-    u32 amber = RGB(255, 176, 32), line = o->set < 0 ? amber : RGB(150, 150, 150);
+    u32 amber = RGB(255, 176, 32), line = o->set < 0 && o->why != OGW_OFF ? amber : RGB(150, 150, 150);
     g_fill(x, y, sw, sh, RGB(28, 28, 28));
     if (o->set >= 0) {
         int rw = sw * o->sw / 4592, rh = sh * o->sh / 3448, rx = x + (sw - rw) / 2, ry = y + (sh - rh) / 2;
