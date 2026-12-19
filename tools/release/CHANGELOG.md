@@ -5,6 +5,38 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 [Semantic Versioning](https://semver.org/). Each release lists the archive's SHA-256 and the
 loader API level it requires.
 
+## [1.0.8-g80-beta] - 2026-12-19
+
+Lumix G80 / G85 (firmware 1.6). Beta.
+
+Archive: `NOVA-1.0.8-g80-beta.zip`, SHA-256 `b57202b432a7806ee31ad1a8414bf42166cf78da97f00e16342f663cab3211e5`, loader API level `1`
+
+### Added
+- **Open gate menu**: rows **Open Gate** (Off / 4:3 / 3:2) and **Image Area** (Auto / Crop / Full Sensor). The help panel
+  draws the sensor with the area that is read, and lists Sensor and File sizes. The live-view tag and the toast say the
+  same, for example `OPEN GATE 4:3 · FULL SENSOR · 30p` over `2×2 4592×3444 › 3328×2496 · UPSCALED`.
+- **Open gate 4:3 at 25p and 30p** (Full Sensor: the whole sensor, read 2×2, upscaled to 3328×2496), and **3:2 Crop 30p**
+  (3792×2528 read, 3504×2336 file). 4:3 Crop stays 24p.
+- **Viewfinder**: the NOVA menu and NOVA's live-view elements (tag, recording frame, readouts, guides) now fill the EVF
+  like they fill the monitor.
+
+### Fixed
+- **Auto ISO jumped at record start** in Creative Video M (for example 2200 → 1000 with the camera ISO set to 6400): the
+  ISO now holds through record start and stop. After power-on NOVA's Auto ISO reaches the right value within about a
+  second, so the camera ISO can stay at 800.
+
+### Known issues
+- **Full Sensor 30p with HDMI connected at power-on**: standby shows the narrower crop view until the first recording.
+  Plug HDMI in after power-on, or switch Rec Quality away and back once.
+- On the EVF a few NOVA labels sit slightly off the camera's icons (for example the 100Hz label).
+- Open gate clips cannot be played back on the camera yet.
+- EC/ISO numbers can flash yellow or red for a moment when changed (already in 1.0.6).
+
+### Questions for testers
+1. Could you tell from the tag and the help panel what would be recorded before you pressed record?
+2. Image Area Auto, Crop or Full Sensor: which did you use, and was the choice clear?
+3. Did anything look different in the viewfinder compared with the monitor?
+
 ## [1.0.7-g80-beta] - 2026-12-19
 
 Lumix G80 / G85 (firmware 1.6). Beta.
