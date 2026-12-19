@@ -193,6 +193,32 @@ Before recording, the 4:3 live view reads about 4030 px of the sensor width (mea
 preview border sat 6 % inside the frame). 25p/30p record 88.5 % of that, so NOVA darkens the rest before recording;
 24p records 4128 px, at least what live view shows, so it needs no border.
 
+### Sensor area, readout and file per mode (19 Dec 2026)
+
+Whole sensor = 4592x3448 (15.8 Mpx, the photo area). Crop = sensor width / width used. "Captured" is the real detail;
+a file larger than that is upscaled.
+
+| Mode | Sensor area used | Captured (read) | Output file | Crop | Status |
+|---|---|---|---|---|---|
+| Photo (reference) | 4592x3448 | 4592x3448 | 4592x3448 | 1.00 | stock |
+| Open gate 4:3 24p | 4128x3096 | 4128x3096 (12.8 Mpx) | 3328x2496 (downscaled) | 1.11 | works (P1080217) |
+| Open gate 4:3 25p | 3568x2676 | 3568x2676 (9.5 Mpx) | 3328x2496 (downscaled) | 1.29 | works (P1080272) |
+| Open gate 4:3 30p | 3568x2676 | 3568x2676 (9.5 Mpx) | 3328x2496 (downscaled) | 1.29 | works (P1080256) |
+| 4K Photo 4:3 30p | 3568x2676 | 3568x2676 | 3328x2496 | 1.29 | stock |
+| Stock 4K 16:9 24/30p | ~4128x2322 | ~4128x2322 (~9.6 Mpx) | 3840x2160 | ~1.11 | stock, estimated |
+| Stock FHD 16:9 | ~4592x2583 (whole width) | ~1765x993 (reduced ~2.6x) | 1920x1080 (slightly upscaled) | ~1.00 | stock, estimated |
+| Full 4:3, Native | 4592x3448 (whole) | ~1765x1324 (reduced ~2.6x, 2.3 Mpx) | ~1765x1324 | 1.00 | planned (step 7) |
+| Full 4:3, 4K file | 4592x3448 | ~1765x1324 | 3328x2496 (upscaled) | 1.00 | planned |
+| Full 4:3, FHD file | 4592x3448 | ~1765x1324 | 1440x1080 (downscaled) | 1.00 | planned, least useful |
+| Full sensor, full detail 24p | 4592x3448 | 4592x3448 (380 Mpx/s) | - | 1.00 | tears (og15) |
+
+"Estimated" rows come from the throughput (287 Mpx/s) and the og14 width comparison, not a direct measurement.
+
+Sensor readout modes in the camera (descriptors 0x6fb84c, 0x6fb928, 0x6fc648, 0x6fcb5c, 0x6fcee0, 0x6fd0d4): all read
+the full width (4644 effective of 4720), with 3506, 2740, 2600, 2400 or 1324 rows. The 1324-row mode is the Full HD
+readout of the whole sensor, about 2.6x reduced in both directions. There is no 2x2 binning mode, so the whole sensor at
+25p or more gives at most about 1765x1324 (4:3) of real detail without a new sensor mode.
+
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
 
 - **Encoder frame size.** H.264 level 5.1/5.2 allows at most 36,864 macroblocks (16x16) per frame, about 9.4 MP.
