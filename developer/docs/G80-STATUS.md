@@ -352,6 +352,10 @@ a hand moving through the frame (checked by eye). Needs a second cold-boot run b
 Run 2: P1080347, 3328x2496 29.97p (30000/1001), 62.6 s, 1875 frames, stopped normally. **30p whole sensor works.**
 
 **Whole-sensor 2x2 open gate (sensor mode 4, LVM slot 36): 24p, 25p and 30p all record 3328x2496 4:3, confirmed.**
+P1080347's 32 flagged seam frames: all hand / headphone motion or static frames that look clean (checked by eye).
+Open: the user saw Synchro Scan stop cancelling LED banding about 11-12 s after the hand left the frame. Not visible in
+sampled frames; a stationary ~63-row ripple (~0.5 %) sits in the cup area throughout. Suspect: the shutter -> lines
+conversion uses the timing record's line time, and our record is a hybrid (FHD 24p record, mode 4 drive).
 Also open: one boot freeze on the "!" screen.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
