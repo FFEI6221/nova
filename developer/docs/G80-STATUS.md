@@ -308,7 +308,9 @@ family in every stock table (1:1 0x12 -> 0x24; 2x2 0x25 -> 0x4b) and was left at
 (boot straight to 30p, MF). Audio vs video length in P1080325 (45.08 vs 45.05 s) matches native: no frame-rate drift.
 og30m4c (the 29.97 readout + timing in the 3:2 key 0x93 path that runs 55 s with mode 10): same 20 s crash, so the
 29.97 timing values are the cause, not the key 0x95 chain. og30m4d bisect: the working 24p sub-table, only the record's
-VMAX 2988 / 0x0a 781 at 29.97. Result: same 20 s crash, so the record is the cause. og30m4e: 0x0a back to 792, only VMAX 2988.
+VMAX 2988 / 0x0a 781 at 29.97. Result: same 20 s crash, so the record is the cause. og30m4e: 0x0a back to 792, only VMAX 2988. Result: crash at 20-22 s. Difference left with the working 24p: 24p
+uses a new timing row 22, 30p overwrote row 12 (4, 2997), the one photo live view (LVM 18) uses. og30m4f: row 12 stock,
+30p gets its own row 22 (4, 2996) and LVM 37 fps x100 2996.
 Also open: one boot freeze on the "!" screen.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:

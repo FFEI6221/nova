@@ -341,7 +341,7 @@ static og_w W30M[] __attribute__((unused)) = {
     { GA(0x128,0x9d2), 2, 0x2002, 0x2000 },               /* capture window 16:9 -> 4:3 */
     { GA(0x6f8,0x738), 4, 0xffff, 4 },                    /* LVM 37: sensor mode 4 (whole sensor 2x2) */
     { GA(0x6f8,0x7d6), 2, 0xffff, 30 },
-    { GA(0x6f8,0x84a), 2, 0xffff, 0xbb5 },                /*         2997 */
+    { GA(0x6f8,0x84a), 2, 0xffff, 0xbb4 },                /*         2996: og30m4f, matches only timing row 22 */
     { GA(0x6f8,0x99c), 4, 0xffff, 3 },
     { GA(0x6f8,0x9a0), 4, 0xffff, 1 },
     { GA(0x6f8,0xad8), 4, 0xffff, 0x1000000d },           /*         mode 4's 30p drive (LVM 18's) */
@@ -358,7 +358,9 @@ static og_w W30M[] __attribute__((unused)) = {
     { GA(0x127,0x976), 4, 0x51f0f640u, 0x11f0f241u },     /* readout window width 4592 */
     { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV 3840x2160 -> 3328x2496 */
     { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* display ratio {4,3} */
-    { GA(0x6fd,0x4f0), 4, 0x006fc4ccu, 0 },               /* timing row 12 (4, 2997) -> nrec30 (filled in og_apply) */
+    { GA(0x6fd,0x560), 4, 0xb, 4 },                       /* og30m4f: own timing row 22 (4, 2996); row 12 (4, 2997) stays */
+    { GA(0x6fd,0x564), 4, 0, 0xbb4 },                     /*          stock for photo live view (LVM 18) */
+    { GA(0x6fd,0x568), 4, 0x006fc378, 0 },                /*          -> nrec30 (filled in og_apply) */
 };
 #define W30M_NREC (NA(W30M) - 1)
 /* og30m4c split test: W30M's readout and timing in the 3:2 path of W32 (key 0x93, 55 s clean with mode 10): a crash
