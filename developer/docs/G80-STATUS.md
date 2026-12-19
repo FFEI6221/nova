@@ -594,3 +594,22 @@ GX80 key the same way, so a tester needs no separate code — they supply only P
 
 G80 key: the MC361 content key is intentionally built into `_modelkeys.py` (14 Dec decision). The 32-hex strings in
 targets.json are firmware SHA-256 hashes, not keys. See `installer/project/keys/README.md`.
+
+## Open gate quality check (19 Dec)
+
+Tripod, static scene, f/2, ISO 800, 1/30, 15 mm, 10 s per mode. Each clip is averaged over 60 frames (noise), aligned
+to stock 4K 30p (SIFT), and the 4K frame is blurred until it best matches (SSIM). "Detail" = share of 4K's linear
+detail on the same subject; the method's spread is about ±0.06 (stock 4K 24p scored 0.92).
+
+| Mode | Bitrate | View (sensor W × H) | Detail vs 4K |
+|---|---|---|---|
+| 4K 30p / 24p stock | 94 Mbps | 90 % × 67 % | 1.00 / 0.92 |
+| FHD 30p 20M / 60p 28M | 20 / 28 Mbps | 100 % × 75 % | 0.36 |
+| Full Sensor 2.3K 30p | 94 Mbps | 100 % × 100 % | 0.42 |
+| Crop 1.11x 4:3 24p | 94 Mbps | 90 % × 90 % | 0.98 |
+| Crop 1.21x 3:2 30p | 94 Mbps | 83 % × 73 % | 0.92 |
+
+- Crop modes keep 4K detail and add height: clearly useful.
+- Full Sensor 2.3K: about 17 % more linear detail than FHD, at 42 % of 4K, with the widest view. FHD class, not 4K.
+- Panning (single frames, rough): all modes keep 72–77 % of their static detail; no open-gate-specific artefacts.
+- 4K bitrate is fixed at Camera on the G80 (feat.c br_apply, not ported).
