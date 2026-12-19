@@ -371,6 +371,7 @@ and a restart). Bug: with Open Gate Off the preview still drew the 4:3 set; fixe
 Run 2 (menu2): Off preview correct (dashed 4K box). P1080353 4:3 Crop 24p, 3328x2496 24.00p, 55.5 s, 1332 frames.
 P1080354 4:3 Full Sensor 25p, 3328x2496 25p, 47 s, 1176 frames. Peek bar and 3:2 diagram fine. Bug: preview note text
 ran into the card caption; menu3 caps the diagram height so three lines fit above it.
+Run 3 (menu3): NOVA preview (3:2: Sensor / File / oversampled) and S9 help diagram (4:3 Full Sensor, 2x2 checker) correct.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
 
