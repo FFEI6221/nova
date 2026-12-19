@@ -347,6 +347,8 @@ frames, stopped normally. So LVM slot 37 itself caused the 17-22 s crash, not th
 indexed by LVM that is wrong for 37 and right for 36 (not 0x6f86a4 / 0x6f878c / 0x6f8800 / 0x6f8874 / 0x6f8a44 /
 0x6f8b2c / 0x6f8cfc, all patched or equal). Every 30p mode-4 test so far ran in slot 37. Next: 30p in slot 36 (this
 build). Tag: first showed "24p crop 1.11" after the frame-rate switch, right text after setting Rec Quality again.
+30p in slot 36, run 1: P1080346, 3328x2496 29.97p, 46 s, 1380 frames, stopped normally; the 11 flagged seam frames are
+a hand moving through the frame (checked by eye). Needs a second cold-boot run before it counts as working.
 Also open: one boot freeze on the "!" screen.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
