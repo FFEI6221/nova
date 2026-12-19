@@ -217,6 +217,16 @@ a file larger than that is upscaled.
 | Full 4:3, FHD file | 4592x3448 | ~1765x1324 | 1440x1080 (downscaled) | 1.00 | planned, least useful |
 | Full sensor, full detail 24p | 4592x3448 | 4592x3448 (380 Mpx/s) | - | 1.00 | tears (og15) |
 
+Native research (19 Dec, firmware only). YUV size switch 0x18d838: index (struct +0x2bc) -> {w,h} at r1 and an aspect
+pair at r2: 0 640x480 {320,240} (case 0x18d8b8), 1 1280x720, 2 1920x1080 (default), 3 3840x2160 {416,240}, 4 3504x2336
+{352,240}, 5 3328x2496 {320,240}, 6 2880x2880 {240,240}, 7 4096x2160 {448,240}. The pair is the display aspect
+(320:240 = 4:3). Jump table bytes at 0x18d862; open gate already repoints index 3 (0x18d864 043b -> 143b). Native
+plan: repoint index 3 to the 640x480 case and patch its two movw immediates (0x280 -> w, 0x1e0 -> h); its aspect pair
+is already 4:3. Callers: 0x18d9da, 0x18e25a. Key table entries (0x40 B, e.g. 0x536da8 for key 0x96) carry no width /
+height, only a size enum (+0x30), bitrates and class. Open: buffer sizes (Full Native 2304x1728 is smaller than
+3328x2496, so safe; Crop Native 4128x3096 is 1.54x the pixels and may overrun buffers sized for 4K), the MP4 header
+size source, and the encoder's level / macroblock check.
+
 "Estimated" rows come from the throughput, not a direct measurement.
 
 Measured 19 Dec by image registration (SIFT + RANSAC, 100+ matched points per pair, tripod, same scene): native 4K 24p
