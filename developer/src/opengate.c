@@ -267,7 +267,9 @@ static og_w W34[] __attribute__((unused)) = {
  * (2304 sensor pixels; out of focus). og24m4c: capture request 4592 x 2584 sensor pixels, raw 2296 x 1292 (binned).
  * Result (P1080311 vs P1080308, 69 inliers): 55.8 % x 55.7 % of native = 2296 x 1292 sensor pixels. 0x127846 returns one
  * size, the readout window in sensor pixels (FHD 16:9: 4128 x 2322 at 0x127988); r7 / sb there are only scale references
- * for types 7 / 8. og24m4d: window 4592 x 2584 (285 Mpx/s even at 1:1). */
+ * for types 7 / 8. og24m4d: window 4592 x 2584 (285 Mpx/s even at 1:1). Result (P1080312): 111.6 % of native width,
+ * normal colour, stops normally; the bottom 12 % repeats its last line (valid ~2270 of 2584 window rows). og24m4e: only
+ * sub-table 0x0c (rows) 1316 -> 1716. */
 #define OG24_M4 1
 static og_w W24S[] __attribute__((unused)) = {
     { GA(0x2cf,0x1b6), 2, 0x2079, 0x2096 },               /* qid 0x2d -> key 0x96 */
@@ -381,7 +383,12 @@ static void build_nrec(void)
       r24[0x1c / 4] = GA(0x6fb,0xd10);                                                   /* FHD 24p sub-table */
       set16(r24, 0x24, 1); set16(r24, 0x28, 1); set16(r24, 0x36, 2);
       W24S[W24S_NREC].v = (u32)r24;
-      W24S[W24S_NREC].v = GA(0x6fb,0xedc); }                                             /* og24m4b: FHD 24p record as is */
+      static u32 rf[0x3c / 4], sf[0x154 / 4];                                           /* og24m4b: FHD 24p record as is, */
+      for (u32 i = 0; i < NA(rf); i++) rf[i] = p_peek32(GA(0x6fb,0xedc) + 4 * i);       /* copied so its sub-table can change */
+      for (u32 i = 0; i < NA(sf); i++) sf[i] = p_peek32(GA(0x6fb,0xd10) + 4 * i);
+      set16(sf, 0x0c, 1716);                                                             /* og24m4e: sub rows 1316 -> 1716 only */
+      rf[0x1c / 4] = (u32)sf;
+      W24S[W24S_NREC].v = (u32)rf; }
 #endif
 #ifndef OG34_SPLIT
     W34[W34_NREC].v = (u32)nrec4;
