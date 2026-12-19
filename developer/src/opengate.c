@@ -253,15 +253,42 @@ static og_w W34[] __attribute__((unused)) = {
     { GA(0x6fd,0x4f0), 4, 0x006fc4ccu, 0 },               /* timing row 12 (mode 4, 2997) -> nrec4 (filled in og_apply) */
 };
 #define W34_NREC (NA(W34) - 1)
+/* 19 Dec (test og24s): split test at matched rate. og34s (stock FHD mode 2 at 59.94 through the 4K 30p path) also
+ * crashed at ~35 s, but fed 60 frames/s into a 30p path. Here the working 24p path gets the stock FHD 24p readout
+ * (LVM 28 copy: mode 2, 23.98, drive 0x40000008, stock timing row 18 with its movie sub-table): clean = the 4K record
+ * path takes 2x2 data (mode 4 only lacks timing); crash = it does not (whole-sensor 30p must use the FHD path). */
+static og_w W24S[] __attribute__((unused)) = {
+    { GA(0x2cf,0x1b6), 2, 0x2079, 0x2096 },               /* qid 0x2d -> key 0x96 */
+    { GA(0x536,0xdb8), 4, 3, 1 },                         /* key 0x96 class 3 -> 1 */
+    { GA(0x334,0x61a), 2, 0x284f, 0x282d },               /* movie aspect 4:3 for qid 0x2d */
+    { GA(0x128,0x9d2), 2, 0x2002, 0x2000 },               /* capture window 16:9 -> 4:3 */
+    { GA(0x6f8,0x734), 4, 0xffff, 2 },                    /* LVM 36: sensor mode 2 (FHD 2x2) */
+    { GA(0x6f8,0x7d4), 2, 0xffff, 24 },
+    { GA(0x6f8,0x848), 2, 0xffff, 0x95e },
+    { GA(0x6f8,0x994), 4, 0xffff, 3 },
+    { GA(0x6f8,0x998), 4, 0xffff, 1 },
+    { GA(0x6f8,0xad4), 4, 0xffff, 0x40000008 },           /*         FHD 24p drive (LVM 28's) */
+    { GA(0x6f8,0x404), 4, 0x18, 0x24 },                   /* row {0xb,18,24,24}: LVM 24 -> 36 */
+    { GA(0x6f8,0x378), 4, 0x18, 0x24 },                   /* row {2,18,24,24}: LVM 24 -> 36 */
+    { GA(0x127,0x93e), 4, 0x17f0f241u, 0x1700f640u },     /* capture request width 2304 */
+    { GA(0x127,0xace), 4, 0x5078f640u, 0x5010f240u },     /* capture request height 1296 */
+    { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },
+    { GA(0x127,0x96c), 2, 0xd00c, 0xbf00 },
+    { GA(0x127,0x970), 4, 0x2074f640u, 0x5010f240u },     /* raw height 1296 */
+    { GA(0x127,0x976), 4, 0x51f0f640u, 0x1100f640u },     /* raw width 2304 */
+    { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV 3328x2496 */
+    { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* display ratio {4,3} */
+};
+#define OG24_SET W24S                                     /* og24s split test; W = the 24p open gate */
 #ifndef OG30_SET
-#define OG30_SET W34                                      /* W32 = 3:2 tall (og32d); W34 = mode-4 test og34c */
+#define OG30_SET W32                                      /* W32 = 3:2 tall (og32d); W34 = mode-4 test og34c */
 #endif
 int og_mode4(void);
 #define NA(a) (sizeof (a) / sizeof (a)[0])
 #define W_NREC 12
 #define W_LV (NA(W) - 1)
 typedef struct { og_w *w; u32 n; u8 q; u8 fps; } og_rate_t;
-static const og_rate_t RATES[] = { { W, NA(W), 0x2d, 24 }, { OG30_SET, NA(OG30_SET), 0x28, 30 } };
+static const og_rate_t RATES[] = { { OG24_SET, NA(OG24_SET), 0x2d, 24 }, { OG30_SET, NA(OG30_SET), 0x28, 30 } };
 #define NR (sizeof RATES / sizeof RATES[0])
 static u32 nrec[0x3c / 4], nsub[0x154 / 4], nrec4[0x3c / 4], nsub4[0x154 / 4];
 static int armed, applied, cur = -1;                      /* cur: the RATES entry in place */
