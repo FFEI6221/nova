@@ -349,6 +349,9 @@ indexed by LVM that is wrong for 37 and right for 36 (not 0x6f86a4 / 0x6f878c / 
 build). Tag: first showed "24p crop 1.11" after the frame-rate switch, right text after setting Rec Quality again.
 30p in slot 36, run 1: P1080346, 3328x2496 29.97p, 46 s, 1380 frames, stopped normally; the 11 flagged seam frames are
 a hand moving through the frame (checked by eye). Needs a second cold-boot run before it counts as working.
+Run 2: P1080347, 3328x2496 29.97p (30000/1001), 62.6 s, 1875 frames, stopped normally. **30p whole sensor works.**
+
+**Whole-sensor 2x2 open gate (sensor mode 4, LVM slot 36): 24p, 25p and 30p all record 3328x2496 4:3, confirmed.**
 Also open: one boot freeze on the "!" screen.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
