@@ -260,7 +260,9 @@ static og_w W34[] __attribute__((unused)) = {
 /* og24s result (P1080306): 45 s clean, stopped normally, tag 36(2): the 4K record path takes 2x2 data at a matched
  * rate. og24m4: the same with sensor mode 4 and a new timing row (4, 2398): the stock mode 4 29.97 record with VMAX
  * 2988 -> 3735 (x 2997/2398, = FHD 24p's), 0x0a 792 (FHD 24p) and FHD 24p's movie fields and stock sub-table 0x6fbd10
- * (1316 rows; mode 4 delivers more, the capture 2304x1296 stays inside). */
+ * (1316 rows; mode 4 delivers more, the capture 2304x1296 stays inside). Result (P1080307): records and stops, tag 36(4),
+ * but green all through: blue exactly 0 (R 72 G 117 B 0), and a narrow view (capture request = sensor 1:1 pixels).
+ * og24m4b: the FHD 24p record 0x6fbedc as is (its 0x02 / 0x04 / 0x06 / 0x18 instead of mode 4's photo live-view ones). */
 #define OG24_M4 1
 static og_w W24S[] __attribute__((unused)) = {
     { GA(0x2cf,0x1b6), 2, 0x2079, 0x2096 },               /* qid 0x2d -> key 0x96 */
@@ -362,7 +364,8 @@ static void build_nrec(void)
       set16(r24, 0x0c, 3735); set16(r24, 0x0a, 792);
       r24[0x1c / 4] = GA(0x6fb,0xd10);                                                   /* FHD 24p sub-table */
       set16(r24, 0x24, 1); set16(r24, 0x28, 1); set16(r24, 0x36, 2);
-      W24S[W24S_NREC].v = (u32)r24; }
+      W24S[W24S_NREC].v = (u32)r24;
+      W24S[W24S_NREC].v = GA(0x6fb,0xedc); }                                             /* og24m4b: FHD 24p record as is */
 #endif
 #ifndef OG34_SPLIT
     W34[W34_NREC].v = (u32)nrec4;
