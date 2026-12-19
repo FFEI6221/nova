@@ -257,6 +257,13 @@ enc3 result: 24p (encoder setup 1920x1080) gets further: the recording dot flash
 (P1080365 .mdt, 0 B) and stop hangs. 30p (2304x1728 everywhere, whitelists patched): no dot, hang (P1080366 .mdt).
 Reading: a known size passes more checks than 2304x1728 (so more size lists exist past the two patched), and even a
 known size hangs when it disagrees with the mode (buffers / recording setup sized for 3328x2496). Card back on safe4.
+mk1 (14 call-site markers on the record-start path, tag shows first-hit order): 25p (stock size, records), 24p (encoder
+setup 1920x1080, hangs) and 30p (2304x1728, hangs) all show the same order "b c 0 3 a 4 5" and 2 size calls:
+recording setup (b), encoder setup entry (c), per-mode record (0), 0xd31ff6 (3), size code 0xd5add4 (a), 0xd32a4e (4),
+hand-off blx 0xdd9c84 (5, ARM). Markers 6-9 (callers of the whitelist 0xd4f2fe) never fire: that list is not on the
+movie path, so nat4's whitelist patch was moot. Conclusion: the setup path completes identically; the hang is after
+the hand-off, inside the ARM encoder engine (0xdd9c84 onwards), which has its own size handling or buffers. A known
+size (1920x1080) gets further there (recording dot) than 2304x1728.
 
 "Estimated" rows come from the throughput, not a direct measurement.
 
