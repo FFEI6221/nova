@@ -267,6 +267,9 @@ size (1920x1080) gets further there (recording dot) than 2304x1728.
 **Native parked (19 Dec, user decision).** Full Sensor records 3328x2496 (upscaled). Resume point: the ARM encoder
 engine after the hand-off 0xd2f48e -> 0xdd9c84 (postboot2); test code in opengate.c behind OG_NATIVE_TEST (1 nat,
 2 encoder only, 3 caller log, 4 enc3, 5 mk1 markers), all off.
+**9:16 dropped (19 Dec, user decision).** Turning the camera gives native 2160x3840; a 9:16 mode would read at most
+~1940x3448 of the landscape sensor (upscaled) and hit the same encoder size blocker as Native. Open gate 4:3 cropped
+to 9:16 (~1404x2496) covers vertical from one clip; a 9:16 frame guide comes with step 3.
 
 "Estimated" rows come from the throughput, not a direct measurement.
 
