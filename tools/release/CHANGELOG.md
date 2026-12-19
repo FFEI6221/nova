@@ -5,6 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 [Semantic Versioning](https://semver.org/). Each release lists the archive's SHA-256 and the
 loader API level it requires.
 
+## [1.0.7-g80-beta] - 2026-12-19
+
+Lumix G80 / G85 (firmware 1.6). Beta.
+
+Archive: `NOVA-1.0.7-g80-beta.zip`, SHA-256 `d39d3c47a84764440ee3d548dc3f918298e67ab0a405cf7f3798f3882044d950`, loader API level `1`
+
+### Added
+- **Open gate 4:3 24p** (beta): 4128×3096 read, 3328×2496 file (oversampled, 1.11× crop), true 4:3 live view also while
+  recording, an on-screen tag with the size path, and a pause with a message in modes open gate cannot use.
+- **Frame guides drawn by the camera**: behind its icons, no flicker or gaps, also in the clean DISP view. New guide
+  16:9 + 9:16. **Outside the frame** darkening to the screen edge (20–80 %). New **Guide colour** row (White, Amber,
+  Red, Green, Blue, Grey). NOVA's readouts stay on top. A change shows as soon as the NOVA menu closes.
+
+### Known issues
+- EC/ISO numbers can flash yellow or red for a moment when changed (already in 1.0.6).
+- Open gate clips cannot be played back on the camera yet; 24p only.
+- No Black level for Outside the frame on the G80.
+
 ## [1.0.6-g80] - 2026-12-18
 
 Lumix G80 / G85 (firmware 1.6).
