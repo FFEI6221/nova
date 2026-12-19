@@ -140,7 +140,7 @@ int fmt_int(char *d, int v);
 #define G80_QUALITY   (G80_S + 0x276u)                    /* Rec Quality: 0x2d 4K 24p, 0x28 4K 30p, 0x29 4K 25p (MP4) */
 #define G80_FORMAT    (G80_S + 0x1f8u)                    /* Rec Format: 5 = MP4 */
 typedef struct { u32 a, o, v; } og_w;                     /* a = address | size << 24 */
-enum { V_REC = 0xfffff000u, V_LV, V_MODE, V_FPS, V_F100, V_DRV, V_CLS, V_ASP, V_ENC };   /* filled from the set at apply */
+enum { V_REC = 0xfffff000u, V_LV, V_MODE, V_FPS, V_F100, V_DRV, V_CLS, V_ASP, V_ENC, V_MK };   /* V_MK + k: marker k */   /* filled from the set at apply */
 static const og_w P_K24[] = {                             /* Rec Quality 4K 24p (qid 0x2d) */
     { P2(0x2cf,0x1b6), 0x2079, 0x2096 },                  /* qid 0x2d -> key 0x96 (3328x2496 4:3 24.00p) */
     { P4(0x536,0xdb8), 3, 1 },                            /* key 0x96 class 3 -> 1 (AAC) */
@@ -191,7 +191,7 @@ static const og_w P_FULL[] = {                            /* whole-sensor window
 #if OG_NATIVE_TEST == 3                                   /* diagnostic: 0x24d982 -> og_encsize (stock sizes), logs its callers */
     { P2(0x18d,0x864), 0x043b, 0x143b },
     { P4(0x24d,0x982), 0x4614b5f0u, V_ENC },              /* push {r4-r7,lr}; mov r4,r2 -> b.w og_encsize */
-#elif OG_NATIVE_TEST == 4                                 /* enc3: nat4 with the encoder size from og_encsize (per key / caller) */
+#elif OG_NATIVE_TEST >= 4                                 /* enc3: nat4 with the encoder size from og_encsize (per key / caller) */
     { P2(0x18d,0x864), 0x043b, 0x2b3b },
     { P4(0x18d,0x8b8), 0x2080f240u, 0x1000f640u },
     { P4(0x18d,0x8be), 0x10e0f240u, 0x60c0f240u },
@@ -200,6 +200,13 @@ static const og_w P_FULL[] = {                            /* whole-sensor window
     { P4(0xd4f,0x438), 0x6f50f5b2u, 0x6f10f5b2u }, { P4(0xd4f,0x44c), 0x6f1cf5b1u, 0x6fd8f5b1u },
     { P4(0xd4f,0x49a), 0x6f50f5b5u, 0x6f10f5b5u }, { P4(0xd4f,0x4aa), 0x6f1cf5b4u, 0x6fd8f5b4u },
     { P4(0xd5a,0xe14), 0x6f50f5b2u, 0x6f10f5b2u }, { P4(0xd5a,0xe7c), 0x6f1cf5b0u, 0x6fd8f5b0u },
+#if OG_NATIVE_TEST == 5                                   /* mk1: record-start markers (postboot2 call sites -> og_mk stubs) */
+    { P4(0xd2f,0x066), 0xfe9ff7ffu, V_MK + 0 },  { P4(0xd2f,0x11a), 0xfcb9f006u, V_MK + 1 },  { P4(0xd2f,0x32a), 0xfa47f009u, V_MK + 2 },
+    { P4(0xd2f,0x3ae), 0xfe22f002u, V_MK + 3 },  { P4(0xd2f,0x486), 0xfae2f003u, V_MK + 4 },  { P4(0xd2f,0x48e), 0xebfaf0aau, V_MK + 5 },
+    { P4(0xecb,0x396), 0xffb2f683u, V_MK + 6 },  { P4(0xecb,0xff0), 0xf985f683u, V_MK + 7 },  { P4(0xecf,0x172), 0xf8c4f680u, V_MK + 8 },
+    { P4(0xecf,0x9de), 0xfc8ef67fu, V_MK + 9 },  { P4(0xd5a,0x26c), 0xfdb2f000u, V_MK + 10 }, { P4(0xd31,0x012), 0xfd40f012u, V_MK + 11 },
+    { P4(0xd31,0x998), 0xfae9f7fdu, V_MK + 12 }, { P4(0xd38,0x504), 0xfd33f7f6u, V_MK + 13 },
+#endif
 #elif OG_NATIVE_TEST == 2                                   /* diagnostic: encoder size only, resizer stays 3328x2496 */
     { P2(0x18d,0x864), 0x043b, 0x143b },
     { P4(0x24d,0x9a4), 0x5000f640u, 0x1000f640u },
@@ -293,7 +300,7 @@ static u32 bl_word(u32 from, u32 to)
     u32 hi = 0xf000 | (s << 10) | (((u32)off >> 12) & 0x3ff), lo = 0xd000 | (j1 << 13) | (j2 << 11) | (((u32)off >> 1) & 0x7ff);
     return hi | lo << 16;
 }
-#if OG_NATIVE_TEST == 3 || OG_NATIVE_TEST == 4
+#if OG_NATIVE_TEST >= 3
 /* 0x24d982(key, *w, *h) = the encoder frame size for a Rec Quality key, from the key record's size enum (+0x24, via
  * 0x24d7f8). Called (19 Dec, enc1) from postboot2 only, at record start: 0xd2f082 (encoder setup) and 0xd43aee
  * (recording setup, stores w / h at +0x2c / +0x2e). enc2 bisect: 2304x1728 to the encoder setup at 24p (key 0x96),
@@ -310,14 +317,31 @@ static void og_encsize(u32 key, u32 *w, u32 *h)
                                  { 5, 2880, 2880 }, { 4, 4096, 2160 } };
     u32 ww = 1280, hh = 720;
     for (i = 0; i < NA(sz); i++) if (sz[i][0] == e) { ww = sz[i][1]; hh = sz[i][2]; break; }
-#if OG_NATIVE_TEST == 4                                   /* enc3: 24p encoder setup 1920x1080 (stock size, wrong mode); 30p all 2304x1728 */
+#if OG_NATIVE_TEST >= 4                                   /* enc3: 24p encoder setup 1920x1080 (stock size, wrong mode); 30p all 2304x1728 */
     if (key == 0x96 && lr == GA(0xd2f,0x086)) { ww = 1920; hh = 1080; }
-    if (key == 0x95) { ww = 2304; hh = 1728; }
+    if (key == 0x95 && !(cur >= 0 && OGS[cur].fps == 25)) { ww = 2304; hh = 1728; }   /* mk1: 25p = stock reference */
 #else
     if ((key == 0x96 && lr == GA(0xd2f,0x086)) || (key == 0x95 && lr == GA(0xd43,0xaf2))) { ww = 2304; hh = 1728; }
 #endif
     *w = ww; *h = hh;
 }
+#endif
+#if OG_NATIVE_TEST == 5
+/* mk1: each marked call site becomes bl og_mkK: log K (mask + first-hit order), then go on to the original target with
+ * the caller's registers and lr. Targets are the original bl / blx targets (0xd2f48e's is ARM code). */
+static const u32 mk_t[14] = { GA(0xd2e,0xda9), GA(0xd35,0xa91), GA(0xd38,0x7bd), GA(0xd31,0xff7), GA(0xd32,0xa4f), GA(0xdd9,0xc84),
+                              GA(0xd4f,0x2ff), GA(0xd4f,0x2ff), GA(0xd4f,0x2ff), GA(0xd4f,0x2ff), GA(0xd5a,0xdd5), GA(0xd43,0xa97),
+                              GA(0xd2e,0xf6f), GA(0xd2e,0xf6f) };
+volatile u32 og_mk_mask, og_mk_n; volatile u8 og_mk_ord[10];
+u32 og_mark(u32 k)
+{
+    if (!(og_mk_mask & (1u << k)) && og_mk_n < sizeof og_mk_ord) og_mk_ord[og_mk_n++] = (u8)k;
+    og_mk_mask |= 1u << k; return mk_t[k];
+}
+#define MK(k) __attribute__((naked)) static void og_mk##k(void) { __asm__ volatile("push {r0-r4, lr}\n movs r0, #" #k "\n bl og_mark\n mov r12, r0\n pop {r0-r4, lr}\n bx r12\n"); }
+MK(0) MK(1) MK(2) MK(3) MK(4) MK(5) MK(6) MK(7) MK(8) MK(9) MK(10) MK(11) MK(12) MK(13)
+static void (*const og_mk[14])(void) = { og_mk0, og_mk1, og_mk2, og_mk3, og_mk4, og_mk5, og_mk6, og_mk7, og_mk8, og_mk9,
+                                          og_mk10, og_mk11, og_mk12, og_mk13 };
 #endif
 static u32 val(const og_set_t *s, const og_w *w)
 {
@@ -325,8 +349,13 @@ static u32 val(const og_set_t *s, const og_w *w)
     case V_REC: return (u32)s->rec;      case V_LV: return bl_word(w->a & 0xffffff, (u32)og_lv_fmt);
     case V_MODE: return s->mode;         case V_FPS: return s->fps;   case V_F100: return s->f100;
     case V_DRV: return s->drv;           case V_CLS: return s->cls;   case V_ASP: return 0x2800u | s->q;
-#if OG_NATIVE_TEST == 3 || OG_NATIVE_TEST == 4
+#if OG_NATIVE_TEST >= 3
     case V_ENC: return bl_word(w->a & 0xffffff, (u32)og_encsize) & ~(0x4000u << 16);   /* b.w */
+#endif
+#if OG_NATIVE_TEST == 5
+    case V_MK + 0: case V_MK + 1: case V_MK + 2: case V_MK + 3: case V_MK + 4: case V_MK + 5: case V_MK + 6:
+    case V_MK + 7: case V_MK + 8: case V_MK + 9: case V_MK + 10: case V_MK + 11: case V_MK + 12: case V_MK + 13:
+        return bl_word(w->a & 0xffffff, (u32)og_mk[w->v - V_MK]);
 #endif
     default: return w->v;
     }
@@ -417,8 +446,12 @@ int og_poll(void)
     return -1;
 }
 void og_uv_changed(void) { }
-#if OG_NATIVE_TEST == 3 || OG_NATIVE_TEST == 4
-u32 og_diag_seq(void) { return og_enc_n + og_enc_lr[0] + og_enc_lr[1] + og_enc_lr[2] + og_enc_lr[3]; }
+#if OG_NATIVE_TEST >= 3
+u32 og_diag_seq(void) { return og_enc_n + og_enc_lr[0] + og_enc_lr[1] + og_enc_lr[2] + og_enc_lr[3]
+#if OG_NATIVE_TEST == 5
+    + og_mk_mask * 3 + og_mk_n
+#endif
+    ; }
 #else
 u32 og_diag_seq(void) { return 0; }
 #endif
@@ -456,10 +489,14 @@ int og_text(const og_info_t *o, char *l1, char *l2, int u)
     p = put(p, o->used == 2 ? "FULL SENSOR" : "CROP ");
     if (o->used == 1) { int c = 4592 * 100 / o->sw; p = num(p, c / 100); p = put(p, "."); p = num(p, c % 100); p = put(p, u ? "×" : "x"); }
     p = put(p, dot); p = num(p, o->fps); put(p, "p");
-#if OG_NATIVE_TEST == 3 || OG_NATIVE_TEST == 4
+#if OG_NATIVE_TEST >= 3
     if (applied) { static const char hx[] = "0123456789abcdef"; p = l2; *p++ = 'K';
         for (int b = 4; b >= 0; b -= 4) *p++ = hx[(og_enc_key >> b) & 15];
+#if OG_NATIVE_TEST == 5
+        *p++ = ' '; for (u32 i = 0; i < og_mk_n; i++) *p++ = hx[og_mk_ord[i] & 15];   /* markers, first-hit order (a = 10 .. d = 13) */
+#else
         for (int i = 0; i < 4 && og_enc_lr[i]; i++) { *p++ = ' '; for (int b = 20; b >= 0; b -= 4) *p++ = hx[(og_enc_lr[i] >> b) & 15]; }
+#endif
         *p++ = ' '; *p++ = 'n'; p = num(p, (int)(og_enc_n > 999 ? 999 : og_enc_n)); return 0; }
 #endif
     p = l2; if (o->x2) { p = wxh(p, 2, 2, u); p = put(p, " "); }
