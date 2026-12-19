@@ -499,8 +499,12 @@ Open:
   pixels. Small offsets remain (the 100Hz label next to the shutter value): accepted.
 - **Full Sensor standby shows the crop view after a cold boot** (LCD and HDMI); at record start it widens to the full
   sensor, and a Rec Quality round trip (4K 30p -> 25p -> 30p) fixes standby too. Cause: NOVA applies the set after the
-  camera has started live view, and the camera rebuilds the sensor mode only on a Rec Quality change. Next: find the
-  Rec Quality setter's live-view re-init and call it after og_apply at boot.
+  camera has started live view, and the camera rebuilds the sensor mode only on a Rec Quality change. Only with HDMI
+  connected at cold boot: a boot without HDMI is correct, and HDMI plugged in later keeps the full view.
+  Tried 19 Dec (opengate.c OG_RELATCH / OG_DIAG, both off): the cached LV format 0x1d9dc7a reads 0x315 in every case
+  (not the cause); calling the Rec Quality setter 0x334ad8 + change request 0x1f694a(1) / 0x1f66ec(1) on the UI task
+  does rebuild live view (25p came up wide), but the step back to 4K 30p stays cropped, also with the 30p set applied
+  before the switch (ogr5). Workaround: boot without HDMI, or switch Rec Quality away and back by hand.
 
 ## Frame guides on the G80 (18–19 Dec 2026, tested on the camera)
 

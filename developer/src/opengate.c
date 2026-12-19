@@ -161,6 +161,7 @@ static const og_w P_43[] = {                              /* 4:3 picture path */
     { P4(0x143,0x23a), 0x27c6f640u, 0x57cef640u },        /*                       N 0xdce */
     { P4(0x13d,0x162), 0x21092010u, 0x21032004u },        /* movie display ratio {16,9} -> {4,3} (LCD while recording) */
 };
+#define OG_RELATCH 0                                      /* see og_relatch_ui */
 #define OG_NATIVE_TEST 0                                  /* 19 Dec test: Full Sensor file at its own size, 2304x1728 */
 static const og_w P_LVM[] = {                             /* LVM 36 (free slot; 37 crashes after ~20 s) + timing row 22 */
     { P4(0x6f8,0x734), 0xffff, V_MODE },                  /* sensor mode */
@@ -394,7 +395,11 @@ static int og_apply(int r)
     if (!stock()) return -1;
     build_recs();
     EACH(&OGS[r], w) wr(w, val(&OGS[r], w));
-    applied = 1; cur = r; return 0;
+    applied = 1; cur = r;
+#if OG_RELATCH
+    { extern void og_relatch_arm(void); og_relatch_arm(); }
+#endif
+    return 0;
 }
 static void og_restore(void)
 {
@@ -402,12 +407,14 @@ static void og_restore(void)
     applied = 0; cur = -1;
 }
 /* the set for this Rec Quality, Open Gate and Image Area, or -1 with the reason in why */
-static int og_pick(int asp, int area, int *w)
+static int og_pick_q(int asp, int area, u32 q, int *w);
+static int og_pick(int asp, int area, int *w) { return og_pick_q(asp, area, p_peek8(G80_QUALITY), w); }
+static int og_pick_q(int asp, int area, u32 q, int *w)
 {
     *w = OGW_REC;
     if (p_peek8(G80_FORMAT) != 5) return -1;
     if (p_peek8(GA(0x20bd,0x43c)) != 0) { *w = OGW_4KPHOTO; return -1; }
-    u32 q = p_peek8(G80_QUALITY); int c = -1, f = -1;
+    int c = -1, f = -1;
     for (u32 i = 0; i < NS; i++) if (OGS[i].q == q) { *w = OGW_COMBO; if (OGS[i].asp == asp) { if (OGS[i].area == 1) c = (int)i; else f = (int)i; } }
     int r = area == 1 ? c : area == 2 ? f : c >= 0 ? c : f;
     if (r >= 0) *w = OGW_OK;
@@ -436,8 +443,47 @@ int og_set(int mode)
 }
 /* slow loop: the right set in place for Rec Quality / Image Area, paused otherwise; never while recording.
  * Returns +1 applied, -1 paused, 0 no change. */
+/* 19 Dec test ogr3: at boot with HDMI the camera keeps the stock readout in standby until Rec Quality changes. NOVA
+ * does the user's fix itself, as two separate changes on the UI task (setter 0x334ad8 + the menu-close change request
+ * 0x1f694a(1) / 0x1f66ec(1)): 4K 25p, then 2 s later back. Gated on live view being up for 1 s. Diagnostics in the tag. */
+#if OG_RELATCH
+static volatile u32 rl_runs, rl_ret, rl_tfire, rl_tapply, rl_tlive;
+static void og_relatch_ui(u32 q)
+{
+    ((void (*)(u32))(GA(0x334,0xad8) | 1))(q);
+    ((void (*)(u32))(GA(0x1f6,0x94a) | 1))(1);
+    ((void (*)(u32))(GA(0x1f6,0x6ec) | 1))(1);
+    rl_runs++;
+}
+/* ogr5: the set for Rec Quality q goes in BEFORE the camera is switched to q: the setter rebuilds live view at once
+ * (ogr4: 25p came up wide, the step back to 30p rebuilt before og_poll had put the 30p set back: crop again) */
+static int og_pick_q(int asp, int area, u32 q, int *w);
+static void og_preset(u32 q)
+{
+    int w, r = og_pick_q(og_asp, og_area, q, &w);
+    if (r < 0 || r == cur) return;
+    if (applied) og_restore();
+    og_apply(r);
+}
+static int rl_state; static u32 rl_t, rl_q;                 /* 0 waiting, 1 armed, 3 first change sent, 2 done */
+void og_relatch_arm(void) { if (!rl_state) { rl_state = 1; rl_tapply = p_ticks(); } }
+static void og_relatch_tick(void)
+{
+    extern int hud_style(void); static u32 live_since; u32 now = p_ticks();
+    if (!hud_style()) { live_since = 0; return; }
+    if (!rl_tlive) rl_tlive = now;
+    if (!live_since) { live_since = now | 1; return; }
+    if ((int)(now - live_since) < 8000 || p_recording()) return;   /* ogr4: 8 s (with HDMI the notice lasts ~5 s and still counts as live view) */
+    if (rl_state == 1 && applied) { rl_q = p_peek8(G80_QUALITY); rl_state = 3; rl_t = now; rl_tfire = now;
+        u32 o = rl_q == 0x29 ? 0x28 : 0x29; og_preset(o); rl_ret = (u32)p_ui_call((u32)og_relatch_ui | 1, o, 0, 0, 0); }
+    else if (rl_state == 3 && (int)(now - rl_t) >= 3000) { rl_state = 2; og_preset(rl_q); p_ui_call((u32)og_relatch_ui | 1, rl_q, 0, 0, 0); }
+}
+#endif
 int og_poll(void)
 {
+#if OG_RELATCH
+    og_relatch_tick();
+#endif
     if (!armed || p_recording()) return 0;
     int want = og_ready();
     if (want == cur) return 0;
@@ -456,6 +502,22 @@ u32 og_diag_seq(void) { return og_enc_n + og_enc_lr[0] + og_enc_lr[1] + og_enc_l
 u32 og_diag_seq(void) { return 0; }
 #endif
 int og_fh_poll(void) { return 0; }
+#define OG_DIAG 0                                         /* 19 Dec test ogd1: HDMI-at-boot standby crop (cached LV format) */
+#if OG_DIAG
+int fmt_hex(char *d, u32 v, int digits); static char *put(char *p, const char *s); static char *num(char *p, int v);
+void og_dtext(char *b)                                    /* F cached LV format 0x1d9dc7a, D5 / D16 output-device tests 0x2703f6 */
+{
+    extern int hud_style(void); char *p = b;               /* R state, P ui_call ret, N runs, A apply / L live / F fire (0.1 s), S live now, Q */
+    p = put(p, "R"); p = num(p, rl_state); p = put(p, " P"); p = num(p, (int)rl_ret); p = put(p, " N"); p = num(p, (int)rl_runs);
+    p = put(p, " A"); p = num(p, (int)(rl_tapply / 100)); p = put(p, " L"); p = num(p, (int)(rl_tlive / 100));
+    p = put(p, " F"); p = num(p, (int)(rl_tfire / 100)); p = put(p, " S"); p = num(p, hud_style() != 0);
+    p = put(p, " Q"); p += fmt_hex(p, p_peek8(G80_QUALITY), 2); *p = 0;
+}
+u32 og_dhash(void) { extern int hud_style(void); return rl_state * 3u + rl_runs * 5u + rl_ret * 7u + p_peek8(G80_QUALITY) * 11u + (u32)(hud_style() != 0) + (rl_tlive ? 13u : 0) + (rl_tfire ? 17u : 0); }
+#else
+void og_dtext(char *b) { b[0] = 0; }
+u32 og_dhash(void) { return 0; }
+#endif
 
 /* ---- what the tag, toast and menu show: built from the numbers (agreed 19 Dec) ---- */
 static char *put(char *p, const char *s) { while (*s) *p++ = *s++; *p = 0; return p; }
