@@ -226,6 +226,11 @@ is already 4:3. Callers: 0x18d9da, 0x18e25a. Key table entries (0x40 B, e.g. 0x5
 height, only a size enum (+0x30), bitrates and class. Open: buffer sizes (Full Native 2304x1728 is smaller than
 3328x2496, so safe; Crop Native 4128x3096 is 1.54x the pixels and may overrun buffers sized for 4K), the MP4 header
 size source, and the encoder's level / macroblock check.
+nat1 (resizer only, size index 3 -> patched 640x480 case = 2304x1728): P1080355 (24p, 996 frames) and P1080356 (30p,
+1425 frames) recorded without a crash, but the files stay 3328x2496: the clean 2304x1728 picture sits top-left (row
+stride right) and the rest is stale buffer. The encoder takes its size from 0x24d982 (predicates on the movie mode;
+3328x2496 branch movw at 0x24d9a4 / 0x24d9aa). nat2 patches those to 2304x1728 too. User also saw a mains-light wobble
+at the end of the 30p clip when the hand left the frame.
 
 "Estimated" rows come from the throughput, not a direct measurement.
 
