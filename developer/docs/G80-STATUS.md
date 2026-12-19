@@ -320,6 +320,9 @@ The LVM tables run to 58 slots, not 38, and there are two more per-LVM tables (8
 everywhere, {3,1} at LVM 6) and 0x6f8cfc. 0x6f8cfc +4 is a frame-rate class on the video LVMs: 3 = 30/60 (LVM 22, 26,
 34), 4 = 25/50 (LVM 35), 5 = 24 (LVM 24, 28). Free slots 36 and 37 both ship {1,5}: right for the 24p set at 36, wrong
 for the 30p set at 37. og30m4g: 0x6f8e28 (slot 37 +4) 5 -> 3.
+Result: **fixed.** P1080337 straight after boot: 3328x2496 29.97p, 51 s, 1530 frames, 0 seam frames, audio = video
+length, stopped normally. og30m4h: the bisect leftovers back to the 29.97 values (record 0x0a 781, own sub-table with
+the 29.97 fields), rate class kept.
 Also open: one boot freeze on the "!" screen.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:

@@ -472,7 +472,7 @@ static void build_nrec(void)
       W24S[W24S_NREC].v = (u32)rf; }
     { static u32 r30[0x3c / 4], s30[0x154 / 4];                                         /* og30m4a */
       for (u32 i = 0; i < NA(r30); i++) r30[i] = p_peek32(GA(0x6fb,0xedc) + 4 * i);      /* FHD 24p record */
-      set16(r30, 0x0c, 2988);   /* og30m4e bisect: 0x0a stays 792 (FHD 24p's) */                                     /* mode 4's 29.97 VMAX / 0x0a */
+      set16(r30, 0x0c, 2988); set16(r30, 0x0a, 781);                                    /* mode 4's 29.97 VMAX / 0x0a */
       for (u32 i = 0; i < NA(s30); i++) s30[i] = p_peek32(GA(0x6fb,0xd10) + 4 * i);      /* FHD 24p sub-table */
       set16(s30, 0x0c, 1716);
       static const u16 f30[] = { 0x2a, 0x34, 0xea, 0xf4, 0x100 };
@@ -480,7 +480,7 @@ static void build_nrec(void)
       set16(s30, 0x46, 818); set16(s30, 0x108, 1494);
       set16(s30, 0x4a, 0x4b);                             /* og30m4b: doubles at the 29.97 / 59.94 family (1:1 0x12 -> 0x24,
                                                              2x2 0x25 -> 0x4b at 59.94); og30m4a kept 0x25 and crashed after 20-45 s */
-      r30[0x1c / 4] = ((u32 *)W24S[W24S_NREC].v)[0x1c / 4];                            /* og30m4d bisect: the working 24p sub-table, only VMAX / 0x0a at 29.97 */
+      r30[0x1c / 4] = (u32)s30;                                                         /* og30m4h: own 29.97 sub-table again */
       W30M[W30M_NREC].v = (u32)r30; W30T[W30T_NREC].v = (u32)r30; }
 #endif
 #ifndef OG34_SPLIT
