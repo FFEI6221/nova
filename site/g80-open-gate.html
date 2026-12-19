@@ -111,6 +111,7 @@ summary:focus-visible{outline:3px solid var(--em);outline-offset:2px}
 #s2f .bg{display:inline-block;font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px}
 #s2f .bd{color:var(--em);background:color-mix(in srgb,var(--em) 15%,transparent)}
 #s2f .bu{color:light-dark(#8a5a00,#ffb020);background:color-mix(in srgb,#ffb020 16%,transparent)}
+#s2f .bm{color:var(--mute);background:color-mix(in srgb,var(--mute) 16%,transparent)}
 @media(max-width:700px){
  #s2f .tbl{grid-template-columns:1fr 1fr 1fr;column-gap:8px}
  #s2f .hd.sp,#s2f .hx.sp{display:none}
@@ -320,13 +321,13 @@ draw();
 {
 const SW=4592,SH=3448;
 const M=[
- {n:'Native 4K',s:'16:9',tl:'Full detail. 16:9 only.',im:'d_4k',cap:[4128,2322],rd:[4128,2322],mp:'9.6 MP',out:'3840×2160',op:[3840,2160],sc:'down',scl:'downscaled',cn:'16:9 crop'},
- {n:'Native FHD',s:'16:9',tl:'Full width, lowest detail.',im:'d_fhd',cap:[4592,2583],capt:'~4592×2583',rd:[1765,993],rdt:'~1765×993',mp:'~1.8 MP',out:'1920×1080',op:[1920,1080],sc:'up',scl:'slightly upscaled',cn:'16:9, reduced readout',bn:1},
- {n:'Open gate 4:3',s:'24p',tl:'Taller frame, keeps 4K detail.',im:'d_crop43',cap:[4128,3096],rd:[4128,3096],mp:'12.8 MP',out:'3328×2496',op:[3328,2496],sc:'down',scl:'downscaled',cn:'1.11× crop'},
- {n:'Full Sensor 4:3',s:'25p / 30p',tl:'Widest view. About FHD detail.',im:'d_full',cap:[4592,3444],rd:[2296,1722],mp:'4.0 MP',out:'3328×2496',op:[3328,2496],sc:'up',scl:'upscaled 1.45×',cn:'whole sensor, every 2nd pixel',bn:1},
- {n:'3:2 Crop',s:'30p',tl:'Between the two.',im:'d_crop32',cap:[3792,2528],rd:[3792,2528],mp:'9.6 MP',out:'3504×2336',op:[3504,2336],sc:'down',scl:'downscaled',cn:'1.21× crop'}
+ {n:'Native 4K',s:'16:9',tl:'Full detail. 16:9 only.',im:'d_4k',cap:[4128,2322],rd:[4128,2322],mp:'9.6 MP',out:'3840×2160',op:[3840,2160],scc:'bd',scl:'downscaled',cn:'16:9 crop'},
+ {n:'Native FHD',s:'16:9',tl:'Full width, lowest detail.',im:'d_fhd',cap:[4592,2583],capt:'~4592×2583',rd:[1765,993],rdt:'~1765×993',mp:'~1.8 MP',out:'1920×1080',op:[1920,1080],scc:'bm',scl:'readout estimated',cn:'16:9, reduced readout',bn:1},
+ {n:'Open gate 4:3',s:'24p',tl:'Taller frame, keeps 4K detail.',im:'d_crop43',cap:[4128,3096],rd:[4128,3096],mp:'12.8 MP',out:'3328×2496',op:[3328,2496],scc:'bd',scl:'downscaled',cn:'1.11× crop'},
+ {n:'Full Sensor 4:3',s:'25p / 30p',tl:'Widest view. About FHD detail.',im:'d_full',cap:[4592,3444],rd:[2296,1722],mp:'4.0 MP',out:'3328×2496',op:[3328,2496],scc:'bu',scl:'upscaled 1.45×',cn:'whole sensor, every 2nd pixel',bn:1},
+ {n:'3:2 Crop',s:'30p',tl:'Between the two.',im:'d_crop32',cap:[3792,2528],rd:[3792,2528],mp:'9.6 MP',out:'3504×2336',op:[3504,2336],scc:'bd',scl:'downscaled',cn:'1.21× crop'}
 ];
-const bg=m=>'<span class="bg '+(m.sc==='up'?'bu':'bd')+'">'+m.scl+'</span>';
+const bg=m=>'<span class="bg '+m.scc+'">'+m.scl+'</span>';
 const nn=x=>''+x;
 const el=document.getElementById('s2frows');
 function render(){
