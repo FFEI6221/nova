@@ -249,6 +249,10 @@ enc2 result: 24p (encoder setup 2304x1728) hangs (P1080361/363 .mdt); 30p (recor
 4096x2160, 3328x2496, 3504x2336, 2880x2880) and turns any other size into 640x480 (+0x2c / +0x30), plus a secondary
 size (1440x1080 for 3328x2496) and a class (6). A second list at 0xd5adf0 gives a size code. nat4: resizer + encoder
 size 2304x1728 and both lists' 3328 / 2496 compares changed to 2304 / 1728 (cmp.w #0x900 / #0x6c0).
+nat4 result: still hangs (P1080364 .mdt). The whitelist is at most part of it. postboot5's 3328 / 2496 constants are
+network code ("recordScheduleID", "dlna:PN"), not related. enc3 (diagnostic): 24p gives the encoder setup 1920x1080
+(a stock size, wrong for the mode): records -> the encoder checks a value list; hangs -> the setup must agree with
+per-mode state. 30p = nat4 via the hook, tag photographed during the hang.
 
 "Estimated" rows come from the throughput, not a direct measurement.
 

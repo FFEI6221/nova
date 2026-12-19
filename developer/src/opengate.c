@@ -191,6 +191,15 @@ static const og_w P_FULL[] = {                            /* whole-sensor window
 #if OG_NATIVE_TEST == 3                                   /* diagnostic: 0x24d982 -> og_encsize (stock sizes), logs its callers */
     { P2(0x18d,0x864), 0x043b, 0x143b },
     { P4(0x24d,0x982), 0x4614b5f0u, V_ENC },              /* push {r4-r7,lr}; mov r4,r2 -> b.w og_encsize */
+#elif OG_NATIVE_TEST == 4                                 /* enc3: nat4 with the encoder size from og_encsize (per key / caller) */
+    { P2(0x18d,0x864), 0x043b, 0x2b3b },
+    { P4(0x18d,0x8b8), 0x2080f240u, 0x1000f640u },
+    { P4(0x18d,0x8be), 0x10e0f240u, 0x60c0f240u },
+    { P4(0x24d,0x982), 0x4614b5f0u, V_ENC },
+    { P4(0xd4f,0x3c0), 0x6f50f5b5u, 0x6f10f5b5u }, { P4(0xd4f,0x3d0), 0x6f1cf5b4u, 0x6fd8f5b4u },
+    { P4(0xd4f,0x438), 0x6f50f5b2u, 0x6f10f5b2u }, { P4(0xd4f,0x44c), 0x6f1cf5b1u, 0x6fd8f5b1u },
+    { P4(0xd4f,0x49a), 0x6f50f5b5u, 0x6f10f5b5u }, { P4(0xd4f,0x4aa), 0x6f1cf5b4u, 0x6fd8f5b4u },
+    { P4(0xd5a,0xe14), 0x6f50f5b2u, 0x6f10f5b2u }, { P4(0xd5a,0xe7c), 0x6f1cf5b0u, 0x6fd8f5b0u },
 #elif OG_NATIVE_TEST == 2                                   /* diagnostic: encoder size only, resizer stays 3328x2496 */
     { P2(0x18d,0x864), 0x043b, 0x143b },
     { P4(0x24d,0x9a4), 0x5000f640u, 0x1000f640u },
@@ -284,7 +293,7 @@ static u32 bl_word(u32 from, u32 to)
     u32 hi = 0xf000 | (s << 10) | (((u32)off >> 12) & 0x3ff), lo = 0xd000 | (j1 << 13) | (j2 << 11) | (((u32)off >> 1) & 0x7ff);
     return hi | lo << 16;
 }
-#if OG_NATIVE_TEST == 3
+#if OG_NATIVE_TEST == 3 || OG_NATIVE_TEST == 4
 /* 0x24d982(key, *w, *h) = the encoder frame size for a Rec Quality key, from the key record's size enum (+0x24, via
  * 0x24d7f8). Called (19 Dec, enc1) from postboot2 only, at record start: 0xd2f082 (encoder setup) and 0xd43aee
  * (recording setup, stores w / h at +0x2c / +0x2e). enc2 bisect: 2304x1728 to the encoder setup at 24p (key 0x96),
@@ -301,7 +310,12 @@ static void og_encsize(u32 key, u32 *w, u32 *h)
                                  { 5, 2880, 2880 }, { 4, 4096, 2160 } };
     u32 ww = 1280, hh = 720;
     for (i = 0; i < NA(sz); i++) if (sz[i][0] == e) { ww = sz[i][1]; hh = sz[i][2]; break; }
+#if OG_NATIVE_TEST == 4                                   /* enc3: 24p encoder setup 1920x1080 (stock size, wrong mode); 30p all 2304x1728 */
+    if (key == 0x96 && lr == GA(0xd2f,0x086)) { ww = 1920; hh = 1080; }
+    if (key == 0x95) { ww = 2304; hh = 1728; }
+#else
     if ((key == 0x96 && lr == GA(0xd2f,0x086)) || (key == 0x95 && lr == GA(0xd43,0xaf2))) { ww = 2304; hh = 1728; }
+#endif
     *w = ww; *h = hh;
 }
 #endif
@@ -311,7 +325,7 @@ static u32 val(const og_set_t *s, const og_w *w)
     case V_REC: return (u32)s->rec;      case V_LV: return bl_word(w->a & 0xffffff, (u32)og_lv_fmt);
     case V_MODE: return s->mode;         case V_FPS: return s->fps;   case V_F100: return s->f100;
     case V_DRV: return s->drv;           case V_CLS: return s->cls;   case V_ASP: return 0x2800u | s->q;
-#if OG_NATIVE_TEST == 3
+#if OG_NATIVE_TEST == 3 || OG_NATIVE_TEST == 4
     case V_ENC: return bl_word(w->a & 0xffffff, (u32)og_encsize) & ~(0x4000u << 16);   /* b.w */
 #endif
     default: return w->v;
@@ -403,7 +417,7 @@ int og_poll(void)
     return -1;
 }
 void og_uv_changed(void) { }
-#if OG_NATIVE_TEST == 3
+#if OG_NATIVE_TEST == 3 || OG_NATIVE_TEST == 4
 u32 og_diag_seq(void) { return og_enc_n + og_enc_lr[0] + og_enc_lr[1] + og_enc_lr[2] + og_enc_lr[3]; }
 #else
 u32 og_diag_seq(void) { return 0; }
@@ -442,7 +456,7 @@ int og_text(const og_info_t *o, char *l1, char *l2, int u)
     p = put(p, o->used == 2 ? "FULL SENSOR" : "CROP ");
     if (o->used == 1) { int c = 4592 * 100 / o->sw; p = num(p, c / 100); p = put(p, "."); p = num(p, c % 100); p = put(p, u ? "×" : "x"); }
     p = put(p, dot); p = num(p, o->fps); put(p, "p");
-#if OG_NATIVE_TEST == 3
+#if OG_NATIVE_TEST == 3 || OG_NATIVE_TEST == 4
     if (applied) { static const char hx[] = "0123456789abcdef"; p = l2; *p++ = 'K';
         for (int b = 4; b >= 0; b -= 4) *p++ = hx[(og_enc_key >> b) & 15];
         for (int i = 0; i < 4 && og_enc_lr[i]; i++) { *p++ = ' '; for (int b = 20; b >= 0; b -= 4) *p++ = hx[(og_enc_lr[i] >> b) & 15]; }
