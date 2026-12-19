@@ -21,7 +21,6 @@ static const char *const UNTESTED[] = {                                    /* 14
     "Texture (video / live)", "Auto level control off",                   /* 17 Dec: Synchro Scan verified (1/30..1/800, presets) */
     
     "Frame guide", "Safe area", "Screenshot",
-    "Open Gate",                                                              /* 18 Dec 2026: patch chain verified (og14), the gated row not yet */
 };
 #define N_HIDE (sizeof HIDE / sizeof HIDE[0])
 #define N_SOON (sizeof SOON / sizeof SOON[0])
