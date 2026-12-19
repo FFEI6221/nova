@@ -282,6 +282,22 @@ the FHD 24p record fixes colour. Field of view (P1080311 vs native P1080308, 69 
 did nothing. So in the 4K record chain the readout is 1:1 whatever the sensor mode; the 2x2 reduction of FHD comes from
 the FHD chain (quality key / engine modes), not from the sensor mode number.
 
+Correction (same day): 0x127846 returns one size, the readout window in sensor pixels (FHD 16:9 = 4128x2322 at
+0x127988); r7 / sb there are scale references for types 7 / 8 only, so the "capture request" patches did nothing.
+The sensor mode does the 2x2 reduction. Follow-up tests (4K 24p path, LVM 36 = mode 4, timing row 22 = (4, 2398) -> a
+copy of the FHD 24p record 0x6fbedc):
+
+| Build | Change | Result vs full-sensor photo (P1080314 / P1080318) |
+|---|---|---|
+| og24m4d | window 4592x2584 | 100 % width, rows to ~3179 only, bottom 12 % torn (P1080312) |
+| og24m4e | sub-table rows 1316 -> 1716 | no change (P1080313) |
+| og24m4f | sensor window case 0x14321e widened | no change (P1080316): mode 4 does not use that case |
+| og24m4g | drive 0x40000008 -> 0x1000000d (mode 4's own) | no tear, 100 % x 75 %, 36 s clean (P1080317) |
+| og24m4h | window 4592x3444 | **whole sensor: 99.9 % x 99.9 %, aspect 1.001, 0 torn rows, 1 seam frame of 648, stops normally (P1080319)** |
+
+So 24p true open gate works: mode 4 (2x2), drive 0x1000000d, FHD 24p record and sub-table, window 4592x3444 ->
+3328x2496 (upscaled 1.45x, 2296x1722 delivered, 95 Mpx/s). Next: the same at 29.97 in the 4K 30p path.
+
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
 
 - **Encoder frame size.** H.264 level 5.1/5.2 allows at most 36,864 macroblocks (16x16) per frame, about 9.4 MP.
