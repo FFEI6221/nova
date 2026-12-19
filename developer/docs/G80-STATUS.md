@@ -1,6 +1,6 @@
 # G80 port: feature status
 
-Last updated: 2026-12-18. Latest release: `v1.0.6-g80` (Auto ISO in Creative Video M, wheel EC, Synchro Scan presets). Branch `port/signature-resolver`. Published at `github.com/mockery903/nova`.
+Last updated: 2026-12-19. Latest release: `v1.0.8-g80-beta` (open gate 4:3 menu, in-camera playback, EVF scaling, EC wheel, clean-view readout, verified frame guide / safe area). Branch `port/signature-resolver`. Published at `github.com/mockery903/nova`. Open gate guide: https://mockery903.github.io/nova/g80-open-gate.html
 
 The one-app installer now installs, boots and removes NOVA end to end on a real G80 (verified 15 Dec): the card-boot
 layout fix (stage-1 `GX80LDR.BIN` + `NOVAG80.BIN`), the layout-aware RAM-key apply, and per-model auto-copy of the
@@ -28,6 +28,13 @@ service interface `04da:2370` then appears. Holding DISPLAY also starts the came
 Installer needs the DISPLAY start and NOVA Webcam needs 30p / 60p. A DISPLAY start with state 1 turns it into 2 (0x178dc0);
 the unlock save (PLAYBACK, hold AF/AE LOCK + UP, switch off) then sets 0 (0x314e52).
 
+**G81 tester (19 Dec):** a DMC-G81 (region EG, 0x102) passed the installer's read-only check (SUPPORTED, stock). The
+tester confirmed `DISPLAY + AF/AE LOCK + RIGHT` opens `04da:2370` directly, while `DISPLAY + AF/AE LOCK` without RIGHT
+shows ROM BACKUP but does not open the service interface. They also found the camera's power saving stays active in
+service mode and switched it off after about five minutes mid-read; `Setup > Economy > Sleep Mode` OFF fixed it. Both
+are now in the installer prompts and the install / beta guides (all models). Install and removal on the G81 not yet
+reported.
+
 **Settings block (G80):** 0x40000 (0x4800 bytes) plus a slot image at 0x44800, from two flash slots (0x40c20000 /
 0x40c40000, writer 0x32591a). Start-up (0x2daa40) keeps 0x40000 when its generation token 0x40416 matches the slot's,
 otherwise copies the slot over it. 0x40416 is that token, not a USB flag: an earlier note here (and builds 8cc2887 /
@@ -51,8 +58,8 @@ The menu tags come from `developer/src/model_ui.c`. When a feature's status chan
 
 | Status | Rows |
 |---|---|
-| Done | 25 features |
-| Untested | 10 menu rows, plus False colour and Live LUT long-list scrolling |
+| Done | 31 features |
+| Untested | 7 menu rows, plus False colour and Live LUT long-list scrolling |
 | Soon | 8 menu rows |
 | Not possible | 1 row, plus 2 behaviours (see below) |
 
@@ -87,6 +94,13 @@ Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (
 | USB webcam | Verified 15 Dec: 1920x1080 at 30 fps in the NOVA Webcam app (recording mode, live view, no HDMI cable). E2 USB reads reach 30 MB/s at 256 KiB chunks. Camera microphone (15 Dec): with the virtual HDMI attach the firmware's audio monitor (0xa0678 -> mon_out_rec_start) DMAs 48 kHz s16 stereo into ring 0x150f4500 (0x18000 B, write pointer 0x01d96da0); the PC follows it and serves http://127.0.0.1:8080/audio.wav, and picture + sound together at http://127.0.0.1:8080/obs for an OBS Browser source ("Control audio via OBS", ~0.1 s sound buffer). Verified in OBS 15 Dec. No camera code; no sound while recording. Notes below. |
 | Frame rates: 30p/60p or + 25p/50p (Video page) | Verified 18 Dec on an EG body (area 0x109). The camera picks its system frequency once at boot (0x178b98 -> word0 of 0x1d9c51c, read by the quality check 0x2e410c: 0 = list 0x662248, 1 = 0x66226a with 4K 25p, FHD 50p/25p, HD 25p). Word0 = 1 when the saved initial-settings state 0x40426 is not 0 and the area is one of the 24 PAL areas of 0xbf3f6. The row writes that state (0 or 1) and asks for a restart. Files checked: FHD 25.00 / 50.00 / 29.97 fps and 4K 25.00 fps, full length. With + 25p/50p AVCHD offers the PAL set only, the USB service interface needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p. The row writes the state with a plain store (not `p_poke16`, whose journal undid it at the next start); round trip both ways verified 18 Dec. Changing word0 at run time is not enough: the sensor timing is set at boot (a Hidden-quality 25p id recorded 59.94 fps and stopped after 270 frames). |
 | Webcam: camera HUD (experimental) | Verified 15 Dec on NOVA 1.0.3: the rear-screen info (mode, settings row, exposure row, Fn tabs, NOVA menu) over the webcam picture in true colours. The G80 draws no HDMI OSD in webcam mode, so the rear-screen OSD is used: 1024x768 surface, stride 4096 (hdr 0x164, UCAM_CAP_OSDSTR), pixels 0xRRGGBBAA (osd_flags bit 3), picture rectangle at LCD object +0x44/+0x4c. The PC overlays the whole 720x480 OSD when the picture is letterboxed (info rows sit in the bars), so the HUD is ~16 % flatter. Nothing is cropped: the camera draws its bottom bar to the LCD edge (OSD rows 424..474). The 1024x768 surface is the EVF size; rows/columns outside 720x480 hold stale EVF screens. With the eye at the EVF the layout is 1024x768 and the PC still shows only 720x480 (not handled). With the NOVA menu open the stream drops to ~11 fps |
+| Open gate 4:3 menu | Verified 19 Dec. Rows Open Gate (Off / 4:3 / 3:2) and Image Area (Auto / Crop / Full Sensor 2.3K); live tag + toast + help panel show the sensor area, readout and file size. Full Sensor 4:3 at 25p/30p (2296x1722 read, upscaled 3328x2496); 4:3 Crop 24p (4K detail); 3:2 Crop 30p. Pauses on unsupported Rec Quality (tag turns amber, says which to set). See "Open gate limits". |
+| Open gate tag modes | Verified 19 Dec. Full / Compact / Auto / Off (default Auto): Auto shows the full tag 3 s after a change, then compact; a paused (amber) open gate always shows full. |
+| In-camera playback of open gate clips | Verified 19 Dec. NOVA marks each new open gate clip so the camera's own playback accepts it (a couple of seconds after recording on the shooting screen; if the camera was switched off first, at the next start). 1.0.7-and-earlier clips play only on a computer. |
+| EVF scaling | Verified 19 Dec. The NOVA menu and live-view elements (tag, frame, readouts, guides) fill the 1024x768 EVF surface like the monitor. A few labels still sit slightly off the camera's icons. |
+| EC wheel (Off / Rear / Front) | Verified 19 Dec. Default Off. With Smooth ISO the chosen wheel is exposure comp (1/3 EV a click); shutter (rear) or aperture (front) holds. Also used by Synchro Scan. Menu rows renamed EC wheel direction / range. |
+| Clean view readout | Verified 19 Dec. In DISP info-off, NOVA's EV / ISO and Hz tag show while you change a value and until the ISO glide settles; at the Auto ISO limit the ISO alone blinks at the bottom. |
+| Frame guide, Safe area (native pass) | Verified 19 Dec. Drawn by the camera's GUI pass under its own icons, no gaps. Safe area sits inside the frame guide when one is on (16:9 + 9:16: inside the 16:9). Replaces the 14 Dec "gaps" result below. |
 
 ## Untested (ported, needs a camera test)
 
@@ -94,7 +108,6 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 
 | Row | How to test | Result (14 Dec) |
 |---|---|---|
-| Frame guide, Safe area | Works as designed. A line piece hides where it would cover the camera's own pixels, so with the camera's Guide Line on, whole pieces disappear. Possible improvement: shorter pieces, so the gaps get smaller. | Gaps (14 Dec) |
 | Hue per colour | Colour mixer page: set Red hue to the maximum, shoot something red; it should turn orange or magenta | not clear |
 | Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | **No visible effect** (14 Dec). Suspect: the G80 Photo Style tables hold more styles (Cinelike built in) |
 | Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
