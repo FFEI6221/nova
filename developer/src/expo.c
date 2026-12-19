@@ -343,6 +343,23 @@ static int fix_one(void)                      /* c24_fix_path set: 1 fixed, 2 al
      *   rate byte class 2 -> 1 (0x21 -> 0x11),
      * and nothing else (box +0x4570 left alone). 16:9 consumer files ('H'): only 0x22 -> 0x12 (proven). The 23.976
      * key-0x94 flavour (rate 0x11, 'J', 'FB') gets the same 'H' + 'QSD' rewrite. */
+#ifdef NOVA_G80
+    /* 19 Dec 2026, owner test on the G80 (P1080405..411 edited on the PC, 0409/0412 unedited controls): open gate files
+     * carry header `91 07` and tag `02 'FA'/'FB'/'EA' 00`; playable with header `48 00` + tag `03 'QSD'` (4:3 and 3:2),
+     * rate byte unchanged except 24.00p (class 2 -> 1, 0x21 -> 0x11). Consumer 16:9 files are not touched here. */
+    if (pana_hdr == 0x91) {
+        static const u8 qsd[4] = { 3, 'Q', 'S', 'D' }, h2[2] = { 0x48, 0x00 };
+        u8 rb = (v >> 4) == 2 ? (u8)((v & 0x0f) | 0x10) : (u8)v;
+        if (g9r_io_open_rw(c24_fix_path) != 0) return -5;
+        int r = g9r_io_seek(pana_at + 8) == 0 && g9r_io_write(h2, 2) == 2
+             && g9r_io_seek((u32)at - 9) == 0 && g9r_io_write(qsd, 4) == 4
+             && g9r_io_seek((u32)at) == 0 && g9r_io_write(&rb, 1) == 1 ? 1 : -6;
+        g9r_io_close();
+        return r;
+    }
+    if (pana_hdr == 0x48 && pana_tag[0] == 3 && pana_tag[1] == 'Q' && pana_tag[2] == 'S' && pana_tag[3] == 'D') return 2;   /* already ours */
+    return 0;                                                  /* G80: stock files are left alone */
+#endif
     int key94 = pana_hdr == 0x4a;
     if (!key94) {
         if ((v >> 4) != 2) return (v >> 4) == 1 ? 2 : 0;
@@ -400,7 +417,10 @@ int c24_fix_poll(void)
     u32 now = p_ticks();
     extern int og_is24c(void);
     extern int og_is24c23(void);
-    int on = c24_state == C24_2400_CROP || c24_state == C24_2400_FW || og_is24c() || og_is24c23() || c24_fix_extra;   /* + open gate via key 0x94; b32: + hidden FHD repair */
+    int on = c24_state == C24_2400_CROP || c24_state == C24_2400_FW || og_is24c() || og_is24c23() || c24_fix_extra;
+#ifdef NOVA_G80
+    { extern int og_is24(void); on = on || og_is24(); }      /* G80: every open gate set is made playable in camera */
+#endif   /* + open gate via key 0x94; b32: + hidden FHD repair */
     if (on) active_until = now + 120000u;
     if (c24_fix_off) return 0;
     if (p_recording()) { int q = p_peek8(FHD_REC_SEL); if (!fix_wasrec) fhd_rec_id = 0; if (fhd_is_hidden(q)) fhd_rec_id = q; fix_wasrec = 1; pending = 0; return 0; }

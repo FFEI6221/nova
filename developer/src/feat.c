@@ -1624,12 +1624,19 @@ void feat_tick(u32 now, int open)
           if (rec && !br_rec_was) br_rec_t0 = now;
           if (!rec && br_rec_was && cfg.br4k && now - br_rec_t0 < 3000u) { cfg.br4k = 0; br_apply(); feat_note(tr("4K bitrate: the recording failed, back to Camera"), 6000); }
           br_rec_was = rec; }
+#ifdef NOVA_G80
+#define PB_OK "Open gate clip playable in camera: "
+#define PB_FAIL "Open gate playback mark FAILED: "
+#else
+#define PB_OK "24.00p file marked playable: "
+#define PB_FAIL "24.00p playback mark FAILED: "
+#endif
         { u32 tf = p_ticks(); int fx = c24_fix_poll(); step_max(5, tf);                      /* [video-fix 7] make our 24.00p file playable in camera */
           { extern int c24_fix_fhd; if (fx > 0 && c24_fix_fhd) fx = 0; }                    /* owner: a hidden-quality audio repair is silent; only a failure is shown */
           if (fx) { extern char c24_fix_path[], c24_fixed[]; const char *pp = fx > 0 ? c24_fixed : c24_fix_path; static char m[80]; m[0] = 0;
                     extern int c24_fix_fhd; const char *fn = pp; for (const char *s = pp; *s; s++) if (*s == '\\') fn = s + 1;   /* file name only: fits the pill */
                     char *q = s_cat(m, c24_fix_fhd ? (fx > 0 ? "Clip audio repaired: " : "Clip audio repair FAILED: ")
-                                                   : (fx > 0 ? "24.00p file marked playable: " : "24.00p playback mark FAILED: "));
+                                                   : (fx > 0 ? PB_OK : PB_FAIL));
                     s_cat(q, fn); set_status(m); menu_toast(feat_status(), 4000); } }
         { extern int og_fh_poll(void); if (og_fh_poll()) { cfg.open_gate = 0; set_status("Open gate off: 4K Photo selected (shares the sensor window)"); menu_toast(feat_status(), 2500); } }
         sscan_poll(); ecm_poll();
