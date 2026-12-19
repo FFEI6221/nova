@@ -273,7 +273,9 @@ static og_w W34[] __attribute__((unused)) = {
  * window 99.9 % of sensor width, placed at sensor rows ~806..3390; readable only to 3157 = the last row of the sensor
  * window case at 0x14321e (0x1a1..0xc55). og24m4f: that case widened to 0x23..0xde3, as W does. Result (P1080316): tear
  * unchanged (sensor row ~3179): mode 4 does not use that case (mode -> case table 0x6ff3e0 is filled at run time; case 2
- * = the 1324-row Extra Tele strip). Likely the FHD drive's 16:9 row window. og24m4g: mode 4's own drive 0x1000000d. */
+ * = the 1324-row Extra Tele strip). Likely the FHD drive's 16:9 row window. og24m4g: mode 4's own drive 0x1000000d.
+ * Result (P1080317 vs full-sensor photo P1080318, 107/157 inliers): no tear, 100 % of sensor width, 75 % height centred,
+ * normal colour, 36 s, stops normally. og24m4h: window 4592 x 3444 (whole sensor 4:3; 380 Mpx/s if it were 1:1). */
 #define OG24_M4 1
 static og_w W24S[] __attribute__((unused)) = {
     { GA(0x2cf,0x1b6), 2, 0x2079, 0x2096 },               /* qid 0x2d -> key 0x96 */
@@ -319,7 +321,7 @@ static og_w W24S[] __attribute__((unused)) = {
     { GA(0x127,0x970), 4, 0x2074f640u, 0x5010f240u },     /* raw height 1296 */
     { GA(0x127,0x976), 4, 0x51f0f640u, 0x1100f640u },     /* raw width 2304 */
 #else
-    { GA(0x127,0x970), 4, 0x2074f640u, 0x2018f640u },     /* readout window height 2584 (sensor pixels) */
+    { GA(0x127,0x970), 4, 0x2074f640u, 0x5074f640u },     /* readout window height 3444 (sensor pixels, 4:3) */
     { GA(0x127,0x976), 4, 0x51f0f640u, 0x11f0f241u },     /* readout window width 4592 (sensor pixels) */
 #endif
     { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV 3328x2496 */
