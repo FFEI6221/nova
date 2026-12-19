@@ -342,6 +342,11 @@ fps 25, fps x100 2500, rate class 4, timing row 22 rate 2500, record = og24m4h's
 limit: W34 / W30T / W30F are out of the build.
 Result: glitches at 18 s, crash at 21-23 s. So 25p fails like 30p; only 24p (LVM 36, key 0x96) survives.
 og25m4b: W30M (25p and 30p) moved to LVM slot 36, the slot the working 24p uses (class 5 -> 4 / 3 at 0x6f8e20).
+Result: **25p works.** P1080344 (52.8 s, 1320 frames) and P1080345 (54.7 s, 1368 frames), both 3328x2496 25p, 0 seam
+frames, stopped normally. So LVM slot 37 itself caused the 17-22 s crash, not the rate: some table or runtime state
+indexed by LVM that is wrong for 37 and right for 36 (not 0x6f86a4 / 0x6f878c / 0x6f8800 / 0x6f8874 / 0x6f8a44 /
+0x6f8b2c / 0x6f8cfc, all patched or equal). Every 30p mode-4 test so far ran in slot 37. Next: 30p in slot 36 (this
+build). Tag: first showed "24p crop 1.11" after the frame-rate switch, right text after setting Rec Quality again.
 Also open: one boot freeze on the "!" screen.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
