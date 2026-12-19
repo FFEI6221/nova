@@ -90,6 +90,14 @@ to expose it:
    dial to **P**, hold **PLAYBACK + AF/AE LOCK + RIGHT arrow** together, and switch the camera **ON** while holding
    them. That enables `04da:2370` for that session only.
 
+> **Lumix G80 / G85 / G81:** hold **DISP. + AF/AE LOCK + RIGHT arrow** instead (DISP. replaces PLAYBACK). The camera
+> then starts without the USB-mode question. DISP. + AF/AE LOCK without RIGHT shows ROM BACKUP but does **not** open
+> the service connection (confirmed on a G81, 19 Dec 2026).
+
+> **Sleep Mode off first.** The camera's power saving stays active over USB and switches it off after about five
+> minutes, also in the middle of a step. Before you start, set **Setup > Economy > Sleep Mode** to **OFF** (on every
+> model).
+
 ### Windows 10 / 11
 1. Unzip the file anywhere you can write (for example Documents) and double-click **`NOVA-Installer.exe`**.
    If SmartScreen warns about an unknown publisher: *More info > Run anyway* (the program is not code-signed).
@@ -119,7 +127,8 @@ Press **Install NOVA** on the first screen to start.
 
 1. **Connect.** Plug the USB cable into the camera and straight into the computer (not a hub) and turn the mode dial to
    **P**. If you already did the [region unlock](region-unlock.md), just switch the camera on normally. Otherwise, start
-   it in temporary service mode (hold **PLAYBACK + AF/AE LOCK + RIGHT arrow** while switching on – the installer also
+   it in temporary service mode (hold **PLAYBACK + AF/AE LOCK + RIGHT arrow** while switching on; G80 / G85 / G81:
+   **DISP.** instead of PLAYBACK – the installer also
    reminds you if it cannot see the camera). It then reads the model, firmware and battery and shows them at the bottom;
    if something is not right it says what and how to fix it, and nothing has been changed.
 2. **Back up.** The installer reads (does not change) the camera's factory calibration and keeps a copy on your

@@ -22,13 +22,15 @@ DISCLAIMER = [
 ]
 
 CONNECT = ("Connect the camera to this computer with its USB cable (straight into the computer, not a hub). "
-           "Turn the mode dial to P. Switch the camera on.")
+           "Turn the mode dial to P. In the camera menu set Setup > Economy > Sleep Mode to OFF: otherwise the "
+           "camera switches itself off after a few minutes, also in the middle of a step. Switch the camera on.")
 SERVICE_START = ("The camera was not found. Switch the camera OFF. Then hold down these three buttons together: "
                  "PLAYBACK, AF/AE LOCK and the RIGHT arrow, and switch the camera ON while holding them. "
-                 "Let go when the screen comes on.")
+                 "Let go when the screen comes on. On a G80, G85 or G81 hold DISP. instead of PLAYBACK.")
 
 SERVICE_ACTIONS = ["Switch the camera off.",
-                   "Hold down PLAYBACK, AF/AE LOCK and the RIGHT arrow together.",
+                   "Hold down PLAYBACK, AF/AE LOCK and the RIGHT arrow together "
+                   "(G80, G85, G81: DISP. instead of PLAYBACK).",
                    "Switch the camera on while holding them, and let go when the screen comes on."]
 
 STATE_TEXT = {"stock": "Panasonic firmware, nothing installed yet",

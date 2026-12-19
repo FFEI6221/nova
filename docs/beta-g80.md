@@ -27,7 +27,9 @@ That's it. There is no code to request and nothing else to set up by hand.
 
 The installer app does all of this for you. Start it and follow the screens:
 
-1. Start the app. It looks at your camera and tells you what it found. It does not change anything yet.
+1. Set **Setup > Economy > Sleep Mode** to **OFF** on the camera: otherwise it switches itself off after about five
+   minutes on USB. Start the app. It looks at your camera and tells you what it found. It does not change anything
+   yet.
 2. It asks for the Panasonic file you downloaded. If you pick the wrong one, it tells you plainly and lets you try
    again.
 3. It gets the update ready on your computer, then guides you through two updates on the camera, one screen at a

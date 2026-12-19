@@ -34,7 +34,8 @@ def usb_hint(msg: str) -> str:
     if "libusb -6" in msg:
         return "Another program is using the camera (close Lumix Tether, Image App bridges, gphoto, etc.)."
     if "libusb -4" in msg or "libusb -7" in msg or "-71" in msg:
-        return "The camera stopped answering. Unplug and replug the USB cable and try again."
+        return ("The camera stopped answering. If it switched itself off, set Setup > Economy > Sleep Mode to OFF. "
+                "Unplug and replug the USB cable and try again.")
     return "USB error."
 
 
