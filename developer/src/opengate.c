@@ -431,9 +431,11 @@ int og_is24c23(void) { return 0; }
 int og_fh_active(void) { return applied; }
 int og_paused(void) { return armed && !applied; }
 /* mode: 0 off (restores), 1 4:3, 2 3:2: arms; the set goes in when Rec Quality matches (og_poll). 0 ok, <0 refused */
+const char *og_area_name[3] = { "Auto", "Crop 1.11x", "Full Sensor 2.3K" };   /* the Image Area choices: Crop names its factor */
 int og_set(int mode)
 {
     if (p_recording()) return -2;
+    if (mode) og_area_name[1] = mode == 2 ? "Crop 1.21x" : "Crop 1.11x";   /* 4592/3792, 4592/4128 */
     if (mode == OG_OFF) { armed = 0; if (applied) og_restore(); return 0; }
     if (!applied && !stock()) return -1;
     armed = 1; og_asp = mode;
@@ -541,15 +543,18 @@ int og_text(const og_info_t *o, char *l1, char *l2, int u)
     char *p = put(l1, "OPEN GATE "); p = put(p, o->asp == 2 ? "3:2" : "4:3");
     if (o->set < 0) {
         p = put(p, dot); put(p, "PAUSED");
-        if (o->why == OGW_4KPHOTO) put(l2, "4K Photo: recording normal");
-        else if (o->why == OGW_REC) put(l2, "set Rec Quality 4K 24p / 25p / 30p (MP4)");
-        else { p = put(l2, o->asp == 2 ? "3:2: Crop 30p only" : "Crop: 24p only"); p = put(p, dot); put(p, o->asp == 2 ? "recording normal 16:9" : "use Full Sensor or Auto"); }
+        if (o->why == OGW_4KPHOTO) { p = put(l2, "4K Photo on"); p = put(p, dot); put(p, "open gate paused"); }
+        else if (o->why == OGW_REC) put(l2, o->asp == 2 ? "set Rec Quality 4K 30p (MP4)" : "set Rec Quality 4K 24p / 25p / 30p (MP4)");
+        else if (o->asp == 2) { p = put(l2, "3:2: Crop 30p only"); p = put(p, dot);   /* 30p with Full Sensor: Image Area; 24p / 25p: Rec Quality */
+            put(p, p_peek8(G80_QUALITY) == 0x28 ? "set Image Area Crop or Auto" : "set Rec Quality 4K 30p"); }
+        else { p = put(l2, "Crop: 24p only"); p = put(p, dot); put(p, "use Full Sensor 2.3K or Auto"); }
         return 1;
     }
     p = put(p, dot);
     if (!o->area) { p = put(p, "AUTO"); p = put(p, gt); }
-    p = put(p, o->used == 2 ? "FULL SENSOR" : "CROP ");
-    if (o->used == 1) { int c = 4592 * 100 / o->sw; p = num(p, c / 100); p = put(p, "."); p = num(p, c % 100); p = put(p, u ? "×" : "x"); }
+    if (o->used == 2) { p = put(p, "FULL SENSOR 2.3K"); if (o->area) { p = put(p, gt); p = put(p, "4K"); } }   /* 19 Dec: the real detail */
+    else p = put(p, "CROP ");
+    if (o->used == 1) { int c = 4592 * 100 / o->sw; p = num(p, c / 100); p = put(p, c % 100 < 10 ? ".0" : "."); p = num(p, c % 100); p = put(p, u ? "×" : "x"); }
     p = put(p, dot); p = num(p, o->fps); put(p, "p");
 #if OG_NATIVE_TEST >= 3
     if (applied) { static const char hx[] = "0123456789abcdef"; p = l2; *p++ = 'K';
@@ -561,8 +566,8 @@ int og_text(const og_info_t *o, char *l1, char *l2, int u)
 #endif
         *p++ = ' '; *p++ = 'n'; p = num(p, (int)(og_enc_n > 999 ? 999 : og_enc_n)); return 0; }
 #endif
-    p = l2; if (o->x2) { p = wxh(p, 2, 2, u); p = put(p, " "); }
-    p = wxh(p, o->sw, o->sh, u); p = put(p, gt); p = wxh(p, o->fw, o->fh, u); p = put(p, dot);
+    p = l2; if (o->x2) { p = wxh(p, 2, 2, u); p = put(p, " READ "); p = wxh(p, o->sw / 2, o->sh / 2, u); }   /* the real pixels */
+    else p = wxh(p, o->sw, o->sh, u); p = put(p, gt); p = wxh(p, o->fw, o->fh, u); p = put(p, dot);
     put(p, o->fw == o->sw / 2 + 8 ? "NATIVE" : o->x2 ? "UPSCALED" : "OVERSAMPLED");
     return 0;
 }

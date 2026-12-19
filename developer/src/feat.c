@@ -472,6 +472,8 @@ static void gate_apply(void)
 #ifdef NOVA_G80
     { static int area_set = -1; int st = og_state();      /* G80: Open Gate (0 / 1 4:3 / 2 3:2) x Image Area; the set goes in */
       if (st == cfg.open_gate && area_set == og_area) return;   /* when Rec Quality matches (opengate.c og_poll) */
+      if (area_set >= 0 && area_set != og_area && p_recording()) {   /* review 19 Dec: the tag must show the set that records */
+          og_area = area_set; msg[0] = 0; s_cat(s_cat(msg, tr("Open gate: ")), ERR[2]); set_status(msg); return; }
       area_set = og_area;
       if (st != cfg.open_gate) { int r = og_set(cfg.open_gate);
           if (r < 0) { msg[0] = 0; char *q = s_cat(msg, tr("Open gate: ")); s_cat(q, ERR[-r <= 11 && ERR[-r][0] ? -r : 1]); cfg.open_gate = st; set_status(msg); return; } }

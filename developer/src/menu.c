@@ -937,16 +937,18 @@ static void preview_item(const vrow *v)
     int hy = PV_Y + 146;
 #ifdef NOVA_G80
     if (it->val == &cfg.open_gate || it->val == &og_area) {   /* 19 Dec: sensor diagram + Sensor / File (opengate.c og_info) */
-        og_info_t o; char l1[64], l2[64], t[40]; og_info(cfg.open_gate, og_area, &o); int tk;
+        og_info_t o; char l1[64], l2[64], t[56]; og_info(cfg.open_gate, og_area, &o); int tk;
         int dh = (PV_W - 28) * 3448 / 4592, dmax = PV_Y + PV_H - 36 - hy - 24 - 2 * 22; if (dh > dmax) dh = dmax;   /* 3 lines fit */
         og_diagram(PV_X + 14, hy, PV_W - 28, dh, &o); hy += dh + 24;
         int room = (PV_Y + PV_H - 36 - hy) / 22 + 1; if (room > 3) room = 3;   /* lines above the caption */
         if ((tk = og_text(&o, l1, l2, 1)) != 0) { if (room > 0) ui_wrap(&F_SM, l2, PV_X + 14, hy, PV_W - 28, 22, tk == 1 ? RGB(255, 176, 32) : C_TEXT2, 1, room); hy = PV_Y + PV_H; }
-        else { t[0] = 0; char *q = s_cat(t, "Sensor "); q += fmt_int(q, o.sw); q = s_cat(q, "×"); fmt_int(q, o.sh); if (o.x2) s_cat(q, " (2×2)");
+        else { t[0] = 0; char *q = s_cat(t, "Sensor "); q += fmt_int(q, o.sw); q = s_cat(q, "×"); q += fmt_int(q, o.sh); if (o.x2) s_cat(q, ", every 2nd pixel");
                if (room > 0) g_textb_cfit(&F_SM, cx, hy, t, C_TEXT2, 0, PV_W - 20); hy += 22;
-               t[0] = 0; q = s_cat(t, "File "); q += fmt_int(q, o.fw); q = s_cat(q, "×"); fmt_int(q, o.fh);
+               if (o.x2) { t[0] = 0; q = s_cat(t, "Detail "); q += fmt_int(q, o.sw / 2); q = s_cat(q, "×"); q += fmt_int(q, o.sh / 2); s_cat(q, " (2.3K)"); }   /* 19 Dec: the real pixels */
+               else { t[0] = 0; q = s_cat(t, "File "); q += fmt_int(q, o.fw); q = s_cat(q, "×"); fmt_int(q, o.fh); }
                if (room > 1) g_textb_cfit(&F_SM, cx, hy, t, C_TEXT2, 0, PV_W - 20); hy += 22;
-               if (room > 2) g_textb_cfit(&F_SM, cx, hy, o.x2 ? "upscaled" : "oversampled", C_TEXT3, 0, PV_W - 20); hy += 30; }
+               if (o.x2) { t[0] = 0; q = s_cat(t, "File "); q += fmt_int(q, o.fw); q = s_cat(q, "×"); q += fmt_int(q, o.fh); s_cat(q, " upscaled"); }
+               if (room > 2) g_textb_cfit(&F_SM, cx, hy, o.x2 ? t : "oversampled", C_TEXT3, 0, PV_W - 20); hy += 30; }
         if (hy > PV_Y + PV_H - 70) hy = PV_Y + PV_H;
     } else
 #endif
