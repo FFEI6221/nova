@@ -202,7 +202,13 @@ static og_w W32[] __attribute__((unused)) = {
  * pixels), upscaled 1.44x to 3328x2496. Result (P1080296): mode 4 did not engage. The file was a 1:1 crop of about
  * 56 % x 74 % of native 4K, with a garbage first frame and the crop position jumping per frame: LVM 18 is a photo
  * live-view entry (drive family 1, a994 {2,0}) and the movie path does not take it. og34b (in progress): a new LVM 37
- * built like the 24p LVM 36 = sensor mode 4, 29.97, a994 {3,1}, the movie drive 0x40000024 of mode 10. */
+ * built like the 24p LVM 36 = sensor mode 4, 29.97, a994 {3,1}, the movie drive 0x40000024 of mode 10. Result: the
+ * live LVM readout showed 37(4) at record start (mode 4 engaged), but purple flashes, noise and a crash after ~20 s, and
+ * recording could not be stopped: mode 4's timing records (rows 4 / 12) are photo live-view ones with no movie sub-table
+ * (record +0x1c = 0). og34c (test): a movie record for mode 4 at 29.97 (build_nrec4): the stock row-12 record with the
+ * FHD mode-2 2x2 movie fields and sub-table, rows 1316 -> 1716 (descriptor 1768 - 52 as mode 2), the row-linked fields
+ * moved as between modes 8 and 10 (0x112 / 0x24 by 0.7235 per row, 0x106 / 0x110 / 0x13c by 1/4), 29.97 rate fields as
+ * mode 8; raw and capture 2272x1704 (4:3). */
 static og_w W34[] __attribute__((unused)) = {
     { GA(0x2ce,0xffa), 2, 0x2478, 0x2495 },               /* 4K 30p/25p chooser default key 0x78 -> 0x95 */
     { GA(0x536,0xd78), 4, 3, 1 },                         /* key 0x95 class 3 -> 1 (AAC) */
@@ -219,15 +225,17 @@ static og_w W34[] __attribute__((unused)) = {
     { GA(0x6f8,0x508), 4, 0x22, 0x25 },                   /* row {0xd,18,34,30}: LVM 34 -> 37 */
     { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },               /* raw size picker: video takes the aspect branch */
     { GA(0x127,0x96c), 2, 0xd00c, 0xbf00 },               /*                  16:9 index also -> 4:3 sizes */
-    { GA(0x127,0x970), 4, 0x2074f640u, 0x60c0f240u },     /*                  4:3 raw height 2676 -> 1728 */
-    { GA(0x127,0x976), 4, 0x51f0f640u, 0x1100f640u },     /*                  4:3 raw width 3568 -> 2304 */
-    { GA(0x127,0x93e), 4, 0x17f0f241u, 0x1700f640u },     /* capture request width 4592 -> 2304 */
-    { GA(0x127,0xace), 4, 0x5078f640u, 0x60c0f240u },     /* capture request 4:3 height 3448 -> 1728 */
+    { GA(0x127,0x970), 4, 0x2074f640u, 0x60a8f240u },     /*                  4:3 raw height 2676 -> 1704 */
+    { GA(0x127,0x976), 4, 0x51f0f640u, 0x01e0f640u },     /*                  4:3 raw width 3568 -> 2272 */
+    { GA(0x127,0x93e), 4, 0x17f0f241u, 0x07e0f640u },     /* capture request width 4592 -> 2272 */
+    { GA(0x127,0xace), 4, 0x5078f640u, 0x60a8f240u },     /* capture request 4:3 height 3448 -> 1704 */
     { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV size switch: 3840x2160 -> 3328x2496 */
     { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* movie display ratio {16,9} -> {4,3} */
+    { GA(0x6fd,0x4f0), 4, 0x006fc4ccu, 0 },               /* timing row 12 (mode 4, 2997) -> nrec4 (filled in og_apply) */
 };
+#define W34_NREC (NA(W34) - 1)
 #ifndef OG30_SET
-#define OG30_SET W32                                      /* W32 = 3:2 tall (og32d); W34 = mode-4 test og34b */
+#define OG30_SET W34                                      /* W32 = 3:2 tall (og32d); W34 = mode-4 test og34c */
 #endif
 int og_mode4(void);
 #define NA(a) (sizeof (a) / sizeof (a)[0])
@@ -236,7 +244,7 @@ int og_mode4(void);
 typedef struct { og_w *w; u32 n; u8 q; u8 fps; } og_rate_t;
 static const og_rate_t RATES[] = { { W, NA(W), 0x2d, 24 }, { OG30_SET, NA(OG30_SET), 0x28, 30 } };
 #define NR (sizeof RATES / sizeof RATES[0])
-static u32 nrec[0x3c / 4], nsub[0x154 / 4];
+static u32 nrec[0x3c / 4], nsub[0x154 / 4], nrec4[0x3c / 4], nsub4[0x154 / 4];
 static int armed, applied, cur = -1;                      /* cur: the RATES entry in place */
 volatile u32 og24_allow = 6;
 int og_uv;
@@ -277,6 +285,19 @@ static void build_nrec(void)
     nrec[0x1c / 4] = (u32)nsub;
     W[W_NREC].v = (u32)nrec;
     W[W_LV].v = bl_word(W[W_LV].a, (u32)og_lv_fmt);
+    /* og34c: mode 4 movie record at 29.97 (see W34) */
+    for (u32 i = 0; i < NA(nsub4); i++) nsub4[i] = p_peek32(GA(0x6fb,0xd10) + 4 * i);      /* FHD mode 2 23.98 sub-table */
+    static const u16 r30[] = { 0x2a, 0x34, 0xea, 0xf4, 0x100 };
+    for (u32 i = 0; i < NA(r30); i++) set16(nsub4, r30[i], p_peek16(GA(0x6fc,0xbc0) + r30[i]));  /* 29.97 fields (mode 8) */
+    set16(nsub4, 0x46, 818); set16(nsub4, 0x108, 1494);                                  /* x 2398/2997 */
+    set16(nsub4, 0x0c, 1716);                                                            /* rows 1316 -> 1716 */
+    set16(nsub4, 0x112, 2883); set16(nsub4, 0x24, 1535);                                 /* +-289 (0.7235 x 400) */
+    set16(nsub4, 0x106, 758); set16(nsub4, 0x13c, 758); set16(nsub4, 0x110, 773);       /* +100 */
+    set16(nsub4, 0x06, 23); set16(nsub4, 0x10e, 13);
+    for (u32 i = 0; i < NA(nrec4); i++) nrec4[i] = p_peek32(GA(0x6fc,0x4cc) + 4 * i);     /* stock mode 4 29.97 record */
+    nrec4[0x1c / 4] = (u32)nsub4;
+    set16(nrec4, 0x24, 1); set16(nrec4, 0x28, 1); set16(nrec4, 0x36, 2);                 /* mode 2's movie fields */
+    W34[W34_NREC].v = (u32)nrec4;
 }
 /* 19 Dec diagnostic: the LVM -> sensor mode accessor 0x297e72 (cbz r0; ldr r0,[r0,#0x24]; ldr r1,=0x6f86a4;
  * ldr r0,[r1,r0,lsl #2]; bx lr), used by every sensor setup (0x1119c4..0x111a44), becomes a b.w to og_lvm_hook, which
