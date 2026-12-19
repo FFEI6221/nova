@@ -30,6 +30,8 @@ Archive: `NOVA-1.0.8-g80-beta.zip`, SHA-256 `b57202b432a7806ee31ad1a8414bf42166c
   Plug HDMI in after power-on, or switch Rec Quality away and back once.
 - On the EVF a few NOVA labels sit slightly off the camera's icons (for example the 100Hz label).
 - Open gate clips cannot be played back on the camera yet.
+- Open gate needs Rec Quality 4K 24p / 25p / 30p (MP4). With FHD (including 50p / 60p) it pauses: the tag turns amber,
+  says which Rec Quality to set, and the camera records normal 16:9.
 - EC/ISO numbers can flash yellow or red for a moment when changed (already in 1.0.6).
 
 ### Questions for testers
