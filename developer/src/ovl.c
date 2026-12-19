@@ -110,6 +110,7 @@ static void d_ogt(hud_elem *e, u32 *px, int w, int h, void *u)
 {
     (void)e; (void)u; og_info_t o; char t1[64], t2[64];       /* 19 Dec: the same numbers as the toast and menu (opengate.c) */
     og_info(-1, 0, &o); int p = og_text(&o, t1, t2, 1) == 1;
+    { extern void sg_diag(char *b); char d[64]; sg_diag(d); if (d[0]) { int i = 0; while ((t2[i] = d[i])) i++; } }
     draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h);
     int a = g_text_w(&F_SM, t1), b = g_text_w(&F_SM, t2), tw = (a > b ? a : b) + 16; if (tw > w) tw = w; int x = (w - tw) / 2;
     g_fill(x, 0, tw, h, RGBA(16, 16, 16, 200));
@@ -435,7 +436,7 @@ void ovl_tick(u32 now)
     { int iso, ec, lim, on = cfg.hud && sg_hud(&iso, &ec, &lim) != 0;   /* the camera's ISO is a setting while Smooth ISO runs */
       if (on != ist_on) { ist_on = on; hud_show(e_ist, on); hud_show(e_isd[0], on); hud_show(e_isd[1], on); } }
     { og_info_t oi; int o = 0;                            /* Open gate tag: redrawn when what it says changes */
-      if (cfg.open_gate) { extern u32 og_diag_seq(void); og_info(-1, 0, &oi); o = 1 + (oi.set + 1) + 8 * oi.why + 64 * oi.area + 256 * oi.asp + 1024 * (int)og_diag_seq(); }
+      if (cfg.open_gate) { extern u32 og_diag_seq(void); og_info(-1, 0, &oi); o = 1 + (oi.set + 1) + 8 * oi.why + 64 * oi.area + 256 * oi.asp + 1024 * (int)og_diag_seq(); { extern u32 sg_diag_hash(void); o += 65536 * (int)sg_diag_hash(); } }
       if (e_ogt && o != ogt_on) { ogt_on = o; if (o) hud_invalidate(e_ogt); hud_show(e_ogt, o != 0); } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);

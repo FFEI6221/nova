@@ -717,6 +717,13 @@ void sg_tv_click(u32 tv)                     /* replaces BL 0x2e2c14 at 0x2f739e
 static i32 sg_virtual_ec(void) { return sg_wheel_on() ? sg_uclk * 256 / 3 : 0; }
 static int sg_cvm(void) { return p_peek8(CAP_REC) == 0x12 && p_peek8(CAP_REC + 2) == 1; }
 static volatile i32 sg_tot, sg_live;          /* total gain aimed at; 1 once sg_tot is seeded from the camera's gain */
+/* 19 Dec 2026 (open gate 4K 24p, hardware): in record mode the camera works out Bv differently, by an amount that
+ * depends on the ISO set (ISO 6400: the same scene read 1.1 EV brighter, ISO 800: 0.1 EV darker), so the meter walked
+ * the ISO at every record start. The light does not change when the button is pressed: at each record start / stop
+ * the total is held while the camera settles (SG_HOLD frames), and the error left then becomes the meter's new zero
+ * (sg_moff). sg_acq: after seeding (boot, mode change) the first approach is fast, then the slow glide takes over. */
+#define SG_HOLD 48
+static volatile i32 sg_moff, sg_hold, sg_wasrec, sg_acq;
 /* Manual (req 3): no metering. The target is the camera's own gain (the ISO the user set) + EC + the virtual-shutter
  * EC, and the total glides to it: an EC click or an ISO click becomes a smooth S-curve. Two first-order stages in a
  * row, time-based (the pipeline runs 24..60 times a second depending on the mode): smooth start and end, and a new
@@ -743,7 +750,8 @@ static void sg_manual(i32 gain)
 }
 static void sg_control(i32 gain, i32 real, int manual)   /* gain: the user's ISO as live-view gain; real: the camera's gain now */
 {
-    if (!sg_live) { sg_tot = gain; sg_live = 1; }
+    int seeded = 0;
+    if (!sg_live) { sg_tot = gain; sg_live = 1; sg_moff = 0; sg_hold = 0; sg_wasrec = p_recording(); sg_acq = 1; seeded = 1; }
     if (manual) { sg_manual(gain); return; }
     sg_mlive = 0;
     i32 bv = (i16)p_peek16(G80A(0x1e0, 0xc606)), tv = (i16)p_peek16(G80A(0x1e0, 0xc618));
@@ -752,10 +760,17 @@ static void sg_control(i32 gain, i32 real, int manual)   /* gain: the user's ISO
     i32 vec = sg_virtual_ec();
     /* With Synchro on, Bv follows the wheel's Tv (Bv - Tv stays put), so the exposure at 1/hz is metered by
      * Bv - Tv whatever the wheel shows: no hz term, and the wheel's position changes nothing. Without Synchro, Tv is the real shutter and this is the camera's own meter. */
-    i32 err = bv + real - av - tv + 520 - ec - vec, st, tot;   /* Bv has the camera's real gain taken out */
+    i32 err = bv + real - av - tv + 520 - ec - vec - sg_moff, st, tot;   /* Bv has the camera's real gain taken out */
     sg_vec = vec; sg_tgt = ec + vec;
-    sg_err = err; sg_errf8 += err - sg_errf8 / 8;               /* ~8-frame average: the Bv reading is noisy */
-    if (sg_errf8 > 64 || sg_errf8 < -64) {                     /* dead zone 1/32 EV: no hunting */
+    sg_err = err; if (seeded) sg_errf8 = err * 8; else sg_errf8 += err - sg_errf8 / 8;   /* ~8-frame average: the Bv reading is noisy */
+    { int rec = p_recording() != 0;
+      if (rec != sg_wasrec) { sg_wasrec = rec; sg_hold = SG_HOLD; sg_acq = 0; } }
+    if (sg_hold) {                                              /* record start / stop: exposure held, the meter re-zeroed */
+        if (--sg_hold == 0) { sg_moff += sg_errf8 / 8; sg_errf8 = 0; }
+    } else if (sg_acq) {                                        /* first approach: a quarter of the error a frame, up to 1/4 EV */
+        if (sg_errf8 < 128 && sg_errf8 > -128) sg_acq = 0;
+        else { st = sg_errf8 / 32; if (st > 64) st = 64; if (st < -64) st = -64; sg_tot -= st; }
+    } else if (sg_errf8 > 64 || sg_errf8 < -64) {              /* dead zone 1/32 EV: no hunting */
         st = sg_errf8 / 128; if (st > sg_rate) st = sg_rate; if (st < -sg_rate) st = -sg_rate;
         if (!st) st = sg_errf8 > 0 ? 1 : -1;
         sg_tot -= st;
@@ -797,6 +812,20 @@ u32 sg_apply(u32 a, u32 b, i32 gain, u32 lines, u32 e)
     if (SG_ON(r) && sg_cvm()) sg_control(base, gain, r == 3); else { sg_auto = 0; sg_errf8 = 0; sg_live = 0; sg_mlive = 0; }
     return ((sg_fn_t)(SG_FN | 1))(a, b, (i32)(i16)(gain + sg_off + sg_auto), lines, e);
 }
+#define SG_DIAG 0                                  /* 19 Dec test isod1: smooth ISO numbers in the open gate tag */
+#if SG_DIAG
+int fmt_int(char *d, int v); char *s_cat(char *d, const char *s);
+static char *sg_dn(char *b, const char *k, i32 v) { while (*b) b++; s_cat(b, k); while (*b) b++; fmt_int(b, (int)v); return b; }
+void sg_diag(char *b)                      /* B user ISO gain, C camera offset, E error (avg), T total, V Bv */
+{
+    b[0] = 0; sg_dn(b, "B", sg_seen); sg_dn(b, " C", sg_coff); sg_dn(b, " E", sg_errf8 / 8);
+    sg_dn(b, " T", sg_tot); sg_dn(b, " M", sg_moff); sg_dn(b, " V", (i16)p_peek16(G80A(0x1e0, 0xc606)));
+}
+u32 sg_diag_hash(void) { return (u32)(sg_seen * 7 + sg_coff * 13 + sg_errf8 / 64 * 17 + sg_tot * 19 + sg_moff * 23); }
+#else
+void sg_diag(char *b) { b[0] = 0; }
+u32 sg_diag_hash(void) { return 0; }
+#endif
 static u32 bl_target(u32 at)               /* Thumb-2 BL (T1) target, 0 if not a BL */
 {
     u32 h1 = p_peek16(at), h2 = p_peek16(at + 2), s, j1, j2, i1, i2; i32 off;
