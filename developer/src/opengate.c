@@ -445,6 +445,8 @@ static void build_nrec(void)
       static const u16 f30[] = { 0x2a, 0x34, 0xea, 0xf4, 0x100 };
       for (u32 i = 0; i < NA(f30); i++) set16(s30, f30[i], p_peek16(GA(0x6fc,0xbc0) + f30[i]));   /* mode 8 29.97 */
       set16(s30, 0x46, 818); set16(s30, 0x108, 1494);
+      set16(s30, 0x4a, 0x4b);                             /* og30m4b: doubles at the 29.97 / 59.94 family (1:1 0x12 -> 0x24,
+                                                             2x2 0x25 -> 0x4b at 59.94); og30m4a kept 0x25 and crashed after 20-45 s */
       r30[0x1c / 4] = (u32)s30;
       W30M[W30M_NREC].v = (u32)r30; }
 #endif
