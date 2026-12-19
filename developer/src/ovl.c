@@ -460,7 +460,11 @@ void ovl_tick(u32 now)
     static u32 act_until; int clean = (hud_style() & HUD_ST_INFO_OFF) != 0, act;
     { extern u32 sg_user_key(void); static u32 ukey; static int primed;
       u32 u = sg_user_key() + (u32)cfg.sscan_hz * 7u + (u32)cfg.sscan * 0x3000000u;
-      if (!primed) { primed = 1; ukey = u; } else if (u != ukey) { ukey = u; act_until = now + 2000; } }
+      static u32 act_cap; static int last_iso;
+      if (!primed) { primed = 1; ukey = u; } else if (u != ukey) { ukey = u; act_until = now + 2000; act_cap = now + 10000; }
+      { int iso, ec, lim; if ((int)(act_until - now) > 0 && cfg.hud && sg_hud(&iso, &ec, &lim)) {   /* the glide your click started: */
+            if (iso != last_iso && (int)(act_cap - now) > 0 && (int)(now + 700 - act_until) > 0) act_until = now + 700;   /* shown until the ISO */
+            last_iso = iso; } } }                                                                                         /* rests 0.7 s (max 10 s) */
     act = (int)(act_until - now) > 0;
     if (clean && (k & 0xff) == 8 && !act) { int iso, ec, lim;
         if (cfg.hud && sg_hud(&iso, &ec, &lim) && lim) { char *p = t; p += fmt_int(p, iso); *p = 0; k = 9 | (int)(((now / 400) % 2) << 8); } }
