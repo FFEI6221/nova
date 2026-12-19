@@ -20,7 +20,7 @@ static const char *const UNTESTED[] = {                                    /* 14
     "Hue per colour", "Look colour",
     "Texture (video / live)", "Auto level control off",                   /* 17 Dec: Synchro Scan verified (1/30..1/800, presets) */
     
-    "Safe area", "Screenshot",                                            /* 19 Dec: Frame guide verified (camera GUI pass) */
+    "Safe area", "Screenshot",                                            /* 19 Dec: Frame guide verified (camera GUI pass); Safe area moved to that pass, needs a look */
 };
 #define N_HIDE (sizeof HIDE / sizeof HIDE[0])
 #define N_SOON (sizeof SOON / sizeof SOON[0])

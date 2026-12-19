@@ -141,6 +141,7 @@ static volatile short nat_r[NAT_MAX][4]; static volatile int nat_n;
 static volatile u32 nat_col = NAT_SLOT, nat_rgba;                        /* nat_rgba = NOVA guide colour, exact marker bits, opaque */
 #define NAT_DSLOT 0x1f1u                                                 /* the darkening outside the frame guide */
 static volatile short nat_d[8][4]; static volatile int nat_dn; static volatile u32 nat_drgba;
+static volatile short nat_s[4][4]; static volatile int nat_sn;           /* 19 Dec: safe area, same colour as the guides */
 static void nat_pal(void) { if (nat_rgba) *(volatile u32 *)(NGA(0x3dec, 0x718) + NAT_SLOT * 4u) = nat_rgba;
     if (nat_drgba) *(volatile u32 *)(NGA(0x3dec, 0x718) + NAT_DSLOT * 4u) = nat_drgba; }
 typedef void (*nat_fr_t)(int, int, int, int, u32, u32);
@@ -150,6 +151,7 @@ void nat_guides_draw(void)
     int n = nat_n; u32 c = nat_col; nat_pal();
     for (int i = 0, m = nat_dn; i < m; i++) NAT_FR(nat_d[i][0], nat_d[i][1], nat_d[i][2], nat_d[i][3], NAT_DSLOT, 0);
     for (int i = 0; i < n; i++) NAT_FR(nat_r[i][0], nat_r[i][1], nat_r[i][2], nat_r[i][3], c, 0);
+    for (int i = 0, m = nat_sn; i < m; i++) NAT_FR(nat_s[i][0], nat_s[i][1], nat_s[i][2], nat_s[i][3], c, 0);
 }
 /* the camera redraws one icon: clears its rect, redraws the guide clipped to it (pb1 0xa2cdbc), draws the icon. Ours
  * follow the same way, clipped, on the same layer condition as the camera's ([0x3e056c0+0x451] == 1 vs the arg). */
@@ -166,6 +168,11 @@ void nat_clip_wrap(int a0, int a1, int b0, int b1, u32 col, u32 layer)
     for (int i = 0; i < n; i++) {
         int y0 = nat_r[i][0] > a0 ? nat_r[i][0] : a0, y1 = nat_r[i][1] < a1 ? nat_r[i][1] : a1;
         int x0 = nat_r[i][2] > b0 ? nat_r[i][2] : b0, x1 = nat_r[i][3] < b1 ? nat_r[i][3] : b1;
+        if (y0 < y1 && x0 < x1) NAT_FR(y0, y1, x0, x1, c, 0);
+    }
+    for (int i = 0, m = nat_sn; i < m; i++) {
+        int y0 = nat_s[i][0] > a0 ? nat_s[i][0] : a0, y1 = nat_s[i][1] < a1 ? nat_s[i][1] : a1;
+        int x0 = nat_s[i][2] > b0 ? nat_s[i][2] : b0, x1 = nat_s[i][3] < b1 ? nat_s[i][3] : b1;
         if (y0 < y1 && x0 < x1) NAT_FR(y0, y1, x0, x1, c, 0);
     }
 }
@@ -264,6 +271,7 @@ u32 nat_bg(int x, int y)
 {
     int ux = x >> 1, uy = y >> 1;
     for (int i = 0, n = nat_n; i < n; i++) if (uy >= nat_r[i][0] && uy < nat_r[i][1] && ux >= nat_r[i][2] && ux < nat_r[i][3]) return nat_rgba;
+    for (int i = 0, n = nat_sn; i < n; i++) if (uy >= nat_s[i][0] && uy < nat_s[i][1] && ux >= nat_s[i][2] && ux < nat_s[i][3]) return nat_rgba;
     for (int i = 0, n = nat_dn; i < n; i++) if (uy >= nat_d[i][0] && uy < nat_d[i][1] && ux >= nat_d[i][2] && ux < nat_d[i][3]) return nat_drgba;
     return 0;
 }
@@ -308,6 +316,21 @@ static void safe_update(void)
     s_key = key;
     u32 irq; hud_lock(&irq); int n = 0; u32 c = osd(feat_guide_colour());
     for (int i = 0; i < NSAFE; i++) if (e_safe[i]) e_safe[i]->want = 0;
+#ifdef NOVA_G80
+    if (nat_hooked == 1) {                                               /* 19 Dec: drawn by the camera's GUI pass, like the guides */
+        nat_sn = 0; __asm volatile("dmb ish" ::: "memory");
+        int k = 0;
+        if (cfg.safe == 1 || cfg.safe == 2) {
+            int pc = cfg.safe == 1 ? 5 : 10, w = x1 - x0, h = y1 - y0, l = x0 + w * pc / 100, r = x1 - w * pc / 100, t = y0 + h * pc / 100, bo = y1 - h * pc / 100;
+            short (*q)[4] = (short (*)[4])nat_s;
+            #define NAT_S(X0, Y0, X1, Y1) { q[k][0] = (short)((Y0) / 2); q[k][1] = (short)(((Y1) + 1) / 2); q[k][2] = (short)((X0) / 2); q[k][3] = (short)(((X1) + 1) / 2); k++; }
+            NAT_S(l, t, r, t + 2) NAT_S(l, bo - 2, r, bo) NAT_S(l, t + 2, l + 2, bo - 2) NAT_S(r - 2, t + 2, r, bo - 2)
+            #undef NAT_S
+        }
+        __asm volatile("dmb ish" ::: "memory"); nat_sn = k; nat_redraw = 1;
+        hud_unlock(irq); return;
+    }
+#endif
     if (cfg.safe == 1 || cfg.safe == 2) {
         int pc = cfg.safe == 1 ? 5 : 10, w = x1 - x0, h = y1 - y0, l = x0 + w * pc / 100, r = x1 - w * pc / 100, t = y0 + h * pc / 100, bo = y1 - h * pc / 100;
         tiles(e_safe, &n, NSAFE, l, t, r, t + 3, 80, 3, c); tiles(e_safe, &n, NSAFE, l, bo - 3, r, bo, 80, 3, c);
