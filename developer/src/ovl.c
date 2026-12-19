@@ -435,7 +435,7 @@ void ovl_tick(u32 now)
     { int iso, ec, lim, on = cfg.hud && sg_hud(&iso, &ec, &lim) != 0;   /* the camera's ISO is a setting while Smooth ISO runs */
       if (on != ist_on) { ist_on = on; hud_show(e_ist, on); hud_show(e_isd[0], on); hud_show(e_isd[1], on); } }
     { og_info_t oi; int o = 0;                            /* Open gate tag: redrawn when what it says changes */
-      if (cfg.open_gate) { og_info(-1, 0, &oi); o = 1 + (oi.set + 1) + 8 * oi.why + 64 * oi.area + 256 * oi.asp; }
+      if (cfg.open_gate) { extern u32 og_diag_seq(void); og_info(-1, 0, &oi); o = 1 + (oi.set + 1) + 8 * oi.why + 64 * oi.area + 256 * oi.asp + 1024 * (int)og_diag_seq(); }
       if (e_ogt && o != ogt_on) { ogt_on = o; if (o) hud_invalidate(e_ogt); hud_show(e_ogt, o != 0); } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);

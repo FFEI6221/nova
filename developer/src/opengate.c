@@ -140,7 +140,7 @@ int fmt_int(char *d, int v);
 #define G80_QUALITY   (G80_S + 0x276u)                    /* Rec Quality: 0x2d 4K 24p, 0x28 4K 30p, 0x29 4K 25p (MP4) */
 #define G80_FORMAT    (G80_S + 0x1f8u)                    /* Rec Format: 5 = MP4 */
 typedef struct { u32 a, o, v; } og_w;                     /* a = address | size << 24 */
-enum { V_REC = 0xfffff000u, V_LV, V_MODE, V_FPS, V_F100, V_DRV, V_CLS, V_ASP };   /* filled from the set at apply */
+enum { V_REC = 0xfffff000u, V_LV, V_MODE, V_FPS, V_F100, V_DRV, V_CLS, V_ASP, V_ENC };   /* filled from the set at apply */
 static const og_w P_K24[] = {                             /* Rec Quality 4K 24p (qid 0x2d) */
     { P2(0x2cf,0x1b6), 0x2079, 0x2096 },                  /* qid 0x2d -> key 0x96 (3328x2496 4:3 24.00p) */
     { P4(0x536,0xdb8), 3, 1 },                            /* key 0x96 class 3 -> 1 (AAC) */
@@ -188,7 +188,10 @@ static const og_w P_CROP[] = {                            /* 1:1 window 4128x309
 static const og_w P_FULL[] = {                            /* whole-sensor window (sensor pixels; mode 4 delivers half) */
     { P4(0x127,0x970), 0x2074f640u, 0x5074f640u },        /* height 3444 */
     { P4(0x127,0x976), 0x51f0f640u, 0x11f0f241u },        /* width 4592 */
-#if OG_NATIVE_TEST == 2                                   /* diagnostic: encoder size only, resizer stays 3328x2496 */
+#if OG_NATIVE_TEST == 3                                   /* diagnostic: 0x24d982 -> og_encsize (stock sizes), logs its callers */
+    { P2(0x18d,0x864), 0x043b, 0x143b },
+    { P4(0x24d,0x982), 0x4614b5f0u, V_ENC },              /* push {r4-r7,lr}; mov r4,r2 -> b.w og_encsize */
+#elif OG_NATIVE_TEST == 2                                   /* diagnostic: encoder size only, resizer stays 3328x2496 */
     { P2(0x18d,0x864), 0x043b, 0x143b },
     { P4(0x24d,0x9a4), 0x5000f640u, 0x1000f640u },
     { P4(0x24d,0x9aa), 0x10c0f640u, 0x60c0f240u },
@@ -229,7 +232,7 @@ typedef struct {
     const og_part *p[5]; u8 q, fps, asp, area, mode, cls; u16 f100; u32 drv; u32 *rec;
     u16 sw, sh, fw, fh;                                   /* sensor area used, file */
 } og_set_t;
-#if OG_NATIVE_TEST
+#if OG_NATIVE_TEST == 1 || OG_NATIVE_TEST == 2
 #define OGFW 2304
 #define OGFH 1728
 #else
@@ -273,12 +276,32 @@ static u32 bl_word(u32 from, u32 to)
     u32 hi = 0xf000 | (s << 10) | (((u32)off >> 12) & 0x3ff), lo = 0xd000 | (j1 << 13) | (j2 << 11) | (((u32)off >> 1) & 0x7ff);
     return hi | lo << 16;
 }
+#if OG_NATIVE_TEST == 3
+/* 0x24d982(key, *w, *h) = the encoder frame size for a Rec Quality key (no direct callers in the image). Its first
+ * 4 bytes become a b.w to og_enc_tramp: log the key and return address, then the 4 bytes it replaced, then back. */
+volatile u32 og_enc_lr[4], og_enc_n, og_enc_key;
+void og_enc_log(u32 key, u32 lr)
+{
+    u32 i; lr &= ~1u;
+    for (i = 0; i < 4 && og_enc_lr[i] && og_enc_lr[i] != lr; i++) { }
+    if (i < 4 && !og_enc_lr[i]) og_enc_lr[i] = lr;
+    og_enc_n++; og_enc_key = key;
+}
+__attribute__((naked)) static void og_enc_tramp(void)
+{
+    __asm__ volatile("push {r0-r3, r12, lr}\n mov r1, lr\n bl og_enc_log\n pop {r0-r3, r12, lr}\n"
+                     "push {r4-r7, lr}\n mov r4, r2\n movw r12, #55687\n movt r12, #36\n bx r12\n");   /* 0x24d987 */
+}
+#endif
 static u32 val(const og_set_t *s, const og_w *w)
 {
     switch (w->v) {
     case V_REC: return (u32)s->rec;      case V_LV: return bl_word(w->a & 0xffffff, (u32)og_lv_fmt);
     case V_MODE: return s->mode;         case V_FPS: return s->fps;   case V_F100: return s->f100;
     case V_DRV: return s->drv;           case V_CLS: return s->cls;   case V_ASP: return 0x2800u | s->q;
+#if OG_NATIVE_TEST == 3
+    case V_ENC: return bl_word(w->a & 0xffffff, (u32)og_enc_tramp) & ~(0x4000u << 16);   /* b.w */
+#endif
     default: return w->v;
     }
 }
@@ -368,6 +391,11 @@ int og_poll(void)
     return -1;
 }
 void og_uv_changed(void) { }
+#if OG_NATIVE_TEST == 3
+u32 og_diag_seq(void) { return og_enc_n + og_enc_lr[0] + og_enc_lr[1] + og_enc_lr[2] + og_enc_lr[3]; }
+#else
+u32 og_diag_seq(void) { return 0; }
+#endif
 int og_fh_poll(void) { return 0; }
 
 /* ---- what the tag, toast and menu show: built from the numbers (agreed 19 Dec) ---- */
@@ -402,6 +430,12 @@ int og_text(const og_info_t *o, char *l1, char *l2, int u)
     p = put(p, o->used == 2 ? "FULL SENSOR" : "CROP ");
     if (o->used == 1) { int c = 4592 * 100 / o->sw; p = num(p, c / 100); p = put(p, "."); p = num(p, c % 100); p = put(p, u ? "×" : "x"); }
     p = put(p, dot); p = num(p, o->fps); put(p, "p");
+#if OG_NATIVE_TEST == 3
+    if (applied) { static const char hx[] = "0123456789abcdef"; p = l2; *p++ = 'K';
+        for (int b = 4; b >= 0; b -= 4) *p++ = hx[(og_enc_key >> b) & 15];
+        for (int i = 0; i < 4 && og_enc_lr[i]; i++) { *p++ = ' '; for (int b = 20; b >= 0; b -= 4) *p++ = hx[(og_enc_lr[i] >> b) & 15]; }
+        *p++ = ' '; *p++ = 'n'; p = num(p, (int)(og_enc_n > 999 ? 999 : og_enc_n)); return 0; }
+#endif
     p = l2; if (o->x2) { p = wxh(p, 2, 2, u); p = put(p, " "); }
     p = wxh(p, o->sw, o->sh, u); p = put(p, gt); p = wxh(p, o->fw, o->fh, u); p = put(p, dot);
     put(p, o->fw == o->sw / 2 + 8 ? "NATIVE" : o->x2 ? "UPSCALED" : "OVERSAMPLED");
