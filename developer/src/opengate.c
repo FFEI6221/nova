@@ -264,7 +264,10 @@ static og_w W34[] __attribute__((unused)) = {
  * but green all through: blue exactly 0 (R 72 G 117 B 0), and a narrow view (capture request = sensor 1:1 pixels).
  * og24m4b: the FHD 24p record 0x6fbedc as is (its 0x02 / 0x04 / 0x06 / 0x18 instead of mode 4's photo live-view ones).
  * Result (P1080309): normal colour (RGB 130/85/56 vs native 106/85/61), stops normally, still 55.6 % x 74 % of native
- * (2304 sensor pixels; out of focus). og24m4c: capture request 4592 x 2584 sensor pixels, raw 2296 x 1292 (binned). */
+ * (2304 sensor pixels; out of focus). og24m4c: capture request 4592 x 2584 sensor pixels, raw 2296 x 1292 (binned).
+ * Result (P1080311 vs P1080308, 69 inliers): 55.8 % x 55.7 % of native = 2296 x 1292 sensor pixels. 0x127846 returns one
+ * size, the readout window in sensor pixels (FHD 16:9: 4128 x 2322 at 0x127988); r7 / sb there are only scale references
+ * for types 7 / 8. og24m4d: window 4592 x 2584 (285 Mpx/s even at 1:1). */
 #define OG24_M4 1
 static og_w W24S[] __attribute__((unused)) = {
     { GA(0x2cf,0x1b6), 2, 0x2079, 0x2096 },               /* qid 0x2d -> key 0x96 */
@@ -300,8 +303,8 @@ static og_w W24S[] __attribute__((unused)) = {
     { GA(0x127,0x970), 4, 0x2074f640u, 0x5010f240u },     /* raw height 1296 */
     { GA(0x127,0x976), 4, 0x51f0f640u, 0x1100f640u },     /* raw width 2304 */
 #else
-    { GA(0x127,0x970), 4, 0x2074f640u, 0x500cf240u },     /* raw height 1292 (binned) */
-    { GA(0x127,0x976), 4, 0x51f0f640u, 0x01f8f640u },     /* raw width 2296 (binned) */
+    { GA(0x127,0x970), 4, 0x2074f640u, 0x2018f640u },     /* readout window height 2584 (sensor pixels) */
+    { GA(0x127,0x976), 4, 0x51f0f640u, 0x11f0f241u },     /* readout window width 4592 (sensor pixels) */
 #endif
     { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV 3328x2496 */
     { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* display ratio {4,3} */
