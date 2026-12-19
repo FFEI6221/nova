@@ -257,12 +257,24 @@ static og_w W34[] __attribute__((unused)) = {
  * crashed at ~35 s, but fed 60 frames/s into a 30p path. Here the working 24p path gets the stock FHD 24p readout
  * (LVM 28 copy: mode 2, 23.98, drive 0x40000008, stock timing row 18 with its movie sub-table): clean = the 4K record
  * path takes 2x2 data (mode 4 only lacks timing); crash = it does not (whole-sensor 30p must use the FHD path). */
+/* og24s result (P1080306): 45 s clean, stopped normally, tag 36(2): the 4K record path takes 2x2 data at a matched
+ * rate. og24m4: the same with sensor mode 4 and a new timing row (4, 2398): the stock mode 4 29.97 record with VMAX
+ * 2988 -> 3735 (x 2997/2398, = FHD 24p's), 0x0a 792 (FHD 24p) and FHD 24p's movie fields and stock sub-table 0x6fbd10
+ * (1316 rows; mode 4 delivers more, the capture 2304x1296 stays inside). */
+#define OG24_M4 1
 static og_w W24S[] __attribute__((unused)) = {
     { GA(0x2cf,0x1b6), 2, 0x2079, 0x2096 },               /* qid 0x2d -> key 0x96 */
     { GA(0x536,0xdb8), 4, 3, 1 },                         /* key 0x96 class 3 -> 1 */
     { GA(0x334,0x61a), 2, 0x284f, 0x282d },               /* movie aspect 4:3 for qid 0x2d */
     { GA(0x128,0x9d2), 2, 0x2002, 0x2000 },               /* capture window 16:9 -> 4:3 */
+#ifndef OG24_M4
     { GA(0x6f8,0x734), 4, 0xffff, 2 },                    /* LVM 36: sensor mode 2 (FHD 2x2) */
+#else                                                     /* og24m4: whole sensor 2x2 at 23.98 */
+    { GA(0x6f8,0x734), 4, 0xffff, 4 },                    /* LVM 36: sensor mode 4 */
+    { GA(0x6fd,0x560), 4, 0xb, 4 },                       /* timing row 22: mode 4 */
+    { GA(0x6fd,0x564), 4, 0, 0x95e },                     /*                2398 */
+    { GA(0x6fd,0x568), 4, 0x006fc378, 0 },                /*                -> nrec24m4 (filled in og_apply) */
+#endif
     { GA(0x6f8,0x7d4), 2, 0xffff, 24 },
     { GA(0x6f8,0x848), 2, 0xffff, 0x95e },
     { GA(0x6f8,0x994), 4, 0xffff, 3 },
@@ -279,6 +291,7 @@ static og_w W24S[] __attribute__((unused)) = {
     { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV 3328x2496 */
     { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* display ratio {4,3} */
 };
+#define W24S_NREC 7
 #define OG24_SET W24S                                     /* og24s split test; W = the 24p open gate */
 #ifndef OG30_SET
 #define OG30_SET W32                                      /* W32 = 3:2 tall (og32d); W34 = mode-4 test og34c */
@@ -343,6 +356,14 @@ static void build_nrec(void)
     for (u32 i = 0; i < NA(nrec4); i++) nrec4[i] = p_peek32(GA(0x6fc,0x4cc) + 4 * i);     /* stock mode 4 29.97 record */
     nrec4[0x1c / 4] = (u32)nsub4;
     set16(nrec4, 0x24, 1); set16(nrec4, 0x28, 1); set16(nrec4, 0x36, 2);                 /* mode 2's movie fields */
+#ifdef OG24_M4
+    { static u32 r24[0x3c / 4];
+      for (u32 i = 0; i < NA(r24); i++) r24[i] = p_peek32(GA(0x6fc,0x4cc) + 4 * i);    /* stock mode 4 29.97 record */
+      set16(r24, 0x0c, 3735); set16(r24, 0x0a, 792);
+      r24[0x1c / 4] = GA(0x6fb,0xd10);                                                   /* FHD 24p sub-table */
+      set16(r24, 0x24, 1); set16(r24, 0x28, 1); set16(r24, 0x36, 2);
+      W24S[W24S_NREC].v = (u32)r24; }
+#endif
 #ifndef OG34_SPLIT
     W34[W34_NREC].v = (u32)nrec4;
 #else
