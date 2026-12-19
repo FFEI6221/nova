@@ -464,9 +464,8 @@ static void gate_apply(void)
     if (r < 0) { msg[0] = 0; char *q = s_cat(msg, tr("Open gate: ")); s_cat(q, ERR[-r <= 11 && ERR[-r][0] ? -r : 1]); cfg.open_gate = cur; set_status(msg); return; }
 #ifdef NOVA_G80
     { extern int og_paused(void);                     /* G80: armed; in place only while Rec Quality is 4K 24p (opengate.c og_poll) */
-      extern int og_fps(void);
-      set_status(!cfg.open_gate ? "Open gate off" : og_paused() ? "Open gate 4:3 on: waits for Rec Quality 4K 24p, 25p or 30p"
-                 : og_fps() == 30 ? "Open gate 4:3 30p on: 3328x2496, crop 1.29" : og_fps() == 25 ? "Open gate 4:3 25p on: 3328x2496, crop 1.29" : "Open gate 4:3 24p on: 3328x2496, crop 1.11"); return; }
+      set_status(!cfg.open_gate ? "Open gate off" : og_paused() ? "Open gate 4:3 on: waits for Rec Quality 4K 24p"
+                                                                : "Open gate 4:3 24p on: 3328x2496, crop 1.11"); return; }
 #endif
     extern int og_is24c(void);
     set_status(!cfg.open_gate ? "Open gate off" : og_is24c() ? "Open gate 4:3 24.00p on: re-enter movie mode" : "Open gate 4:3 23.98p on: re-enter movie mode");
@@ -1592,8 +1591,7 @@ void feat_tick(u32 now, int open)
         /* [video-fix 3] 24p open gate re-points readout + encoder entry 13: undo if Rec Quality leaves 4K 24p */
 #ifdef NOVA_G80
         { extern int og_poll(void); int r = og_poll();  /* G80: pause / resume with Rec Quality; Open gate stays on */
-          extern int og_fps(void);
-          if (r) { set_status(r < 0 ? "Open gate paused: set 4K 24p, 25p or 30p" : og_fps() == 30 ? "Open gate active: 3328x2496 30p" : og_fps() == 25 ? "Open gate active: 3328x2496 25p" : "Open gate active: 3328x2496 24p"); menu_toast(feat_status(), 4000); } }
+          if (r) { set_status(r > 0 ? "Open gate active: 3328x2496" : "Open gate paused: set 4K 24p"); menu_toast(feat_status(), 4000); } }
 #else
         if (og_is24() && !p_recording() && p_peek8(S_BASE + 0x1db) != 0x28) { og_set(0); cfg.open_gate = 0; set_status("Open gate off: Rec Quality was changed"); menu_toast(feat_status(), 2500); }
 #endif

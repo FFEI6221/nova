@@ -182,16 +182,20 @@ marks (expected ~30 % more height), at least the same width, and the file is 332
 Working now: 4:3 at 24p. The sensor reads 4128x3096 (crop 1.11 against the full 4592x3448), and the file is 3328x2496.
 Clip P1080217 had all 132 of 132 frames clean.
 
-25p and 30p (19 Dec 2026, tested on the camera): the camera's own key 0x95 (3328x2496, engine modes 0x1f/0x20, the
-4K Photo 4:3 30p readout 3568x2676, crop 1.29) with the routing patches of the 24p set and no sensor patches.
-Rec Quality 4K 30p (qid 0x28): clip P1080256, 3328x2496 30000/1001 AAC, clean. Rec Quality 4K 25p (qid 0x29, only after
-a 25p/50p start): clip P1080272, 3328x2496 25/1 AAC, clean. The key table has no 25p rows: rate code 1 is 29.97, or 25.00
-after a 25p/50p start. qid 0x28 and 0x29 share the key chooser 0x2ceff0 (default 0x78 -> 0x95), so each rate is its own
-patch set, in place only while its Rec Quality is selected.
+25p and 30p (19 Dec 2026, tested on the camera, then removed): the camera's own key 0x95 (3328x2496, engine modes
+0x1f/0x20, the 4K Photo 4:3 30p readout 3568x2676) records clean 4:3 files at 29.97p (P1080256) and, after a 25p/50p
+start, 25.00p (P1080272): the key table has no 25p rows, rate code 1 becomes 25.00. But that readout is narrower than
+native 4K 30p (about 80 % of its width, ~106 % of its height: P1080276 vs P1080277, same scene), so it is a 4:3 crop,
+not open gate, and it was taken out. Open gate means at least the native 4K width plus more height. At full detail
+(~300 Mpx/s) only 24p has room for that; native 4K 30p already uses almost all of the throughput. 25p might fit 3:2
+(~4128x2752) and 30p only with a reduced whole-sensor readout.
+
+Full-sensor test (full1, FHD 30p with the 4:3 raw branch): the FHD readout covers a 16:9 strip, so a 4:3 window from it
+is a crop of ~1.28 (P1080274 vs P1080275), not the whole sensor.
 
 Before recording, the 4:3 live view reads about 4030 px of the sensor width (measured: clip P1080267, an edge on the
-preview border sat 6 % inside the frame). 25p/30p record 88.5 % of that, so NOVA darkens the rest before recording;
-24p records 4128 px, at least what live view shows, so it needs no border.
+preview border sat 6 % inside the frame). 24p records 4128 px, at least what live view shows, so it needs no border
+(the 30p crop needed one at 88.5 %).
 
 ### Sensor area, readout and file per mode (19 Dec 2026)
 
@@ -202,8 +206,8 @@ a file larger than that is upscaled.
 |---|---|---|---|---|---|
 | Photo (reference) | 4592x3448 | 4592x3448 | 4592x3448 | 1.00 | stock |
 | Open gate 4:3 24p | 4128x3096 | 4128x3096 (12.8 Mpx) | 3328x2496 (downscaled) | 1.11 | works (P1080217) |
-| Open gate 4:3 25p | 3568x2676 | 3568x2676 (9.5 Mpx) | 3328x2496 (downscaled) | 1.29 | works (P1080272) |
-| Open gate 4:3 30p | 3568x2676 | 3568x2676 (9.5 Mpx) | 3328x2496 (downscaled) | 1.29 | works (P1080256) |
+| 4:3 crop 25p (removed) | 3568x2676 | 3568x2676 (9.5 Mpx) | 3328x2496 (downscaled) | 1.29 | recorded clean (P1080272), not open gate |
+| 4:3 crop 30p (removed) | 3568x2676 | 3568x2676 (9.5 Mpx) | 3328x2496 (downscaled) | 1.29 | recorded clean (P1080256), ~80 % of native 4K 30p width: not open gate |
 | 4K Photo 4:3 30p | 3568x2676 | 3568x2676 | 3328x2496 | 1.29 | stock |
 | Stock 4K 16:9 24/30p | ~4128x2322 | ~4128x2322 (~9.6 Mpx) | 3840x2160 | ~1.11 | stock, estimated |
 | Stock FHD 16:9 | ~4592x2583 (whole width) | ~1765x993 (reduced ~2.6x) | 1920x1080 (slightly upscaled) | ~1.00 | stock, estimated |

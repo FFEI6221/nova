@@ -167,39 +167,14 @@ static og_w W[] = {
                                                             the GX85). A plain movw 0x123 here froze the picture at record start
                                                             (hardware 18 Dec, lcd1): 4:3 only while not recording */
 };
-/* 19 Dec: 4:3 29.97p (Rec Quality 4K 30p, qid 0x28). The camera's own key 0x95 (3328x2496 29.97p, engine modes 0x1f/0x20
- * = the 4K Photo 4:3 30p readout, 3568x2676, 286 Mpx/s, clean) carries its sensor set with it: no LVM / timing / window
- * patches, only the routing the 24p set proves. qid 0x28 and 0x29 (25p) share the chooser 0x2ceff0; this set is in place
- * only while Rec Quality is 0x28. Crop 4592/3568 = 1.29. */
-static og_w W30[] = {
-    { GA(0x2ce,0xffa), 2, 0x2478, 0x2495 },               /* 4K 30p/25p chooser default key 0x78 -> 0x95 */
-    { GA(0x536,0xd78), 4, 3, 1 },                         /* key 0x95 class 3 -> 1 (AAC) */
-    { GA(0x334,0x61a), 2, 0x284f, 0x2828 },               /* movie aspect 4:3 for qid 0x28 */
-    { GA(0x128,0x9d2), 2, 0x2002, 0x2000 },               /* capture window 16:9 -> 4:3 */
-    { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },               /* raw size picker: video takes the aspect branch (stock 4:3 3568x2676) */
-    { GA(0x127,0x96c), 2, 0xd00c, 0xbf00 },
-    { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV size switch: 3840x2160 -> 3328x2496 */
-    { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* movie display ratio {16,9} -> {4,3} */
-    { GA(0x271,0x386), 4, 0xf8e1f001u, 0 /* bl og_lv_fmt */ },
-};
-/* 19 Dec: 4K 25p (qid 0x29, only in the 25p/50p start mode). The key table has no 25p rows: rate code 1 is 29.97 or,
- * after a 25p/50p start, 25.00 (assumption under test). Same set as 30p, the aspect test for qid 0x29. */
-static og_w W25[] = {
-    { GA(0x2ce,0xffa), 2, 0x2478, 0x2495 },
-    { GA(0x536,0xd78), 4, 3, 1 },
-    { GA(0x334,0x61a), 2, 0x284f, 0x2829 },               /* movie aspect 4:3 for qid 0x29 */
-    { GA(0x128,0x9d2), 2, 0x2002, 0x2000 },
-    { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },
-    { GA(0x127,0x96c), 2, 0xd00c, 0xbf00 },
-    { GA(0x18d,0x864), 2, 0x043b, 0x143b },
-    { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },
-    { GA(0x271,0x386), 4, 0xf8e1f001u, 0 /* bl og_lv_fmt */ },
-};
+/* 19 Dec: 25p / 30p were tried (key 0x95 = the 4K Photo 4:3 readout 3568x2676, files clean) and removed: that readout is
+ * narrower than native 4K 30p (about 80 % of its width, clips P1080276/P1080277), so it is a 4:3 crop, not open gate.
+ * At full detail only 24p has the throughput for native width plus more height (docs/G80-STATUS.md). */
 #define NA(a) (sizeof (a) / sizeof (a)[0])
 #define W_NREC 12
 #define W_LV (NA(W) - 1)
 typedef struct { og_w *w; u32 n; u8 q; u8 fps; } og_rate_t;
-static const og_rate_t RATES[] = { { W, NA(W), 0x2d, 24 }, { W30, NA(W30), 0x28, 30 }, { W25, NA(W25), 0x29, 25 } };
+static const og_rate_t RATES[] = { { W, NA(W), 0x2d, 24 } };
 #define NR (sizeof RATES / sizeof RATES[0])
 static u32 nrec[0x3c / 4], nsub[0x154 / 4];
 static int armed, applied, cur = -1;                      /* cur: the RATES entry in place */
@@ -242,8 +217,6 @@ static void build_nrec(void)
     nrec[0x1c / 4] = (u32)nsub;
     W[W_NREC].v = (u32)nrec;
     W[W_LV].v = bl_word(W[W_LV].a, (u32)og_lv_fmt);
-    W30[NA(W30) - 1].v = bl_word(W30[NA(W30) - 1].a, (u32)og_lv_fmt);
-    W25[NA(W25) - 1].v = bl_word(W25[NA(W25) - 1].a, (u32)og_lv_fmt);
 }
 static int og_apply(int r)
 {

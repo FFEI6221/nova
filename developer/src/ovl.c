@@ -108,10 +108,8 @@ static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u)    /* the Synchro 
 static void d_ogt(hud_elem *e, u32 *px, int w, int h, void *u)
 {
     (void)e; (void)u; int p = ogt_on == 2;
-    extern int og_fps(void); int f = og_fps(), sm = f == 30 || f == 25;      /* 19 Dec: the rate set in place; 25p/30p read 3568x2676 */
-    const char *t1 = p ? "OPEN GATE paused  ·  set 4K 24p, 25p or 30p" : f == 30 ? "OPEN GATE 4:3  ·  30p  ·  crop 1.29"
-                   : f == 25 ? "OPEN GATE 4:3  ·  25p  ·  crop 1.29" : "OPEN GATE 4:3  ·  24p  ·  crop 1.11";
-    const char *t2 = p ? "recording normal 16:9" : sm ? "3568×2676 › 3328×2496  ·  oversampled" : "4128×3096 › 3328×2496  ·  oversampled";   /* sensor area > file; Barlow has no '→' (drew its box) */
+    const char *t1 = p ? "OPEN GATE paused  ·  set 4K 24p" : "OPEN GATE 4:3  ·  24p  ·  crop 1.11";
+    const char *t2 = p ? "recording normal 16:9" : "4128×3096 › 3328×2496  ·  oversampled";   /* sensor area > file; Barlow has no '→' (drew its box) */   /* sensor area > file; Barlow has no '→' (drew its box) */
     draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h);
     int a = g_text_w(&F_SM, t1), b = g_text_w(&F_SM, t2), tw = (a > b ? a : b) + 16; if (tw > w) tw = w; int x = (w - tw) / 2;
     g_fill(x, 0, tw, h, RGBA(16, 16, 16, 200));
@@ -286,15 +284,12 @@ static void dim_update(void)
 #ifdef NOVA_G80
     if (nat_hooked == 1) {                                               /* 19 Dec: drawn by the camera's GUI pass, under its icons */
         nat_dn = 0; __asm volatile("dmb ish" ::: "memory");
-        extern int og_is24(void); extern int og_fps(void); int pv = og_is24() && !p_recording() && og_fps() >= 25;  /* 19 Dec: open gate preview: darken what the rate will not record */
-        if (pv && !col) col = 153;                                       /* 60 % when Outside the frame is off */
         u32 m = col >= 255u ? 0x000100ffu : col;                         /* the camera drops the marker green on a see-through */
         nat_drgba = m; hud_set_dim_mark(m);                              /* colour (19 Dec: wrote 00000066 for 00010066) */
         int k = 0; short (*d)[4] = (short (*)[4])nat_d;
         #define NAT_D(X0, Y0, X1, Y1) if ((X1) > (X0) && (Y1) > (Y0)) { d[k][0] = (short)((Y0) / 2); d[k][1] = (short)(((Y1) + 1) / 2); d[k][2] = (short)((X0) / 2); d[k][3] = (short)(((X1) + 1) / 2); k++; }
         if (kind == 1) { NAT_D(fx0, fy0, fx1, a) NAT_D(fx0, b + 2, fx1, fy1) }
         else if (kind == 2) { NAT_D(fx0, fy0, a, fy1) NAT_D(b + 2, fy0, fx1, fy1) }
-        if (pv) { NAT_D(40, 0, 680, fy0) NAT_D(40, fy1, 680, 480) NAT_D(40, fy0, fx0, fy1) NAT_D(fx1, fy0, 680, fy1) }   /* LCD 4:3 frame minus the recorded area */
         #undef NAT_D
         __asm volatile("dmb ish" ::: "memory"); nat_dn = col ? k : 0; kind = 0; nat_redraw = 1;
     }
@@ -439,7 +434,7 @@ void ovl_tick(u32 now)
       ss_on = s; }
     { int iso, ec, lim, on = cfg.hud && sg_hud(&iso, &ec, &lim) != 0;   /* the camera's ISO is a setting while Smooth ISO runs */
       if (on != ist_on) { ist_on = on; hud_show(e_ist, on); hud_show(e_isd[0], on); hud_show(e_isd[1], on); } }
-    { extern int og_fps(void); int o = !cfg.open_gate ? 0 : og_paused() ? 2 : og_fps() == 30 ? 3 : og_fps() == 25 ? 4 : 1;   /* Open gate tag: 1 active 24p, 3 30p, 4 25p, 2 paused */
+    { int o = !cfg.open_gate ? 0 : og_paused() ? 2 : 1;                 /* Open gate tag: 1 active, 2 paused */
       if (e_ogt && o != ogt_on) { ogt_on = o; if (o) hud_invalidate(e_ogt); hud_show(e_ogt, o != 0); } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
