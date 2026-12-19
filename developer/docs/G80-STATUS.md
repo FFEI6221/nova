@@ -320,9 +320,16 @@ The LVM tables run to 58 slots, not 38, and there are two more per-LVM tables (8
 everywhere, {3,1} at LVM 6) and 0x6f8cfc. 0x6f8cfc +4 is a frame-rate class on the video LVMs: 3 = 30/60 (LVM 22, 26,
 34), 4 = 25/50 (LVM 35), 5 = 24 (LVM 24, 28). Free slots 36 and 37 both ship {1,5}: right for the 24p set at 36, wrong
 for the 30p set at 37. og30m4g: 0x6f8e28 (slot 37 +4) 5 -> 3.
-Result: **fixed.** P1080337 straight after boot: 3328x2496 29.97p, 51 s, 1530 frames, 0 seam frames, audio = video
+Result: one clean run, P1080337 straight after boot: 3328x2496 29.97p, 51 s, 1530 frames, 0 seam frames, audio = video
 length, stopped normally. og30m4h: the bisect leftovers back to the 29.97 values (record 0x0a 781, own sub-table with
 the 29.97 fields), rate class kept.
+og30m4h: crash at 19 s (a photo taken first). og30m4g again, cold boot, nothing first: glitches at 17 s, crash at 19 s.
+So og30m4g's clean run was luck, like P1080325: **30p whole sensor still crashes at 17-22 s**, with the odd long clean
+run. The rate class patch stays (it matches the stock pattern) but is not the fix. Rule from here: "fixed" = two clean
+45 s+ runs, each from a cold boot. The glitches grow (purple flashes > noise > freeze): a pipeline falling behind.
+Mode 4 24p works, mode 10 30p (3:2, more raw pixels, downscaled) works; mode 4 30p fails, and it is the only one that
+upscales (2296x1722 -> 3328x2496). og30m4i: the LVM diagnostic hook off (og_diag 0), tag back to its normal text, to rule
+out load from the hunt itself.
 Also open: one boot freeze on the "!" screen.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:

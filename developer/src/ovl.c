@@ -110,7 +110,7 @@ static void d_ogt(hud_elem *e, u32 *px, int w, int h, void *u)
     (void)e; (void)u; int p = ogt_on == 2; extern int og_fps(void); int f30 = og_fps() == 30; extern int og_mode4(void); int m4 = f30 && og_mode4();
     const char *t1 = p ? "OPEN GATE paused  ·  set 4K 24p / 30p" : m4 ? "OPEN GATE 4:3  ·  30p  ·  full sensor 2×2" : f30 ? "3:2 TALL  ·  30p  ·  crop 1.21" : "OPEN GATE 4:3  ·  24p  ·  crop 1.11";
     const char *t2 = p ? "recording normal 16:9" : m4 ? "2304×1728 › 3328×2496  ·  upscaled TEST" : f30 ? "3792×2528 › 3504×2336  ·  oversampled" : "4128×3096 › 3328×2496  ·  oversampled";   /* sensor area > file; Barlow has no '→' (drew its box) */   /* sensor area > file; Barlow has no '→' (drew its box) */
-    char dbg[64]; if (!p) {                           /* 19 Dec diagnostic: LVMs (not 0) the camera took since apply, mode in () */
+    char dbg[64]; extern const int og_diag; if (!p && og_diag) {                           /* 19 Dec diagnostic: LVMs (not 0) the camera took since apply, mode in () */
         extern volatile u32 og_lvm_n, og_lvm_seen[2]; char *q = dbg; int k = 0;
         *q++ = 'L'; *q++ = 'V'; *q++ = 'M';
         for (u32 l = 1; l < 64 && k < 5; l++) if (og_lvm_seen[l >> 5] & (1u << (l & 31))) {
@@ -445,7 +445,7 @@ void ovl_tick(u32 now)
       int o = !cfg.open_gate ? 0 : og_paused() ? 2 : og_fps() == 30 ? 3 : 1;   /* Open gate tag: 1 active 24p, 3 active 30p, 2 paused */
       if (e_ogt && o != ogt_on) { ogt_on = o; if (o) hud_invalidate(e_ogt); hud_show(e_ogt, o != 0); }
       { extern volatile u32 og_lvm_n, og_lvm_seen[2]; static u32 s0 = 1, s1, sn; u32 n = og_lvm_n > 999 ? 999 : og_lvm_n;   /* diagnostic redraw */
-        if (e_ogt && o && (og_lvm_seen[0] != s0 || og_lvm_seen[1] != s1 || n != sn)) { s0 = og_lvm_seen[0]; s1 = og_lvm_seen[1]; sn = n; hud_invalidate(e_ogt); } } }
+        extern const int og_diag; if (og_diag && e_ogt && o && (og_lvm_seen[0] != s0 || og_lvm_seen[1] != s1 || n != sn)) { s0 = og_lvm_seen[0]; s1 = og_lvm_seen[1]; sn = n; hud_invalidate(e_ogt); } } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
     /* recording frame */
