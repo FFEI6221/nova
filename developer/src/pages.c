@@ -280,7 +280,11 @@ static const char *const GUIDES[] = {"Off", "2.39:1", "2:1", "1.85:1", "16:9", "
     , "16:9 + 9:16"
 #endif
 };
+#ifdef NOVA_G80
+static const char *const DIM[] = {"Off", "20%", "40%", "60%", "80%"};   /* 19 Dec: Black dropped on the G80, NOVA readouts flicker on it */
+#else
 static const char *const DIM[] = {"Off", "20%", "40%", "60%", "80%", "Black"};
+#endif
 #ifdef NOVA_G80
 static const char *const GCOL[] = {"White", "Amber", "Red", "Green", "Blue", "Grey"};
 #endif
@@ -290,7 +294,13 @@ static item it_over[] = {
 #ifdef NOVA_G80
  {"Guide colour", IT_CHOICE, FL_NEW, IC_PALETTE, &cfg.guide_color, GCOL, N(GCOL), 0,0,0,0, 0, 0, "Colour of the frame guide and safe-area lines", 0},
 #endif
- {"Outside the frame", IT_CHOICE, FL_NEW, IC_VIGNETTE, &cfg.guide_dim, DIM, N(DIM), 0,0,0,0, 0, 0, "Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there", 0},
+ {"Outside the frame", IT_CHOICE, FL_NEW, IC_VIGNETTE, &cfg.guide_dim, DIM, N(DIM), 0,0,0,0, 0, 0, 
+#ifdef NOVA_G80
+  "Darkens the area the frame guide crops away, under the camera's icons"
+#else
+  "Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there"
+#endif
+  , 0},
  {"Safe area", IT_CHOICE, FL_NEW, IC_CROP_FREE, &cfg.safe, SAFE, N(SAFE), 0,0,0,0, 0, 0, "Broadcast safe-area frame inside the picture (thirds and centre mark: use the camera's Guide Line / Center Marker)", 0},
 };
 static void ecm_changed(item *it) { (void)it; feat_apply_ecm(); menu_toast(feat_status(), 1600); }

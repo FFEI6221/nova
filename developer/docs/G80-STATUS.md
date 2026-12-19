@@ -255,6 +255,27 @@ the G80), and it uses the chip's free-spot placement. The Barlow font has no '�
   appeared inside NOVA's opaque white EV/ISO numerals, away from its position (red/yellow flashes). Dead end; test code
   removed. Planes A–C are above the UI (A = histogram/level gauge).
 
+### Native-pass guides and darkening (19 Dec 2026, tested on the camera)
+
+NOVA's frame guides and the darkening outside them are now drawn by the camera's own GUI pass, behind its icons:
+
+- Hooks in postboot1 (base 0x920000):
+  - The Guide Line dispatcher at 0x9f896e (entry `fe b5 04 46`, continue at 0x9f8972).
+  - The clipped single-icon redraw call at 0xa2cfd0 (`bl 0xa2cdbc`, bytes `ff f7 f4 fe`).
+- fill_rect at 0x9fb9f8 takes (y0, y1, x0, x1, palette index, mode 0).
+  - Units are 360x240: 1 unit = 2 LCD px, ends exclusive.
+- GUI palette at 0x3dec718: 512 RGBA words, premultiplied. Slots 0x10b..0x1ff are zero.
+  - NOVA uses 0x1f0 for the lines and 0x1f1 for the darkening.
+- Opaque colours are written exactly. A see-through colour loses its low channel bits: 0x00010066 came out as 0x00000066.
+  - So the darkening's mark is plain black with the level's alpha.
+- NOVA's readouts treat these mark pixels as free:
+  - They blend their soft edges onto them and restore them when they move.
+  - A readout the camera partly repainted with the band counts as still NOVA's (`only_ours`).
+  - The dim of the camera's own EV/ISO digits leaves mark pixels alone.
+- Black darkening is not offered on the G80: the NOVA readouts kept flickering on it. 20–80 % are steady.
+- Not solved: a change of guide geometry shows only after the camera's next full redraw (DISP, menu exit).
+  - No forced-redraw call is known yet.
+
 ## Known issues (open)
 
 - **EV/ISO readout flashes yellow/red while the back wheel turns** (seen 19 Dec; also on build 7577696, so older than

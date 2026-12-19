@@ -76,6 +76,7 @@ static u32 under_mark;                                                   /* the 
 u32 nat_bg(int x, int y);                                                /* ovl.c: the camera-drawn line/band word at an LCD pixel, or 0 */
 static u32 dim_mark;                                                     /* 19 Dec: OSD word of the darkening the camera's GUI pass draws */
 #define IS_MARK(v) ((v) && ((v) == under_mark || (v) == dim_mark))
+static u32 over_bg(u32 v, u32 bg);
 static u32 swap_t;                                                       /* tick of the last LCD OSD swap */
 #endif
 static u32 rect_hash(u32 fb, int x, int y, int w, int h, int *zero)
@@ -105,10 +106,7 @@ static u32 rows_write(u32 fb, int x, int y, int w, int r0, int r1, const u32 *sr
             DC_CLEAN_INV(d, (u32)w * 4);
             for (int i = 0; i < w; i++) { u32 v = s ? s[i] : 0, o = d[i], bg = IS_MARK(o) ? o : nat_bg(x + i, y + r);
                 if (!v && bg) { if (o != bg) d[i] = bg; hsh = hsh * 0x01000193u; continue; }   /* the camera's line/band shows through */
-                if (v && bg && (v & 0xffu) < 0xffu) {                       /* premultiplied: sprite over the line/band */
-                    u32 k = 255u - (v & 0xffu), t = 0;
-                    for (int sh = 0; sh < 32; sh += 8) { u32 c = ((v >> sh) & 0xffu) + (((bg >> sh) & 0xffu) * k + 127u) / 255u; t |= (c > 255u ? 255u : c) << sh; }
-                    v = t; }
+                if (v && bg) v = over_bg(v, bg);                            /* premultiplied: sprite over the line/band */
                 d[i] = v; a |= v; hsh = (hsh ^ v) * 0x01000193u; }
             dcache_clean(d, (u32)w * 4);
         }
@@ -140,6 +138,7 @@ static u32 rows_dim(u32 fb, int x, int y, int w, int h, u32 k, int undo, u32 *an
         DC_CLEAN_INV(d, (u32)w * 4);
         for (int i = 0; i < w; i++) {
             u32 v = d[i], al = v & 255u, c[3];
+            if (IS_MARK(v)) { hsh = hsh * 0x01000193u; continue; }      /* 19 Dec: the camera-drawn line/band stays (hashed as empty, like rect_hash) */
             if (undo && v == DIM_BOX) v = 0;
             else if (!undo && !al) v = DIM_BOX;
             else if (al) {
@@ -177,12 +176,41 @@ int hud_hidden_reason(void) { return hidden_reason_now(); }
 /* ---------------- compositing one element into one buffer (caller holds the lock if needed) ---------------- */
 enum { OWN_FREE = 0, OWN_OURS, OWN_NATIVE };
 /* who owns rect (x,y,w,h) of buffer b now: transparent, ours (unchanged since we wrote it), or a native element */
+#ifdef NOVA_G80
+/* 19 Dec: a pixel as rows_write leaves it: sprite word v over the camera's line/band word bg */
+static u32 over_bg(u32 v, u32 bg)
+{
+    if (!v) return bg;
+    if (!bg || (v & 0xffu) == 0xffu) return v;
+    u32 k = 255u - (v & 0xffu), t = 0;
+    for (int sh = 0; sh < 32; sh += 8) { u32 c = ((v >> sh) & 0xffu) + (((bg >> sh) & 0xffu) * k + 127u) / 255u; t |= (c > 255u ? 255u : c) << sh; }
+    return t;
+}
+/* 19 Dec: the camera repaints its band over part of a readout when a value changes; what is left (band, empty, our own
+ * pixels of either sprite buffer) is still ours to redraw at once. Any other pixel is the camera's: yield. */
+static int only_ours(hud_elem *e, u32 fb, int x, int y, int w, int h)
+{
+    const u32 *s0 = e->spr[0], *s1 = e->spr[1];
+    for (int r = 0; r < h; r++) {
+        const u32 *p = (const u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4);
+        for (int i = 0; i < w; i++) { u32 v = p[i]; if (!v || IS_MARK(v)) continue;
+            u32 bg = nat_bg(x + i, y + r);
+            if (s0 && v == over_bg(s0[r * w + i], bg)) continue;
+            if (s1 && v == over_bg(s1[r * w + i], bg)) continue;
+            return 0; }
+    }
+    return 1;
+}
+#endif
 static int owner(hud_elem *e, u32 fb, int b, int x, int y, int w, int h)
 {
     int zero; u32 hs = rect_hash(fb, x, y, w, h, &zero);
     if (zero) return OWN_FREE;
     if (e->bunk[b] && e->bw[b] && e->bx[b] == x && e->by[b] == y && e->bw[b] == w && e->bh[b] == h) return OWN_OURS;
     if (e->bw[b] && e->bx[b] == x && e->by[b] == y && e->bw[b] == w && e->bh[b] == h && e->bhash[b] == hs) return OWN_OURS;
+#ifdef NOVA_G80
+    if ((under_mark || dim_mark) && !e->under && !e->dimk && w == e->w && h == e->h && only_ours(e, fb, x, y, w, h)) return OWN_OURS;
+#endif
     return OWN_NATIVE;
 }
 /* erase what e left in buffer b, if it is still ours */
