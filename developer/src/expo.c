@@ -425,7 +425,12 @@ int c24_fix_poll(void)
     if (c24_fix_off) return 0;
     if (p_recording()) { int q = p_peek8(FHD_REC_SEL); if (!fix_wasrec) fhd_rec_id = 0; if (fhd_is_hidden(q)) fhd_rec_id = q; fix_wasrec = 1; pending = 0; return 0; }
     if (fix_wasrec) { fix_wasrec = 0; if (on || fhd_rec_id || (int)(active_until - now) > 0) { pending = 1; settle_from = 0; tries = 0; open_fails = 0; fixed_once = 0; } }
-    { static int boot_check; if (!boot_check && c24_fix_extra) { boot_check = 1; pending = 1; settle_from = 0; tries = 0; open_fails = 0; fixed_once = 0; } }   /* once per start:
+#ifdef NOVA_G80
+#define FIX_BOOT_CHECK 1                                       /* 19 Dec: an open gate clip left unmarked by a quick power-off is marked at the next start */
+#else
+#define FIX_BOOT_CHECK c24_fix_extra
+#endif
+    { static int boot_check; if (!boot_check && FIX_BOOT_CHECK) { boot_check = 1; pending = 1; settle_from = 0; tries = 0; open_fails = 0; fixed_once = 0; } }   /* once per start:
                                                                   the last clip, if the camera went off before its repair ran (only the muxer defect is changed) */
     if (!pending) return 0;
     if (!p_plain_shooting()) { settle_from = 0; return 0; }   /* playback / warning screen / mode change: wait (owner, 12 Dec 2026: a clip
