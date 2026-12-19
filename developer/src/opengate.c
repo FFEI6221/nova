@@ -328,9 +328,41 @@ static og_w W24S[] __attribute__((unused)) = {
     { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* display ratio {4,3} */
 };
 #define W24S_NREC 7
-#define OG24_SET W24S                                     /* og24s split test; W = the 24p open gate */
+#define OG24_SET W24S                                     /* og24m4h: whole-sensor 24p (W = the 4128x3096 1:1 24p open gate) */
+/* 19 Dec (test og30m4a): whole-sensor open gate at 29.97 = og24m4h's recipe in the 4K 30p path (qid 0x28 -> key 0x95,
+ * 3328x2496 29.97p): LVM 37 = mode 4, 29.97, drive 0x1000000d (mode 4's own 30p drive); all 4K 30p rows -> 37; timing
+ * row 12 (4, 2997) -> a copy of the FHD 24p record with VMAX 2988 and 0x0a 781 (mode 4's own 29.97 values; the 2x2
+ * line rate 89.55k lines/s gives 2988), its sub-table copy with rows 1716 as og24m4h and the 29.97 fields of mode 8
+ * (0x2a 0x34 0xea 0xf4 0x100) and 0x46 / 0x108 x 2398/2997. Window 4592x3444: 2296x1722 x 30 = 119 Mpx/s. */
+static og_w W30M[] __attribute__((unused)) = {
+    { GA(0x2ce,0xffa), 2, 0x2478, 0x2495 },               /* 4K 30p/25p chooser default key 0x78 -> 0x95 */
+    { GA(0x536,0xd78), 4, 3, 1 },                         /* key 0x95 class 3 -> 1 (AAC) */
+    { GA(0x334,0x61a), 2, 0x284f, 0x2828 },               /* movie aspect 4:3 for qid 0x28 */
+    { GA(0x128,0x9d2), 2, 0x2002, 0x2000 },               /* capture window 16:9 -> 4:3 */
+    { GA(0x6f8,0x738), 4, 0xffff, 4 },                    /* LVM 37: sensor mode 4 (whole sensor 2x2) */
+    { GA(0x6f8,0x7d6), 2, 0xffff, 30 },
+    { GA(0x6f8,0x84a), 2, 0xffff, 0xbb5 },                /*         2997 */
+    { GA(0x6f8,0x99c), 4, 0xffff, 3 },
+    { GA(0x6f8,0x9a0), 4, 0xffff, 1 },
+    { GA(0x6f8,0xad8), 4, 0xffff, 0x1000000d },           /*         mode 4's 30p drive (LVM 18's) */
+    { GA(0x6f8,0x260), 4, 0x16, 0x25 },                   /* row {2,18,22,30}: LVM 22 -> 37 */
+    { GA(0x6f8,0x3f0), 4, 0x16, 0x25 },                   /* row {0xa,18,22,30}: LVM 22 -> 37 */
+    { GA(0x6f8,0x508), 4, 0x22, 0x25 },                   /* row {0xd,18,34,30}: LVM 34 -> 37 */
+    { GA(0x143,0x21e), 4, 0x10a1f240u, 0x0023f240u },     /* sensor window case 5 widened, as og24m4h */
+    { GA(0x143,0x224), 4, 0x4055f640u, 0x50e3f640u },
+    { GA(0x143,0x22e), 4, 0x21c5f640u, 0x51cdf640u },
+    { GA(0x143,0x23a), 4, 0x27c6f640u, 0x57cef640u },
+    { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },               /* raw size picker: video takes the aspect branch */
+    { GA(0x127,0x96c), 2, 0xd00c, 0xbf00 },               /*                  16:9 index also -> 4:3 */
+    { GA(0x127,0x970), 4, 0x2074f640u, 0x5074f640u },     /* readout window height 3444 (sensor pixels) */
+    { GA(0x127,0x976), 4, 0x51f0f640u, 0x11f0f241u },     /* readout window width 4592 */
+    { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV 3840x2160 -> 3328x2496 */
+    { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* display ratio {4,3} */
+    { GA(0x6fd,0x4f0), 4, 0x006fc4ccu, 0 },               /* timing row 12 (4, 2997) -> nrec30 (filled in og_apply) */
+};
+#define W30M_NREC (NA(W30M) - 1)
 #ifndef OG30_SET
-#define OG30_SET W32                                      /* W32 = 3:2 tall (og32d); W34 = mode-4 test og34c */
+#define OG30_SET W30M                                     /* W32 = 3:2 tall (og32d); W30M = whole-sensor 30p test og30m4a */
 #endif
 int og_mode4(void);
 #define NA(a) (sizeof (a) / sizeof (a)[0])
@@ -405,6 +437,16 @@ static void build_nrec(void)
       set16(sf, 0x0c, 1716);                                                             /* og24m4e: sub rows 1316 -> 1716 only */
       rf[0x1c / 4] = (u32)sf;
       W24S[W24S_NREC].v = (u32)rf; }
+    { static u32 r30[0x3c / 4], s30[0x154 / 4];                                         /* og30m4a */
+      for (u32 i = 0; i < NA(r30); i++) r30[i] = p_peek32(GA(0x6fb,0xedc) + 4 * i);      /* FHD 24p record */
+      set16(r30, 0x0c, 2988); set16(r30, 0x0a, 781);                                     /* mode 4's 29.97 VMAX / 0x0a */
+      for (u32 i = 0; i < NA(s30); i++) s30[i] = p_peek32(GA(0x6fb,0xd10) + 4 * i);      /* FHD 24p sub-table */
+      set16(s30, 0x0c, 1716);
+      static const u16 f30[] = { 0x2a, 0x34, 0xea, 0xf4, 0x100 };
+      for (u32 i = 0; i < NA(f30); i++) set16(s30, f30[i], p_peek16(GA(0x6fc,0xbc0) + f30[i]));   /* mode 8 29.97 */
+      set16(s30, 0x46, 818); set16(s30, 0x108, 1494);
+      r30[0x1c / 4] = (u32)s30;
+      W30M[W30M_NREC].v = (u32)r30; }
 #endif
 #ifndef OG34_SPLIT
     W34[W34_NREC].v = (u32)nrec4;
@@ -442,7 +484,7 @@ static int og_ready(void)                                 /* the RATES entry for
     return -1;
 }
 int og_fps(void) { return cur >= 0 ? RATES[cur].fps : 0; }
-int og_mode4(void) { return cur >= 0 && RATES[cur].w == W34; }
+int og_mode4(void) { return cur >= 0 && RATES[cur].w == W30M; }
 
 int og_state(void) { return armed ? OG_43 : OG_OFF; }
 int og_is24(void) { return applied; }
