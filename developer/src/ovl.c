@@ -66,6 +66,16 @@ static hud_elem *e_ist, *e_isd[2]; static int ist_on;
 /* the sprite lives in the menu's band buffer (fw.c, 138 KiB; no BSS room on the G80): lent while the menu is closed,
  * taken back by ovl_band_claim() before any p_scratch() user or menu frame writes it; all of those run in NOVA's task */
 static hud_elem *e_ogt; static int ogt_on = -1;
+/* 19 Dec (agreed): the compact tag, one line, top left (HUD_ID_LEFT); its sprite follows the full tag's in the band */
+#define OGC_W 160
+#define OGC_H 24
+static hud_elem *e_ogc; static int ogc_on = -1;
+static void d_ogc(hud_elem *e, u32 *px, int w, int h, void *u);
+/* 19 Dec: the ISO alone at the bottom (clean view, ISO out of reach) */
+#define ISO_W 100
+#define ISO_H 32
+#define ISO_X ((SCR_W - ISO_W) / 2 & ~3)
+#define ISO_Y (SCR_H - ISO_H - 6)
 static void d_ogt(hud_elem *e, u32 *px, int w, int h, void *u);
 int og_paused(void);
 static void d_ist(hud_elem *e, u32 *px, int w, int h, void *u);
@@ -116,6 +126,14 @@ static void d_ogt(hud_elem *e, u32 *px, int w, int h, void *u)
     g_fill(x, 0, tw, h, RGBA(16, 16, 16, 200));
     g_textb_c(&F_SM, w / 2, 17, t1, p ? RGB(255, 176, 32) : RGB(242, 242, 242), 0);
     g_textb_c(&F_SM, w / 2, 35, t2, p ? RGB(214, 150, 40) : RGB(190, 190, 190), 0);
+    g_noclip(); draw_end(px, w, h);
+}
+static void d_ogc(hud_elem *e, u32 *px, int w, int h, void *u)
+{
+    (void)e; (void)u; og_info_t o; char t[32]; og_info(-1, 0, &o); og_ctext(&o, t);
+    draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h);
+    int tw = g_text_w(&F_SM, t) + 16; if (tw > w) tw = w;
+    g_fill(0, 0, tw, h, RGBA(16, 16, 16, 200)); g_textb_c(&F_SM, tw / 2, 17, t, RGB(242, 242, 242), 0);
     g_noclip(); draw_end(px, w, h);
 }
 static void d_ist(hud_elem *e, u32 *px, int w, int h, void *u)
@@ -230,7 +248,8 @@ static void setup(void)
     e_chip = hud_add(1, HUD_SLOT_CHIP, CHIP_W, CHIP_H, spr_chip, 0, d_chip, 0);
 #ifdef NOVA_G80
     e_ss = hud_add(2, HUD_SLOT_FIXED, SS_W, SS_H, spr_ss, 0, d_ss, 0); hud_place(e_ss, SS_X, SS_Y); hud_invalidate(e_ss);
-    { u32 bl; u32 *bp = nova_band(&bl); if (bl >= OGT_W * OGT_H * 4u) e_ogt = hud_add(5, HUD_SLOT_CHIP, OGT_W, OGT_H, bp, 0, d_ogt, 0); }
+    { u32 bl; u32 *bp = nova_band(&bl); if (bl >= OGT_W * OGT_H * 4u) e_ogt = hud_add(5, HUD_SLOT_CHIP, OGT_W, OGT_H, bp, 0, d_ogt, 0);
+      if (bl >= (OGT_W * OGT_H + OGC_W * OGC_H) * 4u) e_ogc = hud_add(HUD_ID_LEFT, HUD_SLOT_CHIP, OGC_W, OGC_H, bp + OGT_W * OGT_H, 0, d_ogc, 0); }
     e_ist = hud_add(3, HUD_SLOT_FIXED, IST_W, IST_H, spr_ist, 0, d_ist, 0);
     if (e_ist) { hud_place(e_ist, IST_X, IST_Y); e_ist->force = 1; e_ist->over = 1; }
     e_isd[0] = hud_add_solid(4, 36, 10, 0xffu); e_isd[1] = hud_add_solid(4, 80, 28, 0xffu);   /* numerals left of the tag / below it */
@@ -244,7 +263,7 @@ static void setup(void)
                                   e_rec[14 + i] = hud_add(10, HUD_SLOT_FIXED, 4, 118, spr_rec, 0, 0, 0); hud_place(e_rec[14 + i], SCR_W - 4, 4 + i * 118); }
     for (int i = 0; i < NREC; i++) if (e_rec[i]) { e_rec[i]->seq = 1; e_rec[i]->dirty = 0; e_rec[i]->force = 1; }
 #ifdef NOVA_G80
-    { hud_elem *inf[] = { e_chip, e_ss, e_ogt, e_ist, e_isd[0], e_isd[1] }; for (unsigned i = 0; i < sizeof inf / sizeof inf[0]; i++) if (inf[i]) inf[i]->info = 1; }
+    { hud_elem *inf[] = { e_chip, e_ss, e_ogt, e_ogc, e_ist, e_isd[0], e_isd[1] }; for (unsigned i = 0; i < sizeof inf / sizeof inf[0]; i++) if (inf[i]) inf[i]->info = 1; }
 #endif
     for (int i = 0; i < NGUIDE; i++) { e_guide[i] = hud_add(20, HUD_SLOT_FIXED, 72, 2, spr_gh, 0, 0, 0); if (e_guide[i]) { e_guide[i]->seq = 1; e_guide[i]->dirty = 0; } }
     for (int i = 0; i < NDIM; i++) e_dim[i] = hud_add_solid(30, 4, 4, 0xffu);
@@ -361,7 +380,8 @@ int ovl_init(void)
 }
 int ovl_refused(void) { return refused; }
 #ifdef NOVA_G80
-void ovl_band_claim(void) { if (e_ogt) { if (e_ogt->want) hud_show_sync(e_ogt, 0); ogt_on = -1; } }   /* the Open gate tag's sprite */
+void ovl_band_claim(void) { if (e_ogt) { if (e_ogt->want) hud_show_sync(e_ogt, 0); ogt_on = -1; }   /* the Open gate tags' sprites */
+                            if (e_ogc) { if (e_ogc->want) hud_show_sync(e_ogc, 0); ogc_on = -1; } }
 #else
 void ovl_band_claim(void) {}                /* slim: no element borrows the band buffer any more */
 #endif
@@ -433,6 +453,18 @@ void ovl_tick(u32 now)
     { static int dm = -1; int m = hud_disp_mode(); if (m != dm) { static char t[24]; if (dm >= 0 && m != 0 && m != 1 && m != 3 && m != 10 && m != 11 && m != 12 && m != 13 && m != 14) { { const char *q = "DISP view "; for (int j = 0; j < 10; j++) t[j] = q[j]; } t[10] = (char)('0' + m / 10 % 10); t[11] = (char)('0' + m % 10); t[12] = 0; menu_toast(t, 2000); } dm = m; } }   /* G80: DISP values seen 3, 13 = GX80 enum (18 Dec); an unknown value shows a toast */
 #endif
     char t[80]; int k = feat_chip_text(t);
+#ifdef NOVA_G80
+    /* 19 Dec (agreed): in the camera's clean view the EV readout and the Hz tag show for 2 s after the user acts (wheel
+     * click, EC, ISO setting, Synchro Hz; never when Auto ISO follows the light); ISO out of reach = the ISO alone,
+     * blinking, in the free bottom row */
+    static u32 act_until; int clean = (hud_style() & HUD_ST_INFO_OFF) != 0, act;
+    { extern u32 sg_user_key(void); static u32 ukey; static int primed;
+      u32 u = sg_user_key() + (u32)cfg.sscan_hz * 7u + (u32)cfg.sscan * 0x3000000u;
+      if (!primed) { primed = 1; ukey = u; } else if (u != ukey) { ukey = u; act_until = now + 2000; } }
+    act = (int)(act_until - now) > 0;
+    if (clean && (k & 0xff) == 8 && !act) { int iso, ec, lim;
+        if (cfg.hud && sg_hud(&iso, &ec, &lim) && lim) { char *p = t; p += fmt_int(p, iso); *p = 0; k = 9 | (int)(((now / 400) % 2) << 8); } }
+#endif
     int feat_boot_chip_pending(void);
     int want_any = k || feat_boot_chip_pending() || cfg.guides || cfg.rec_frame2 || cfg.safe;
 #ifdef NOVA_G80
@@ -452,22 +484,37 @@ void ovl_tick(u32 now)
           else { e_chip->slot = HUD_SLOT_CHIP; e_chip->placed = 0; }
           hud_unlock(irq); chip_fixed = boot; if (!boot) hud_layout(); } }
 #ifdef NOVA_G80
-    { int m = (k & 0xff) == 7 ? 1 : (k & 0xff) == 8 ? 2 : 0, mw = 0;           /* 0 chip slot, 1 message, 2 EV readout */
+    { int m = (k & 0xff) == 7 ? 1 : (k & 0xff) == 8 ? 2 : (k & 0xff) == 9 ? 3 : 0, mw = 0;   /* 0 chip slot, 1 message, 2 EV readout, 3 ISO alone */
       if (m == 1) { mw = (g_text_w(&F_MD, t) + 32 + 3) & ~3; if (mw > MSG_W) mw = MSG_W; if (mw < 96) mw = 96; }
       if (m != chip_mode || mw != chip_mw) { u32 irq; hud_lock(&irq);
           if (m == 1) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = mw; e_chip->h = MSG_H; hud_place(e_chip, (SCR_W - mw) / 2, MSG_Y); }
           else if (m == 2) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = EV_W; e_chip->h = EV_H; hud_place(e_chip, EV_X, EV_Y); }
+          else if (m == 3) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = ISO_W; e_chip->h = ISO_H; hud_place(e_chip, ISO_X, ISO_Y); }
           else { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = CHIP_W; e_chip->h = CHIP_H; e_chip->placed = 0; }
-          e_chip->seq++; hud_unlock(irq); hud_invalidate(e_chip); chip_mode = m; chip_mw = mw; if (!m) hud_layout(); } }
+          e_chip->seq++; hud_unlock(irq); hud_invalidate(e_chip); chip_mode = m; chip_mw = mw; if (!m) hud_layout(); }
+      e_chip->info = (m == 2 && act) || m == 3 ? 0 : 1; }
+    { u32 inf = act ? 0 : 1; if (e_ss) e_ss->info = inf; if (e_ist) e_ist->info = inf; for (int i = 0; i < 2; i++) if (e_isd[i]) e_isd[i]->info = inf; }
     { int s = !(cfg.hud && cfg.sscan) ? 0 : sscan_locked() > 0 ? 2 : sscan_cv() ? 1 : 0;   /* 2 holds the shutter, 1 on but not acting */
       if (e_ss && s && (cfg.sscan_hz != ss_hz_drawn || s != ss_on)) { ss_hz_drawn = cfg.sscan_hz; ss_on = s; hud_invalidate(e_ss); }
       if (e_ss && (e_ss->want != 0) != (s != 0)) hud_show(e_ss, s != 0);
       ss_on = s; }
     { int iso, ec, lim, on = cfg.hud && sg_hud(&iso, &ec, &lim) != 0;   /* the camera's ISO is a setting while Smooth ISO runs */
       if (on != ist_on) { ist_on = on; hud_show(e_ist, on); hud_show(e_isd[0], on); hud_show(e_isd[1], on); } }
-    { og_info_t oi; int o = 0;                            /* Open gate tag: redrawn when what it says changes */
-      if (cfg.open_gate) { extern u32 og_diag_seq(void); og_info(-1, 0, &oi); o = 1 + (oi.set + 1) + 8 * oi.why + 64 * oi.area + 256 * oi.asp + 1024 * (int)og_diag_seq(); { extern u32 sg_diag_hash(void); extern u32 og_dhash(void); o += 65536 * (int)(sg_diag_hash() + og_dhash()); } }
-      if (e_ogt && o != ogt_on) { ogt_on = o; if (o) hud_invalidate(e_ogt); hud_show(e_ogt, o != 0); } }
+    { og_info_t oi; int o = 0, amb = 0, full = 0, cmp = 0;   /* Open gate tag: redrawn when what it says changes */
+      static int okey = -1, pend; static u32 full_until;
+      if (cfg.open_gate) { extern u32 og_diag_seq(void); og_info(-1, 0, &oi); int key = 1 + (oi.set + 1) + 8 * oi.why + 64 * oi.area + 256 * oi.asp;
+          o = key + 1024 * (int)og_diag_seq(); { extern u32 sg_diag_hash(void); extern u32 og_dhash(void); o += 65536 * (int)(sg_diag_hash() + og_dhash()); }
+          amb = oi.set < 0 && oi.why != OGW_OFF;
+          if (key != okey) { okey = key; pend = 1; } }   /* power-on, Open Gate / Image Area / Rec Quality change, pause end */
+      else { okey = -1; pend = 0; }
+      if (pend && !hud_hidden_reason() && !menu_is_open()) { pend = 0; full_until = now + 3000; }   /* the 3 s start once it can be seen */
+      if (o) { int md = og_tag_mode;                      /* 19 Dec (agreed): 0 Full, 1 Compact, 2 Auto, 3 Off; amber always in full */
+               full = amb || md == 0 || (md == 2 && (pend || (int)(full_until - now) > 0));
+               cmp = !full && (md == 1 || md == 2) && oi.set >= 0; }
+      if (e_ogt) e_ogt->info = !amb;                      /* amber also breaks through the clean view */
+      int fo = full ? o : 0, co = cmp ? 1 + (oi.set + 1) + 16 * oi.asp + 64 * oi.used : 0;
+      if (e_ogt && fo != ogt_on) { ogt_on = fo; if (fo) hud_invalidate(e_ogt); hud_show(e_ogt, fo != 0); }
+      if (e_ogc && co != ogc_on) { ogc_on = co; if (co) hud_invalidate(e_ogc); hud_show(e_ogc, co != 0); } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
     /* recording frame */

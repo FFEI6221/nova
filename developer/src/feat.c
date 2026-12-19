@@ -1246,6 +1246,10 @@ void feat_draw_chip(int w, int h, const char *b, int kind)
         g_textb_cfit(&F_MD, w / 2, h / 2 + 7, b, RGB(245, 245, 245), 0, w - 16);
         g_noclip(); return;
     }
+    if (k == 9) {                                          /* 19 Dec: clean view, ISO out of reach: the ISO alone, blinking */
+        if (!((kind >> 8) & 1)) { int iw = ev_digits(&F_EVS, 0, 0, 27, b, 0); ev_digits(&F_EVS, (w - iw) / 2, 2, 27, b, 1); }
+        g_noclip(); return;
+    }
     if (k == 8) {                                          /* EV numerals + tag, then the exact ISO + AUTO / MAN tag (mock-up F) */
         char ev[8], iso[8]; int i = 0, j = 0; const char *p = b;
         while (*p && *p != ' ' && i < 7) ev[i++] = *p++; ev[i] = 0; if (*p) p++;
@@ -1367,7 +1371,7 @@ extern int og_uv; void og_uv_changed(void);
 /* settings that are not fields of cfg: {key, variable, min, max, default} */
 #ifdef NOVA_G80
 extern int sg_menu_on, sg_glide, sg_ec_rev, sg_ecrange, og_area;
-#define G80_EXTRA_ITEMS(X) X(og_area, og_area, 0, 2, 0) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2)
+#define G80_EXTRA_ITEMS(X) X(og_area, og_area, 0, 2, 0) X(og_tag, og_tag_mode, 0, 3, 2) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2)
 #else
 #define G80_EXTRA_ITEMS(X)
 #endif

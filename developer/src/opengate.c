@@ -571,6 +571,13 @@ int og_text(const og_info_t *o, char *l1, char *l2, int u)
     put(p, o->fw == o->sw / 2 + 8 ? "NATIVE" : o->x2 ? "UPSCALED" : "OVERSAMPLED");
     return 0;
 }
+/* 19 Dec (agreed): the compact tag, one line: "OG 4:3 · 2.3K" / "OG 4:3 · CROP"; "" when there is nothing to record */
+int og_tag_mode = 2;                                      /* Open gate tag: 0 Full, 1 Compact, 2 Auto, 3 Off (NOVA.CFG) */
+void og_ctext(const og_info_t *o, char *b)
+{
+    b[0] = 0; if (o->set < 0) return;
+    char *p = put(b, "OG "); p = put(p, o->asp == 2 ? "3:2" : "4:3"); p = put(p, "  ·  "); put(p, o->used == 2 ? "2.3K" : "CROP");
+}
 /* sensor diagram (menu preview card / S9 help): outer = the 4592x3448 sensor, filled = recorded area (checker = 2x2),
  * dashed = native 4K (4128x2322); amber outline when paused / not possible. Drawn from the numbers: no images. */
 void og_diagram(int x, int y, int w, int h, const og_info_t *o)

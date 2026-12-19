@@ -669,7 +669,7 @@ static void g80_block(int y, int h, u32 now)
 }
 static void g80_chip_place(hud_elem *e)
 {
-    u32 fb = osd_front(), now = p_ticks(); int cx = ((SCR_W - e->w) / 2) & ~(HUD_ALIGN - 1), ny = -1;
+    u32 fb = osd_front(), now = p_ticks(); int cx = e->id == HUD_ID_LEFT ? 8 : ((SCR_W - e->w) / 2) & ~(HUD_ALIGN - 1), ny = -1;   /* 19 Dec: the compact Open gate tag sits top left */
     if (fb) for (int y = 8; y <= 120 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, cx, y, e->w, e->h)) ny = y;
     u32 irq; hud_lock(&irq);
     if (ny >= 0) { e->x = cx; e->y = ny; e->placed = 1; } else e->placed = 0;

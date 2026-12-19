@@ -724,8 +724,10 @@ static i32 sg_anchor_tv(void)
     return (n * 256 + 2) / 3;                                /* as the camera stores it: 1/100 = 1707, 1/50 = 1451 */
 }
 typedef void (*sg_tvset_t)(u32);
+static volatile u32 sg_clicks;               /* 19 Dec: rear-wheel clicks, for the clean-view readout (ovl.c) */
 void sg_tv_click(u32 tv)                     /* replaces BL 0x2e2c14 at 0x2f739e (UI task) */
 {
+    sg_clicks++;
     if (sg_wheel_hold && sg_wheel_on()) {                    /* user 17 Dec: the shutter is locked while Synchro holds it */
         i32 cur = (i16)p_peek16(S_TV), d = (i32)(i16)tv - cur, n;
         if (sg_wheel_hold < 2) d = 0;                        /* no Smooth ISO: the click does nothing */
@@ -739,6 +741,8 @@ void sg_tv_click(u32 tv)                     /* replaces BL 0x2e2c14 at 0x2f739e
     }
     ((sg_tvset_t)(SG_TVSET | 1))(tv);
 }
+/* 19 Dec: changes when the user acts (wheel click, EC, ISO setting), never when Auto ISO follows the light */
+u32 sg_user_key(void) { return sg_clicks * 0x9e3779b1u + (u32)sg_uclk * 131u + (u32)p_peek8(S_EC) * 0x10001u + (u32)p_peek8(S_ISO) * 0x1000193u; }
 static i32 sg_virtual_ec(void) { return sg_wheel_on() ? sg_uclk * 256 / 3 : 0; }
 static int sg_cvm(void) { return p_peek8(CAP_REC) == 0x12 && p_peek8(CAP_REC + 2) == 1; }
 static volatile i32 sg_tot, sg_live;          /* total gain aimed at; 1 once sg_tot is seeded from the camera's gain */

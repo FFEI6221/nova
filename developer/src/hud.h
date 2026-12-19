@@ -85,6 +85,7 @@ struct hud_elem {
 };
 #ifdef NOVA_G80
 int hud_disp_mode(void);
+#define HUD_ID_LEFT 6                     /* 19 Dec: a chip-slot element with this id is placed top left, not centred */
 void hud_set_dim_mark(u32 m);
 void hud_set_under_mark(u32 m);           /* 19 Dec: OSD word of the guide lines the camera's GUI pass draws for NOVA */
 #define HUD_UNDER_MARK(c) (((c) & 0xfefefe00u) | 0x000100fdu)   /* a colour no native/NOVA pixel is likely to have exactly */
