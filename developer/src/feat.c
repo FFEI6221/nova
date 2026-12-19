@@ -1198,15 +1198,9 @@ int feat_chip_text(char *b)
 #else
     if (cfg.hud && cfg.sscan) { feat_sscan_text(b); if (cfg.look) { s_cat(b, "  ·  "); s_cat(b, look_get(cfg.look)->name); } return 1; }   /* Synchro Scan first: the camera shows the standard Tv */
 #endif
-#ifdef NOVA_G80
-#define LIMIT_PILL 0                                       /* owner 19 Dec: the "no limit" reminder is not shown on the G80 */
-#else
-#define LIMIT_PILL cfg.rec_limit_off
-#endif
-    if (cfg.hud && (cfg.look || (cfg.lut > 0 && cfg.lut <= n_luts) || tone_active() || LIMIT_PILL)) {
+    if (cfg.hud && (cfg.look || (cfg.lut > 0 && cfg.lut <= n_luts) || tone_active())) {   /* owner 19 Dec: no "no limit" pill, all models */
         s_cat(b, cfg.look ? look_get(cfg.look)->name : (tone_active() ? "Tone" : "")); if (cfg.look && tone_active()) s_cat(b, tr(" +tone"));
         if (cfg.lut > 0 && cfg.lut <= n_luts) { if (b[0]) s_cat(b, "  ·  "); s_cat(b, tr("LUT ")); s_cat(b, lut_name[cfg.lut - 1]); }
-        if (LIMIT_PILL) s_cat(b, b[0] ? "  ·  no limit" : "No limit");
         return 1;
     }
     return 0;
