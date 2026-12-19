@@ -9,7 +9,7 @@ loader API level it requires.
 
 Lumix G80 / G85 (firmware 1.6). Beta.
 
-Archive: `NOVA-1.0.8-g80-beta.zip`, SHA-256 `b57202b432a7806ee31ad1a8414bf42166cf78da97f00e16342f663cab3211e5`, loader API level `1`
+Archive: `NOVA-1.0.8-g80-beta.zip`, SHA-256 `22b441f7af168e50a24ba5eafec115e5afab703f19949163795897ec2e890e91`, loader API level `1`
 
 ### Added
 - **Open gate menu**: rows **Open Gate** (Off / 4:3 / 3:2) and **Image Area** (Auto / Crop / Full Sensor 2.3K). The help panel
@@ -20,12 +20,28 @@ Archive: `NOVA-1.0.8-g80-beta.zip`, SHA-256 `b57202b432a7806ee31ad1a8414bf42166c
   3504×2336 file, 1.21×). 4:3 Crop stays 24p (1.11×, 4K detail; the file is 24.00 fps).
 - **Open gate clips play back on the camera**: NOVA marks each new open gate clip so the camera's playback accepts it
   (a couple of seconds after recording, on the shooting screen). Clips recorded with 1.0.7 or earlier still play only on
-  a computer.
+  a computer. If the camera was switched off before the mark was written, NOVA marks that clip at the next start.
+- **Open gate tag**: new row **Open gate tag** (Full / Compact / Auto / Off, default Auto). Compact is one short line at
+  the left edge; Auto shows the full tag for 3 s after a change, then the compact one. A paused (amber) open gate always
+  shows in full.
+- **EC wheel** (Off / Rear / Front, default Off): with Smooth ISO the chosen wheel sets exposure compensation (1/3 EV a
+  click) and shutter (rear) or aperture (front) stays put; also with Synchro Scan. The rows "Shutter wheel EC direction /
+  range" are now **EC wheel direction / range**.
+- **Clean view** (DISP without info): NOVA's EV / ISO readout and Hz tag show while you change a value and until the ISO
+  has settled; when Auto ISO is at its limit, the ISO alone blinks at the bottom.
+- **Safe area** sits inside the frame guide when one is on (16:9 + 9:16: inside the 16:9), and is drawn under the
+  camera's icons like the frame guide.
+- **Open gate guide**: an interactive page that shows what each setting records (`docs/g80-open-gate.md`).
 - **Viewfinder**: the NOVA menu and NOVA's live-view elements (tag, recording frame, readouts, guides) now fill the EVF
   like they fill the monitor.
 
 ### Changed
 - The amber **"No limit"** pill no longer shows in live view (all models). The 29:59 limit setting itself is unchanged.
+- No "NEW" badges on Frame guide, Guide colour, Outside the frame and Safe area (all models). Frame guide and Safe area
+  are no longer marked Untested. "4K 24p full width" is hidden on the G80: its native 4K 24p already has that view.
+- Installer and guide: set **Sleep Mode OFF** before installing (the camera otherwise switches off after about five
+  minutes on USB), and the G80 / G85 / G81 service-mode buttons (**DISP. + AF/AE LOCK + RIGHT**) are shown everywhere.
+  Both found by a G81 tester.
 
 ### Fixed
 - **Auto ISO jumped at record start** in Creative Video M (for example 2200 → 1000 with the camera ISO set to 6400): the
@@ -41,11 +57,15 @@ Archive: `NOVA-1.0.8-g80-beta.zip`, SHA-256 `b57202b432a7806ee31ad1a8414bf42166c
 - Open gate needs Rec Quality 4K 24p / 25p / 30p (MP4). With FHD (including 50p / 60p) it pauses: the tag turns amber,
   says which Rec Quality to set, and the camera records normal 16:9.
 - EC/ISO numbers can flash yellow or red for a moment when changed (already in 1.0.6).
+- With a frame guide or Safe area on, the NOVA menu was sometimes not drawn when opened (half-press and open again).
+  Not seen in the last tests; please report it if it happens.
 
 ### Questions for testers
 1. Could you tell from the tag and the help panel what would be recorded before you pressed record?
 2. Image Area Auto, Crop or Full Sensor: which did you use, and was the choice clear?
 3. Did anything look different in the viewfinder compared with the monitor?
+4. Open gate tag: which mode did you keep (Full / Compact / Auto / Off)?
+5. EC wheel: Rear or Front, and does the direction feel right?
 
 ## [1.0.7-g80-beta] - 2026-12-19
 
