@@ -493,8 +493,10 @@ Round lens cap in frame, HDMI through an Elgato capture.
 | Off 30p | correct | correct | correct | not checked |
 
 Open:
-- **EVF: NOVA HUD drawn in LCD coordinates** on the 1024x768 EVF surface: the red recording frame and the tag sit
-  small, at the top left.
+- ~~EVF: NOVA HUD drawn in LCD coordinates~~ FIXED 19 Dec (evf2, user-verified): the EVF shows the whole 1024x768
+  OSD surface, the LCD its top-left 720x480. The menu (g_present_evf) and every HUD read/write (hud.c EX/EY/PX,
+  ev_get/ev_put) are scaled x 64/45, y 8/5 while S2+0x24 is set; hud_image_rect maps the EVF picture back to LCD
+  pixels. Small offsets remain (the 100Hz label next to the shutter value): accepted.
 - **HDMI standby in Full Sensor shows the crop view**; at record start it widens to the full sensor. The LCD shows
   the full sensor in both, so only the HDMI standby path crops.
 
@@ -542,7 +544,7 @@ NOVA's frame guides and the darkening outside them are now drawn by the camera's
 
 ## Known issues (open)
 
-- **EVF HUD in LCD coordinates** and **HDMI standby crop view in Full Sensor**: see "Picture shape on LCD / HDMI / EVF".
+- **HDMI standby crop view in Full Sensor**: see "Picture shape on LCD / HDMI / EVF".
 
 - **EV/ISO readout flashes yellow/red while the back wheel turns** (seen 19 Dec; also on build 7577696, so older than
   the frame guide work; more often with frame guides on). Yellow/red are the camera's own exposure-popup colours

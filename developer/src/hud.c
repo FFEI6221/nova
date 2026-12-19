@@ -78,10 +78,42 @@ static u32 dim_mark;                                                     /* 19 D
 #define IS_MARK(v) ((v) && ((v) == under_mark || (v) == dim_mark))
 static u32 over_bg(u32 v, u32 bg);
 static u32 swap_t;                                                       /* tick of the last LCD OSD swap */
+/* 19 Dec 2026: the EVF shows the whole 1024x768 OSD surface, the LCD its top-left 720x480. NOVA keeps its layout in
+ * LCD pixels; with the EVF on (evf) every read and write goes through this scaler (x 64/45, y 8/5): LCD pixel (x, y)
+ * covers EVF columns EX(x) .. EX(x+1)-1 and rows EY(y) .. EY(y+1)-1; reads take the block's top-left pixel. */
+static int evf;
+static int EX(int x) { return evf ? (x * 64 + 44) / 45 : x; }
+static int EY(int y) { return evf ? (y * 8 + 4) / 5 : y; }
+static u32 *PX(u32 fb, int x, int y) { return (u32 *)(fb + (u32)EY(y) * OSD_STRIDE + (u32)EX(x) * 4); }
+static void ev_inv(u32 fb, int x, int y, int w) { DC_CLEAN_INV(PX(fb, x, y), (u32)(EX(x + w) - EX(x)) * 4); }   /* the sampled EVF row */
+static u32 evrow[SCR_W];                                                 /* gathered LCD row (writers hold the lock) */
+static u32 *ev_get(u32 fb, int x, int y, int w)
+{
+    const u32 *q = PX(fb, x, y); int b0 = EX(x);
+    ev_inv(fb, x, y, w);
+    for (int i = 0; i < w; i++) evrow[i] = q[EX(x + i) - b0];
+    return evrow;
+}
+static void ev_put(u32 fb, int x, int y, int w, const u32 *d)            /* LCD row d -> its EVF block */
+{
+    int X0 = EX(x), X1 = EX(x + w);
+    for (int dy = EY(y); dy < EY(y + 1) && dy < 768; dy++) {
+        u32 *q = (u32 *)(fb + (u32)dy * OSD_STRIDE);
+        for (int dx = X0; dx < X1 && dx < 1024; dx++) q[dx] = d[dx * 45 / 64 - x];
+        dcache_clean(q + X0, (u32)(X1 - X0) * 4);
+    }
+}
 #endif
 static u32 rect_hash(u32 fb, int x, int y, int w, int h, int *zero)
 {
     u32 hsh = HASH0, any = 0;
+#ifdef NOVA_G80
+    if (evf) {
+        for (int r = 0; r < h; r++) { ev_inv(fb, x, y + r, w);
+            for (int i = 0; i < w; i++) { u32 v = *PX(fb, x + i, y + r); if (IS_MARK(v)) v = 0; any |= v; hsh = (hsh ^ v) * 0x01000193u; } }
+        *zero = any == 0; return hsh;
+    }
+#endif
     for (int r = 0; r < h; r++) {
         u32 *p = (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4);
         DC_CLEAN_INV(p, (u32)w * 4);
@@ -102,13 +134,24 @@ static u32 rows_write(u32 fb, int x, int y, int w, int r0, int r1, const u32 *sr
     if ((under_mark || dim_mark) && !solid) {                                          /* 19 Dec: guide pixels (the mark colour, drawn by the
                                            camera's GUI pass) stay where the sprite is transparent, and survive an erase */
         for (int r = r0; r < r1; r++) {
-            u32 *d = (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4); const u32 *s = src ? src + r * w : 0;
-            DC_CLEAN_INV(d, (u32)w * 4);
+            u32 *d = evf ? ev_get(fb, x, y + r, w) : (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4); const u32 *s = src ? src + r * w : 0;
+            if (!evf) DC_CLEAN_INV(d, (u32)w * 4);
             for (int i = 0; i < w; i++) { u32 v = s ? s[i] : 0, o = d[i], bg = IS_MARK(o) ? o : nat_bg(x + i, y + r);
                 if (!v && bg) { if (o != bg) d[i] = bg; hsh = hsh * 0x01000193u; continue; }   /* the camera's line/band shows through */
                 if (v && bg) v = over_bg(v, bg);                            /* premultiplied: sprite over the line/band */
                 d[i] = v; a |= v; hsh = (hsh ^ v) * 0x01000193u; }
-            dcache_clean(d, (u32)w * 4);
+            if (evf) ev_put(fb, x, y + r, w, d); else dcache_clean(d, (u32)w * 4);
+        }
+        if (any) *any |= a;
+        return hsh;
+    }
+    if (evf) {                                                           /* plain path on the EVF */
+        for (int r = r0; r < r1; r++) {
+            u32 *d = evrow;
+            if (src) { const u32 *s = src + r * w; for (int i = 0; i < w; i++) { u32 v = s[i]; d[i] = v; a |= v; hsh = (hsh ^ v) * 0x01000193u; } }
+            else if (solid) { for (int i = 0; i < w; i++) { d[i] = solid; hsh = (hsh ^ solid) * 0x01000193u; } a |= solid; }
+            else for (int i = 0; i < w; i++) d[i] = 0;
+            ev_put(fb, x, y + r, w, d);
         }
         if (any) *any |= a;
         return hsh;
@@ -134,8 +177,8 @@ static u32 rows_dim(u32 fb, int x, int y, int w, int h, u32 k, int undo, u32 *an
 {
     u32 hsh = HASH0, a = 0;
     for (int r = 0; r < h; r++) {
-        u32 *d = (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4);
-        DC_CLEAN_INV(d, (u32)w * 4);
+        u32 *d = evf ? ev_get(fb, x, y + r, w) : (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4);
+        if (!evf) DC_CLEAN_INV(d, (u32)w * 4);
         for (int i = 0; i < w; i++) {
             u32 v = d[i], al = v & 255u, c[3];
             if (IS_MARK(v)) { hsh = hsh * 0x01000193u; continue; }      /* 19 Dec: the camera-drawn line/band stays (hashed as empty, like rect_hash) */
@@ -147,7 +190,7 @@ static u32 rows_dim(u32 fb, int x, int y, int w, int h, u32 k, int undo, u32 *an
             }
             d[i] = v; a |= v; hsh = (hsh ^ v) * 0x01000193u;
         }
-        dcache_clean(d, (u32)w * 4);
+        if (evf) ev_put(fb, x, y + r, w, d); else dcache_clean(d, (u32)w * 4);
     }
     if (any) *any |= a;
     return hsh;
@@ -193,7 +236,7 @@ static int only_ours(hud_elem *e, u32 fb, int x, int y, int w, int h)
     const u32 *s0 = e->spr[0], *s1 = e->spr[1];
     for (int r = 0; r < h; r++) {
         const u32 *p = (const u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4);
-        for (int i = 0; i < w; i++) { u32 v = p[i]; if (!v || IS_MARK(v)) continue;
+        for (int i = 0; i < w; i++) { u32 v = evf ? *PX(fb, x + i, y + r) : p[i]; if (!v || IS_MARK(v)) continue;
             u32 bg = nat_bg(x + i, y + r);
             if (s0 && v == over_bg(s0[r * w + i], bg)) continue;
             if (s1 && v == over_bg(s1[r * w + i], bg)) continue;
@@ -219,10 +262,10 @@ static int owner(hud_elem *e, u32 fb, int b, int x, int y, int w, int h)
 static void under_clear(u32 fb, int x, int y, int w, int h, u32 m1, u32 m2)
 {
     for (int r = 0; r < h; r++) {
-        u32 *d = (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4); int ch = 0;
-        DC_CLEAN_INV(d, (u32)w * 4);
+        u32 *d = evf ? ev_get(fb, x, y + r, w) : (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4); int ch = 0;
+        if (!evf) DC_CLEAN_INV(d, (u32)w * 4);
         for (int i = 0; i < w; i++) { u32 v = d[i]; if (v && (v == m1 || v == m2)) { d[i] = 0; ch = 1; } }
-        if (ch) dcache_clean(d, (u32)w * 4);
+        if (ch) { if (evf) ev_put(fb, x, y + r, w, d); else dcache_clean(d, (u32)w * 4); }
     }
 }
 #endif
@@ -289,8 +332,8 @@ static void under_in(hud_elem *e, u32 fb, int b, int show)
             { hx[nh][0] = f->bx[b]; hx[nh][1] = f->by[b]; hx[nh][2] = f->bx[b] + f->bw[b]; hx[nh][3] = f->by[b] + f->bh[b]; nh++; } }
     u32 m = e->under, old = e->bw[b] ? e->bhash[b] : m; const u32 *s = e->spr[e->pub & 1];
     for (int r = 0; r < e->h; r++) {
-        int y = e->y + r; u32 *d = (u32 *)(fb + (u32)y * OSD_STRIDE + (u32)e->x * 4); int ch = 0;
-        DC_CLEAN_INV(d, (u32)e->w * 4);
+        int y = e->y + r; u32 *d = evf ? ev_get(fb, e->x, y, e->w) : (u32 *)(fb + (u32)y * OSD_STRIDE + (u32)e->x * 4); int ch = 0;
+        if (!evf) DC_CLEAN_INV(d, (u32)e->w * 4);
         for (int i = 0; i < e->w; i++) {
             u32 v = d[i]; if ((v & 255u) >= 16u && v != m && v != old) continue;   /* native or another element: it stays on top.
                                            (Almost) transparent pixels count as empty: in the clean DISP view the camera leaves
@@ -301,7 +344,7 @@ static void under_in(hud_elem *e, u32 fb, int b, int show)
             if (in && nv) continue;
             d[i] = nv; ch = 1;
         }
-        if (ch) dcache_clean(d, (u32)e->w * 4);
+        if (ch) { if (evf) ev_put(fb, e->x, y, e->w, d); else dcache_clean(d, (u32)e->w * 4); }
     }
     e->bx[b] = e->x; e->by[b] = e->y; e->bw[b] = e->w; e->bh[b] = e->h; e->bseq[b] = e->seq; e->bunk[b] = 0; e->bhash[b] = m;
 }
@@ -518,7 +561,21 @@ int hud_style(void)
     if (p_peek8(S_BASE + ((st & HUD_ST_LVF) ? 0x1c1 : 0x1c2)) == 0) st |= HUD_ST_VF_STYLE;
     return st;
 }
+#ifdef NOVA_G80
+static void image_rect_lcd(int *x0, int *y0, int *x1, int *y1);
+void hud_image_rect(int *x0, int *y0, int *x1, int *y1)                 /* in LCD pixels; on the EVF those that map onto its image */
+{
+    image_rect_lcd(x0, y0, x1, y1);
+    if (!evf) return;
+    int w = *x1 - *x0, h = *y1 - *y0, W, H;                              /* both panels have square pixels: same aspect, fitted to 1024x768 */
+    if (w * 3 >= h * 4) { W = 1024; H = 1024 * h / w; } else { H = 768; W = 768 * w / h; }
+    int X0 = (1024 - W) / 2, Y0 = (768 - H) / 2;
+    *x0 = X0 * 45 / 64; *x1 = (X0 + W) * 45 / 64; *y0 = Y0 * 5 / 8; *y1 = (Y0 + H) * 5 / 8;
+}
+static void image_rect_lcd(int *x0, int *y0, int *x1, int *y1)
+#else
 void hud_image_rect(int *x0, int *y0, int *x1, int *y1)
+#endif
 {
 #ifdef NOVA_G80
     { extern int og_is24(void); extern int og_fps(void); if (og_is24()) {   /* open gate: the 4:3 frame (LCD, step 2); 30p test: 3:2 */
@@ -584,14 +641,14 @@ static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
     if (x0 < 0 || y0 < 0 || x1 > SCR_W || y1 > SCR_H) return 0;
     for (int r = y0; r < y1; r++) {
         u32 *p = (u32 *)(fb + (u32)r * OSD_STRIDE);
-        DC_CLEAN_INV(p + x0, (u32)(x1 - x0) * 4);
-        for (int i = x0; i < x1; i++) if (p[i] && !IS_MARK(p[i])) {
+        if (evf) ev_inv(fb, x0, r, x1 - x0); else DC_CLEAN_INV(p + x0, (u32)(x1 - x0) * 4);
+        for (int i = x0; i < x1; i++) { u32 pv = evf ? *PX(fb, i, r) : p[i]; if (pv && !IS_MARK(pv)) {
             if (self->bw[b] && i >= self->bx[b] && i < self->bx[b] + self->bw[b] && r >= self->by[b] && r < self->by[b] + self->bh[b]) continue;
             /* our own chip where it stands now also counts as free in a buffer whose bookkeeping says otherwise (a write
              * cut by a swap): seen on the camera as "no spot" -> chip hidden -> found again -> shown, i.e. flashing */
             if (self->want && i >= self->x && i < self->x + self->w && r >= self->y && r < self->y + self->h) continue;
             return 0;
-        }
+        } }
     }
     return 1;
 }
@@ -748,6 +805,10 @@ void hud_tick(u32 now)
 {
     if (!installed) return;
     int st = hud_style();
+#ifdef NOVA_G80
+    { int ev = (st & HUD_ST_LVF) != 0;                                  /* LCD <-> EVF: the camera repaints; our bookkeeping is void */
+      if (ev != evf) { u32 irq; hud_lock(&irq); evf = ev; for (int i = 0; i < n_elem; i++) { E[i].bw[0] = E[i].bw[1] = 0; E[i].bunk[0] = E[i].bunk[1] = 0; } hud_unlock(irq); } }
+#endif
     if (st != cur_style) { cur_style = st; hud_layout(); }
 #ifdef NOVA_G80
     info_off = (st & HUD_ST_INFO_OFF) != 0;
