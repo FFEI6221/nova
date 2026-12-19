@@ -78,8 +78,6 @@ struct hud_elem {
     u32 over;                             /* 1 = only where a native element is shown (rect not empty) */
     u32 info;                             /* 18 Dec: 1 = information (chip, tags, readouts): hidden in the camera's
                                              "no info" DISP view; composition aids (guides, frame) stay */
-    int cand_x, cand_y[2];                /* 19 Dec: chip slot with cand_y[0] != 0: placed at (cand_x, cand_y[0]) when its
-                                             pixels are free, else (cand_x, cand_y[1]), else hidden (clean-view EV readout) */
     u32 under;                            /* 18 Dec: != 0 = drawn UNDER everything: sprite pixels go only where the OSD is
                                              empty (or already this mark), every frame; camera icons and NOVA readouts stay
                                              on top pixel-exact. Value = the mark colour (HUD_UNDER_MARK) the sprite uses */

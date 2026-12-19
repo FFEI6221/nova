@@ -490,13 +490,10 @@ void ovl_tick(u32 now)
       if (m != chip_mode || mw != chip_mw) { u32 irq; hud_lock(&irq);
           if (m == 1) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = mw; e_chip->h = MSG_H; hud_place(e_chip, (SCR_W - mw) / 2, MSG_Y); }
           else if (m == 2) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = EV_W; e_chip->h = EV_H; hud_place(e_chip, EV_X, EV_Y); }
-          else if (m == 4) { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = EV_W; e_chip->h = EV_H; e_chip->placed = 0;   /* the camera can show its own
-                                             EC / ISO in that row: then the spot above (hud.c g80_chip_place) */
-              e_chip->cand_x = EV_X; e_chip->cand_y[0] = EV_Y_CLEAN; e_chip->cand_y[1] = EV_Y; }
+          else if (m == 4) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = EV_W; e_chip->h = EV_H; hud_place(e_chip, EV_X, EV_Y_CLEAN); }
           else if (m == 3) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = ISO_W; e_chip->h = ISO_H; hud_place(e_chip, ISO_X, ISO_Y); }
           else { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = CHIP_W; e_chip->h = CHIP_H; e_chip->placed = 0; }
-          if (m != 4) e_chip->cand_y[0] = 0;
-          e_chip->seq++; hud_unlock(irq); hud_invalidate(e_chip); chip_mode = m; chip_mw = mw; if (!m || m == 4) hud_layout(); }
+          e_chip->seq++; hud_unlock(irq); hud_invalidate(e_chip); chip_mode = m; chip_mw = mw; if (!m) hud_layout(); }
       e_chip->info = (m == 4 && act) || m == 3 ? 0 : 1; }
     { u32 inf = act ? 0 : 1; if (e_ss) e_ss->info = inf; if (e_ist) e_ist->info = inf; for (int i = 0; i < 2; i++) if (e_isd[i]) e_isd[i]->info = inf; }
     { int s = !(cfg.hud && cfg.sscan) ? 0 : sscan_locked() > 0 ? 2 : sscan_cv() ? 1 : 0;   /* 2 holds the shutter, 1 on but not acting */
