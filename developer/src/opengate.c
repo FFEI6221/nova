@@ -367,7 +367,7 @@ int og_info(int asp, int area, og_info_t *o)
 int og_text(const og_info_t *o, char *l1, char *l2, int u)
 {
     const char *dot = u ? "  ·  " : " - ", *gt = u ? " › " : " > ";
-    if (o->why == OGW_OFF) { put(l1, "OPEN GATE OFF"); put(l2, "normal 4K 16:9 (dashed box)"); return 2; }
+    if (o->why == OGW_OFF) { put(l1, "OPEN GATE OFF"); put(l2, "4K 16:9 = dashed box"); return 2; }
     char *p = put(l1, "OPEN GATE "); p = put(p, o->asp == 2 ? "3:2" : "4:3");
     if (o->set < 0) {
         p = put(p, dot); put(p, "PAUSED");

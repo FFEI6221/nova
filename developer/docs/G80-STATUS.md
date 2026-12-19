@@ -368,6 +368,9 @@ P1080350 3:2 Auto -> Crop 1.21x 30p, 3504x2336 29.97p, 65 s, 1950 frames. P10803
 the length. Image Area Crop <-> Full Sensor without reboot: tag follows. 25p not run (needs Frame rates + 25p / 50p
 and a restart). Bug: with Open Gate Off the preview still drew the 4:3 set; fixed in menu2 (Off = dashed 4K 16:9 box,
 "OPEN GATE OFF").
+Run 2 (menu2): Off preview correct (dashed 4K box). P1080353 4:3 Crop 24p, 3328x2496 24.00p, 55.5 s, 1332 frames.
+P1080354 4:3 Full Sensor 25p, 3328x2496 25p, 47 s, 1176 frames. Peek bar and 3:2 diagram fine. Bug: preview note text
+ran into the card caption; menu3 caps the diagram height so three lines fit above it.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
 
