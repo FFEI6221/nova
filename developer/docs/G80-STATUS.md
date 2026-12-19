@@ -273,8 +273,9 @@ NOVA's frame guides and the darkening outside them are now drawn by the camera's
   - A readout the camera partly repainted with the band counts as still NOVA's (`only_ours`).
   - The dim of the camera's own EV/ISO digits leaves mark pixels alone.
 - Black darkening is not offered on the G80: the NOVA readouts kept flickering on it. 20–80 % are steady.
-- Not solved: a change of guide geometry shows only after the camera's next full redraw (DISP, menu exit).
-  - No forced-redraw call is known yet.
+- A new guide shape, darkening level or colour needs a full repaint. NOVA queues FW_REDRAW (0x1f67fc, UI task) once the
+  NOVA menu is closed. Tested: shows at once, nothing else blinks.
+  - The LV full repaint itself is pb1 0x9e7e26, reached from the GUI state handler 0xa0ebd8 (case 4).
 
 ## Known issues (open)
 

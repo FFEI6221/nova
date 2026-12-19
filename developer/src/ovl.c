@@ -131,6 +131,7 @@ static void d_ist(hud_elem *e, u32 *px, int w, int h, void *u)
 #define NGA(h, l) (((u32)(h) << 12) | (u32)(l))
 u32 nat_cont;                                                            /* read by the tramp: 0x9f8972 | 1 */
 static int nat_hooked;
+static int nat_redraw;                                                   /* 19 Dec: the camera must repaint to show a new shape */
 /* guide rectangles in GUI units (360x240: one unit = 2 LCD px): {a0, a1, b0, b1} = {y0, y1, x0, x1}, end exclusive.
  * Built by NOVA's task (nat_build), read by the GUI task while it draws: a new list is published by its count. */
 #define NAT_MAX 64
@@ -290,7 +291,7 @@ static void dim_update(void)
         if (kind == 1) { NAT_D(fx0, fy0, fx1, a) NAT_D(fx0, b + 2, fx1, fy1) }
         else if (kind == 2) { NAT_D(fx0, fy0, a, fy1) NAT_D(b + 2, fy0, fx1, fy1) }
         #undef NAT_D
-        __asm volatile("dmb ish" ::: "memory"); nat_dn = col ? k : 0; kind = 0;
+        __asm volatile("dmb ish" ::: "memory"); nat_dn = col ? k : 0; kind = 0; nat_redraw = 1;
     }
 #endif
     if (kind == 1) { tiles(e_dim, &n, NDIM, x0, y0, x1, a, 160, 64, col); tiles(e_dim, &n, NDIM, x0, b + 2, x1, y1, 160, 64, col); }
@@ -347,7 +348,7 @@ static void guides_update(void)
     if (nat_hooked == 1) {                                               /* 19 Dec: drawn by the camera's own GUI pass */
         nat_n = 0; __asm volatile("dmb ish" ::: "memory");
         { u32 m = (osd(feat_guide_colour()) & 0xfefefe00u) | 0x000100ffu; nat_rgba = m; hud_set_under_mark(m); }   /* readouts draw over these */
-        int n = nat_build(kind, x0, y0, x1, y1, a, b, ca, cb); __asm volatile("dmb ish" ::: "memory"); nat_n = n;
+        int n = nat_build(kind, x0, y0, x1, y1, a, b, ca, cb); __asm volatile("dmb ish" ::: "memory"); nat_n = n; nat_redraw = 1;
         kind = 0;                                                        /* NOVA's own pieces off */
     }
 #endif
@@ -393,6 +394,10 @@ static void guides_update(void)
 /* NOVA task, menu closed, every loop (~30 ms): decide what is visible, redraw what changed, let the HUD write it */
 void ovl_tick(u32 now)
 {
+#ifdef NOVA_G80
+    if (nat_redraw && !menu_is_open()) { nat_redraw = 0;                 /* the GUI pass draws guides only on a full repaint: ask for one */
+        p_ui_call(0x001f67fcu | 1u, 0, 0, 0, 0); }   /* FW_REDRAW (G80), queued on the UI task */
+#endif
 #ifdef NOVA_G80
     { static int dm = -1; int m = hud_disp_mode(); if (m != dm) { static char t[24]; if (dm >= 0 && m != 0 && m != 1 && m != 3 && m != 10 && m != 11 && m != 12 && m != 13 && m != 14) { { const char *q = "DISP view "; for (int j = 0; j < 10; j++) t[j] = q[j]; } t[10] = (char)('0' + m / 10 % 10); t[11] = (char)('0' + m % 10); t[12] = 0; menu_toast(t, 2000); } dm = m; } }   /* G80: DISP values seen 3, 13 = GX80 enum (18 Dec); an unknown value shows a toast */
 #endif
