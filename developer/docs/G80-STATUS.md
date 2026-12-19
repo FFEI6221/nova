@@ -257,8 +257,11 @@ At the same Mpx/s 24p holds (306, P1080293 clean) and 30p does not (307 degrades
 cost. 287 Mpx/s (the native 4K 30p rate) is the practical 30p limit.
 
 Mode 4 record test og34a (key 0x95, all 4K 30p rows -> LVM 18, raw/capture 2304x1728): mode 4 did not engage. P1080296
-was a 1:1 crop of about 56 % x 74 % of native 4K, first frame garbage, crop position jumping per frame. Parked (W34 kept
-in opengate.c, unused).
+was a 1:1 crop of about 56 % x 74 % of native 4K, first frame garbage, crop position jumping per frame. LVM 18 is a
+photo live-view entry (drive 0x1000000d, family 1; a994 {2,0}), not a movie one. In progress: og34b builds a new LVM 37
+the way the 24p LVM 36 is built (sensor mode 4, 29.97, a994 {3,1}, movie drive 0x40000024) and points the 4K 30p rows
+at it. Sensor setup reads its mode through 0x297e72 (LVM struct +0x24 -> 0x6f86a4 table), callers 0x1119c4..0x111a44;
+the camera id comes from 0x297704 (0xa/0xb/0xd = 4K rows).
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
 

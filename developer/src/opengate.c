@@ -174,7 +174,7 @@ static og_w W[] = {
  * 0x1d/0x1e = the 4K Photo 3:2 30p chain, stock raw 3786x2524) keeps its own sensor set; only its 3:2 raw size grows to
  * 4056x2704 (329 Mpx/s, untested between 307 clean and 380 torn). The sensor line time is fixed (VMAX x rate = 85.7k
  * lines/s), so 30p allows about 2780 rows; the camera's full-width 30p mode 10 reads 2720. Aspect index 1 = 3:2. */
-static og_w W32[] = {
+static og_w W32[] __attribute__((unused)) = {
     { GA(0x2ce,0xffa), 2, 0x2478, 0x2493 },               /* 4K 30p/25p chooser default key 0x78 -> 0x93 */
     { GA(0x536,0xcf8), 4, 3, 1 },                         /* key 0x93 class 3 -> 1 (AAC) */
     { GA(0x334,0x61a), 2, 0x284f, 0x2828 },               /* movie aspect "r6" for qid 0x28 */
@@ -200,16 +200,23 @@ static og_w W32[] = {
  * 29.97, drive 0x1000000d, the photo live-view family; its timing row (4, 2997) is stock). Key 0x95 (3328x2496 29.97p);
  * all 4K 30p rows (camera ids 2 / 0xa at LVM 22, 0xd at LVM 34) -> LVM 18; raw and capture 2304x1728 (in delivered
  * pixels), upscaled 1.44x to 3328x2496. Result (P1080296): mode 4 did not engage. The file was a 1:1 crop of about
- * 56 % x 74 % of native 4K, with a garbage first frame and the crop position jumping per frame. Parked: the 4K 30p
- * record path ignores the LVM 18 redirect or key 0x95 uses other rows. */
+ * 56 % x 74 % of native 4K, with a garbage first frame and the crop position jumping per frame: LVM 18 is a photo
+ * live-view entry (drive family 1, a994 {2,0}) and the movie path does not take it. og34b (in progress): a new LVM 37
+ * built like the 24p LVM 36 = sensor mode 4, 29.97, a994 {3,1}, the movie drive 0x40000024 of mode 10. */
 static og_w W34[] __attribute__((unused)) = {
     { GA(0x2ce,0xffa), 2, 0x2478, 0x2495 },               /* 4K 30p/25p chooser default key 0x78 -> 0x95 */
     { GA(0x536,0xd78), 4, 3, 1 },                         /* key 0x95 class 3 -> 1 (AAC) */
     { GA(0x334,0x61a), 2, 0x284f, 0x2828 },               /* movie aspect 4:3 for qid 0x28 */
     { GA(0x128,0x9d2), 2, 0x2002, 0x2000 },               /* capture window 16:9 -> 4:3 */
-    { GA(0x6f8,0x260), 4, 0x16, 0x12 },                   /* row {2,18,22,30}: LVM 22 -> 18 */
-    { GA(0x6f8,0x3f0), 4, 0x16, 0x12 },                   /* row {0xa,18,22,30}: LVM 22 -> 18 */
-    { GA(0x6f8,0x508), 4, 0x22, 0x12 },                   /* row {0xd,18,34,30}: LVM 34 -> 18 */
+    { GA(0x6f8,0x738), 4, 0xffff, 4 },                    /* LVM 37: sensor mode 4 (whole sensor 2x2) */
+    { GA(0x6f8,0x7d6), 2, 0xffff, 30 },                   /*         nominal fps */
+    { GA(0x6f8,0x84a), 2, 0xffff, 0xbb5 },                /*         fps x100 (2997) */
+    { GA(0x6f8,0x99c), 4, 0xffff, 3 },                    /*         movie class, as LVM 22 / 34 */
+    { GA(0x6f8,0x9a0), 4, 0xffff, 1 },
+    { GA(0x6f8,0xad8), 4, 0xffff, 0x40000024 },           /*         movie drive id (mode 10's) */
+    { GA(0x6f8,0x260), 4, 0x16, 0x25 },                   /* row {2,18,22,30}: LVM 22 -> 37 */
+    { GA(0x6f8,0x3f0), 4, 0x16, 0x25 },                   /* row {0xa,18,22,30}: LVM 22 -> 37 */
+    { GA(0x6f8,0x508), 4, 0x22, 0x25 },                   /* row {0xd,18,34,30}: LVM 34 -> 37 */
     { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },               /* raw size picker: video takes the aspect branch */
     { GA(0x127,0x96c), 2, 0xd00c, 0xbf00 },               /*                  16:9 index also -> 4:3 sizes */
     { GA(0x127,0x970), 4, 0x2074f640u, 0x60c0f240u },     /*                  4:3 raw height 2676 -> 1728 */
@@ -220,7 +227,7 @@ static og_w W34[] __attribute__((unused)) = {
     { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* movie display ratio {16,9} -> {4,3} */
 };
 #ifndef OG30_SET
-#define OG30_SET W32                                      /* 3:2 tall (og32d); W34 = mode-4 test og34a */
+#define OG30_SET W34                                      /* W32 = 3:2 tall (og32d); W34 = mode-4 test og34b */
 #endif
 int og_mode4(void);
 #define NA(a) (sizeof (a) / sizeof (a)[0])
