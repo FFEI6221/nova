@@ -361,8 +361,37 @@ static og_w W30M[] __attribute__((unused)) = {
     { GA(0x6fd,0x4f0), 4, 0x006fc4ccu, 0 },               /* timing row 12 (4, 2997) -> nrec30 (filled in og_apply) */
 };
 #define W30M_NREC (NA(W30M) - 1)
+/* og30m4c split test: W30M's readout and timing in the 3:2 path of W32 (key 0x93, 55 s clean with mode 10): a crash
+ * here = the 29.97 timing; none = the key 0x95 (4K Photo 4:3) chain. Window 4592x3060 (3:2, whole width). */
+static og_w W30T[] __attribute__((unused)) = {
+    { GA(0x2ce,0xffa), 2, 0x2478, 0x2493 },               /* chooser key 0x78 -> 0x93 */
+    { GA(0x536,0xcf8), 4, 3, 1 },                         /* key 0x93 class 3 -> 1 */
+    { GA(0x334,0x61a), 2, 0x284f, 0x2828 },               /* movie aspect r6 for qid 0x28 */
+    { GA(0x334,0x5de), 4, 0x1600f240u, 0x2600f240u },     /* r6 0x100 -> 0x200 (3:2) */
+    { GA(0x128,0x9d2), 2, 0x2002, 0x2001 },               /* capture window -> 3:2 index */
+    { GA(0x6f8,0x738), 4, 0xffff, 4 },                    /* LVM 37 as W30M */
+    { GA(0x6f8,0x7d6), 2, 0xffff, 30 },
+    { GA(0x6f8,0x84a), 2, 0xffff, 0xbb5 },
+    { GA(0x6f8,0x99c), 4, 0xffff, 3 },
+    { GA(0x6f8,0x9a0), 4, 0xffff, 1 },
+    { GA(0x6f8,0xad8), 4, 0xffff, 0x1000000d },
+    { GA(0x6f8,0x260), 4, 0x16, 0x25 },
+    { GA(0x6f8,0x3f0), 4, 0x16, 0x25 },
+    { GA(0x6f8,0x508), 4, 0x22, 0x25 },
+    { GA(0x143,0x21e), 4, 0x10a1f240u, 0x0023f240u },
+    { GA(0x143,0x224), 4, 0x4055f640u, 0x50e3f640u },
+    { GA(0x143,0x22e), 4, 0x21c5f640u, 0x51cdf640u },
+    { GA(0x143,0x23a), 4, 0x27c6f640u, 0x57cef640u },
+    { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },               /* raw size picker: video takes the aspect branch */
+    { GA(0x127,0x97c), 4, 0x60caf640u, 0x10f0f241u },     /* 3:2 window width 4592 */
+    { GA(0x127,0x982), 4, 0x10dcf640u, 0x30f4f640u },     /* 3:2 window height 3060 */
+    { GA(0x18d,0x864), 2, 0x043b, 0x0b3b },               /* YUV 3504x2336 */
+    { GA(0x13d,0x162), 4, 0x21092010u, 0x21022003u },     /* display ratio {3,2} */
+    { GA(0x6fd,0x4f0), 4, 0x006fc4ccu, 0 },               /* timing row 12 -> nrec30 */
+};
+#define W30T_NREC (NA(W30T) - 1)
 #ifndef OG30_SET
-#define OG30_SET W30M                                     /* W32 = 3:2 tall (og32d); W30M = whole-sensor 30p test og30m4a */
+#define OG30_SET W30T                                     /* W32 = 3:2 tall (og32d); W30M = whole-sensor 30p test og30m4a */
 #endif
 int og_mode4(void);
 #define NA(a) (sizeof (a) / sizeof (a)[0])
@@ -448,7 +477,7 @@ static void build_nrec(void)
       set16(s30, 0x4a, 0x4b);                             /* og30m4b: doubles at the 29.97 / 59.94 family (1:1 0x12 -> 0x24,
                                                              2x2 0x25 -> 0x4b at 59.94); og30m4a kept 0x25 and crashed after 20-45 s */
       r30[0x1c / 4] = (u32)s30;
-      W30M[W30M_NREC].v = (u32)r30; }
+      W30M[W30M_NREC].v = (u32)r30; W30T[W30T_NREC].v = (u32)r30; }
 #endif
 #ifndef OG34_SPLIT
     W34[W34_NREC].v = (u32)nrec4;
@@ -486,7 +515,7 @@ static int og_ready(void)                                 /* the RATES entry for
     return -1;
 }
 int og_fps(void) { return cur >= 0 ? RATES[cur].fps : 0; }
-int og_mode4(void) { return cur >= 0 && RATES[cur].w == W30M; }
+int og_mode4(void) { return cur >= 0 && (RATES[cur].w == W30M || RATES[cur].w == W30T); }
 
 int og_state(void) { return armed ? OG_43 : OG_OFF; }
 int og_is24(void) { return applied; }
