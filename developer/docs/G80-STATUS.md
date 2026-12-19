@@ -2,6 +2,17 @@
 
 Last updated: 2026-12-19. Latest release: `v1.0.8-g80-beta` (open gate 4:3 menu, in-camera playback, EVF scaling, EC wheel, clean-view readout, verified frame guide / safe area). Branch `port/signature-resolver`. Published at `github.com/mockery903/nova`. Open gate guide: https://mockery903.github.io/nova/g80-open-gate.html
 
+## Summary
+
+| Status | Rows |
+|---|---|
+| Done | 31 features |
+| Untested | 7 menu rows, plus False colour and Live LUT long-list scrolling |
+| Soon | 8 menu rows |
+| Not possible | 1 row, plus 2 behaviours (see below) |
+
+Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (`developer/tools/port13/g80_gap.tsv`). Most of the unresolved ones belong to the Soon features.
+
 The one-app installer now installs, boots and removes NOVA end to end on a real G80 (verified 15 Dec): the card-boot
 layout fix (stage-1 `GX80LDR.BIN` + `NOVAG80.BIN`), the layout-aware RAM-key apply, and per-model auto-copy of the
 NOVA card files. 15 Dec: USB webcam works on a G80 (1920x1080, 30 fps).
@@ -53,17 +64,6 @@ Status words:
 - **Not possible**: does not work on the G80, or is not needed there. The menu row is hidden.
 
 The menu tags come from `developer/src/model_ui.c`. When a feature's status changes, update that table and this file together.
-
-## Summary
-
-| Status | Rows |
-|---|---|
-| Done | 31 features |
-| Untested | 7 menu rows, plus False colour and Live LUT long-list scrolling |
-| Soon | 8 menu rows |
-| Not possible | 1 row, plus 2 behaviours (see below) |
-
-Firmware addresses in the compiled sources: 580 resolved, 131 still unresolved (`developer/tools/port13/g80_gap.tsv`). Most of the unresolved ones belong to the Soon features.
 
 ## Done (verified on a G80)
 
