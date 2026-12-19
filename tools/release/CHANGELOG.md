@@ -31,7 +31,7 @@ Archive: `NOVA-1.0.8-g80-beta.zip`, SHA-256 `22b441f7af168e50a24ba5eafec115e5afa
   has settled; when Auto ISO is at its limit, the ISO alone blinks at the bottom.
 - **Safe area** sits inside the frame guide when one is on (16:9 + 9:16: inside the 16:9), and is drawn under the
   camera's icons like the frame guide.
-- **Open gate guide**: an interactive page that shows what each setting records (`docs/g80-open-gate.md`).
+- **Open gate guide**: an interactive page that shows what each setting records: https://mockery903.github.io/nova/g80-open-gate.html
 - **Viewfinder**: the NOVA menu and NOVA's live-view elements (tag, recording frame, readouts, guides) now fill the EVF
   like they fill the monitor.
 
