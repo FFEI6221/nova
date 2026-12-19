@@ -391,7 +391,7 @@ static og_w W30T[] __attribute__((unused)) = {
 };
 #define W30T_NREC (NA(W30T) - 1)
 #ifndef OG30_SET
-#define OG30_SET W30T                                     /* W32 = 3:2 tall (og32d); W30M = whole-sensor 30p test og30m4a */
+#define OG30_SET W30M                                     /* W32 = 3:2 tall (og32d); W30M = whole-sensor 30p test og30m4a */
 #endif
 int og_mode4(void);
 #define NA(a) (sizeof (a) / sizeof (a)[0])
@@ -476,7 +476,7 @@ static void build_nrec(void)
       set16(s30, 0x46, 818); set16(s30, 0x108, 1494);
       set16(s30, 0x4a, 0x4b);                             /* og30m4b: doubles at the 29.97 / 59.94 family (1:1 0x12 -> 0x24,
                                                              2x2 0x25 -> 0x4b at 59.94); og30m4a kept 0x25 and crashed after 20-45 s */
-      r30[0x1c / 4] = (u32)s30;
+      r30[0x1c / 4] = ((u32 *)W24S[W24S_NREC].v)[0x1c / 4];                            /* og30m4d bisect: the working 24p sub-table, only VMAX / 0x0a at 29.97 */
       W30M[W30M_NREC].v = (u32)r30; W30T[W30T_NREC].v = (u32)r30; }
 #endif
 #ifndef OG34_SPLIT

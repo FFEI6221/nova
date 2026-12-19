@@ -304,7 +304,11 @@ og30m4a (4K 30p path, LVM 37 = mode 4 29.97, drive 0x1000000d, timing row 12 -> 
 (17 s), P1080325 (45 s, 1350 frames, stopped normally): 99.9 % x 99.8 % of the full-sensor photo, aspect 1.001, 0 seam
 frames. Follow-up: 30p straight after boot crashed at 20 s; after a 24p recording, 30p crashed at 41 s: a crash after
 a variable time (20-45 s), not a first-recording one. Suspect: sub-table 0x4a, which doubles at the 29.97 / 59.94
-family in every stock table (1:1 0x12 -> 0x24; 2x2 0x25 -> 0x4b) and was left at the 23.98 value 0x25. og30m4b: 0x4b.
+family in every stock table (1:1 0x12 -> 0x24; 2x2 0x25 -> 0x4b) and was left at the 23.98 value 0x25. og30m4b: 0x4b. Result: same 20 s crash
+(boot straight to 30p, MF). Audio vs video length in P1080325 (45.08 vs 45.05 s) matches native: no frame-rate drift.
+og30m4c (the 29.97 readout + timing in the 3:2 key 0x93 path that runs 55 s with mode 10): same 20 s crash, so the
+29.97 timing values are the cause, not the key 0x95 chain. og30m4d bisect: the working 24p sub-table, only the record's
+VMAX 2988 / 0x0a 781 at 29.97.
 Also open: one boot freeze on the "!" screen.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
