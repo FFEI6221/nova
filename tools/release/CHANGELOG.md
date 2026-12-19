@@ -12,11 +12,12 @@ Lumix G80 / G85 (firmware 1.6). Beta.
 Archive: `NOVA-1.0.8-g80-beta.zip`, SHA-256 `b57202b432a7806ee31ad1a8414bf42166cf78da97f00e16342f663cab3211e5`, loader API level `1`
 
 ### Added
-- **Open gate menu**: rows **Open Gate** (Off / 4:3 / 3:2) and **Image Area** (Auto / Crop / Full Sensor). The help panel
-  draws the sensor with the area that is read, and lists Sensor and File sizes. The live-view tag and the toast say the
-  same, for example `OPEN GATE 4:3 · FULL SENSOR · 30p` over `2×2 4592×3444 › 3328×2496 · UPSCALED`.
-- **Open gate 4:3 at 25p and 30p** (Full Sensor: the whole sensor, read 2×2, upscaled to 3328×2496), and **3:2 Crop 30p**
-  (3792×2528 read, 3504×2336 file). 4:3 Crop stays 24p.
+- **Open gate menu**: rows **Open Gate** (Off / 4:3 / 3:2) and **Image Area** (Auto / Crop / Full Sensor 2.3K). The help panel
+  draws the sensor with the area that is read, and lists the real detail and the file size. The live-view tag and the
+  toast say the same, for example `OPEN GATE 4:3 · FULL SENSOR 2.3K › 4K · 30p` over `2×2 READ 2296×1722 › 3328×2496 · UPSCALED`.
+- **Open gate 4:3 at 25p and 30p** with **Full Sensor 2.3K**: the whole sensor, every 2nd pixel read (2296×1722 real
+  pixels), upscaled to 3328×2496. The widest view, but about 2.3K detail, not 4K. Also **3:2 Crop 30p** (3792×2528 read,
+  3504×2336 file, 1.21×). 4:3 Crop stays 24p (1.11×, full detail). "24p" is 23.98p.
 - **Viewfinder**: the NOVA menu and NOVA's live-view elements (tag, recording frame, readouts, guides) now fill the EVF
   like they fill the monitor.
 
