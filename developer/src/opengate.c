@@ -350,6 +350,9 @@ static og_w W30M[] __attribute__((unused)) = {
     { GA(0x6f8,0x260), 4, 0x16, 0x25 },                   /* row {2,18,22,30}: LVM 22 -> 37 */
     { GA(0x6f8,0x3f0), 4, 0x16, 0x25 },                   /* row {0xa,18,22,30}: LVM 22 -> 37 */
     { GA(0x6f8,0x508), 4, 0x22, 0x25 },                   /* row {0xd,18,34,30}: LVM 34 -> 37 */
+    { GA(0x6f8,0x2ec), 4, 0x17, 0x25 },                   /* og25m4a: 4K 25p rows {2,18,23,25} / {10,18,23,25}: */
+    { GA(0x6f8,0x51c), 4, 0x17, 0x25 },                   /*   LVM 23 -> 37 */
+    { GA(0x6f8,0x5f8), 4, 0x23, 0x25 },                   /*   {13,18,35,25}: LVM 35 -> 37 */
     { GA(0x143,0x21e), 4, 0x10a1f240u, 0x0023f240u },     /* sensor window case 5 widened, as og24m4h */
     { GA(0x143,0x224), 4, 0x4055f640u, 0x50e3f640u },
     { GA(0x143,0x22e), 4, 0x21c5f640u, 0x51cdf640u },
@@ -421,8 +424,11 @@ static og_w W30F[] __attribute__((unused)) = {
     { GA(0x6fd,0x568), 4, 0x006fc378, 0 },                /* -> nrec30 (filled in og_apply) */
 };
 #define W30F_NREC (NA(W30F) - 1)
-#define OG30_SET W30F
-#define OG30_Q 0x14                                       /* FHD 30p */
+/* og25m4a: whole-sensor 4:3 at 25p (Rec Quality 4K 25p, qid 0x29, PAL frame rates): og24m4h's recipe with a 25p frame
+ * (VMAX 3735 x 23.976 / 25 = 3582). og30m4j showed mode 4 at 29.97 crashes at ~19 s whatever the output; 24p never. */
+/* (shares W30M: og_rate_fix switches its rate values; the 25p rows ride along, unused in NTSC) */
+#define OG30_SET W30M
+#define OG30_Q 0x28                                       /* 4K 30p (og30m4j used W30F / 0x14) */
 #ifndef OG30_SET
 #define OG30_SET W30M                                     /* W32 = 3:2 tall (og32d); W30M = whole-sensor 30p test og30m4a */
 #endif
@@ -431,7 +437,7 @@ int og_mode4(void);
 #define W_NREC 12
 #define W_LV (NA(W) - 1)
 typedef struct { og_w *w; u32 n; u8 q; u8 fps; } og_rate_t;
-static const og_rate_t RATES[] = { { OG24_SET, NA(OG24_SET), 0x2d, 24 }, { OG30_SET, NA(OG30_SET), OG30_Q, 30 } };
+static const og_rate_t RATES[] = { { OG24_SET, NA(OG24_SET), 0x2d, 24 }, { OG30_SET, NA(OG30_SET), OG30_Q, 30 }, { W30M, NA(W30M), 0x29, 25 } };
 #define NR (sizeof RATES / sizeof RATES[0])
 static u32 nrec[0x3c / 4], nsub[0x154 / 4], nrec4[0x3c / 4], nsub4[0x154 / 4];
 static int armed, applied, cur = -1;                      /* cur: the RATES entry in place */
@@ -510,12 +516,19 @@ static void build_nrec(void)
       set16(s30, 0x4a, 0x4b);                             /* og30m4b: doubles at the 29.97 / 59.94 family (1:1 0x12 -> 0x24,
                                                              2x2 0x25 -> 0x4b at 59.94); og30m4a kept 0x25 and crashed after 20-45 s */
       r30[0x1c / 4] = (u32)s30;                                                         /* og30m4h: own 29.97 sub-table again */
-      W30M[W30M_NREC].v = (u32)r30; W30T[W30T_NREC].v = (u32)r30; W30F[W30F_NREC].v = (u32)r30; }
+      W30M[W30M_NREC].v = (u32)r30; }   /* W30T / W30F (og30m4c / og30m4j) dropped: .data slot */
+    { static u32 r25[0x3c / 4]; extern u32 *og_r25, *og_r30;                            /* og25m4a: og24m4h's record, */
+      const u32 *r24 = (const u32 *)W24S[W24S_NREC].v;                                 /* 25p frame (sub-table shared) */
+      for (u32 i = 0; i < NA(r25); i++) r25[i] = r24[i];
+      set16(r25, 0x0c, 3582);
+      og_r25 = r25; og_r30 = (u32 *)W30M[W30M_NREC].v; }
 #endif
+#ifdef OG34_TEST                                          /* W34 (og34b/c/s) out of the build: .data slot */
 #ifndef OG34_SPLIT
     W34[W34_NREC].v = (u32)nrec4;
 #else
     W34[W34_NREC].v = W34[W34_NREC].o;                    /* og34s: mode 2 keeps its stock timing */
+#endif
 #endif
 }
 /* 19 Dec diagnostic: the LVM -> sensor mode accessor 0x297e72 (cbz r0; ldr r0,[r0,#0x24]; ldr r1,=0x6f86a4;
@@ -529,13 +542,26 @@ static u32 og_lvm_hook(const u32 *lv)
     if (i && i < 64) { og_lvm = i; og_lvm_n++; og_lvm_seen[i >> 5] |= 1u << (i & 31); }
     return p_peek32(GA(0x6f8,0x6a4) + 4 * i);
 }
+u32 *og_r25, *og_r30;
+static void og_setv(og_w *w, u32 n, u32 a, u32 v) { for (u32 i = 0; i < n; i++) if (w[i].a == a) w[i].v = v; }
+static void og_rate_fix(int r)                            /* og25m4a: W30M at 25p (Rec Quality 4K 25p, qid 0x29) */
+{
+    if (RATES[r].w != W30M) return;
+    int p = RATES[r].fps == 25; og_w *w = W30M; u32 n = NA(W30M);
+    og_setv(w, n, GA(0x334,0x61a), p ? 0x2829 : 0x2828);  /* movie aspect 4:3 for the qid */
+    og_setv(w, n, GA(0x6f8,0x7d6), p ? 25 : 30);          /* LVM 37 fps */
+    og_setv(w, n, GA(0x6f8,0x84a), p ? 0x9c4 : 0xbb4);    /*        fps x100 */
+    og_setv(w, n, GA(0x6f8,0xe28), p ? 4 : 3);            /*        rate class */
+    og_setv(w, n, GA(0x6fd,0x564), p ? 0x9c4 : 0xbb4);    /* timing row 22 rate */
+    W30M[W30M_NREC].v = (u32)(p ? og_r25 : og_r30);
+}
 static og_w HK = { GA(0x297,0xe72), 4, 0x6a40b100u, 0 };
 static u32 bw_word(u32 from, u32 to) { return bl_word(from, to) & ~(0x4000u << 16); }   /* b.w: bl with bit 14 clear */
 static int og_apply(int r)
 {
     if (applied) return 0;
     if (!stock() || rd(&HK) != HK.o) return -1;
-    build_nrec();
+    build_nrec(); og_rate_fix(r);
     for (u32 i = 0; i < RATES[r].n; i++) wr(&RATES[r].w[i], RATES[r].w[i].v);
     HK.v = bw_word(HK.a, (u32)og_lvm_hook); og_lvm = 0xff; og_lvm_n = 0; og_lvm_seen[0] = og_lvm_seen[1] = 0; if (og_diag) wr(&HK, HK.v);
     applied = 1; cur = r; return 0;
@@ -549,7 +575,7 @@ static int og_ready(void)                                 /* the RATES entry for
     return -1;
 }
 int og_fps(void) { return cur >= 0 ? RATES[cur].fps : 0; }
-int og_mode4(void) { return cur >= 0 && (RATES[cur].w == W30M || RATES[cur].w == W30T || RATES[cur].w == W30F); }
+int og_mode4(void) { return cur >= 0 && (RATES[cur].w == W30M); }
 
 int og_state(void) { return armed ? OG_43 : OG_OFF; }
 int og_is24(void) { return applied; }

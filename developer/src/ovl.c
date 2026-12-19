@@ -108,8 +108,9 @@ static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u)    /* the Synchro 
 static void d_ogt(hud_elem *e, u32 *px, int w, int h, void *u)
 {
     (void)e; (void)u; int p = ogt_on == 2; extern int og_fps(void); int f30 = og_fps() == 30; extern int og_mode4(void); int m4 = f30 && og_mode4();
-    const char *t1 = p ? "OPEN GATE paused  ·  set 4K 24p / 30p" : m4 ? "OPEN GATE 4:3  ·  30p  ·  full sensor 2×2" : f30 ? "3:2 TALL  ·  30p  ·  crop 1.21" : "OPEN GATE 4:3  ·  24p  ·  crop 1.11";
-    const char *t2 = p ? "recording normal 16:9" : m4 ? "2304×1728 › 3328×2496  ·  upscaled TEST" : f30 ? "3792×2528 › 3504×2336  ·  oversampled" : "4128×3096 › 3328×2496  ·  oversampled";   /* sensor area > file; Barlow has no '→' (drew its box) */   /* sensor area > file; Barlow has no '→' (drew its box) */
+    int f25 = og_fps() == 25;
+    const char *t1 = p ? "OPEN GATE paused  ·  set 4K 24p / 30p" : f25 ? "OPEN GATE 4:3  ·  25p  ·  full sensor 2×2" : m4 ? "OPEN GATE 4:3  ·  30p  ·  full sensor 2×2" : f30 ? "3:2 TALL  ·  30p  ·  crop 1.21" : "OPEN GATE 4:3  ·  24p  ·  crop 1.11";
+    const char *t2 = p ? "recording normal 16:9" : f25 ? "2296×1722 › 3328×2496  ·  upscaled TEST" : m4 ? "2304×1728 › 3328×2496  ·  upscaled TEST" : f30 ? "3792×2528 › 3504×2336  ·  oversampled" : "4128×3096 › 3328×2496  ·  oversampled";   /* sensor area > file; Barlow has no '→' (drew its box) */   /* sensor area > file; Barlow has no '→' (drew its box) */
     char dbg[64]; extern const int og_diag; if (!p && og_diag) {                           /* 19 Dec diagnostic: LVMs (not 0) the camera took since apply, mode in () */
         extern volatile u32 og_lvm_n, og_lvm_seen[2]; char *q = dbg; int k = 0;
         *q++ = 'L'; *q++ = 'V'; *q++ = 'M';

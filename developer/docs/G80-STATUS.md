@@ -333,6 +333,13 @@ out load from the hunt itself.
 Result: crash at about 20 s, so the hook is not it. og30m4j: the same mode 4 29.97 readout in the FHD 30p path (qid 0x14,
 rows 0x6f842c / 0x6f8468 LVM 26 -> 37), file 1920x1080 (4:3 squeezed): downscale instead of upscale. Two clean
 cold-boot runs = the upscale to 3328x2496 at 30p is the limit; a crash = mode 4 at 29.97 itself.
+Result: glitches at 16 s, freeze at 19 s (also at shutter 1/100 in M, so exposure length is ruled out). Mode 4 at 29.97
+fails whatever the output size, aspect, record, sub-table or key: 30p whole sensor 2x2 is blocked for now.
+og25m4a: whole sensor at 25p. Rec Quality table (flash 0x80d9a0, 32 B entries {qid, format, res, rate, ..}): 4K MP4
+0x28 = 30p, 0x29 = 25p, 0x2d = 24p; FHD 0x12 60p, 0x13 50p, 0x14 30p, 0x15 25p, 0x35 24p. 4K 25p rows 0x6f82ec /
+0x6f851c (LVM 23, mode 8) and 0x6f85f8 (LVM 35, mode 10) -> 37. W30M is shared (og_rate_fix sets aspect qid 0x29,
+fps 25, fps x100 2500, rate class 4, timing row 22 rate 2500, record = og24m4h's with VMAX 3582). .data is at its 8 KiB
+limit: W34 / W30T / W30F are out of the build.
 Also open: one boot freeze on the "!" screen.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
