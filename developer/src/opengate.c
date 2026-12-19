@@ -281,11 +281,11 @@ static void build_nrec(void)
 /* 19 Dec diagnostic: the LVM -> sensor mode accessor 0x297e72 (cbz r0; ldr r0,[r0,#0x24]; ldr r1,=0x6f86a4;
  * ldr r0,[r1,r0,lsl #2]; bx lr), used by every sensor setup (0x1119c4..0x111a44), becomes a b.w to og_lvm_hook, which
  * gives the same answer and remembers the LVM: shown on the Open gate tag, so live view tells which LVM the camera took. */
-volatile u32 og_lvm = 0xff, og_lvm_n;
+volatile u32 og_lvm = 0xff, og_lvm_n, og_lvm_seen[2];   /* last LVM other than 0, its call count, every LVM seen (bit set) */
 static u32 og_lvm_hook(const u32 *lv)
 {
-    u32 i = lv ? lv[0x24 / 4] : 0;
-    og_lvm = i; og_lvm_n++;
+    u32 i = lv ? lv[0x24 / 4] : 0;                        /* 19 Dec: LVM 0 is asked constantly (n999 in a second), so 0 is skipped */
+    if (i && i < 64) { og_lvm = i; og_lvm_n++; og_lvm_seen[i >> 5] |= 1u << (i & 31); }
     return p_peek32(GA(0x6f8,0x6a4) + 4 * i);
 }
 static og_w HK = { GA(0x297,0xe72), 4, 0x6a40b100u, 0 };
@@ -296,7 +296,7 @@ static int og_apply(int r)
     if (!stock() || rd(&HK) != HK.o) return -1;
     build_nrec();
     for (u32 i = 0; i < RATES[r].n; i++) wr(&RATES[r].w[i], RATES[r].w[i].v);
-    HK.v = bw_word(HK.a, (u32)og_lvm_hook); og_lvm = 0xff; og_lvm_n = 0; wr(&HK, HK.v);
+    HK.v = bw_word(HK.a, (u32)og_lvm_hook); og_lvm = 0xff; og_lvm_n = 0; og_lvm_seen[0] = og_lvm_seen[1] = 0; wr(&HK, HK.v);
     applied = 1; cur = r; return 0;
 }
 static void og_restore(void) { if (cur >= 0) { wr(&HK, HK.o); for (u32 i = RATES[cur].n; i-- > 0;) wr(&RATES[cur].w[i], RATES[cur].w[i].o); } applied = 0; cur = -1; }

@@ -110,11 +110,12 @@ static void d_ogt(hud_elem *e, u32 *px, int w, int h, void *u)
     (void)e; (void)u; int p = ogt_on == 2; extern int og_fps(void); int f30 = og_fps() == 30; extern int og_mode4(void); int m4 = f30 && og_mode4();
     const char *t1 = p ? "OPEN GATE paused  ·  set 4K 24p / 30p" : m4 ? "OPEN GATE 4:3  ·  30p  ·  full sensor 2×2" : f30 ? "3:2 TALL  ·  30p  ·  crop 1.21" : "OPEN GATE 4:3  ·  24p  ·  crop 1.11";
     const char *t2 = p ? "recording normal 16:9" : m4 ? "2304×1728 › 3328×2496  ·  upscaled TEST" : f30 ? "3792×2528 › 3504×2336  ·  oversampled" : "4128×3096 › 3328×2496  ·  oversampled";   /* sensor area > file; Barlow has no '→' (drew its box) */   /* sensor area > file; Barlow has no '→' (drew its box) */
-    char dbg[40]; if (!p) {                           /* 19 Dec diagnostic: LVM / sensor mode the camera took (og_lvm_hook) */
-        extern volatile u32 og_lvm, og_lvm_n; u32 l = og_lvm; char *q = dbg;
-        q += fmt_int(q, (int)og_fps()); *q++ = 'p'; *q++ = ' '; *q++ = ' '; *q++ = 'L'; *q++ = 'V'; *q++ = 'M'; *q++ = ' ';
-        if (l < 64) { q += fmt_int(q, (int)l); *q++ = ' '; *q++ = 'm'; *q++ = 'o'; *q++ = 'd'; *q++ = 'e'; *q++ = ' ';
-                      q += fmt_int(q, (int)p_peek32(((0x6f8u << 12) | 0x6a4u) + 4 * l)); } else { *q++ = '-'; }
+    char dbg[64]; if (!p) {                           /* 19 Dec diagnostic: LVMs (not 0) the camera took since apply, mode in () */
+        extern volatile u32 og_lvm_n, og_lvm_seen[2]; char *q = dbg; int k = 0;
+        *q++ = 'L'; *q++ = 'V'; *q++ = 'M';
+        for (u32 l = 1; l < 64 && k < 5; l++) if (og_lvm_seen[l >> 5] & (1u << (l & 31))) {
+            *q++ = ' '; q += fmt_int(q, (int)l); *q++ = '('; q += fmt_int(q, (int)p_peek32(((0x6f8u << 12) | 0x6a4u) + 4 * l)); *q++ = ')'; k++; }
+        if (!k) { *q++ = ' '; *q++ = '-'; }
         *q++ = ' '; *q++ = ' '; *q++ = 'n'; q += fmt_int(q, (int)(og_lvm_n > 999 ? 999 : og_lvm_n)); *q = 0; t2 = dbg; }
     draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h);
     int a = g_text_w(&F_SM, t1), b = g_text_w(&F_SM, t2), tw = (a > b ? a : b) + 16; if (tw > w) tw = w; int x = (w - tw) / 2;
@@ -443,8 +444,8 @@ void ovl_tick(u32 now)
     { extern int og_fps(void);
       int o = !cfg.open_gate ? 0 : og_paused() ? 2 : og_fps() == 30 ? 3 : 1;   /* Open gate tag: 1 active 24p, 3 active 30p, 2 paused */
       if (e_ogt && o != ogt_on) { ogt_on = o; if (o) hud_invalidate(e_ogt); hud_show(e_ogt, o != 0); }
-      { extern volatile u32 og_lvm, og_lvm_n; static u32 sl = 0xfff, sn; u32 n = og_lvm_n > 999 ? 999 : og_lvm_n;   /* diagnostic redraw */
-        if (e_ogt && o && (og_lvm != sl || n != sn)) { sl = og_lvm; sn = n; hud_invalidate(e_ogt); } } }
+      { extern volatile u32 og_lvm_n, og_lvm_seen[2]; static u32 s0 = 1, s1, sn; u32 n = og_lvm_n > 999 ? 999 : og_lvm_n;   /* diagnostic redraw */
+        if (e_ogt && o && (og_lvm_seen[0] != s0 || og_lvm_seen[1] != s1 || n != sn)) { s0 = og_lvm_seen[0]; s1 = og_lvm_seen[1]; sn = n; hud_invalidate(e_ogt); } } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
     /* recording frame */
