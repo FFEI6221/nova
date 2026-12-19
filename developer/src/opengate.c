@@ -262,7 +262,9 @@ static og_w W34[] __attribute__((unused)) = {
  * 2988 -> 3735 (x 2997/2398, = FHD 24p's), 0x0a 792 (FHD 24p) and FHD 24p's movie fields and stock sub-table 0x6fbd10
  * (1316 rows; mode 4 delivers more, the capture 2304x1296 stays inside). Result (P1080307): records and stops, tag 36(4),
  * but green all through: blue exactly 0 (R 72 G 117 B 0), and a narrow view (capture request = sensor 1:1 pixels).
- * og24m4b: the FHD 24p record 0x6fbedc as is (its 0x02 / 0x04 / 0x06 / 0x18 instead of mode 4's photo live-view ones). */
+ * og24m4b: the FHD 24p record 0x6fbedc as is (its 0x02 / 0x04 / 0x06 / 0x18 instead of mode 4's photo live-view ones).
+ * Result (P1080309): normal colour (RGB 130/85/56 vs native 106/85/61), stops normally, still 55.6 % x 74 % of native
+ * (2304 sensor pixels; out of focus). og24m4c: capture request 4592 x 2584 sensor pixels, raw 2296 x 1292 (binned). */
 #define OG24_M4 1
 static og_w W24S[] __attribute__((unused)) = {
     { GA(0x2cf,0x1b6), 2, 0x2079, 0x2096 },               /* qid 0x2d -> key 0x96 */
@@ -284,12 +286,23 @@ static og_w W24S[] __attribute__((unused)) = {
     { GA(0x6f8,0xad4), 4, 0xffff, 0x40000008 },           /*         FHD 24p drive (LVM 28's) */
     { GA(0x6f8,0x404), 4, 0x18, 0x24 },                   /* row {0xb,18,24,24}: LVM 24 -> 36 */
     { GA(0x6f8,0x378), 4, 0x18, 0x24 },                   /* row {2,18,24,24}: LVM 24 -> 36 */
+#ifndef OG24_M4
     { GA(0x127,0x93e), 4, 0x17f0f241u, 0x1700f640u },     /* capture request width 2304 */
+#endif                                                    /* og24m4c: stock 4592 (sensor pixels) */
+#ifndef OG24_M4
     { GA(0x127,0xace), 4, 0x5078f640u, 0x5010f240u },     /* capture request height 1296 */
+#else
+    { GA(0x127,0xace), 4, 0x5078f640u, 0x2018f640u },     /* capture request height 2584 (sensor rows) */
+#endif
     { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },
     { GA(0x127,0x96c), 2, 0xd00c, 0xbf00 },
+#ifndef OG24_M4
     { GA(0x127,0x970), 4, 0x2074f640u, 0x5010f240u },     /* raw height 1296 */
     { GA(0x127,0x976), 4, 0x51f0f640u, 0x1100f640u },     /* raw width 2304 */
+#else
+    { GA(0x127,0x970), 4, 0x2074f640u, 0x500cf240u },     /* raw height 1292 (binned) */
+    { GA(0x127,0x976), 4, 0x51f0f640u, 0x01f8f640u },     /* raw width 2296 (binned) */
+#endif
     { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV 3328x2496 */
     { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* display ratio {4,3} */
 };
