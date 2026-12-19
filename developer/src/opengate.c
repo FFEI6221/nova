@@ -339,20 +339,20 @@ static og_w W30M[] __attribute__((unused)) = {
     { GA(0x536,0xd78), 4, 3, 1 },                         /* key 0x95 class 3 -> 1 (AAC) */
     { GA(0x334,0x61a), 2, 0x284f, 0x2828 },               /* movie aspect 4:3 for qid 0x28 */
     { GA(0x128,0x9d2), 2, 0x2002, 0x2000 },               /* capture window 16:9 -> 4:3 */
-    { GA(0x6f8,0x738), 4, 0xffff, 4 },                    /* LVM 37: sensor mode 4 (whole sensor 2x2) */
-    { GA(0x6f8,0x7d6), 2, 0xffff, 30 },
-    { GA(0x6f8,0x84a), 2, 0xffff, 0xbb4 },                /*         2996: og30m4f, matches only timing row 22 */
-    { GA(0x6f8,0x99c), 4, 0xffff, 3 },
-    { GA(0x6f8,0x9a0), 4, 0xffff, 1 },
-    { GA(0x6f8,0xad8), 4, 0xffff, 0x1000000d },           /*         mode 4's 30p drive (LVM 18's) */
-    { GA(0x6f8,0xe28), 4, 5, 3 },                         /* og30m4g: LVM table 0x6f8cfc (8 B/LVM) +4 = rate class
+    { GA(0x6f8,0x734), 4, 0xffff, 4 },                    /* og25m4b: LVM 36 (24p's slot): sensor mode 4 (whole sensor 2x2) */
+    { GA(0x6f8,0x7d4), 2, 0xffff, 30 },
+    { GA(0x6f8,0x848), 2, 0xffff, 0xbb4 },                /*         2996: og30m4f, matches only timing row 22 */
+    { GA(0x6f8,0x994), 4, 0xffff, 3 },
+    { GA(0x6f8,0x998), 4, 0xffff, 1 },
+    { GA(0x6f8,0xad4), 4, 0xffff, 0x1000000d },           /*         mode 4's 30p drive (LVM 18's) */
+    { GA(0x6f8,0xe20), 4, 5, 3 },                         /* og30m4g: LVM table 0x6f8cfc (8 B/LVM) +4 = rate class
                                                            * (3 = 30/60, 4 = 25/50, 5 = 24); slot 37 ships 5 */
-    { GA(0x6f8,0x260), 4, 0x16, 0x25 },                   /* row {2,18,22,30}: LVM 22 -> 37 */
-    { GA(0x6f8,0x3f0), 4, 0x16, 0x25 },                   /* row {0xa,18,22,30}: LVM 22 -> 37 */
-    { GA(0x6f8,0x508), 4, 0x22, 0x25 },                   /* row {0xd,18,34,30}: LVM 34 -> 37 */
-    { GA(0x6f8,0x2ec), 4, 0x17, 0x25 },                   /* og25m4a: 4K 25p rows {2,18,23,25} / {10,18,23,25}: */
-    { GA(0x6f8,0x51c), 4, 0x17, 0x25 },                   /*   LVM 23 -> 37 */
-    { GA(0x6f8,0x5f8), 4, 0x23, 0x25 },                   /*   {13,18,35,25}: LVM 35 -> 37 */
+    { GA(0x6f8,0x260), 4, 0x16, 0x24 },                   /* row {2,18,22,30}: LVM 22 -> 37 */
+    { GA(0x6f8,0x3f0), 4, 0x16, 0x24 },                   /* row {0xa,18,22,30}: LVM 22 -> 37 */
+    { GA(0x6f8,0x508), 4, 0x22, 0x24 },                   /* row {0xd,18,34,30}: LVM 34 -> 37 */
+    { GA(0x6f8,0x2ec), 4, 0x17, 0x24 },                   /* og25m4a: 4K 25p rows {2,18,23,25} / {10,18,23,25}: */
+    { GA(0x6f8,0x51c), 4, 0x17, 0x24 },                   /*   LVM 23 -> 37 */
+    { GA(0x6f8,0x5f8), 4, 0x23, 0x24 },                   /*   {13,18,35,25}: LVM 35 -> 37 */
     { GA(0x143,0x21e), 4, 0x10a1f240u, 0x0023f240u },     /* sensor window case 5 widened, as og24m4h */
     { GA(0x143,0x224), 4, 0x4055f640u, 0x50e3f640u },
     { GA(0x143,0x22e), 4, 0x21c5f640u, 0x51cdf640u },
@@ -549,9 +549,9 @@ static void og_rate_fix(int r)                            /* og25m4a: W30M at 25
     if (RATES[r].w != W30M) return;
     int p = RATES[r].fps == 25; og_w *w = W30M; u32 n = NA(W30M);
     og_setv(w, n, GA(0x334,0x61a), p ? 0x2829 : 0x2828);  /* movie aspect 4:3 for the qid */
-    og_setv(w, n, GA(0x6f8,0x7d6), p ? 25 : 30);          /* LVM 37 fps */
-    og_setv(w, n, GA(0x6f8,0x84a), p ? 0x9c4 : 0xbb4);    /*        fps x100 */
-    og_setv(w, n, GA(0x6f8,0xe28), p ? 4 : 3);            /*        rate class */
+    og_setv(w, n, GA(0x6f8,0x7d4), p ? 25 : 30);          /* LVM 36 fps (og25m4b) */
+    og_setv(w, n, GA(0x6f8,0x848), p ? 0x9c4 : 0xbb4);    /*        fps x100 */
+    og_setv(w, n, GA(0x6f8,0xe20), p ? 4 : 3);            /*        rate class */
     og_setv(w, n, GA(0x6fd,0x564), p ? 0x9c4 : 0xbb4);    /* timing row 22 rate */
     W30M[W30M_NREC].v = (u32)(p ? og_r25 : og_r30);
 }

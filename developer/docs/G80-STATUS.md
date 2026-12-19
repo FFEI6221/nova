@@ -340,6 +340,8 @@ og25m4a: whole sensor at 25p. Rec Quality table (flash 0x80d9a0, 32 B entries {q
 0x6f851c (LVM 23, mode 8) and 0x6f85f8 (LVM 35, mode 10) -> 37. W30M is shared (og_rate_fix sets aspect qid 0x29,
 fps 25, fps x100 2500, rate class 4, timing row 22 rate 2500, record = og24m4h's with VMAX 3582). .data is at its 8 KiB
 limit: W34 / W30T / W30F are out of the build.
+Result: glitches at 18 s, crash at 21-23 s. So 25p fails like 30p; only 24p (LVM 36, key 0x96) survives.
+og25m4b: W30M (25p and 30p) moved to LVM slot 36, the slot the working 24p uses (class 5 -> 4 / 3 at 0x6f8e20).
 Also open: one boot freeze on the "!" screen.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
