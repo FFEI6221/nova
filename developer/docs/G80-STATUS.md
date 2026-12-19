@@ -209,14 +209,23 @@ a file larger than that is upscaled.
 | 4:3 crop 25p (removed) | 3568x2676 | 3568x2676 (9.5 Mpx) | 3328x2496 (downscaled) | 1.29 | recorded clean (P1080272), not open gate |
 | 4:3 crop 30p (removed) | 3568x2676 | 3568x2676 (9.5 Mpx) | 3328x2496 (downscaled) | 1.29 | recorded clean (P1080256), ~80 % of native 4K 30p width: not open gate |
 | 4K Photo 4:3 30p | 3568x2676 | 3568x2676 | 3328x2496 | 1.29 | stock |
-| Stock 4K 16:9 24/30p | ~4128x2322 | ~4128x2322 (~9.6 Mpx) | 3840x2160 | ~1.11 | stock, estimated |
+| Stock 4K 16:9 24/30p | 4128x2322 | 4128x2322 (9.6 Mpx) | 3840x2160 | 1.11 | stock, measured (P1080278/279) |
 | Stock FHD 16:9 | ~4592x2583 (whole width) | ~1765x993 (reduced ~2.6x) | 1920x1080 (slightly upscaled) | ~1.00 | stock, estimated |
 | Full 4:3, Native | 4592x3448 (whole) | ~1765x1324 (reduced ~2.6x, 2.3 Mpx) | ~1765x1324 | 1.00 | planned (step 7) |
 | Full 4:3, 4K file | 4592x3448 | ~1765x1324 | 3328x2496 (upscaled) | 1.00 | planned |
 | Full 4:3, FHD file | 4592x3448 | ~1765x1324 | 1440x1080 (downscaled) | 1.00 | planned, least useful |
 | Full sensor, full detail 24p | 4592x3448 | 4592x3448 (380 Mpx/s) | - | 1.00 | tears (og15) |
 
-"Estimated" rows come from the throughput (287 Mpx/s) and the og14 width comparison, not a direct measurement.
+"Estimated" rows come from the throughput, not a direct measurement.
+
+Measured 19 Dec by image registration (SIFT + RANSAC, 100+ matched points per pair, tripod, same scene): native 4K 24p
+(P1080278) and native 4K 30p (P1080279) have the identical field of view; open gate 24p (P1080280) has the same width
+(100.0 %) and 133.4 % of the height. So native 4K reads 4128x2322 at both rates (287 Mpx/s at 30p, the stock rate), and
+the 4:3 30p crop (3568 wide) was 86 % of the native width.
+
+Open gate at native width (4128) per rate, within the proven <= 307 Mpx/s: 24p 4:3 (works); 25p 3:2 4128x2752
+(284 Mpx/s, safe) or 4:3 (319 Mpx/s, between proven 307 and tearing 380: needs a test); 30p at most ~4128x2480 (+7 %
+height, little use). More at 30p needs a reduced readout of the whole sensor.
 
 Sensor readout modes in the camera (descriptors 0x6fb84c, 0x6fb928, 0x6fc648, 0x6fcb5c, 0x6fcee0, 0x6fd0d4): all read
 the full width (4644 effective of 4720), with 3506, 2740, 2600, 2400 or 1324 rows. The 1324-row mode is the Full HD
