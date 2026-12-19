@@ -236,6 +236,10 @@ red dot) and cannot be stopped; battery pull. So a third consumer still expects 
 stride (nat1 showed the resizer writing 2304-wide rows at the 3328 stride) or the MP4 / SPS setup for key 0x96.
 0x24d982 has no direct BL or pointer callers in program / postboot images (reached indirectly). Native test code stays
 in opengate.c behind OG_NATIVE_TEST (0).
+nat3 (encoder size 2304x1728 only, resizer stays 3328x2496): same hang, no red dot, live view runs, stop impossible.
+So the stride / resizer is not the cause: the encoder (or its setup) itself will not start at 2304x1728. Likely it only
+runs the sizes it has setups for (per-size tables keyed by the size class 0x24d946: 1 = 4:3, 640x480 / 3328x2496).
+Card back on the safe build. Native blocked pending deeper encoder research.
 
 "Estimated" rows come from the throughput, not a direct measurement.
 
