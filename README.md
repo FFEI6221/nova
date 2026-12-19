@@ -193,6 +193,10 @@ Download the new release and **drag its files onto the SD card**, replacing the 
 (`NOVA.CFG`) and your own LUTs (`LUTS` folder) are not part of the release, so they stay. You never need the
 installer again for updates. Details: [docs/using-nova.md#updating](docs/using-nova.md#updating).
 
+**Formatting the card** in the camera erases NOVA, your `NOVA.CFG` and your `LUTS` folder; the camera then starts stock
+(nothing breaks). Copy `NOVA.CFG` and `LUTS` to a computer first, format, run the installer again (or copy the release
+files back), then put `NOVA.CFG` and `LUTS` back.
+
 ## Download
 
 Download **[NOVA 1.0.0](https://github.com/frxncyyy/nova/releases/tag/v1.0.0)** from the

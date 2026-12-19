@@ -18,8 +18,14 @@ Archive: `NOVA-1.0.8-g80-beta.zip`, SHA-256 `b57202b432a7806ee31ad1a8414bf42166c
 - **Open gate 4:3 at 25p and 30p** with **Full Sensor 2.3K**: the whole sensor, every 2nd pixel read (2296×1722 real
   pixels), upscaled to 3328×2496. The widest view, with FHD-class detail (measured: a little more than FHD, under half of 4K). Also **3:2 Crop 30p** (3792×2528 read,
   3504×2336 file, 1.21×). 4:3 Crop stays 24p (1.11×, 4K detail; the file is 24.00 fps).
+- **Open gate clips play back on the camera**: NOVA marks each new open gate clip so the camera's playback accepts it
+  (a couple of seconds after recording, on the shooting screen). Clips recorded with 1.0.7 or earlier still play only on
+  a computer.
 - **Viewfinder**: the NOVA menu and NOVA's live-view elements (tag, recording frame, readouts, guides) now fill the EVF
   like they fill the monitor.
+
+### Changed
+- The amber **"No limit"** pill no longer shows in live view (all models). The 29:59 limit setting itself is unchanged.
 
 ### Fixed
 - **Auto ISO jumped at record start** in Creative Video M (for example 2200 → 1000 with the camera ISO set to 6400): the
@@ -30,7 +36,8 @@ Archive: `NOVA-1.0.8-g80-beta.zip`, SHA-256 `b57202b432a7806ee31ad1a8414bf42166c
 - **Full Sensor 30p with HDMI connected at power-on**: standby shows the narrower crop view until the first recording.
   Plug HDMI in after power-on, or switch Rec Quality away and back once.
 - On the EVF a few NOVA labels sit slightly off the camera's icons (for example the 100Hz label).
-- Open gate clips cannot be played back on the camera yet.
+- Formatting the card in the camera erases NOVA, `NOVA.CFG` and `LUTS`. Back them up, format, then run the installer
+  again. A "format but keep NOVA" option is planned.
 - Open gate needs Rec Quality 4K 24p / 25p / 30p (MP4). With FHD (including 50p / 60p) it pauses: the tag turns amber,
   says which Rec Quality to set, and the camera records normal 16:9.
 - EC/ISO numbers can flash yellow or red for a moment when changed (already in 1.0.6).
