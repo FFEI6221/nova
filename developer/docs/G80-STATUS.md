@@ -298,6 +298,12 @@ copy of the FHD 24p record 0x6fbedc):
 So 24p true open gate works: mode 4 (2x2), drive 0x1000000d, FHD 24p record and sub-table, window 4592x3444 ->
 3328x2496 (upscaled 1.45x, 2296x1722 delivered, 95 Mpx/s). Next: the same at 29.97 in the 4K 30p path.
 
+og30m4a (4K 30p path, LVM 37 = mode 4 29.97, drive 0x1000000d, timing row 12 -> FHD 24p record copy with VMAX 2988 /
+0x0a 781, sub rows 1716 + mode 8 29.97 fields, window 4592x3444): first recording after boot crashed before 20 s
+(P1080320.mdt, 0 bytes). After a reboot and one 24p recording, three 30p clips were clean: P1080323 (6 s), P1080324
+(17 s), P1080325 (45 s, 1350 frames, stopped normally): 99.9 % x 99.8 % of the full-sensor photo, aspect 1.001, 0 seam
+frames. Open: the first-recording crash (is it 30p straight after boot?) and one boot freeze on the "!" screen.
+
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
 
 - **Encoder frame size.** H.264 level 5.1/5.2 allows at most 36,864 macroblocks (16x16) per frame, about 9.4 MP.
