@@ -227,10 +227,34 @@ Open gate at native width (4128) per rate, within the proven <= 307 Mpx/s: 24p 4
 (284 Mpx/s, safe) or 4:3 (319 Mpx/s, between proven 307 and tearing 380: needs a test); 30p at most ~4128x2480 (+7 %
 height, little use). More at 30p needs a reduced readout of the whole sensor.
 
-Sensor readout modes in the camera (descriptors 0x6fb84c, 0x6fb928, 0x6fc648, 0x6fcb5c, 0x6fcee0, 0x6fd0d4): all read
-the full width (4644 effective of 4720), with 3506, 2740, 2600, 2400 or 1324 rows. The 1324-row mode is the Full HD
-readout of the whole sensor, about 2.6x reduced in both directions. There is no 2x2 binning mode, so the whole sensor at
-25p or more gives at most about 1765x1324 (4:3) of real detail without a new sensor mode.
+Sensor readout modes (19 Dec, mode table 0x6fd57c = {id, descriptor} for 11 modes; factors = descriptor +0x12..+0x18):
+
+| Mode | Factors | Delivers | Used for |
+|---|---|---|---|
+| 0, 1 | 1:1 | 4644x3506 | full resolution (1 = the 24p open gate chain) |
+| 2 | 2x2 | 2320x1352 (16:9 strip, ~4640x2704 of sensor) | FHD 24/25/30/50/60p (LVM 26/27/28) |
+| 4 | 2x2 | 2320x1750 (whole sensor, 4:3) | photo live view, LVM 2/18/19 at 40/30/25 fps |
+| 3, 5, 6 | 3x5, 3x9, 3x20 | 1547 wide | high-speed / AF modes |
+| 7 | 1:1 | 4644x1324 strip | probably Extra Tele Conversion |
+| 8 / 9 / 10 | 1:1 | 2400 / 2600 / 2740 rows (8 = 4K 30/25p, 9 = 4K 24p, 10 = full-width 30/25p, camera id 0xd) |
+
+FHD is a 2x2-reduced 16:9 strip (crop 1.28 for 4:3, as measured with full1), not the whole sensor and not line skipping.
+A whole-sensor 4:3 reduced readout exists (mode 4); its 30p timing row (4, 2997) is stock, a record test is open. The
+only 4:3 file sizes are 640x480 and 3328x2496 (no 1440x1080 / 1920x1440 in the YUV switch), so mode 4 would be upscaled
+1.43x. The sensor line time is fixed: VMAX x rate = about 85.7k lines/s (2860 at 29.97, 3402 at 25, 3575 at 23.976).
+
+30p 3:2 tests (19 Dec, Rec Quality 4K 30p -> key 0x93 3504x2336, opengate.c W32), hand-wave motion test, seams counted
+per frame (straight hard edges in smooth areas; native P1080292 and 24p open gate P1080293 both 0):
+
+| Build | Readout | Width / height vs native 4K (SIFT) | Mpx/s | Result |
+|---|---|---|---|---|
+| og32a | key 0x93 only (sensor mode 8) | 84 % / 99 % (1:1 crop) | 245 | clean, no gain |
+| og32b | mode 10 (LVM 22 -> 34), 4056x2704 | 98.3 % / +16.5 % | 329 | 35/315 frames purple (white balance) in bursts |
+| og32c | mode 10, 3920x2614 | 95.0 % / +12.6 % | 307 | stale tiles in 92 frames, all after ~13 s of recording |
+| og32d | mode 10, 3792x2528 | ~92 % / +9 % | 287 | 1 stale-tile frame in 55 s; rare left/right half offset at the centre seam in fast motion |
+
+At the same Mpx/s 24p holds (306, P1080293 clean) and 30p does not (307 degrades after ~13 s): 30 fps adds a per-frame
+cost. 287 Mpx/s (the native 4K 30p rate) is the practical 30p limit.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
 

@@ -170,11 +170,37 @@ static og_w W[] = {
 /* 19 Dec: 25p / 30p were tried (key 0x95 = the 4K Photo 4:3 readout 3568x2676, files clean) and removed: that readout is
  * narrower than native 4K 30p (about 80 % of its width, clips P1080276/P1080277), so it is a 4:3 crop, not open gate.
  * At full detail only 24p has the throughput for native width plus more height (docs/G80-STATUS.md). */
+/* 19 Dec (test): 3:2 29.97p (Rec Quality 4K 30p, qid 0x28) at near-full width. Key 0x93 (3504x2336 29.97p, engine modes
+ * 0x1d/0x1e = the 4K Photo 3:2 30p chain, stock raw 3786x2524) keeps its own sensor set; only its 3:2 raw size grows to
+ * 4056x2704 (329 Mpx/s, untested between 307 clean and 380 torn). The sensor line time is fixed (VMAX x rate = 85.7k
+ * lines/s), so 30p allows about 2780 rows; the camera's full-width 30p mode 10 reads 2720. Aspect index 1 = 3:2. */
+static og_w W32[] = {
+    { GA(0x2ce,0xffa), 2, 0x2478, 0x2493 },               /* 4K 30p/25p chooser default key 0x78 -> 0x93 */
+    { GA(0x536,0xcf8), 4, 3, 1 },                         /* key 0x93 class 3 -> 1 (AAC) */
+    { GA(0x334,0x61a), 2, 0x284f, 0x2828 },               /* movie aspect "r6" for qid 0x28 */
+    { GA(0x334,0x5de), 4, 0x1600f240u, 0x2600f240u },     /* r6 = 0x100 (4:3) -> 0x200 (3:2) */
+    { GA(0x128,0x9d2), 2, 0x2002, 0x2001 },               /* capture window 16:9 -> 3:2 index */
+    { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },               /* raw size picker: video takes the aspect branch */
+    { GA(0x127,0x97c), 4, 0x60caf640u, 0x60d0f640u },     /*                  3:2 raw width 3786 -> 3792 */
+    { GA(0x127,0x982), 4, 0x10dcf640u, 0x10e0f640u },     /*                  3:2 raw height 2524 -> 2528 */
+    { GA(0x18d,0x864), 2, 0x043b, 0x0b3b },               /* YUV size switch: 3840x2160 -> 3504x2336 (index 4) */
+    { GA(0x13d,0x162), 4, 0x21092010u, 0x21022003u },     /* movie display ratio {16,9} -> {3,2} */
+    /* og32a (above only) recorded clean but as a 1:1 crop (84 % width, P1080286): key 0x93 keeps the 4K 30p sensor mode 8
+     * (2366 rows). og32b: the 4K 30p rows -> LVM 34 = the camera's own full-width 30p mode 10 (2720 rows, timing row 20,
+     * drive 0x40000024, used natively by camera id 0xd), and the capture request 4056 x 2704: 98.3 % width, +16.5 % height
+     * (P1080288, SIFT), no tearing, but 35 of 315 frames purple (white balance) in bursts. og32c: 3920 x 2614 = 307 Mpx/s:
+     * 95.0 % / +12.6 % (P1080290/P1080294), no purple, but stale tiles from ~13 s of recording on (the pipeline falls behind
+     * at 30 frames/s; 24p at 306 Mpx/s stays clean, P1080293). og32d: 3792 x 2528 = 287 Mpx/s, the native 4K 30p rate. */
+    { GA(0x6f8,0x260), 4, 0x16, 0x22 },                   /* row {2,18,22,30}: LVM 22 -> 34 */
+    { GA(0x6f8,0x3f0), 4, 0x16, 0x22 },                   /* row {0xa,18,22,30}: LVM 22 -> 34 */
+    { GA(0x127,0x93e), 4, 0x17f0f241u, 0x67d0f640u },     /* capture request width 4592 -> 3792 (movw r7) */
+    { GA(0x127,0xb06), 4, 0x30f8f640u, 0x10e0f640u },     /* capture request 3:2 height 3064 -> 2528 */
+};
 #define NA(a) (sizeof (a) / sizeof (a)[0])
 #define W_NREC 12
 #define W_LV (NA(W) - 1)
 typedef struct { og_w *w; u32 n; u8 q; u8 fps; } og_rate_t;
-static const og_rate_t RATES[] = { { W, NA(W), 0x2d, 24 } };
+static const og_rate_t RATES[] = { { W, NA(W), 0x2d, 24 }, { W32, NA(W32), 0x28, 30 } };
 #define NR (sizeof RATES / sizeof RATES[0])
 static u32 nrec[0x3c / 4], nsub[0x154 / 4];
 static int armed, applied, cur = -1;                      /* cur: the RATES entry in place */
