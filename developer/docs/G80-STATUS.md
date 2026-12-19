@@ -240,6 +240,10 @@ nat3 (encoder size 2304x1728 only, resizer stays 3328x2496): same hang, no red d
 So the stride / resizer is not the cause: the encoder (or its setup) itself will not start at 2304x1728. Likely it only
 runs the sizes it has setups for (per-size tables keyed by the size class 0x24d946: 1 = 4:3, 640x480 / 3328x2496).
 Card back on the safe build. Native blocked pending deeper encoder research.
+enc1 (hook on 0x24d982, stock answers): no calls in standby; at record start 2 calls, key 0x96, return addresses
+0xd2f086 and 0xd43af2, both in postboot2 (loaded at 0xd20000). 0xd2f082: encoder setup (stores w / h as u16 in a big
+setup block after the per-mode record 0xd2eda8). 0xd43aee (via veneer 0xed2e78): recording setup, w / h at +0x2c /
++0x2e of r4+0x174. enc2 bisects: 24p gives 2304x1728 to the encoder setup only, 30p to the recording setup only.
 
 "Estimated" rows come from the throughput, not a direct measurement.
 

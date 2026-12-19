@@ -277,20 +277,24 @@ static u32 bl_word(u32 from, u32 to)
     return hi | lo << 16;
 }
 #if OG_NATIVE_TEST == 3
-/* 0x24d982(key, *w, *h) = the encoder frame size for a Rec Quality key (no direct callers in the image). Its first
- * 4 bytes become a b.w to og_enc_tramp: log the key and return address, then the 4 bytes it replaced, then back. */
+/* 0x24d982(key, *w, *h) = the encoder frame size for a Rec Quality key, from the key record's size enum (+0x24, via
+ * 0x24d7f8). Called (19 Dec, enc1) from postboot2 only, at record start: 0xd2f082 (encoder setup) and 0xd43aee
+ * (recording setup, stores w / h at +0x2c / +0x2e). enc2 bisect: 2304x1728 to the encoder setup at 24p (key 0x96),
+ * to the recording setup at 30p (key 0x95); the other caller gets the stock size. */
 volatile u32 og_enc_lr[4], og_enc_n, og_enc_key;
-void og_enc_log(u32 key, u32 lr)
+static void og_encsize(u32 key, u32 *w, u32 *h)
 {
-    u32 i; lr &= ~1u;
+    u32 lr = (u32)__builtin_return_address(0) & ~1u, i;
     for (i = 0; i < 4 && og_enc_lr[i] && og_enc_lr[i] != lr; i++) { }
     if (i < 4 && !og_enc_lr[i]) og_enc_lr[i] = lr;
     og_enc_n++; og_enc_key = key;
-}
-__attribute__((naked)) static void og_enc_tramp(void)
-{
-    __asm__ volatile("push {r0-r3, r12, lr}\n mov r1, lr\n bl og_enc_log\n pop {r0-r3, r12, lr}\n"
-                     "push {r4-r7, lr}\n mov r4, r2\n movw r12, #55687\n movt r12, #36\n bx r12\n");   /* 0x24d987 */
+    u32 e = ((u32 (*)(u32))(GA(0x24d,0x7f8) | 1u))(key);
+    static const u16 sz[][3] = { { 0xb, 640, 480 }, { 6, 3328, 2496 }, { 9, 1920, 1080 }, { 8, 3840, 2160 }, { 7, 3504, 2336 },
+                                 { 5, 2880, 2880 }, { 4, 4096, 2160 } };
+    u32 ww = 1280, hh = 720;
+    for (i = 0; i < NA(sz); i++) if (sz[i][0] == e) { ww = sz[i][1]; hh = sz[i][2]; break; }
+    if ((key == 0x96 && lr == GA(0xd2f,0x086)) || (key == 0x95 && lr == GA(0xd43,0xaf2))) { ww = 2304; hh = 1728; }
+    *w = ww; *h = hh;
 }
 #endif
 static u32 val(const og_set_t *s, const og_w *w)
@@ -300,7 +304,7 @@ static u32 val(const og_set_t *s, const og_w *w)
     case V_MODE: return s->mode;         case V_FPS: return s->fps;   case V_F100: return s->f100;
     case V_DRV: return s->drv;           case V_CLS: return s->cls;   case V_ASP: return 0x2800u | s->q;
 #if OG_NATIVE_TEST == 3
-    case V_ENC: return bl_word(w->a & 0xffffff, (u32)og_enc_tramp) & ~(0x4000u << 16);   /* b.w */
+    case V_ENC: return bl_word(w->a & 0xffffff, (u32)og_encsize) & ~(0x4000u << 16);   /* b.w */
 #endif
     default: return w->v;
     }
