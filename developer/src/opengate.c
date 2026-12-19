@@ -394,6 +394,35 @@ static og_w W30T[] __attribute__((unused)) = {
     { GA(0x6fd,0x4f0), 4, 0x006fc4ccu, 0 },               /* timing row 12 -> nrec30 */
 };
 #define W30T_NREC (NA(W30T) - 1)
+/* og30m4j split test: W30M's whole-sensor mode 4 29.97 readout in the FHD 30p path (qid 0x14, rows LVM 26 -> 37), so
+ * the 2296x1722 2x2 frame is DOWNscaled into 1920x1080 (4:3 squeezed, test only) instead of upscaled to 3328x2496.
+ * Clean twice from cold boot = the 4K-size upscale at 30p is the limit; crash = mode 4 at 29.97 itself. */
+static og_w W30F[] __attribute__((unused)) = {
+    { GA(0x128,0x9d2), 2, 0x2002, 0x2000 },               /* capture window 16:9 -> 4:3 */
+    { GA(0x6f8,0x738), 4, 0xffff, 4 },                    /* LVM 37: sensor mode 4 (whole sensor 2x2) */
+    { GA(0x6f8,0x7d6), 2, 0xffff, 30 },
+    { GA(0x6f8,0x84a), 2, 0xffff, 0xbb4 },                /*         2996, matches only timing row 22 */
+    { GA(0x6f8,0x99c), 4, 0xffff, 3 },
+    { GA(0x6f8,0x9a0), 4, 0xffff, 1 },
+    { GA(0x6f8,0xad8), 4, 0xffff, 0x1000000d },           /*         mode 4's 30p drive (LVM 18's) */
+    { GA(0x6f8,0xe28), 4, 5, 3 },                         /*         rate class 30/60 */
+    { GA(0x6f8,0x42c), 4, 0x1a, 0x25 },                   /* row {7,14,26,30}: LVM 26 -> 37 */
+    { GA(0x6f8,0x468), 4, 0x1a, 0x25 },                   /* row {3,14,26,30}: LVM 26 -> 37 */
+    { GA(0x143,0x21e), 4, 0x10a1f240u, 0x0023f240u },     /* sensor window case 5 widened, as og24m4h */
+    { GA(0x143,0x224), 4, 0x4055f640u, 0x50e3f640u },
+    { GA(0x143,0x22e), 4, 0x21c5f640u, 0x51cdf640u },
+    { GA(0x143,0x23a), 4, 0x27c6f640u, 0x57cef640u },
+    { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },               /* raw size picker: video takes the aspect branch */
+    { GA(0x127,0x96c), 2, 0xd00c, 0xbf00 },               /*                  16:9 index also -> 4:3 */
+    { GA(0x127,0x970), 4, 0x2074f640u, 0x5074f640u },     /* readout window height 3444 (sensor pixels) */
+    { GA(0x127,0x976), 4, 0x51f0f640u, 0x11f0f241u },     /* readout window width 4592 */
+    { GA(0x6fd,0x560), 4, 0xb, 4 },                       /* own timing row 22 (4, 2996) */
+    { GA(0x6fd,0x564), 4, 0, 0xbb4 },
+    { GA(0x6fd,0x568), 4, 0x006fc378, 0 },                /* -> nrec30 (filled in og_apply) */
+};
+#define W30F_NREC (NA(W30F) - 1)
+#define OG30_SET W30F
+#define OG30_Q 0x14                                       /* FHD 30p */
 #ifndef OG30_SET
 #define OG30_SET W30M                                     /* W32 = 3:2 tall (og32d); W30M = whole-sensor 30p test og30m4a */
 #endif
@@ -402,7 +431,7 @@ int og_mode4(void);
 #define W_NREC 12
 #define W_LV (NA(W) - 1)
 typedef struct { og_w *w; u32 n; u8 q; u8 fps; } og_rate_t;
-static const og_rate_t RATES[] = { { OG24_SET, NA(OG24_SET), 0x2d, 24 }, { OG30_SET, NA(OG30_SET), 0x28, 30 } };
+static const og_rate_t RATES[] = { { OG24_SET, NA(OG24_SET), 0x2d, 24 }, { OG30_SET, NA(OG30_SET), OG30_Q, 30 } };
 #define NR (sizeof RATES / sizeof RATES[0])
 static u32 nrec[0x3c / 4], nsub[0x154 / 4], nrec4[0x3c / 4], nsub4[0x154 / 4];
 static int armed, applied, cur = -1;                      /* cur: the RATES entry in place */
@@ -481,7 +510,7 @@ static void build_nrec(void)
       set16(s30, 0x4a, 0x4b);                             /* og30m4b: doubles at the 29.97 / 59.94 family (1:1 0x12 -> 0x24,
                                                              2x2 0x25 -> 0x4b at 59.94); og30m4a kept 0x25 and crashed after 20-45 s */
       r30[0x1c / 4] = (u32)s30;                                                         /* og30m4h: own 29.97 sub-table again */
-      W30M[W30M_NREC].v = (u32)r30; W30T[W30T_NREC].v = (u32)r30; }
+      W30M[W30M_NREC].v = (u32)r30; W30T[W30T_NREC].v = (u32)r30; W30F[W30F_NREC].v = (u32)r30; }
 #endif
 #ifndef OG34_SPLIT
     W34[W34_NREC].v = (u32)nrec4;
@@ -520,7 +549,7 @@ static int og_ready(void)                                 /* the RATES entry for
     return -1;
 }
 int og_fps(void) { return cur >= 0 ? RATES[cur].fps : 0; }
-int og_mode4(void) { return cur >= 0 && (RATES[cur].w == W30M || RATES[cur].w == W30T); }
+int og_mode4(void) { return cur >= 0 && (RATES[cur].w == W30M || RATES[cur].w == W30T || RATES[cur].w == W30F); }
 
 int og_state(void) { return armed ? OG_43 : OG_OFF; }
 int og_is24(void) { return applied; }

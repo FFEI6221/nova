@@ -330,6 +330,9 @@ run. The rate class patch stays (it matches the stock pattern) but is not the fi
 Mode 4 24p works, mode 10 30p (3:2, more raw pixels, downscaled) works; mode 4 30p fails, and it is the only one that
 upscales (2296x1722 -> 3328x2496). og30m4i: the LVM diagnostic hook off (og_diag 0), tag back to its normal text, to rule
 out load from the hunt itself.
+Result: crash at about 20 s, so the hook is not it. og30m4j: the same mode 4 29.97 readout in the FHD 30p path (qid 0x14,
+rows 0x6f842c / 0x6f8468 LVM 26 -> 37), file 1920x1080 (4:3 squeezed): downscale instead of upscale. Two clean
+cold-boot runs = the upscale to 3328x2496 at 30p is the limit; a crash = mode 4 at 29.97 itself.
 Also open: one boot freeze on the "!" screen.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
