@@ -728,24 +728,30 @@ static volatile u32 sg_clicks;               /* 19 Dec: rear-wheel clicks, for t
 void sg_tv_click(u32 tv)                     /* replaces BL 0x2e2c14 at 0x2f739e (UI task) */
 {
     sg_clicks++;
-    if (sg_wheel_hold && sg_wheel_on()) {                    /* user 17 Dec: the shutter is locked while Synchro holds it */
-        i32 cur = (i16)p_peek16(S_TV), d = (i32)(i16)tv - cur, n;
-        if (sg_wheel_hold < 2) d = 0;                        /* no Smooth ISO: the click does nothing */
-        n = d > 0 ? (d * 3 + 128) / 256 : -((-d * 3 + 128) / 256);
-        if (!n && d) n = d > 0 ? 1 : -1;
-        if (!d) n = 0;
-        if (!sg_ec_rev) n = -n;                              /* slower shutter (lower Tv) = brighter */
-        n += sg_uclk; if (n > sg_ecmax) n = sg_ecmax; if (n < -sg_ecmax) n = -sg_ecmax;
-        sg_uclk = n;
-        tv = (u32)sg_anchor_tv();
-    }
+    if (sg_wheel_hold && sg_wheel_on()) tv = (u32)sg_anchor_tv();   /* user 17 Dec: the shutter is locked while Synchro holds it;
+                                                                 19 Dec: the EC clicks themselves are taken at the key scan (sg_dial_ec) */
     ((sg_tvset_t)(SG_TVSET | 1))(tv);
 }
 /* 19 Dec: changes when the user acts (wheel click, EC, ISO setting), never when Auto ISO follows the light */
 u32 sg_user_key(void) { return sg_clicks * 0x9e3779b1u + (u32)sg_uclk * 131u + (u32)p_peek8(S_EC) * 0x10001u + (u32)p_peek8(S_ISO) * 0x1000193u; }
-static i32 sg_virtual_ec(void) { return sg_wheel_on() ? sg_uclk * 256 / 3 : 0; }
+int sg_ec_wheel = 1;                         /* NOVA.CFG smooth_ecwheel: 0 Off, 1 Rear, 2 Front */
+static i32 sg_virtual_ec(void) { return sg_ec_wheel ? sg_uclk * 256 / 3 : 0; }
 static int sg_cvm(void) { return p_peek8(CAP_REC) == 0x12 && p_peek8(CAP_REC + 2) == 1; }
 static volatile i32 sg_tot, sg_live;          /* total gain aimed at; 1 once sg_tot is seeded from the camera's gain */
+/* 19 Dec 2026 (agreed): "EC wheel" Off / Rear / Front. While Smooth ISO runs (Creative Video M, plain shooting screen) the
+ * chosen wheel's turn is taken at the key scan (fw.c key_after, every 10 ms: no lost clicks) as 1/3 EV a click and hidden
+ * from the camera, so the shutter (rear) or aperture (front) stays put. Returns the deltas to hide: bit 0 rear, bit 1 front.
+ * Also with Synchro Scan: then the EC is on the chosen wheel and the shutter stays locked at 1/hz (sg_tv_click). */
+int p_plain_shooting(void);
+int sg_dial_ec(int rear, int front)          /* + = right; key-scan task */
+{
+    if (!sg_ec_wheel || !sg_live || !SG_ON(SG_REQ) || sg_state != 1 || !sg_cvm() || !p_plain_shooting()) return 0;
+    int d = sg_ec_wheel == 2 ? front : rear; if (!d) return 0;
+    i32 n = sg_ec_rev ? d : -d;                              /* right = like a faster shutter / smaller aperture = darker */
+    n += sg_uclk; if (n > sg_ecmax) n = sg_ecmax; if (n < -sg_ecmax) n = -sg_ecmax;
+    sg_uclk = n; sg_clicks++;
+    return sg_ec_wheel == 2 ? 2 : 1;
+}
 /* 19 Dec 2026 (open gate 4K 24p, hardware): in record mode the camera works out Bv differently, by an amount that
  * depends on the ISO set (ISO 6400: the same scene read 1.1 EV brighter, ISO 800: 0.1 EV darker), so the meter walked
  * the ISO at every record start. The light does not change when the button is pressed: at each record start / stop

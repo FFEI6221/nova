@@ -267,6 +267,12 @@ void key_after(u32 *ks)
         wait_release = 1; return;
     }
     if (wait_release) { if (raw) { prev_raw = raw; ks[0] = 0; ks[1] = 0; return; } wait_release = 0; }
+#ifdef NOVA_G80
+    { extern int sg_dial_ec(int rear, int front);                      /* 19 Dec: EC wheel (expo.c) */
+      int h = sg_dial_ec(-(*(volatile i16 *)((u8 *)ks + 0x28)), -(*(volatile i16 *)((u8 *)ks + 0x2c)));
+      if (h & 1) *(volatile i16 *)((u8 *)ks + 0x28) = 0;
+      if (h & 2) *(volatile i16 *)((u8 *)ks + 0x2c) = 0; }
+#endif
     /* natm2: S9 hand-over to a firmware screen: the buttons are the screen's, unmodified and at once. The "hold MENU" combo
      * logic below used to hide MENU/SET while held and replay it for 8 scans after release; the rest of that replay survived
      * the return to the S9 menu (the S.open path never counted it down) and was injected into the NEXT firmware screen
