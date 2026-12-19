@@ -182,6 +182,17 @@ marks (expected ~30 % more height), at least the same width, and the file is 332
 Working now: 4:3 at 24p. The sensor reads 4128x3096 (crop 1.11 against the full 4592x3448), and the file is 3328x2496.
 Clip P1080217 had all 132 of 132 frames clean.
 
+25p and 30p (19 Dec 2026, tested on the camera): the camera's own key 0x95 (3328x2496, engine modes 0x1f/0x20, the
+4K Photo 4:3 30p readout 3568x2676, crop 1.29) with the routing patches of the 24p set and no sensor patches.
+Rec Quality 4K 30p (qid 0x28): clip P1080256, 3328x2496 30000/1001 AAC, clean. Rec Quality 4K 25p (qid 0x29, only after
+a 25p/50p start): clip P1080272, 3328x2496 25/1 AAC, clean. The key table has no 25p rows: rate code 1 is 29.97, or 25.00
+after a 25p/50p start. qid 0x28 and 0x29 share the key chooser 0x2ceff0 (default 0x78 -> 0x95), so each rate is its own
+patch set, in place only while its Rec Quality is selected.
+
+Before recording, the 4:3 live view reads about 4030 px of the sensor width (measured: clip P1080267, an edge on the
+preview border sat 6 % inside the frame). 25p/30p record 88.5 % of that, so NOVA darkens the rest before recording;
+24p records 4128 px, at least what live view shows, so it needs no border.
+
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
 
 - **Encoder frame size.** H.264 level 5.1/5.2 allows at most 36,864 macroblocks (16x16) per frame, about 9.4 MP.

@@ -523,7 +523,7 @@ void hud_image_rect(int *x0, int *y0, int *x1, int *y1)
 #ifdef NOVA_G80
     { extern int og_is24(void); if (og_is24()) {                        /* open gate: the 4:3 frame (LCD, step 2) */
         extern int og_fps(void);
-        if (!p_recording() && og_fps() == 30) {                         /* 19 Dec: before recording the LCD shows about 4030 px of the
+        if (!p_recording() && og_fps() >= 25) {      /* 25p: same readout as 30p (assumed) */                         /* 19 Dec: before recording the LCD shows about 4030 px of the
                                             sensor width (measured, clip P1080267: an edge at the preview border sat 6 % inside the
                                             recorded frame), so 30p (3568 wide) records 88.5 % of it. 24p (4128) records at least
                                             what the LCD shows: no preview border */
