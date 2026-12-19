@@ -59,8 +59,10 @@ Confirmed on a real G80:
 - **Rough grain** (JPEG), **L.Monochrome D**
 - The **29:59 recording limit** is removed
 
-Not ready yet (greyed out or tagged UNTESTED in the menu): the camera menu theme, save/restore camera settings,
-USB webcam, and 4K 24p open gate. Some rows are **ported but not yet camera-tested** — they carry an UNTESTED tag;
+**Open gate** (4:3 and 3:2, from 1.0.8): see the [open gate guide](g80-open-gate.md).
+
+Not ready yet (greyed out or tagged UNTESTED in the menu): the camera menu theme and save/restore camera settings.
+Some rows are **ported but not yet camera-tested** — they carry an UNTESTED tag;
 please report what you find.
 
 Not available on the G80 (the camera already has them, or they cannot be done): Cinelike D/V photo style, the Lumix

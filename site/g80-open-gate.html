@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA G80 / G81 / G85 open gate guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef3f0);--mute:light-dark(#4d524f,#a9b5af);--em:#00a86b;--pink:light-dark(#ffd6e0,#3a1f27);--line:light-dark(#d9dcda,#1f3a2e);--panel:light-dark(#f3f6f4,#0a2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(16px,3vw)}
+h1{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:800;margin:0 0 6px}
+p{margin:0 0 8px;max-width:70ch}
+.mute{color:var(--mute)}
+img{max-width:100%;height:auto;display:block}
+.app{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:18px;align-items:start}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}}
+.menu{background:var(--panel);border-radius:8px;padding:16px;display:grid;gap:16px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:800;font-size:15px;margin-bottom:6px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);border-radius:6px;font-size:15px;cursor:pointer}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:3px solid var(--em);outline-offset:2px}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.why{font-size:14px;margin:6px 0 0;color:light-dark(#8a5a00,#ffb020)}
+.why:empty{display:none}
+.seg label.off span{opacity:.45;border-style:dashed}
+.seg label.off input:checked+span{opacity:.7}
+.view{display:grid;gap:14px}
+.side{display:grid;gap:18px}
+.out{padding:0 4px}
+.frame{position:relative;border-radius:6px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:50%;top:5%;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;font-size:clamp(11px,1.5vw,15px);line-height:1.35;padding:6px 10px;border-radius:4px;text-align:center;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+.tag.amber{color:#ffb020}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:560px){.res{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:clamp(22px,2.2vw,26px);font-weight:800;line-height:1.15;margin-bottom:6px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:15px;margin:0}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.bars{display:grid;gap:22px;margin-top:12px;padding-bottom:14px}
+.bars div{display:grid;grid-template-columns:5.2em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:14px}
+.bar{height:14px;background:var(--line);border-radius:3px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--em);border-radius:3px}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bar u{position:absolute;top:18px;transform:translateX(-50%);font-size:12px;text-decoration:none;color:var(--mute);line-height:1}
+.bar u[style="left:100%"]{transform:translateX(-100%)}
+figure{margin:0}
+figure h2{font-size:18px;margin:4px 0 8px}
+.tile{position:relative}
+.lab{position:absolute;left:0;top:0;background:rgba(0,0,0,.72);color:#fff;font-size:14px;line-height:1.3;padding:4px 8px;border-bottom-right-radius:4px}
+.pair.one .tile+.tile{display:none}
+.fh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px}
+.fh h2{margin:0}
+.seg.sm span{min-height:36px;font-size:14px}
+.seg.sm .cw{border:0;background:none;padding:0 4px 0 0;color:var(--mute)}
+.fh h2{flex:1 0 auto}
+#refw{margin-right:14px}
+.ov{display:grid;gap:8px}
+.mini{position:absolute;right:6px;bottom:6px;width:70px;height:52px;background:rgba(0,0,0,.6);border-radius:3px;padding:3px}
+.legend{font-size:14px;color:var(--mute);margin:-6px 0 0}
+.legend:empty,.trade:empty{display:none}
+.trade{font-size:15px;font-weight:700;margin:0 0 8px}
+.ov[hidden],.pair[hidden],.seg[hidden]{display:none}
+.ov img{border-radius:4px;width:100%}
+#flip{justify-self:start;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:6px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+#flip:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pair img{border-radius:4px}
+.no{margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+.no h2{font-size:22px;margin:0 0 8px}
+.no ul{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:15px;line-height:1.45}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:10px}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}}
+.no.top{margin-top:0;border-top:0;padding-top:0}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>NOVA G80 / G81 / G85 open gate guide</h1>
+<div class="intro">
+<section class="no top">
+ <h2>Implementation</h2>
+ <ul>
+  <li><b>Native 4K:</b> The G80's own 4K reads 4128 of the sensor's 4592 pixels across: a 1.11× crop.</li>
+  <li><b>Native FHD:</b> Uses the full sensor width, read at reduced resolution and scaled down to 1920×1080. The widest 16:9 view possible on the sensor, with less detail than native 4K.</li>
+  <li><b>NOVA Crop:</b> Reads every pixel of the largest area the sensor can deliver in time. The limit is the sensor's readout speed, about 300 million pixels a second. At 24p that is 4128×3096: as wide as native 4K and a third taller, with 4K detail.</li>
+  <li><b>NOVA Full Sensor 2.3K:</b> Reads the whole sensor, but only every 2nd pixel: 2296×1722 real pixels, upscaled to a 3328×2496 file. It is the full sensor in 4:3, but not true open gate: that would mean reading every pixel of the whole sensor, which is more than the sensor can read in video. Detail ends up a little better than FHD.</li>
+ </ul>
+</section>
+<section class="no top">
+ <h2>Limitations</h2>
+ <ul>
+  <li>Every pixel of the whole sensor: the sensor is too slow, the picture tears.</li>
+  <li>Open gate in FHD, 50p or 60p: the G80 records 4K up to 30p only.</li>
+  <li>A higher bitrate: all 4K-sized modes record at about 94 Mbps.</li>
+  <li>HDMI plugged in at power-on with Full Sensor 2.3K 30p: standby shows a narrower view until the first recording. Plug HDMI in after power-on.</li>
+ </ul>
+</section>
+</div>
+
+<div class="app">
+ <div class="side">
+ <form class="menu" id="menu" onsubmit="return false">
+  <fieldset><legend>Rec Quality (camera menu)</legend><div class="seg" id="q"></div></fieldset>
+  <fieldset><legend>Open Gate (NOVA)</legend><div class="seg" id="g"></div><p class="why" id="why-g"></p></fieldset>
+  <fieldset><legend>Image Area (NOVA)</legend><div class="seg" id="a"></div>
+   <p class="why" id="why-a"></p>
+   <p class="hint">Auto takes Crop where it exists, else Full Sensor 2.3K.</p></fieldset>
+ </form>
+
+  <div class="out" aria-live="polite">
+   <div class="big" id="head"></div>
+   <dl class="facts" id="facts"></dl>
+   <div class="bars" id="bars"></div>
+  </div>
+ </div>
+ <section class="view">
+  <div class="frame">
+   <img src="assets/g80-open-gate/full.jpg" alt="Test scene from the whole sensor; the recorded area is lit, the rest dimmed" width="1440" height="1080">
+   <svg viewBox="0 0 1000 750" preserveAspectRatio="none" aria-hidden="true"><path id="dim" fill="#000" fill-opacity=".62" fill-rule="evenodd"/><rect id="box" fill="none" stroke="#fff" stroke-width="3"/><rect id="box4k" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="12 8"/></svg>
+   <div class="tag" id="tag"></div>
+  </div>
+  <p class="legend" id="legend"></p>
+  <figure>
+   <div class="fh"><h2>Close-up</h2>
+    <div class="seg sm" id="refw" role="radiogroup" aria-label="Compare with">
+     <span class="cw">Compare with</span>
+     <label><input type="radio" name="ref" id="ref-std" value="std" checked><span>Native 4K</span></label>
+     <label><input type="radio" name="ref" id="ref-fhd" value="fhd"><span>Native FHD</span></label>
+    </div>
+    <div class="seg sm" id="cmpw" role="radiogroup" aria-label="Close-up view">
+     <label><input type="radio" name="cmp" id="cmp-side" value="side" checked><span>Side by side</span></label>
+     <label><input type="radio" name="cmp" id="cmp-over" value="over"><span>Overlay</span></label>
+    </div></div>
+   <p class="trade" id="trade"></p>
+   <div class="pair" id="pair">
+    <div class="tile"><img id="refimg" src="assets/g80-open-gate/d_4k.jpg" alt="Close-up in native 4K" width="900" height="600"><span class="lab" id="lab0">Native 4K</span><svg class="mini" id="m0" viewBox="0 0 100 75" aria-hidden="true"><rect x="1" y="1" width="98" height="73" fill="rgba(255,255,255,.18)" stroke="#ddd" stroke-width="2" stroke-dasharray="4 3"/><rect class="mf" fill="#fff" fill-opacity=".9"/></svg></div>
+    <div class="tile"><img id="det" alt="" width="900" height="600"><span class="lab" id="lab1"></span><svg class="mini" id="m1" viewBox="0 0 100 75" aria-hidden="true"><rect x="1" y="1" width="98" height="73" fill="rgba(255,255,255,.18)" stroke="#ddd" stroke-width="2" stroke-dasharray="4 3"/><rect class="mf" fill="#fff" fill-opacity=".9"/></svg></div>
+   </div>
+   <div class="ov" id="ov" hidden>
+    <div class="tile"><img id="ovimg" alt="" width="900" height="600"><span class="lab" id="ovlab"></span><svg class="mini" id="mo" viewBox="0 0 100 75" aria-hidden="true"><rect x="1" y="1" width="98" height="73" fill="rgba(255,255,255,.18)" stroke="#ddd" stroke-width="2" stroke-dasharray="4 3"/><rect class="mf" fill="#fff" fill-opacity=".9"/></svg></div>
+    <button type="button" id="flip"></button>
+   </div>
+  </figure>
+ </section>
+</div>
+
+
+
+
+<section class="no">
+ <details>
+  <summary>How this was measured</summary>
+  <p>Lumix G80, 15 mm, f/2, ISO 800, 1/30, tripod, one static scene, 10 s per mode. Each clip was averaged over 60 frames, aligned to native 4K 30p, and the 4K frame was blurred until it matched each mode best (SSIM). Detail: native 4K = 100. View: the whole sensor = 100. Detail is relative to native 4K; two native 4K clips scored 100 and 92, so values within about 6 points are the same. View is the share of the whole sensor's picture.</p>
+ </details>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const Q=[['4k30','4K 30p'],['4k25','4K 25p'],['4k24','4K 24p'],['fhd','FHD (any)']];
+const G=[['off','Off'],['43','4:3'],['32','3:2']];
+const A=[['auto','Auto'],['crop','Crop'],['full','Full Sensor 2.3K']];
+/* measured: view = sensor share (w,h), detail vs native 4K */
+const MODE={
+ std:{name:'Native 4K 16:9',w:.898,h:.673,det:100,img:'4k',file:'3840×2160',read:'4128×2322',crop:'1.11×'},
+ fhd:{name:'Native FHD 16:9',w:1,h:.749,det:36,img:'fhd',file:'1920×1080',read:'whole width, reduced',crop:'1.00×'},
+ c43:{name:'Open gate 4:3 · Crop',w:.899,h:.898,det:98,img:'crop43',file:'3328×2496 (oversampled)',read:'4128×3096',crop:'1.11×',
+      tag:['OPEN GATE 4:3  ·  CROP 1.11×  ·  24p','4128×3096 › 3328×2496  ·  OVERSAMPLED']},
+ c32:{name:'Open gate 3:2 · Crop',w:.826,h:.733,det:92,img:'crop32',file:'3504×2336 (oversampled)',read:'3792×2528',crop:'1.21×',
+      tag:['OPEN GATE 3:2  ·  CROP 1.21×  ·  30p','3792×2528 › 3504×2336  ·  OVERSAMPLED']},
+ f43:{name:'Open gate 4:3 · Full Sensor 2.3K',w:.999,h:.998,det:42,img:'full',file:'3328×2496 (upscaled)',read:'4592×3444, every 2nd pixel',crop:'1.00×',
+      tag:['OPEN GATE 4:3  ·  FULL SENSOR 2.3K › 4K  ·  FPS','2×2 READ 2296×1722 › 3328×2496  ·  UPSCALED']}};
+const s={q:'4k24',g:'43',a:'auto'};
+const seg=(id,list,key)=>{$(id).innerHTML=list.map(([v,t])=>`<label id="L-${key}-${v}"><input type="radio" name="${key}" id="${key}-${v}" value="${v}"${s[key]===v?' checked':''}><span>${t}</span></label>`).join('');
+ $(id).addEventListener('change',e=>{s[key]=e.target.value;draw()})};
+seg('q',Q,'q');seg('g',G,'g');seg('a',A,'a');
+
+function pick(){            /* mirrors NOVA's open gate logic (opengate.c og_pick_q / og_text) */
+ const fps=s.q==='4k30'?30:s.q==='4k25'?25:24, base=s.q==='fhd'?'fhd':'std';
+ if(s.g==='off')return{m:base,tag:['OPEN GATE OFF','camera records normal 16:9'],amber:false,fps};
+ const asp=s.g==='43'?'4:3':'3:2', P='OPEN GATE '+asp+'  ·  PAUSED';
+ if(s.q==='fhd')return{m:base,amber:true,fps,tag:[P,s.g==='32'?'set Rec Quality 4K 30p (MP4)':'set Rec Quality 4K 24p / 25p / 30p (MP4)']};
+ const crop=s.g==='43'?(fps===24?'c43':null):(fps===30?'c32':null), full=s.g==='43'?'f43':null;
+ let m=s.a==='crop'?crop:s.a==='full'?full:(crop||full);
+ if(m){const M=MODE[m],t=M.tag.map(x=>x.replace('FPS',fps+'p'));
+  if(s.a==='auto'){t[0]=t[0].replace('·  CROP','·  AUTO › CROP').replace('·  FULL SENSOR 2.3K › 4K','·  AUTO › FULL SENSOR 2.3K')}
+  return{m,tag:t,amber:false,fps}}
+ let why;
+ if(s.g==='32')why=fps===30?'3:2: Crop 30p only  ·  set Image Area Crop or Auto':'3:2: Crop 30p only  ·  set Rec Quality 4K 30p';
+ else why='Crop: 24p only  ·  use Full Sensor 2.3K or Auto';
+ return{m:base,amber:true,fps,tag:[P,why]};
+}
+/* close-up: side by side (native 4K left, fixed) or one large overlay that swaps between the two (owner 19 Dec) */
+const C={mode:'side',show:'mine',one:false,mine:null,ref:'std'};
+const RN={std:'native 4K',fhd:'native FHD'},cap=t=>t[0].toUpperCase()+t.slice(1);
+const rect=(M,W,H)=>{const w=M.w*W,h=M.h*H;return{x:(W-w)/2,y:(H-h)/2,width:w,height:h}};
+const setr=(el,o)=>{for(const[k,v]of Object.entries(o))el.setAttribute(k,v)};
+const mini=(id,M)=>{const o=rect(M,90,65);o.x+=5;o.y+=5;setr(document.querySelector('#'+id+' .mf'),o)};
+function paint(){          /* the large photo: lit = shown mode; dashed = native 4K while your choice is shown */
+ const R=MODE[C.ref],k=!(C.mode==='over'&&!C.one&&C.show==='4k'),M=k?C.M:R,o=rect(M,1000,750);
+ $('dim').setAttribute('d',`M0 0H1000V750H0Z M${o.x} ${o.y}h${o.width}v${o.height}h${-o.width}Z`);setr($('box'),o);
+ const d=k&&!C.one;$('box4k').style.display=d?'':'none';if(d)setr($('box4k'),rect(R,1000,750));
+ $('tag').style.visibility=k?'':'hidden';
+ $('legend').textContent=C.one?'':k?'Lit: your choice  ·  dashed: '+RN[C.ref]:'Lit: '+RN[C.ref];
+}
+function cview(){
+ const over=C.mode==='over'&&!C.one;
+ $('pair').hidden=over;$('ov').hidden=!over;paint();
+ if(!over)return;
+ const k=C.show==='mine';
+ const R=MODE[C.ref];$('ovimg').src=k?C.mine.src:'assets/g80-open-gate/d_'+R.img+'.jpg';$('ovimg').alt=k?'Close-up: your choice':'Close-up: '+RN[C.ref];
+ $('ovlab').textContent=k?C.mine.lab:cap(RN[C.ref]);
+ $('flip').textContent=k?'Show '+RN[C.ref]:'Show your choice';
+ mini('mo',k?C.M:R);
+}
+$('refw').addEventListener('change',e=>{C.ref=e.target.value;draw()});
+$('cmpw').addEventListener('change',e=>{C.mode=e.target.value;C.show='mine';cview()});
+$('flip').addEventListener('click',()=>{C.show=C.show==='mine'?'4k':'mine';cview()});
+document.addEventListener('keydown',e=>{
+ if(e.code!=='Space'||$('ov').hidden||e.target.closest('button,input,summary'))return;
+ e.preventDefault();$('flip').click()});
+function draw(){
+ const r=pick(),M=MODE[r.m];C.M=M;
+ $('tag').className='tag'+(r.amber?' amber':'');
+ $('tag').textContent='';r.tag.forEach((t,i)=>{if(i)$('tag').appendChild(document.createElement('br'));$('tag').appendChild(document.createTextNode(t))});
+ const off=r.m==='std'||r.m==='fhd';
+ $('head').textContent=(r.amber?'Paused: records ':'Records ')+M.name+(off?'':', '+r.fps+'p');
+ const view=Math.round(M.w*M.h*100);
+ $('facts').innerHTML=[['File',M.file],['Sensor read',M.read],['Crop',M.crop],['View',`${Math.round(M.w*100)} % wide, ${Math.round(M.h*100)} % high`]].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+ $('bars').innerHTML=[['Detail',M.det,[['FHD',36],['4K',100]]],['View',view,[['4K',60],['FHD',75]]]].map(([k,v,mk])=>`<div><span>${k}</span><span class="bar"><i style="width:${v}%"></i>${mk.map(([n,x])=>`<b style="left:${x}%"></b><u style="left:${x}%">${n}</u>`).join('')}</span><span>${v}</span></div>`).join('');
+ $('det').src='assets/g80-open-gate/d_'+M.img+'.jpg';$('det').alt='Close-up: '+M.name;
+ const R=MODE[C.ref],one=r.m===C.ref;$('pair').className='pair'+(one?' one':'');
+ $('refimg').src='assets/g80-open-gate/d_'+R.img+'.jpg';$('refimg').alt='Close-up in '+RN[C.ref];
+ $('lab0').textContent=cap(RN[C.ref])+(one?' (your choice)':'');
+ C.mine={src:$('det').src,lab:'Your choice: '+M.name+(r.m==='fhd'?'':', '+r.fps+'p')};
+ $('lab1').textContent=C.mine.lab;
+ mini('m0',R);mini('m1',M);
+ { const ratio=(M.w*M.h)/(R.w*R.h),d=Math.round(M.det/R.det*100),short=M.name;
+   $('trade').textContent=one?'':`${short}: ${ratio.toFixed(1)}× the picture of ${RN[C.ref]}, `+(Math.abs(d-100)<=6?'about the same detail.':`${d} % of its detail.`); }
+ $('cmpw').hidden=one; C.one=one; C.show='mine'; cview();
+ /* impossible choices: greyed, still clickable (they show the camera's amber tag) */
+ const fhd=s.q==='fhd',lo=s.q==='4k24'||s.q==='4k25',dis={};
+ let wg='',wa='';
+ if(fhd){dis['g-43']=dis['g-32']=1;wg='Needs Rec Quality 4K. In FHD the camera records normal FHD.'}
+ else if(lo){dis['g-32']=1;wg='3:2: 30p only.'}
+ if(fhd||s.g==='off'){dis['a-auto']=dis['a-crop']=dis['a-full']=1;if(!fhd)wa='Only with Open Gate 4:3 or 3:2.'}
+ else if(s.g==='43'&&(s.q==='4k25'||s.q==='4k30')){dis['a-crop']=1;wa='Crop 4:3: 24p only.'}
+ else if(s.g==='32'){dis['a-full']=1;wa='3:2: Crop only.'}
+ for(const el of document.querySelectorAll('.seg label')){const k=el.id.slice(2),g=k[0]==='g';
+  el.classList.toggle('off',!!dis[k]);el.title=dis[k]?(g?wg:wa||'Needs Rec Quality 4K.'):''}
+ /* warn only when the chosen option is impossible (Image Area with Open Gate Off is harmless) */
+ $('why-g').textContent=dis['g-'+s.g]?wg:'';
+ $('why-a').textContent=dis['a-'+s.a]&&s.g!=='off'&&!fhd?wa:'';
+}
+draw();
+}
+</script>
+</body>
+</html>
