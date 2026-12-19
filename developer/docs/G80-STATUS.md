@@ -256,6 +256,10 @@ per frame (straight hard edges in smooth areas; native P1080292 and 24p open gat
 At the same Mpx/s 24p holds (306, P1080293 clean) and 30p does not (307 degrades after ~13 s): 30 fps adds a per-frame
 cost. 287 Mpx/s (the native 4K 30p rate) is the practical 30p limit.
 
+Mode 4 record test og34a (key 0x95, all 4K 30p rows -> LVM 18, raw/capture 2304x1728): mode 4 did not engage. P1080296
+was a 1:1 crop of about 56 % x 74 % of native 4K, first frame garbage, crop position jumping per frame. Parked (W34 kept
+in opengate.c, unused).
+
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
 
 - **Encoder frame size.** H.264 level 5.1/5.2 allows at most 36,864 macroblocks (16x16) per frame, about 9.4 MP.

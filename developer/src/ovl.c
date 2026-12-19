@@ -107,9 +107,9 @@ static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u)    /* the Synchro 
 }
 static void d_ogt(hud_elem *e, u32 *px, int w, int h, void *u)
 {
-    (void)e; (void)u; int p = ogt_on == 2; extern int og_fps(void); int f30 = og_fps() == 30;
-    const char *t1 = p ? "OPEN GATE paused  ·  set 4K 24p / 30p" : f30 ? "3:2 TEST  ·  30p  ·  crop 1.21" : "OPEN GATE 4:3  ·  24p  ·  crop 1.11";
-    const char *t2 = p ? "recording normal 16:9" : f30 ? "3792×2528 › 3504×2336  ·  oversampled" : "4128×3096 › 3328×2496  ·  oversampled";   /* sensor area > file; Barlow has no '→' (drew its box) */   /* sensor area > file; Barlow has no '→' (drew its box) */
+    (void)e; (void)u; int p = ogt_on == 2; extern int og_fps(void); int f30 = og_fps() == 30; extern int og_mode4(void); int m4 = f30 && og_mode4();
+    const char *t1 = p ? "OPEN GATE paused  ·  set 4K 24p / 30p" : m4 ? "OPEN GATE 4:3  ·  30p  ·  full sensor 2×2" : f30 ? "3:2 TALL  ·  30p  ·  crop 1.21" : "OPEN GATE 4:3  ·  24p  ·  crop 1.11";
+    const char *t2 = p ? "recording normal 16:9" : m4 ? "2304×1728 › 3328×2496  ·  upscaled TEST" : f30 ? "3792×2528 › 3504×2336  ·  oversampled" : "4128×3096 › 3328×2496  ·  oversampled";   /* sensor area > file; Barlow has no '→' (drew its box) */   /* sensor area > file; Barlow has no '→' (drew its box) */
     draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h);
     int a = g_text_w(&F_SM, t1), b = g_text_w(&F_SM, t2), tw = (a > b ? a : b) + 16; if (tw > w) tw = w; int x = (w - tw) / 2;
     g_fill(x, 0, tw, h, RGBA(16, 16, 16, 200));

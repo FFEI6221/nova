@@ -522,6 +522,7 @@ void hud_image_rect(int *x0, int *y0, int *x1, int *y1)
 {
 #ifdef NOVA_G80
     { extern int og_is24(void); extern int og_fps(void); if (og_is24()) {   /* open gate: the 4:3 frame (LCD, step 2); 30p test: 3:2 */
+        { extern int og_mode4(void); if (og_fps() == 30 && og_mode4()) { *x0 = 40; *y0 = 0; *x1 = 680; *y1 = 480; return; } }
         if (og_fps() == 30) { *x0 = 0; *y0 = 0; *x1 = 720; *y1 = 480; return; }
         *x0 = 40; *y0 = 0; *x1 = 680; *y1 = 480; return; } }
 #endif

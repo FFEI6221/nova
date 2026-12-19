@@ -465,7 +465,7 @@ static void gate_apply(void)
 #ifdef NOVA_G80
     { extern int og_paused(void); extern int og_fps(void);   /* G80: armed; in place only while Rec Quality is 4K 24p (opengate.c og_poll) */
       set_status(!cfg.open_gate ? "Open gate off" : og_paused() ? "Open gate on: waits for Rec Quality 4K 24p / 30p"
-                                                                : og_fps() == 30 ? "3:2 30p test on: 3792x2528 > 3504x2336" : "Open gate 4:3 24p on: 3328x2496, crop 1.11"); return; }
+                                                                : og_fps() == 30 ? "3:2 tall 30p on: 3792x2528 > 3504x2336, crop 1.21" : "Open gate 4:3 24p on: 3328x2496, crop 1.11"); return; }
 #endif
     extern int og_is24c(void);
     set_status(!cfg.open_gate ? "Open gate off" : og_is24c() ? "Open gate 4:3 24.00p on: re-enter movie mode" : "Open gate 4:3 23.98p on: re-enter movie mode");

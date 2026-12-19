@@ -196,11 +196,38 @@ static og_w W32[] = {
     { GA(0x127,0x93e), 4, 0x17f0f241u, 0x67d0f640u },     /* capture request width 4592 -> 3792 (movw r7) */
     { GA(0x127,0xb06), 4, 0x30f8f640u, 0x10e0f640u },     /* capture request 3:2 height 3064 -> 2528 */
 };
+/* 19 Dec (test og34a): Open Gate 4:3 30p from the whole sensor at 2x2 (sensor mode 4 = LVM 18: 2320x1750 delivered,
+ * 29.97, drive 0x1000000d, the photo live-view family; its timing row (4, 2997) is stock). Key 0x95 (3328x2496 29.97p);
+ * all 4K 30p rows (camera ids 2 / 0xa at LVM 22, 0xd at LVM 34) -> LVM 18; raw and capture 2304x1728 (in delivered
+ * pixels), upscaled 1.44x to 3328x2496. Result (P1080296): mode 4 did not engage. The file was a 1:1 crop of about
+ * 56 % x 74 % of native 4K, with a garbage first frame and the crop position jumping per frame. Parked: the 4K 30p
+ * record path ignores the LVM 18 redirect or key 0x95 uses other rows. */
+static og_w W34[] __attribute__((unused)) = {
+    { GA(0x2ce,0xffa), 2, 0x2478, 0x2495 },               /* 4K 30p/25p chooser default key 0x78 -> 0x95 */
+    { GA(0x536,0xd78), 4, 3, 1 },                         /* key 0x95 class 3 -> 1 (AAC) */
+    { GA(0x334,0x61a), 2, 0x284f, 0x2828 },               /* movie aspect 4:3 for qid 0x28 */
+    { GA(0x128,0x9d2), 2, 0x2002, 0x2000 },               /* capture window 16:9 -> 4:3 */
+    { GA(0x6f8,0x260), 4, 0x16, 0x12 },                   /* row {2,18,22,30}: LVM 22 -> 18 */
+    { GA(0x6f8,0x3f0), 4, 0x16, 0x12 },                   /* row {0xa,18,22,30}: LVM 22 -> 18 */
+    { GA(0x6f8,0x508), 4, 0x22, 0x12 },                   /* row {0xd,18,34,30}: LVM 34 -> 18 */
+    { GA(0x127,0x95a), 2, 0xb1e0, 0xbf00 },               /* raw size picker: video takes the aspect branch */
+    { GA(0x127,0x96c), 2, 0xd00c, 0xbf00 },               /*                  16:9 index also -> 4:3 sizes */
+    { GA(0x127,0x970), 4, 0x2074f640u, 0x60c0f240u },     /*                  4:3 raw height 2676 -> 1728 */
+    { GA(0x127,0x976), 4, 0x51f0f640u, 0x1100f640u },     /*                  4:3 raw width 3568 -> 2304 */
+    { GA(0x127,0x93e), 4, 0x17f0f241u, 0x1700f640u },     /* capture request width 4592 -> 2304 */
+    { GA(0x127,0xace), 4, 0x5078f640u, 0x60c0f240u },     /* capture request 4:3 height 3448 -> 1728 */
+    { GA(0x18d,0x864), 2, 0x043b, 0x143b },               /* YUV size switch: 3840x2160 -> 3328x2496 */
+    { GA(0x13d,0x162), 4, 0x21092010u, 0x21032004u },     /* movie display ratio {16,9} -> {4,3} */
+};
+#ifndef OG30_SET
+#define OG30_SET W32                                      /* 3:2 tall (og32d); W34 = mode-4 test og34a */
+#endif
+int og_mode4(void);
 #define NA(a) (sizeof (a) / sizeof (a)[0])
 #define W_NREC 12
 #define W_LV (NA(W) - 1)
 typedef struct { og_w *w; u32 n; u8 q; u8 fps; } og_rate_t;
-static const og_rate_t RATES[] = { { W, NA(W), 0x2d, 24 }, { W32, NA(W32), 0x28, 30 } };
+static const og_rate_t RATES[] = { { W, NA(W), 0x2d, 24 }, { OG30_SET, NA(OG30_SET), 0x28, 30 } };
 #define NR (sizeof RATES / sizeof RATES[0])
 static u32 nrec[0x3c / 4], nsub[0x154 / 4];
 static int armed, applied, cur = -1;                      /* cur: the RATES entry in place */
@@ -261,6 +288,7 @@ static int og_ready(void)                                 /* the RATES entry for
     return -1;
 }
 int og_fps(void) { return cur >= 0 ? RATES[cur].fps : 0; }
+int og_mode4(void) { return cur >= 0 && RATES[cur].w == W34; }
 
 int og_state(void) { return armed ? OG_43 : OG_OFF; }
 int og_is24(void) { return applied; }
