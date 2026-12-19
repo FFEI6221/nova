@@ -231,6 +231,11 @@ nat1 (resizer only, size index 3 -> patched 640x480 case = 2304x1728): P1080355 
 stride right) and the rest is stale buffer. The encoder takes its size from 0x24d982 (predicates on the movie mode;
 3328x2496 branch movw at 0x24d9a4 / 0x24d9aa). nat2 patches those to 2304x1728 too. User also saw a mains-light wobble
 at the end of the 30p clip when the hand left the frame.
+nat2 (resizer + encoder size 0x24d982 both 2304x1728): the red recording border shows but recording never starts (no
+red dot) and cannot be stopped; battery pull. So a third consumer still expects 3328x2496. Suspect: the buffer row
+stride (nat1 showed the resizer writing 2304-wide rows at the 3328 stride) or the MP4 / SPS setup for key 0x96.
+0x24d982 has no direct BL or pointer callers in program / postboot images (reached indirectly). Native test code stays
+in opengate.c behind OG_NATIVE_TEST (0).
 
 "Estimated" rows come from the throughput, not a direct measurement.
 

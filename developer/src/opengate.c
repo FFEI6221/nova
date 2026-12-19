@@ -159,9 +159,9 @@ static const og_w P_43[] = {                              /* 4:3 picture path */
     { P4(0x143,0x224), 0x4055f640u, 0x50e3f640u },        /*                       last row 0xde3 */
     { P4(0x143,0x22e), 0x21c5f640u, 0x51cdf640u },        /*                       N-1 0xdcd */
     { P4(0x143,0x23a), 0x27c6f640u, 0x57cef640u },        /*                       N 0xdce */
-    { P2(0x18d,0x864), 0x043b, 0x143b },                  /* YUV size switch: 3840x2160 -> 3328x2496 code */
     { P4(0x13d,0x162), 0x21092010u, 0x21032004u },        /* movie display ratio {16,9} -> {4,3} (LCD while recording) */
 };
+#define OG_NATIVE_TEST 0                                  /* 19 Dec test: Full Sensor file at its own size, 2304x1728 */
 static const og_w P_LVM[] = {                             /* LVM 36 (free slot; 37 crashes after ~20 s) + timing row 22 */
     { P4(0x6f8,0x734), 0xffff, V_MODE },                  /* sensor mode */
     { P2(0x6f8,0x7d4), 0xffff, V_FPS },                   /* nominal fps */
@@ -183,10 +183,20 @@ static const og_w P_CROP[] = {                            /* 1:1 window 4128x309
     { P4(0x127,0x970), 0x2074f640u, 0x4018f640u },        /* readout window height 3096 */
     { P4(0x127,0x976), 0x51f0f640u, 0x0120f241u },        /* readout window width 4128 */
     { P4(0x271,0x386), 0xf8e1f001u, V_LV },               /* standby LV format: bl og_lv_fmt (4:3 while not recording) */
+    { P2(0x18d,0x864), 0x043b, 0x143b },                  /* YUV size switch: 3840x2160 -> 3328x2496 code */
 };
 static const og_w P_FULL[] = {                            /* whole-sensor window (sensor pixels; mode 4 delivers half) */
     { P4(0x127,0x970), 0x2074f640u, 0x5074f640u },        /* height 3444 */
     { P4(0x127,0x976), 0x51f0f640u, 0x11f0f241u },        /* width 4592 */
+#if OG_NATIVE_TEST                                        /* YUV size index 3 -> the 640x480 case, made 2304x1728 (aspect pair 4:3) */
+    { P2(0x18d,0x864), 0x043b, 0x2b3b },
+    { P4(0x18d,0x8b8), 0x2080f240u, 0x1000f640u },        /* movw r0, #2304 */
+    { P4(0x18d,0x8be), 0x10e0f240u, 0x60c0f240u },        /* movw r0, #1728 */
+    { P4(0x24d,0x9a4), 0x5000f640u, 0x1000f640u },        /* encoder frame size 0x24d982, 3328x2496 branch: w 2304 */
+    { P4(0x24d,0x9aa), 0x10c0f640u, 0x60c0f240u },        /*                                              h 1728 */
+#else
+    { P2(0x18d,0x864), 0x043b, 0x143b },
+#endif
 };
 static const og_w P_32[] = {                              /* 3:2 30p: key 0x93 + mode 10 (LVM 34), window 3792x2528 */
     { P2(0x2ce,0xffa), 0x2478, 0x2493 },                  /* chooser default key 0x78 -> 0x93 */
@@ -215,11 +225,18 @@ typedef struct {
     const og_part *p[5]; u8 q, fps, asp, area, mode, cls; u16 f100; u32 drv; u32 *rec;
     u16 sw, sh, fw, fh;                                   /* sensor area used, file */
 } og_set_t;
+#if OG_NATIVE_TEST
+#define OGFW 2304
+#define OGFH 1728
+#else
+#define OGFW 3328
+#define OGFH 2496
+#endif
 static const og_set_t OGS[] = {
     { { &PK24, &P43, &PLVM, &PR24, &PCROP }, 0x2d, 24, 1, 1, 1, 5, 2398, 0x40000024, rec_c24, 4128, 3096, 3328, 2496 },
-    { { &PK24, &P43, &PLVM, &PR24, &PFULL }, 0x2d, 24, 1, 2, 4, 5, 2398, 0x1000000d, rec_f24, 4592, 3444, 3328, 2496 },
-    { { &PK30, &P43, &PLVM, &PR25, &PFULL }, 0x29, 25, 1, 2, 4, 4, 2500, 0x1000000d, rec_f25, 4592, 3444, 3328, 2496 },
-    { { &PK30, &P43, &PLVM, &PR30, &PFULL }, 0x28, 30, 1, 2, 4, 3, 2996, 0x1000000d, rec_f30, 4592, 3444, 3328, 2496 },
+    { { &PK24, &P43, &PLVM, &PR24, &PFULL }, 0x2d, 24, 1, 2, 4, 5, 2398, 0x1000000d, rec_f24, 4592, 3444, OGFW, OGFH },
+    { { &PK30, &P43, &PLVM, &PR25, &PFULL }, 0x29, 25, 1, 2, 4, 4, 2500, 0x1000000d, rec_f25, 4592, 3444, OGFW, OGFH },
+    { { &PK30, &P43, &PLVM, &PR30, &PFULL }, 0x28, 30, 1, 2, 4, 3, 2996, 0x1000000d, rec_f30, 4592, 3444, OGFW, OGFH },
     { { &P32 },                              0x28, 30, 2, 1, 0, 0, 0,    0,          0,       3792, 2528, 3504, 2336 },
 };
 #define NS NA(OGS)
@@ -383,7 +400,7 @@ int og_text(const og_info_t *o, char *l1, char *l2, int u)
     p = put(p, dot); p = num(p, o->fps); put(p, "p");
     p = l2; if (o->x2) { p = wxh(p, 2, 2, u); p = put(p, " "); }
     p = wxh(p, o->sw, o->sh, u); p = put(p, gt); p = wxh(p, o->fw, o->fh, u); p = put(p, dot);
-    put(p, o->x2 ? "UPSCALED" : "OVERSAMPLED");
+    put(p, o->fw == o->sw / 2 + 8 ? "NATIVE" : o->x2 ? "UPSCALED" : "OVERSAMPLED");
     return 0;
 }
 /* sensor diagram (menu preview card / S9 help): outer = the 4592x3448 sensor, filled = recorded area (checker = 2x2),
