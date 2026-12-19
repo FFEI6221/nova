@@ -278,15 +278,28 @@ static void build_nrec(void)
     W[W_NREC].v = (u32)nrec;
     W[W_LV].v = bl_word(W[W_LV].a, (u32)og_lv_fmt);
 }
+/* 19 Dec diagnostic: the LVM -> sensor mode accessor 0x297e72 (cbz r0; ldr r0,[r0,#0x24]; ldr r1,=0x6f86a4;
+ * ldr r0,[r1,r0,lsl #2]; bx lr), used by every sensor setup (0x1119c4..0x111a44), becomes a b.w to og_lvm_hook, which
+ * gives the same answer and remembers the LVM: shown on the Open gate tag, so live view tells which LVM the camera took. */
+volatile u32 og_lvm = 0xff, og_lvm_n;
+static u32 og_lvm_hook(const u32 *lv)
+{
+    u32 i = lv ? lv[0x24 / 4] : 0;
+    og_lvm = i; og_lvm_n++;
+    return p_peek32(GA(0x6f8,0x6a4) + 4 * i);
+}
+static og_w HK = { GA(0x297,0xe72), 4, 0x6a40b100u, 0 };
+static u32 bw_word(u32 from, u32 to) { return bl_word(from, to) & ~(0x4000u << 16); }   /* b.w: bl with bit 14 clear */
 static int og_apply(int r)
 {
     if (applied) return 0;
-    if (!stock()) return -1;
+    if (!stock() || rd(&HK) != HK.o) return -1;
     build_nrec();
     for (u32 i = 0; i < RATES[r].n; i++) wr(&RATES[r].w[i], RATES[r].w[i].v);
+    HK.v = bw_word(HK.a, (u32)og_lvm_hook); og_lvm = 0xff; og_lvm_n = 0; wr(&HK, HK.v);
     applied = 1; cur = r; return 0;
 }
-static void og_restore(void) { if (cur >= 0) for (u32 i = RATES[cur].n; i-- > 0;) wr(&RATES[cur].w[i], RATES[cur].w[i].o); applied = 0; cur = -1; }
+static void og_restore(void) { if (cur >= 0) { wr(&HK, HK.o); for (u32 i = RATES[cur].n; i-- > 0;) wr(&RATES[cur].w[i], RATES[cur].w[i].o); } applied = 0; cur = -1; }
 static int og_ready(void)                                 /* the RATES entry for the current Rec Quality, or -1. 4K Photo pauses it */
 {                                                         /* (hardware 18 Dec: its 4:3 readout became 4128x3096 = torn) */
     if (p_peek8(G80_FORMAT) != 5 || p_peek8(GA(0x20bd,0x43c)) != 0) return -1;
