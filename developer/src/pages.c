@@ -303,9 +303,9 @@ static const char *const SAFE[] = {"Off", "90% (action)", "80% (title)"};
 static item it_over[] = {
  {"Frame guide", IT_CHOICE, FL_NEW, IC_CROP_FREE, &cfg.guides, GUIDES, N(GUIDES), 0,0,0,0, 0, 0, "Cinema and social-format frame lines over live view", 0},
 #ifdef NOVA_G80
- {"Guide colour", IT_CHOICE, FL_NEW, IC_PALETTE, &cfg.guide_color, GCOL, N(GCOL), 0,0,0,0, 0, 0, "Colour of the frame guide and safe-area lines", 0},
+ {"Guide colour", IT_CHOICE, 0, IC_PALETTE, &cfg.guide_color, GCOL, N(GCOL), 0,0,0,0, 0, 0, "Colour of the frame guide and safe-area lines", 0},
 #endif
- {"Outside the frame", IT_CHOICE, FL_NEW, IC_VIGNETTE, &cfg.guide_dim, DIM, N(DIM), 0,0,0,0, 0, 0, 
+ {"Outside the frame", IT_CHOICE, 0, IC_VIGNETTE, &cfg.guide_dim, DIM, N(DIM), 0,0,0,0, 0, 0, 
 #ifdef NOVA_G80
   "Darkens the area the frame guide crops away, under the camera's icons"
 #else

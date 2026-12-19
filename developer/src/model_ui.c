@@ -7,10 +7,10 @@
 static const char *const HIDE[] = {                                        /* confirmed incompatible only (owner rule) */
     "Cinelike D / V in Photo Style",
     "4K bitrate (experimental)",                                              /* owner 19 Dec: hidden; encoder tables risky (a GX80 stayed broken), little gain */
+    "4K 24p full width",                                                      /* 19 Dec: not needed; native G80 4K 24p already has the 30p field of view (measured, G80-STATUS) */
     "Ultraviolet",                                                            /* owner 18 Dec: novelty look, hidden on the G80 */                                          /* the G80 has Cinelike D / V built in; NOVA's pointer rewrite range covers G80 firmware data */
 };
 static const char *const SOON[] = {                                        /* portable, not ported yet: greyed, "Not available yet" */
-    "4K 24p full width",                                                      /* the G80 has its own 4K 24p; full width not ported */
     "Camera menu theme",                                                      /* theme2 tables / layout sites not ported yet */
     "Save / restore camera settings",                                         /* settings block layout (saved to flash) not mapped */
     "Check file", "Delete file",                                              /* act on the saved settings file: need Save / restore first */
@@ -20,7 +20,7 @@ static const char *const UNTESTED[] = {                                    /* 14
     "Hue per colour", "Look colour",
     "Texture (video / live)", "Auto level control off",                   /* 17 Dec: Synchro Scan verified (1/30..1/800, presets) */
     
-    "Frame guide", "Safe area", "Screenshot",
+    "Safe area", "Screenshot",                                            /* 19 Dec: Frame guide verified (camera GUI pass) */
 };
 #define N_HIDE (sizeof HIDE / sizeof HIDE[0])
 #define N_SOON (sizeof SOON / sizeof SOON[0])
