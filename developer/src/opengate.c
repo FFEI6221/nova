@@ -345,6 +345,8 @@ static og_w W30M[] __attribute__((unused)) = {
     { GA(0x6f8,0x99c), 4, 0xffff, 3 },
     { GA(0x6f8,0x9a0), 4, 0xffff, 1 },
     { GA(0x6f8,0xad8), 4, 0xffff, 0x1000000d },           /*         mode 4's 30p drive (LVM 18's) */
+    { GA(0x6f8,0xe28), 4, 5, 3 },                         /* og30m4g: LVM table 0x6f8cfc (8 B/LVM) +4 = rate class
+                                                           * (3 = 30/60, 4 = 25/50, 5 = 24); slot 37 ships 5 */
     { GA(0x6f8,0x260), 4, 0x16, 0x25 },                   /* row {2,18,22,30}: LVM 22 -> 37 */
     { GA(0x6f8,0x3f0), 4, 0x16, 0x25 },                   /* row {0xa,18,22,30}: LVM 22 -> 37 */
     { GA(0x6f8,0x508), 4, 0x22, 0x25 },                   /* row {0xd,18,34,30}: LVM 34 -> 37 */
