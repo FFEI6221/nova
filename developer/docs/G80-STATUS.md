@@ -253,6 +253,10 @@ nat4 result: still hangs (P1080364 .mdt). The whitelist is at most part of it. p
 network code ("recordScheduleID", "dlna:PN"), not related. enc3 (diagnostic): 24p gives the encoder setup 1920x1080
 (a stock size, wrong for the mode): records -> the encoder checks a value list; hangs -> the setup must agree with
 per-mode state. 30p = nat4 via the hook, tag photographed during the hang.
+enc3 result: 24p (encoder setup 1920x1080) gets further: the recording dot flashes, but nothing is written
+(P1080365 .mdt, 0 B) and stop hangs. 30p (2304x1728 everywhere, whitelists patched): no dot, hang (P1080366 .mdt).
+Reading: a known size passes more checks than 2304x1728 (so more size lists exist past the two patched), and even a
+known size hangs when it disagrees with the mode (buffers / recording setup sized for 3328x2496). Card back on safe4.
 
 "Estimated" rows come from the throughput, not a direct measurement.
 
