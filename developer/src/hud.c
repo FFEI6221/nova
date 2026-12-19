@@ -669,8 +669,11 @@ static void g80_block(int y, int h, u32 now)
 }
 static void g80_chip_place(hud_elem *e)
 {
-    u32 fb = osd_front(), now = p_ticks(); int cx = e->id == HUD_ID_LEFT ? 8 : ((SCR_W - e->w) / 2) & ~(HUD_ALIGN - 1), ny = -1;   /* 19 Dec: the compact Open gate tag sits top left */
-    if (fb) for (int y = 8; y <= 120 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, cx, y, e->w, e->h)) ny = y;
+    u32 fb = osd_front(), now = p_ticks(); int cx = ((SCR_W - e->w) / 2) & ~(HUD_ALIGN - 1), ny = -1;
+    if (fb && e->id == HUD_ID_LEFT)                                      /* 19 Dec: the compact Open gate tag: left edge, top down to the
+                                                                            middle (hardware: y 8..120 is all camera icons in full info) */
+        for (int y = 8; y <= 240 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, 8, y, e->w, e->h)) { ny = y; cx = 8; }
+    if (fb && ny < 0) for (int y = 8; y <= 120 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, cx, y, e->w, e->h)) ny = y;   /* else top centre */
     u32 irq; hud_lock(&irq);
     if (ny >= 0) { e->x = cx; e->y = ny; e->placed = 1; } else e->placed = 0;
     hud_unlock(irq);
