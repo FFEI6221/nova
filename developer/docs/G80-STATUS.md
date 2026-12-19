@@ -504,7 +504,8 @@ Open:
   Tried 19 Dec (opengate.c OG_RELATCH / OG_DIAG, both off): the cached LV format 0x1d9dc7a reads 0x315 in every case
   (not the cause); calling the Rec Quality setter 0x334ad8 + change request 0x1f694a(1) / 0x1f66ec(1) on the UI task
   does rebuild live view (25p came up wide), but the step back to 4K 30p stays cropped, also with the 30p set applied
-  before the switch (ogr5). Workaround: boot without HDMI, or switch Rec Quality away and back by hand.
+  before the switch (ogr5). PARKED 19 Dec (user). Workaround: boot without HDMI, or switch Rec Quality away and back
+  by hand. A fix must not delay live view at boot.
 
 ## Frame guides on the G80 (18–19 Dec 2026, tested on the camera)
 
