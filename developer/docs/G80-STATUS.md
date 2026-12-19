@@ -211,8 +211,9 @@ a file larger than that is upscaled.
 | 4K Photo 4:3 30p | 3568x2676 | 3568x2676 | 3328x2496 | 1.29 | stock |
 | Stock 4K 16:9 24/30p | 4128x2322 | 4128x2322 (9.6 Mpx) | 3840x2160 | 1.11 | stock, measured (P1080278/279) |
 | Stock FHD 16:9 | ~4592x2583 (whole width) | ~1765x993 (reduced ~2.6x) | 1920x1080 (slightly upscaled) | ~1.00 | stock, estimated |
-| Full 4:3, Native | 4592x3448 (whole) | ~1765x1324 (reduced ~2.6x, 2.3 Mpx) | ~1765x1324 | 1.00 | planned (step 7) |
-| Full 4:3, 4K file | 4592x3448 | ~1765x1324 | 3328x2496 (upscaled) | 1.00 | planned |
+| Full Sensor 4:3, 4K file | 4592x3444 (whole, 2x2) | 2296x1722 (4.0 Mpx) | 3328x2496 (upscaled 1.45x) | 1.00 | works 24/25/30p (P1080344..354) |
+| Full Sensor 4:3, Native | 4592x3444 (whole, 2x2) | 2296x1722 | ~2304x1728 (144x108 = 15,552 MB) | 1.00 | planned (Resolution: Native) |
+| Crop 4:3, Native | 4128x3096 | 4128x3096 (12.8 Mpx) | 4128x3096 (258x194 = 50,052 MB, 1.38x the ~36,300 MB limit) | 1.11 | planned, user wants it tested; likely over the encoder limit |
 | Full 4:3, FHD file | 4592x3448 | ~1765x1324 | 1440x1080 (downscaled) | 1.00 | planned, least useful |
 | Full sensor, full detail 24p | 4592x3448 | 4592x3448 (380 Mpx/s) | - | 1.00 | tears (og15) |
 
