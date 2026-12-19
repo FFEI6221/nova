@@ -16,8 +16,8 @@ Archive: `NOVA-1.0.8-g80-beta.zip`, SHA-256 `b57202b432a7806ee31ad1a8414bf42166c
   draws the sensor with the area that is read, and lists the real detail and the file size. The live-view tag and the
   toast say the same, for example `OPEN GATE 4:3 · FULL SENSOR 2.3K › 4K · 30p` over `2×2 READ 2296×1722 › 3328×2496 · UPSCALED`.
 - **Open gate 4:3 at 25p and 30p** with **Full Sensor 2.3K**: the whole sensor, every 2nd pixel read (2296×1722 real
-  pixels), upscaled to 3328×2496. The widest view, but about 2.3K detail, not 4K. Also **3:2 Crop 30p** (3792×2528 read,
-  3504×2336 file, 1.21×). 4:3 Crop stays 24p (1.11×, full detail). "24p" is 23.98p.
+  pixels), upscaled to 3328×2496. The widest view, with FHD-class detail (measured: a little more than FHD, under half of 4K). Also **3:2 Crop 30p** (3792×2528 read,
+  3504×2336 file, 1.21×). 4:3 Crop stays 24p (1.11×, 4K detail; the file is 24.00 fps).
 - **Viewfinder**: the NOVA menu and NOVA's live-view elements (tag, recording frame, readouts, guides) now fill the EVF
   like they fill the monitor.
 
