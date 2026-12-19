@@ -369,6 +369,24 @@ void g_line(int x0, int y0, int x1, int y1, int thick, u32 c)
     for (int i = 0; i <= n; i++) disc_small(x0 + dx * i / n, y0 + dy * i / n, thick, c);
 }
 u32 g_band_hash(void) { u32 h = 0x811c9dc5u; const u32 *p = g_fb; for (int i = 0; i < SCR_W * bh; i++) h = (h ^ p[i]) * 0x01000193u + (h >> 15); return h; }
+#ifdef NOVA_G80
+/* 19 Dec 2026: the G80 viewfinder shows the whole 1024x768 OSD surface, the LCD only its top-left 720x480; the menu
+ * is drawn 720x480, so on the EVF it sat small at the top left. With the EVF on, the band is scaled up (nearest
+ * neighbour, x 64/45, y 8/5) to the rows it covers on the 1024x768 surface; *d0 / *dh = those rows, for the flush. */
+void g_present_evf(u32 *o0, u32 *o1, int stride, int *d0r, int *dhr)
+{
+    int dy0 = (by0 * 8 + 4) / 5, dy1 = ((by0 + bh) * 8 + 4) / 5; if (dy1 > 768) dy1 = 768;
+    for (int dy = dy0; dy < dy1; dy++) {
+        int sy = dy * 5 / 8; if (sy < by0) sy = by0; if (sy >= by0 + bh) sy = by0 + bh - 1;
+        const u32 *s = ROW(sy); u32 *d0 = (u32 *)((u8 *)o0 + dy * stride), *d1 = o1 ? (u32 *)((u8 *)o1 + dy * stride) : 0;
+        for (int dx = 0; dx < 1024; dx++) {
+            u32 c = s[dx * 45 / 64], a = c >> 24, v = a ? (c << 8) | a : 0;
+            d0[dx] = v; if (d1) d1[dx] = v;
+        }
+    }
+    *d0r = dy0; *dhr = dy1 - dy0;
+}
+#endif
 void g_present(u32 *o0, u32 *o1, int stride, int opaque_only)
 {
     for (int y = by0; y < by0 + bh && y < SCR_H; y++) {

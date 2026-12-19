@@ -430,6 +430,9 @@ static void render(void)
     if (!front && disp_installed()) return;                              /* not owned (open refused / being handed back): draw nothing */
     ovl_band_claim();
     if (!front || front != hash_front) hash_valid = 0;
+#ifdef NOVA_G80
+    { static int was_evf = -1; int ev = p_peek8(0x01f5d0c8u + 0x24) != 0; if (ev != was_evf) { was_evf = ev; hash_valid = 0; } }   /* LCD <-> EVF: every band again */
+#endif
     for (int y0 = 0, i = 0; y0 < SCR_H; y0 += BAND_H, i++) {
         t0 = sys_ticks();
         g_band(band, y0, BAND_H);
@@ -438,6 +441,18 @@ static void render(void)
         if (front && hash_valid && band_hash[i] == hs) continue;
         if (front) { disp_alive(); if (disp_front() != front) { hash_valid = 0; return; } }   /* handed back meanwhile (dead-man / watchdog): stop writing at once */
         band_hash[i] = hs; sent++; t0 = sys_ticks();
+#ifdef NOVA_G80
+        if (p_peek8(0x01f5d0c8u + 0x24)) {                               /* EVF on (S2 +0x24, as hud_style): the whole 1024x768 surface */
+            int dy, dh;
+            if (front) g_present_evf((u32 *)front, 0, OSD_STRIDE, &dy, &dh); else g_present_evf((u32 *)OSD0, (u32 *)OSD1, OSD_STRIDE, &dy, &dh);
+            tp += sys_ticks() - t0; t0 = sys_ticks();
+            for (int r = dy; r < dy + dh; r++) {
+                if (front) dcache_clean((void *)(front + (u32)r * OSD_STRIDE), 1024 * 4);
+                else { dcache_clean((void *)(OSD0 + (u32)r * OSD_STRIDE), 1024 * 4); dcache_clean((void *)(OSD1 + (u32)r * OSD_STRIDE), 1024 * 4); }
+            }
+            tf += sys_ticks() - t0; continue;
+        }
+#endif
         if (front) g_present((u32 *)front, 0, OSD_STRIDE, 0); else g_present((u32 *)OSD0, (u32 *)OSD1, OSD_STRIDE, 0);
         tp += sys_ticks() - t0; t0 = sys_ticks();
         if (front) osd_flush(front, y0, BAND_H); else { osd_flush(OSD0, y0, BAND_H); osd_flush(OSD1, y0, BAND_H); }

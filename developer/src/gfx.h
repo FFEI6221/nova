@@ -23,7 +23,10 @@ void g_line(int x0, int y0, int x1, int y1, int thick, u32 c);
 void g_plot(int x, int y, u32 c);
 void g_clip(int x, int y, int w, int h); void g_noclip(void);
 u32  g_band_hash(void);
-void g_present(u32 *osd0, u32 *osd1, int stride_bytes, int opaque_only);   /* convert to the camera's OSD format */
+void g_present(u32 *osd0, u32 *osd1, int stride_bytes, int opaque_only);
+#ifdef NOVA_G80
+void g_present_evf(u32 *osd0, u32 *osd1, int stride_bytes, int *dy0, int *dh);   /* EVF: scaled to 1024x768 */
+#endif   /* convert to the camera's OSD format */
 /* ---- added for the restyled menu (M-Film film OS primitives) ---- */
 /* text with the baseline at y and extra spacing `track` in 1/16 px (letter-spaced small caps use 40..64) */
 int  g_textb(const font *f, int x, int y, const char *s, u32 c, int track);
