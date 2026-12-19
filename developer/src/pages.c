@@ -312,7 +312,7 @@ static item it_over[] = {
   "Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there"
 #endif
   , 0},
- {"Safe area", IT_CHOICE, 0, IC_CROP_FREE, &cfg.safe, SAFE, N(SAFE), 0,0,0,0, 0, 0, "Broadcast safe-area frame inside the picture (thirds and centre mark: use the camera's Guide Line / Center Marker)", 0},
+ {"Safe area", IT_CHOICE, 0, IC_CROP_FREE, &cfg.safe, SAFE, N(SAFE), 0,0,0,0, 0, 0, "Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker", 0},
 };
 static void ecm_changed(item *it) { (void)it; feat_apply_ecm(); menu_toast(feat_status(), 1600); }
 #ifdef NOVA_G80

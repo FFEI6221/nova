@@ -311,6 +311,13 @@ static void dim_update(void)
 static void safe_update(void)
 {
     int x0, y0, x1, y1; hud_image_rect(&x0, &y0, &x1, &y1);
+    {   /* 19 Dec (owner): inside the frame guide when one is on; with 16:9 + 9:16, inside the 16:9 frame */
+        int a = 0, b = 0, kind = feat_guide_lines(x0, y0, x1, y1, &a, &b);
+#ifdef NOVA_G80
+        { int ca = 0, cb = 0; int feat_guide_combo(int, int, int, int, int *, int *, int *, int *); if (feat_guide_combo(x0, y0, x1, y1, &a, &b, &ca, &cb)) kind = 1; }
+#endif
+        if (kind == 1 && b > a + 2) { y0 = a + 2; y1 = b; } else if (kind == 2 && b > a + 2) { x0 = a + 2; x1 = b; }
+    }
     int key = cfg.safe | cfg.guide_color << 3 | x0 << 9 | y0 << 19;
     if (key == s_key) return;
     s_key = key;
