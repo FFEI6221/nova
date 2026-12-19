@@ -356,6 +356,9 @@ P1080347's 32 flagged seam frames: all hand / headphone motion or static frames 
 Open: the user saw Synchro Scan stop cancelling LED banding about 11-12 s after the hand left the frame. Not visible in
 sampled frames; a stationary ~63-row ripple (~0.5 %) sits in the cup area throughout. Suspect: the shutter -> lines
 conversion uses the timing record's line time, and our record is a hybrid (FHD 24p record, mode 4 drive).
+Follow-up, same scene and lights: P1080348 (open gate 30p) and P1080349 (native 4K 30p) both show no banding burst
+(user, by eye). Parked: seen once (P1080347 ~12.4-13.3 s, ~1 %, about one second), not reproduced. Revisit if testers
+report it.
 Also open: one boot freeze on the "!" screen.
 
 Why the file is 3328x2496 and not the 4128x3096 the sensor reads:
