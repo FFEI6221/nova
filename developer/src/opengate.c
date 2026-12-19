@@ -209,6 +209,7 @@ static og_w W32[] __attribute__((unused)) = {
  * FHD mode-2 2x2 movie fields and sub-table, rows 1316 -> 1716 (descriptor 1768 - 52 as mode 2), the row-linked fields
  * moved as between modes 8 and 10 (0x112 / 0x24 by 0.7235 per row, 0x106 / 0x110 / 0x13c by 1/4), 29.97 rate fields as
  * mode 8; raw and capture 2272x1704 (4:3). */
+#define OG34_SPLIT 1                                      /* og34s: does the 4K path take 2x2 data at all (stock FHD mode 2)? */
 static og_w W34[] __attribute__((unused)) = {
     { GA(0x2ce,0xffa), 2, 0x2478, 0x2495 },               /* 4K 30p/25p chooser default key 0x78 -> 0x95 */
     { GA(0x536,0xd78), 4, 3, 1 },                         /* key 0x95 class 3 -> 1 (AAC) */
@@ -252,7 +253,6 @@ static og_w W34[] __attribute__((unused)) = {
     { GA(0x6fd,0x4f0), 4, 0x006fc4ccu, 0 },               /* timing row 12 (mode 4, 2997) -> nrec4 (filled in og_apply) */
 };
 #define W34_NREC (NA(W34) - 1)
-#define OG34_SPLIT 1                                      /* og34s: does the 4K path take 2x2 data at all (stock FHD mode 2)? */
 #ifndef OG30_SET
 #define OG30_SET W34                                      /* W32 = 3:2 tall (og32d); W34 = mode-4 test og34c */
 #endif
