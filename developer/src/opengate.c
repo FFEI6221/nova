@@ -201,6 +201,14 @@ static const og_w P_FULL[] = {                            /* whole-sensor window
     { P4(0x18d,0x8be), 0x10e0f240u, 0x60c0f240u },        /* movw r0, #1728 */
     { P4(0x24d,0x9a4), 0x5000f640u, 0x1000f640u },        /* encoder frame size 0x24d982, 3328x2496 branch: w 2304 */
     { P4(0x24d,0x9aa), 0x10c0f640u, 0x60c0f240u },        /*                                              h 1728 */
+    { P4(0xd4f,0x3c0), 0x6f50f5b5u, 0x6f10f5b5u },        /* postboot2 encoder size whitelist 0xd4f370 (else 640x480): */
+    { P4(0xd4f,0x3d0), 0x6f1cf5b4u, 0x6fd8f5b4u },        /*   its 3328 / 2496 compares become 2304 / 1728 */
+    { P4(0xd4f,0x438), 0x6f50f5b2u, 0x6f10f5b2u },
+    { P4(0xd4f,0x44c), 0x6f1cf5b1u, 0x6fd8f5b1u },
+    { P4(0xd4f,0x49a), 0x6f50f5b5u, 0x6f10f5b5u },
+    { P4(0xd4f,0x4aa), 0x6f1cf5b4u, 0x6fd8f5b4u },
+    { P4(0xd5a,0xe14), 0x6f50f5b2u, 0x6f10f5b2u },        /* second whitelist 0xd5adf0 (size code) */
+    { P4(0xd5a,0xe7c), 0x6f1cf5b0u, 0x6fd8f5b0u },
 #else
     { P2(0x18d,0x864), 0x043b, 0x143b },
 #endif

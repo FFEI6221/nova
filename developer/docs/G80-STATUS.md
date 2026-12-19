@@ -244,6 +244,11 @@ enc1 (hook on 0x24d982, stock answers): no calls in standby; at record start 2 c
 0xd2f086 and 0xd43af2, both in postboot2 (loaded at 0xd20000). 0xd2f082: encoder setup (stores w / h as u16 in a big
 setup block after the per-mode record 0xd2eda8). 0xd43aee (via veneer 0xed2e78): recording setup, w / h at +0x2c /
 +0x2e of r4+0x174. enc2 bisects: 24p gives 2304x1728 to the encoder setup only, 30p to the recording setup only.
+enc2 result: 24p (encoder setup 2304x1728) hangs (P1080361/363 .mdt); 30p (recording setup only) records a normal
+3328x2496 clip (P1080362). Cause found: postboot2 0xd4f370 whitelists the encoder size (1920x1080, 1280x720, 3840 /
+4096x2160, 3328x2496, 3504x2336, 2880x2880) and turns any other size into 640x480 (+0x2c / +0x30), plus a secondary
+size (1440x1080 for 3328x2496) and a class (6). A second list at 0xd5adf0 gives a size code. nat4: resizer + encoder
+size 2304x1728 and both lists' 3328 / 2496 compares changed to 2304 / 1728 (cmp.w #0x900 / #0x6c0).
 
 "Estimated" rows come from the throughput, not a direct measurement.
 
