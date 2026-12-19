@@ -497,8 +497,10 @@ Open:
   OSD surface, the LCD its top-left 720x480. The menu (g_present_evf) and every HUD read/write (hud.c EX/EY/PX,
   ev_get/ev_put) are scaled x 64/45, y 8/5 while S2+0x24 is set; hud_image_rect maps the EVF picture back to LCD
   pixels. Small offsets remain (the 100Hz label next to the shutter value): accepted.
-- **HDMI standby in Full Sensor shows the crop view**; at record start it widens to the full sensor. The LCD shows
-  the full sensor in both, so only the HDMI standby path crops.
+- **Full Sensor standby shows the crop view after a cold boot** (LCD and HDMI); at record start it widens to the full
+  sensor, and a Rec Quality round trip (4K 30p -> 25p -> 30p) fixes standby too. Cause: NOVA applies the set after the
+  camera has started live view, and the camera rebuilds the sensor mode only on a Rec Quality change. Next: find the
+  Rec Quality setter's live-view re-init and call it after og_apply at boot.
 
 ## Frame guides on the G80 (18–19 Dec 2026, tested on the camera)
 
