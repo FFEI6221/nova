@@ -9,7 +9,7 @@ loader API level it requires.
 
 Lumix G80 / G85 (firmware 1.6). Beta.
 
-Archive: `NOVA-1.0.10-g80-beta.zip`, SHA-256 `81ae56e725b114133143de06ffea001a374c9c7f1d1e1acb01fb7f729d32b1a3`, loader API level `1`
+Archive: `NOVA-1.0.10-g80-beta.zip`, SHA-256 `88cf76107e210f1279ddc29fba8445fe722823197e3466e6a24d44e2e4de1709`, loader API level `1`
 
 ### Fixed
 - **Card swap**: taking the card out and putting it back while NOVA ran could make the camera restart, or leave the
@@ -19,7 +19,8 @@ Archive: `NOVA-1.0.10-g80-beta.zip`, SHA-256 `81ae56e725b114133143de06ffea001a37
 
 ### Added
 - **NOVA puts itself on new cards.** Put a card without NOVA in while NOVA runs and the camera asks "Copy NOVA to this
-  card?". Yes copies NOVA, its loader, your settings and the film and LUT that are on. Cancel is selected first, so a
+  card?". Yes copies NOVA, its loader, your settings and the film and LUT that are on (from memory, so also right
+  after a format). Cancel is selected first, so a
   stray button press writes nothing. Later: Tools > NOVA on this card.
 - **Updates from card to card.** A card with an older NOVA gets "Update NOVA on this card?". Its settings and films stay.
   A card with a newer NOVA is never touched. Works for cards made with this release or later (see Known issues).

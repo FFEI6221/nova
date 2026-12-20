@@ -26,7 +26,7 @@ static void act_prep(item *it) { (void)it; feat_keeper_prepare_request(); menu_c
 static const char *inf_prep(item *it) { (void)it; return feat_keeper_state(); }
 static void act_kcard(item *it) { (void)it; feat_keeper_card_request(); menu_close(); }
 static const char *inf_kcard(item *it) { (void)it; return feat_keeper_card_state(); }
-static item ask_copy = {"Copy NOVA to this card", IT_ACTION, FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_kcard, 0, "No NOVA on this card. Copies NOVA, its settings and the film and LUT that are on. Later: Tools > NOVA on this card", 0};
+static item ask_copy = {"Copy NOVA to this card", IT_ACTION, FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_kcard, 0, "From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format", 0};
 static item ask_upd = {"Update NOVA on this card", IT_ACTION, FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_kcard, 0, "This card has an older NOVA. Replaces it with this one; the card keeps its settings and films", 0};
 void pages_keeper_ask(int older) { extern void nova_request_ask(void *); nova_request_ask(older ? &ask_upd : &ask_copy); }
 #endif
