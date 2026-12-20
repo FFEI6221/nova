@@ -1,6 +1,6 @@
 # G80 port: feature status
 
-Last updated: 2026-12-19. Latest release: `v1.0.8-g80-beta` (open gate 4:3 menu, in-camera playback, EVF scaling, EC wheel, clean-view readout, verified frame guide / safe area). Branch `port/signature-resolver`. Published at `github.com/mockery903/nova`. Open gate guide: https://mockery903.github.io/nova/g80-open-gate.html
+Last updated: 2026-12-20. Latest release: `v1.0.9-g80-beta` (Smooth ISO stutter with a frame guide fixed; 1.0.8: open gate 4:3 menu, in-camera playback, EVF scaling, EC wheel, clean-view readout, verified frame guide / safe area). Branch `port/signature-resolver`. Published at `github.com/mockery903/nova`. Open gate guide: https://mockery903.github.io/nova/g80-open-gate.html
 
 ## Summary
 

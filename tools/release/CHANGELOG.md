@@ -5,6 +5,32 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 [Semantic Versioning](https://semver.org/). Each release lists the archive's SHA-256 and the
 loader API level it requires.
 
+## [1.0.9-g80-beta] - 2026-12-20
+
+Lumix G80 / G85 (firmware 1.6). Beta.
+
+Archive: `NOVA-1.0.9-g80-beta.zip`, SHA-256 `6e8e425f3447f357a60b188eb68fa41fc800466c4bacd6832a090d2a512c0114`, loader API level `1`
+
+### Fixed
+- **Smooth ISO stutter** (known issue in 1.0.8): with a frame guide on, recordings with Smooth ISO (Auto, or Manual while
+  the ISO glides) had single frames that were too bright or too dark, mostly in 4K. The cause was NOVA's own screen
+  drawing, which held up the camera's gain update while the frame guide was drawn. Fixed: the glide is smooth again with
+  the frame guide on.
+
+### Changed
+- While recording, NOVA's EV / ISO readout updates up to 10 times a second. The ISO itself still changes every frame.
+- Installer: clearer service-mode steps (button combo per model, the ROM BACKUP check, mode dial P and drive mode
+  Single, USB cable plugged in after starting service mode); the card screen says when NOVA is already installed and
+  only the card is updated. The Windows and Linux installers are a single executable.
+- The G80 guide starts from the ready-made installer download and covers SmartScreen, the WinUSB driver (Zadig) and the
+  service-mode combo.
+
+### Known issues
+- **Rolling shutter** is a hardware limit of the sensor: it reads the picture row by row, so fast pans skew verticals.
+  NOVA cannot remove it; the shutter speed does not change it.
+- The other known issues of 1.0.8 still apply (Full Sensor 30p with HDMI at power-on, EVF label positions, formatting
+  the card erases NOVA, open gate needs 4K 24p / 25p / 30p).
+
 ## [1.0.8-g80-beta] - 2026-12-19
 
 Lumix G80 / G85 (firmware 1.6). Beta.
