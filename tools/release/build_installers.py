@@ -78,8 +78,30 @@ PROJECT_FILES = [
     "gx80_backup_area.py", "gx80_sign.py",
     "keys/gx80_custom_p256.json",
     "loader/payload_a.bin", "loader/loader_v6_final.json",
-    "dist/fw13/loader_v6_v13.json",
+    "dist/fw13/loader_v6_v13.json", "dist/g80/loader_v6_g80.json",
 ]
+
+
+def _recipe_paths() -> list[str]:
+    """Every project file data/targets.json names ("path": key, recipe JSONs, payloads). 1.0.10 and earlier
+    installers missed dist/g80/loader_v6_g80.json (hand-kept list above), so every G80 install from a downloaded
+    installer crashed while building the loader package; these are now added and required automatically."""
+    out: set[str] = set()
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == "path" and isinstance(v, str) and not v.startswith(("/", "~")):
+                    out.add(v)
+                else:
+                    walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(json.loads((INSTALLER / "data" / "targets.json").read_text(encoding="utf-8")))
+    return sorted(out)
+
+
+PROJECT_FILES = sorted(set(PROJECT_FILES) | set(_recipe_paths()))
 # Licence texts shipped in every package (source of truth: dist/licenses/). LICENSE.txt is NOVA's own licence.
 LICENSES = {"LICENSE.txt": INSTALLER / "licenses" / "NOVA-LICENSE.txt",
             "THIRD-PARTY-NOTICES.txt": INSTALLER / "licenses" / "THIRD-PARTY-NOTICES.txt"}
@@ -287,7 +309,7 @@ REQUIRED_ENGINE_FILES = [
     "project/gx80_pubkey_patch.py", "project/gx80_backup_area.py", "project/gx80_sign.py",
     "project/keys/gx80_custom_p256.json", "project/loader/payload_a.bin", "project/loader/loader_v6_final.json",
     "project/dist/fw13/loader_v6_v13.json",
-]
+] + ["project/" + p for p in PROJECT_FILES]
 
 
 def check_engine(key: str, eng: Path) -> None:

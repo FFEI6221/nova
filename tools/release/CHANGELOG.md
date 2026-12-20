@@ -18,6 +18,10 @@ Archive: `NOVA-1.0.10-g80-beta.zip`, SHA-256 `05da88b24c2fa949fe9300f6f2fd2ae736
   Cause: the release zips up to 1.0.9 carried an old card loader (`GX80LDR.BIN`) that started NOVA a second time on
   every card insert. This release carries the fixed loader, which sees that NOVA is already running. The release tool
   now refuses a loader that does not match the NOVA build, so this cannot slip in again.
+- **Installer, G80 / G85 / G81**: on a camera without NOVA, the installer stopped with "UNEXPECTED ERROR:
+  FileNotFoundError" right after you chose Panasonic's firmware file: the downloadable installers lacked one file they
+  need to build the loader update (all G80 installers up to and including the first 1.0.10 upload). Fixed; the
+  installer build now ships every file the install steps name.
 
 ### Added
 - **Keep NOVA for swap/format** (Tools). Does not format: it keeps NOVA's films, languages and themes in memory,
