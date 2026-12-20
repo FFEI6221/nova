@@ -1213,9 +1213,10 @@ static void draw_info(void)
     int al = a * 255 >> 12, xo = -frac * 70 >> 16; char b[32]; const filmspec *s = can_spec(f);
     if (al > 0) {
         upper(b, film_brand(f), sizeof b);
-        g_textb_c(&F_XS, 360 + xo, BRAND_Y, b, ALPHA(C_ACCENT, al), 64);
-        g_textb_cfit(&F_XL, 360 + xo, NAME_Y, film_name(f), ALPHA(C_TEXT, al), 0, 680);
-        g_textb_cfit(&F_SM, 360 + xo, DESC_Y, film_desc(f), ALPHA(C_TEXT2, al), 0, 680);
+        int na = film_na(f);                                                          /* greyed title: not on this card */
+        g_textb_c(&F_XS, 360 + xo, BRAND_Y, b, ALPHA(na ? ui_gray(46) : C_ACCENT, al), 64);
+        g_textb_cfit(&F_XL, 360 + xo, NAME_Y, film_name(f), ALPHA(na ? C_TEXT3 : C_TEXT, al), 0, 680);
+        g_textb_cfit(&F_SM, 360 + xo, DESC_Y, film_desc(f), ALPHA(na ? C_TEXT3 : C_TEXT2, al), 0, 680);
         b[0] = 0; fmt_int(b, s->iso);
         g_textb(&F_MDB, chip_vx[0], CHIPS_Y + 19, b, ALPHA(C_TEXT, al), 0);
         g_textb_fit(&F_MDB, chip_vx[1], CHIPS_Y + 19, s->process, ALPHA(C_TEXT, al), 0, chip_x[1] + chip_w[1] - 8 - chip_vx[1]);
