@@ -339,8 +339,16 @@ static void shelf_switch(int dir)
     sh_target = sh_group_at[g] >= 0 && sh_group_at[g] < sh_n ? sh_group_at[g] : at;
     sh_pos.x = sh_target << 16; sh_pos.v = 0; sh_drop.x = Q16(1); sh_drop.v = 0; sh_drop_dir = dir;
 }
+#ifdef NOVA_G80
+static int film_na(int f) { return f > 0 && feat_film_lut_index(f, 0) == -2; }   /* 20 Dec: its LUT is not in this card's pack (card keeper copy) */
+#define NA_MSG "Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN"
+#else
+#define film_na(f) 0
+#define NA_MSG ""
+#endif
 static void load_film(int f)
 {
+    if (film_na(f)) { menu_toast(NA_MSG, 3500); return; }   /* shelf SET, touch, Try live: a greyed roll does not load */
     feat_film_loading(); cfg.look = f; feat_apply_look();
     if (f > 0) { int k = 0; for (int i = 0; i < nrecent; i++) if (recent[i] != f && k < 7) recent[k++] = recent[i]; for (int i = k; i > 0; i--) recent[i] = recent[i - 1]; recent[0] = f; nrecent = k + 1; }
 }
@@ -500,6 +508,7 @@ static void shelf_load(void)
 {
     if (!sh_n) return; int f = sh_list[sh_target];
     if (f == cfg.look && f) { load_film(0); menu_toast("Film unloaded: camera style", 1500); return; }
+    if (film_na(f)) { load_film(f); return; }   /* the toast only */
     load_film(f); sh_loading = 1; sh_load_t0 = now; sh_pos.x = sh_target << 16; sh_pos.v = 0;
 }
 static void key_shelf(u32 k)
@@ -1177,6 +1186,7 @@ static void draw_canisters(int lift_mid, int spread, int fade_sides, int leader_
         int f = sh_list[o[k].i], d = o[k].d, mid = ABS(d) < 32768; can_pose p;
         pose_of(d, &p, mid ? lift_mid : 0, spread);
         if (!mid) p.light = p.light * (4096 - fade_sides) >> 12;
+        int na = film_na(f); if (na) p.light = p.light * 2 / 5;                     /* greyed: not on this card */
         if (sh_drop.x > 100) { int t = clampi((int)(((long long)sh_drop.x * (65536 + ABS(d) / 4)) >> 16), 0, 65536); p.floor_y -= (t * 90 >> 16) * sh_drop_dir; p.light = p.light * (65536 - t) >> 16; p.reflect = p.reflect * (65536 - t) >> 16; }
         if (mid && leader_mid) p.leader = leader_mid;
         if (p.light <= 4) continue;
@@ -1187,6 +1197,10 @@ static void draw_canisters(int lift_mid, int spread, int fade_sides, int leader_
             int cx = p.cx8 >> 8, top = p.floor_y + 4, tw = g_textb_w(&F_XS, "IN CAMERA", 24);     /* under the canister: above it are the shelf names */
             g_rrect(cx - tw / 2 - 10, top, tw + 20, 18, 9, can_ramp(R_AMBER, 186 * p.light / 256));
             g_textb_c(&F_XS, cx, top + 13, "IN CAMERA", ui_gray(14), 24);
+        } else if (na && mid) {
+            int cx = p.cx8 >> 8, top = p.floor_y + 4, tw = g_textb_w(&F_XS, "NOT ON CARD", 24);
+            g_rrect(cx - tw / 2 - 10, top, tw + 20, 18, 9, ui_gray(30));
+            g_textb_c(&F_XS, cx, top + 13, "NOT ON CARD", ui_gray(70), 24);
         }
     }
 }
@@ -1235,7 +1249,7 @@ static void draw_shelf(void)
       ui_hit(0, BRAND_Y - 24, SCR_W, (touch_mode ? SCR_H - 4 : HINTS_Y - 6) - (BRAND_Y - 24), HT(T_INFO, 0), HK_NOPRESS); }
     if (pressed_id() == HT(T_INFO, 0)) ui_press_fill(24, BRAND_Y - 24, SCR_W - 48, CHIPS_Y + 34 - (BRAND_Y - 24), 18);
     int f = sh_n ? sh_list[sh_target] : 0;
-    if (!touch_mode) { hint h[] = { { "<>", "Film", K_RIGHT }, { "^v", "Shelf", K_DOWN }, { "SET", f && f == cfg.look ? "Unload" : "Load", K_MENU }, { "PLAY", "Details", K_PLAY }, { "Fn2", "Back", K_FN2 }, { "DISP", "Try live", K_DISP } }; ui_hints(h, 6); }
+    if (!touch_mode) { hint h[] = { { "<>", "Film", K_RIGHT }, { "^v", "Shelf", K_DOWN }, { "SET", f && f == cfg.look ? "Unload" : film_na(f) ? "Not on card" : "Load", K_MENU }, { "PLAY", "Details", K_PLAY }, { "Fn2", "Back", K_FN2 }, { "DISP", "Try live", K_DISP } }; ui_hints(h, 6); }
     else { g_textb(&F_XS, 24, SCR_H - 12, "SWIPE: FILMS  ·  UP / DOWN: SHELVES", ui_gray(70), 24);
       int pid = pressed_id(); ui_button(SCR_W - 148, SCR_H - 52, 136, 44, "Try live", 0, 0, pid == HT(T_PEEK, 3));   /* the shelf's peek (DISP): films load live */
       ui_hit(SCR_W - 160, SCR_H - 84, 160, 84, HT(T_PEEK, 3), 0); }

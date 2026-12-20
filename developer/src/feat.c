@@ -1744,8 +1744,9 @@ void feat_tick(u32 now, int open)
           extern void pages_luts_changed(void); static int was_open;
 #ifdef NOVA_G80
           keeper_tick(open);                    /* card keeper first: the rescan below would drop the film / LUT the copy needs */
-          if ((nova_card_events != ce_seen || kk_rescan) && !open && !keeper_busy() && nova_fs_ok() && p_peek8(0x01d78682u)) { u32 t0 = p_ticks(); ce_seen = nova_card_events; keeper_rescan();
-              { int pc = pack_count(); if (pc > 0 && pc != n_pack_luts) luts_rescan_all(); else luts_rescan_card(); }   /* no pack: keep the cached look */ pages_luts_changed(); step_max(4, t0); }
+          if ((nova_card_events != ce_seen || kk_rescan) && !open && !keeper_busy() && nova_fs_ok() && p_peek8(0x01d78682u)) { u32 t0 = p_ticks(); ce_seen = nova_card_events; int own = keeper_rescan();
+              { int pc = pack_count(); if (own || (pc > 0 && pc != n_pack_luts)) luts_rescan_all(); else luts_rescan_card(); }   /* no pack: keep the cached look; after NOVA's own copy the list
+                                                                                             follows what it wrote, also no pack at all (films greyed) */ pages_luts_changed(); step_max(4, t0); }
 #else
           if (nova_card_events != ce_seen && !open && nova_fs_ok() && p_peek8(0x01d78682u)) { u32 t0 = p_ticks(); ce_seen = nova_card_events; luts_rescan_card(); pages_luts_changed(); step_max(4, t0); }
 #endif
