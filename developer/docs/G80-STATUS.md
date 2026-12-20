@@ -157,7 +157,7 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | Item | What | Estimate |
 |---|---|---|
 | Flicker-safe shutter wheel | Synchro Scan: set the light flicker once (100 Hz EU / 120 Hz US); the rear wheel then snaps only to flicker-safe speeds 1/(f/n): 1/100, 1/50, 1/33.3, 1/25 (EU). Optional shutter-angle display. EC with Smooth ISO moves to the front wheel | 1-2 h |
-| Own LUTs on new cards | Card keeper carries the `LUTS` folder (`.cube`) to a new or formatted card. Needs the firmware's folder-create routine (not found yet) | 2-4 h |
+| Own LUTs on new and formatted cards | Card keeper carries the `LUTS` folder (`.cube`) to a new card and back onto a card formatted in the camera (with Keep NOVA for swap/format, like NOVA's own films). Needs the firmware's folder-create routine (not found yet) | 2-4 h |
 | Camera settings in Keep NOVA | Add NOVACSnn.BIN (Auto save + reload) to the files Keep NOVA for swap/format carries | 15 min |
 | AF tuning | AF speed / sensitivity for video; next step a live RAM diff AFS vs AFC (see g80-af-tuning notes) | unknown |
 
