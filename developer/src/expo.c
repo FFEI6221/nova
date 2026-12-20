@@ -839,13 +839,60 @@ int sg_hud(int *iso, int *ec, int *lim)
  * frame, as the camera does it. S_ISO is no longer written by NOVA: the native display shows the user's ISO, the
  * NOVA readout the real one. */
 volatile i32 sg_coff;
+/* 20 Dec 2026 stutter probe (SG_PROBE 1 = test build only). Static analysis of 0x29e480: it only stages the gain for
+ * the sensor: 0x1e0c650 sensor code (A + B), 0x1e0c652 stage A, 0x1e0c654 stage B, 0x1e0c664 digital gain (1/256 EV),
+ * 0x1e0c666 digital linear (0x400 = 1.0). Which A/B fill table applies depends on the readout mode at ctx + 0x1a0 /
+ * 0x1a4 (0x299490). Every call is logged into a ring; a few seconds after a recording stops the ring goes to the card
+ * as a:\SGPRBnn.BIN, to line up the stutter frames with stage switches. With the probe the hook stays in even with
+ * Smooth ISO off (the gain then passes unchanged), so an Off clip is logged too. Read with developer/tools/sgprobe.py.
+ * Outcome: the stutter was not in the gain path but NOVA's overlay drawing with IRQs off (ovl.c nat_bg, fixed). */
+#define SG_PROBE 0
+#if SG_PROBE
+#define SGP_N 1024
+typedef struct { u32 t; i16 gin, gout; u16 lines, code, sa, sb; i16 dig; u16 diglin; u32 m0; u16 bv; u8 rec, req; i16 err, aut; } sgp_e_t;   /* 32 B */
+static struct { u32 magic, n, idx, esz, take, frames, rsv[2]; sgp_e_t e[SGP_N]; } sgp __attribute__((aligned(4)));
+static volatile u32 sgp_due, sgp_hold, sgp_take;
+static volatile int sgp_rec;
+static void sgp_log(u32 a, i32 gin, i32 gout, u32 lines, int r)
+{
+    int rec = p_recording() != 0;
+    if (rec && !sgp_rec) sgp_hold = 0;                                         /* a new take logs again */
+    if (!rec && sgp_rec) { sgp_hold = 1; sgp_due = p_ticks() + 3000; }        /* freeze at stop, write 3 s later */
+    sgp_rec = rec;
+    if (sgp_hold) return;
+    sgp_e_t *x = &sgp.e[sgp.idx];
+    x->t = p_ticks(); x->gin = (i16)gin; x->gout = (i16)gout; x->lines = (u16)lines;
+    x->code = p_peek16(G80A(0x1e0, 0xc650)); x->sa = p_peek16(G80A(0x1e0, 0xc652)); x->sb = p_peek16(G80A(0x1e0, 0xc654));
+    x->dig = (i16)p_peek16(G80A(0x1e0, 0xc664)); x->diglin = p_peek16(G80A(0x1e0, 0xc666));
+    x->m0 = a ? p_peek32(a + 0x1a0) : 0; x->bv = p_peek16(G80A(0x1e0, 0xc606));
+    x->rec = (u8)(rec | (a ? (p_peek8(a + 0x1a4) << 1) : 0)); x->req = (u8)(r | (sg_state << 4));
+    x->err = (i16)(sg_errf8 / 8); x->aut = (i16)sg_auto;
+    sgp.idx = (sgp.idx + 1) % SGP_N; sgp.frames++; if (sgp.n < SGP_N) sgp.n++;
+}
+static void sgp_poll(void)                 /* slow loop: write the frozen ring once */
+{
+    if (!sgp_hold || !sgp_due || (i32)(p_ticks() - sgp_due) < 0) return;
+    char path[] = "a:\\SGPRB00.BIN"; u32 k = sgp_take++ % 100;
+    path[8] = (char)('0' + k / 10); path[9] = (char)('0' + k % 10);
+    sgp.magic = 0x31504753u; sgp.esz = sizeof(sgp_e_t); sgp.take = k;   /* "SGP1" */
+    p_file_write(path, &sgp, sizeof sgp);
+    sgp_due = 0; sgp.n = 0; sgp.idx = 0; sgp.frames = 0;                  /* next take starts clean */
+}
+#endif
 u32 sg_apply(u32 a, u32 b, i32 gain, u32 lines, u32 e)
 {
     i32 r = SG_REQ, base = gain, iso = p_peek8(S_ISO);
     if (iso >= 4 && iso <= 32) base = (iso - 8) * 256 / 3 - 256;   /* 0 = camera Auto ISO: no user ISO, the gain is it */
     sg_calls++; sg_seen = base; sg_coff = gain - base; sg_lines = (i32)lines;
     if (SG_ON(r) && sg_cvm()) sg_control(base, gain, r == 3); else { sg_auto = 0; sg_errf8 = 0; sg_live = 0; sg_mlive = 0; }
+#if SG_PROBE
+    { i32 go = (i32)(i16)(gain + sg_off + sg_auto);
+      u32 ret = ((sg_fn_t)(SG_FN | 1))(a, b, go, lines, e);
+      sgp_log(a, gain, go, lines, (int)r);
+      return ret; }
+#else
     return ((sg_fn_t)(SG_FN | 1))(a, b, (i32)(i16)(gain + sg_off + sg_auto), lines, e);
+#endif
 }
 #define SG_DIAG 0                                  /* 19 Dec test isod1: smooth ISO numbers in the open gate tag */
 #if SG_DIAG
@@ -895,7 +942,12 @@ void sg_poll(void)                         /* slow loop */
       int want = SG_REQ || ss_hz;                               /* Smooth ISO or Synchro Scan */
       if (want && w == SG_TVSET) sg_bl(SG_TVSITE, (u32)sg_tv_click);
       else if (!want && w == ((u32)sg_tv_click & ~1u)) sg_bl(SG_TVSITE, SG_TVSET); }
+#if SG_PROBE
+    sgp_poll();
+    if (1) {                                                    /* probe: hooked always (Off passes the gain unchanged) */
+#else
     if (SG_REQ) {
+#endif
         if (t == ((u32)sg_apply & ~1u)) { sg_state = 1; return; }
         if (t != SG_FN) { sg_state = 2; return; }
         sg_bl(SG_SITE, (u32)sg_apply); sg_state = 1;
