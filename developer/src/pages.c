@@ -89,7 +89,7 @@ static const char *inf_look_on(item *it) { return cfg.look == it->min ? "Active"
 static const char *inf_lut_on(item *it) { return cfg.lut == it->min ? "Active" : ""; }
 static void pick_look(item *it)
 {
-    if ((it->flags & FL_NA) && cfg.look != it->min) { menu_toast("Not on this card: use Tools > Prepare card swap, or copy NOVALUTS.BIN", 3500); return; }   /* 20 Dec: card keeper mini pack */
+    if ((it->flags & FL_NA) && cfg.look != it->min) { menu_toast("Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN", 3500); return; }   /* 20 Dec: card keeper mini pack */
     cfg.look = cfg.look == it->min ? 0 : it->min; feat_apply_look(); menu_toast(cfg.look ? look_get(cfg.look)->name : "Look off", 1200);
 }
 static void pick_lut(item *it) { feat_lut_select(cfg.lut == it->min ? 0 : it->min); menu_toast(cfg.lut ? lut_name[cfg.lut - 1] : (it->min ? "Could not load LUT" : "LUT off"), 1200); }
@@ -409,7 +409,7 @@ static item it_tools[] = {
  {"Reset NOVA settings", IT_ACTION, FL_DANGER, IC_RESTART_ALT, 0, 0,0, 0,0,0,0, act_reset, 0, "Every NOVA setting back to its default and switched off; deletes NOVA.CFG", 0},
 #ifdef NOVA_G80
  {"NOVA on this card", IT_ACTION, FL_NEW | FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_kcard, 0, "Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched", inf_kcard},
- {"Prepare card swap", IT_ACTION, FL_NEW | FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_prep, 0, "Before swapping to a card without NOVA: keeps all films, languages and themes in memory, and the next card without NOVA gets all of it without asking. Without it, NOVA on this card copies only the film and LUT that are on", inf_prep},
+ {"Keep NOVA for swap/format", IT_ACTION, FL_NEW | FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_prep, 0, "Does not format. Keeps NOVA's films, languages and themes in memory; after a swap or format they come back", inf_prep},
 #endif
  {"USB webcam", IT_TOGGLE, FL_EXP, IC_USB, &ucam_ui_on, 0,0, 0,0,0,0, act_webcam, 0, "Streams the camera picture over USB to the GX80 Webcam app on the PC", 0},
  {"Webcam: camera HUD (experimental)", IT_TOGGLE, FL_EXP, IC_USB, &ucam_hud_on, 0,0, 0,0,0,0, 0, 0, "Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode", 0},

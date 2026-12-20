@@ -1492,7 +1492,7 @@ int p_keeper_nova(void); int p_keeper_loader(void); int p_keeper_write(const cha
 int p_card_has(const char *path); void p_keeper_init(void); int p_keeper_cleanup(void);
 int p_keeper_prepare(void); int p_keeper_prepared(void); int p_keeper_prepared_ok(void); int p_keeper_write_prepared(void);
 static int kk_prep_req, kk_lost;
-void feat_keeper_prepare_request(void) { kk_prep_req = 1; }   /* Tools > Prepare card swap (pages.c): done once the menu is closed */
+void feat_keeper_prepare_request(void) { kk_prep_req = 1; }   /* Tools > Keep NOVA for swap/format (pages.c): done once the menu is closed */
 const char *feat_keeper_state(void) { return p_keeper_prepared() ? "Ready" : kk_lost ? "Lost" : "Start"; }   /* Lost: the last copy found the prepared files overwritten */
 static int kk_due; static u32 kk_seen; static int kk_init;
 static void keeper_rec(u8 *r, const char *name, int group, const u8 *tab)
@@ -1516,7 +1516,7 @@ static int keeper_pack(void)
     return p_keeper_write(LUT_PATH, w, 8u + (u32)n * LUT_REC);
 }
 /* Asked, not automatic (owner, 20 Dec 2026): a card without NOVA or with an older NOVA gets a Yes / Cancel question at once
- * (menu_ask), and Tools > "NOVA on this card" (confirm) does the same later. Automatic only after Prepare card swap (that confirm already said yes). A format
+ * (menu_ask), and Tools > "NOVA on this card" (confirm) does the same later. Automatic only after Keep NOVA for swap/format (that confirm already said yes). A format
  * fires no card event: the card is checked again whenever the camera comes back to the shooting screen. */
 #define KK_AUTO_COPY 0                           /* 1 = the first design: every card without NOVA gets it unasked */
 enum { KC_UNKNOWN, KC_MISSING, KC_OLDER, KC_CURRENT, KC_NEWER, KC_OTHER };
@@ -1540,7 +1540,7 @@ static void keeper_tick(int open)
     if (kk_prep_req && !kk_due && nova_fs_ok() && cfg_write_safe_now(open)) {      /* option 2: this card's films, languages, themes */
         kk_prep_req = 0; int n = p_keeper_prepare();
         kk_lost = 0;                             /* messages: the HUD chip (menu closed) fits about 20 characters */
-        set_status(n > 0 ? "Card swap ready" : n == 0 ? "No films to keep" : "Live view needed");
+        set_status(n > 0 ? "Ready: swap/format" : n == 0 ? "No films to keep" : "Live view needed");
         menu_toast(feat_status(), 4000); return; }
     if (kk_req && !kk_due && nova_fs_ok() && cfg_write_safe_now(open)) {          /* Tools > NOVA on this card (confirmed) */
         kk_req = 0;
