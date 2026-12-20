@@ -21,6 +21,10 @@ void pages_lang_names(void);
 static void theme_changed(item *it);
 static void act_reset(item *it) { (void)it; feat_reset_all(); theme_changed(0); menu_toast(tr("NOVA settings reset"), 1600); }
 static const char *inf_cfg(item *it) { (void)it; return feat_cfg_state(); }
+#ifdef NOVA_G80
+static void act_prep(item *it) { (void)it; feat_keeper_prepare_request(); menu_close(); }   /* the work runs in NOVA's task, menu closed */
+static const char *inf_prep(item *it) { (void)it; return feat_keeper_state(); }
+#endif
 /* word-wrapped small text */
 static int wrap(const char *s, int x, int y, int w, u32 c)
 {
@@ -71,9 +75,18 @@ static void curve_panel(const page *p, int sel, int x, int y, int w, int h)
 /* ---- browsers: looks and Live LUTs grouped by category; item.min carries the index ---- */
 static item look_items[140 + MAX_USER_LOOKS]; static page look_pages[N_LOOK_GROUPS + 1]; static item look_index[N_LOOK_GROUPS + 2]; static page pg_look_browser;
 static item lut_items[MAXLUT + 1]; static page lut_pages[N_LUT_GROUPS]; static item lut_index[N_LUT_GROUPS + 1]; static int n_lut_index;
-static const char *inf_look_on(item *it) { return cfg.look == it->min ? "Active" : ""; }
+#ifdef NOVA_G80
+#define LOOK_NA(i) (looks[i].lut >= 0 && feat_film_lut_index((i) + 1, 0) == -2 ? FL_NA : 0)   /* 20 Dec: film LUT not in this card's pack */
+#else
+#define LOOK_NA(i) 0
+#endif
+static const char *inf_look_on(item *it) { return cfg.look == it->min ? "Active" : (it->flags & FL_NA) ? "Not on card" : ""; }
 static const char *inf_lut_on(item *it) { return cfg.lut == it->min ? "Active" : ""; }
-static void pick_look(item *it) { cfg.look = cfg.look == it->min ? 0 : it->min; feat_apply_look(); menu_toast(cfg.look ? look_get(cfg.look)->name : "Look off", 1200); }
+static void pick_look(item *it)
+{
+    if ((it->flags & FL_NA) && cfg.look != it->min) { menu_toast("Not on this card: use Tools > Prepare card swap, or copy NOVALUTS.BIN", 3500); return; }   /* 20 Dec: card keeper mini pack */
+    cfg.look = cfg.look == it->min ? 0 : it->min; feat_apply_look(); menu_toast(cfg.look ? look_get(cfg.look)->name : "Look off", 1200);
+}
 static void pick_lut(item *it) { feat_lut_select(cfg.lut == it->min ? 0 : it->min); menu_toast(cfg.lut ? lut_name[cfg.lut - 1] : (it->min ? "Could not load LUT" : "LUT off"), 1200); }
 static void look_side(const page *p, int sel, int x, int y, int w, int h) { preview_look = p->items[sel].min; curve_panel(p, sel, x, y, w, h); preview_look = -1; }
 static const char *inf_cur_look(item *it) { (void)it; return cfg.look ? look_get(cfg.look)->name : "Off"; }
@@ -89,7 +102,7 @@ static void browsers_init(void)
     for (int g = 0; g < N_LOOK_GROUPS; g++) {
         int first = n;
         for (int i = 0; i < n_looks && n < 140; i++) if (looks[i].group == g)
-            look_items[n++] = (item){looks[i].name, IT_ACTION, 0, looks[i].mono ? IC_FILTER_B_AND_W : IC_FILTER_VINTAGE, 0,0,0, i + 1,0,0,0, pick_look, 0, looks[i].desc, inf_look_on};
+            look_items[n++] = (item){looks[i].name, IT_ACTION, LOOK_NA(i), looks[i].mono ? IC_FILTER_B_AND_W : IC_FILTER_VINTAGE, 0,0,0, i + 1,0,0,0, pick_look, 0, looks[i].desc, inf_look_on};   /* NA: its LUT is not in this card's pack */
         look_pages[g] = (page){look_groups[g], IC_FILTER_VINTAGE, look_items + first, n - first, look_side};
         look_index[g + 1] = (item){look_groups[g], IT_SUB, 0, IC_FOLDER, 0,0,0, 0, n - first,0,0, 0, &look_pages[g], "Tone curve and colour response, set SET to switch on or off", inf_count};
     }
@@ -389,6 +402,9 @@ static item it_tools[] = {
 #endif
  {"NOVA settings", IT_INFO, FL_LIVE, IC_SAVE, 0, 0,0, 0,0,0,0, 0, 0, "Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up", inf_cfg},
  {"Reset NOVA settings", IT_ACTION, FL_DANGER, IC_RESTART_ALT, 0, 0,0, 0,0,0,0, act_reset, 0, "Every NOVA setting back to its default and switched off; deletes NOVA.CFG", 0},
+#ifdef NOVA_G80
+ {"Prepare card swap", IT_ACTION, FL_NEW | FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_prep, 0, "Before swapping to a card without NOVA: keeps all films, languages and themes in memory, so the next card gets everything. Without it, NOVA copies itself with only the active film and LUT", inf_prep},
+#endif
  {"USB webcam", IT_TOGGLE, FL_EXP, IC_USB, &ucam_ui_on, 0,0, 0,0,0,0, act_webcam, 0, "Streams the camera picture over USB to the GX80 Webcam app on the PC", 0},
  {"Webcam: camera HUD (experimental)", IT_TOGGLE, FL_EXP, IC_USB, &ucam_hud_on, 0,0, 0,0,0,0, 0, 0, "Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode", 0},
  G9P_TOOLS_ITEMS,   /* G9P */

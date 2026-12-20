@@ -299,7 +299,7 @@ static int row_value(const row_t *r, char *b, int n, int *gr, int *ch)
     switch (r->kind) {
     case RK_NAT: { int s = nat_state(r); *gr = s == NM_ST_GREY; return nat_value(r->ref, b, n); }
     case RK_NOVA: { item *it = nv[r->ref]; char t[24]; const char *v = nova_value(it, t); s_cpy(b, v, n);
-        *gr = (it->flags & FL_RESEARCH) != 0; if (it->type == IT_SUB && !b[0]) *ch = 1; return b[0] ? 0 : -1; }
+        *gr = (it->flags & (FL_RESEARCH | FL_NA)) != 0; if (it->type == IT_SUB && !b[0]) *ch = 1; return b[0] ? 0 : -1; }
     case RK_FILM: { int f = cfg.look; if (f > 0 && f <= look_count()) s_cpy(b, look_get(f)->name, n); else s_cpy(b, "OFF", n); return 0; }
     case RK_LUT: { if (cfg.lut > 0 && cfg.lut <= n_luts) s_cpy(b, lut_name[cfg.lut - 1], n); else s_cpy(b, "OFF", n); return 0; }
     case RK_OP: if (r->ref == OP_DISPLAY) { s_cpy(b, my.flags & 1 ? "ON" : "OFF", n); return 0; } return -1;
@@ -1092,7 +1092,7 @@ static void draw_screen(void)
     for (int i = 0; i < SS_ROWS; i++) {
         int k = s->scroll + i, y = SS_TOP + i * SS_PITCH; if (k >= n) break; if (!band_hit(y, y + SS_PITCH)) continue;
         char l[64], v[40]; int vk = -1, gr = 0, sub = 0; l[0] = v[0] = 0;
-        if (s->kind == SS_PAGE) { item *it = screen_item(s, k); s_cpy(l, it->label, 64); char t[24]; s_cpy(v, nova_value(it, t), 40); vk = v[0] ? 0 : -1; gr = (it->flags & FL_RESEARCH) != 0; sub = it->type == IT_SUB; }
+        if (s->kind == SS_PAGE) { item *it = screen_item(s, k); s_cpy(l, it->label, 64); char t[24]; s_cpy(v, nova_value(it, t), 40); vk = v[0] ? 0 : -1; gr = (it->flags & (FL_RESEARCH | FL_NA)) != 0; sub = it->type == IT_SUB; }
         else if (s->kind == SS_DELCHOICE) s_cpy(l, k ? "Delete All" : "Delete Item", 64);
         else my_label(k, l, 64);
         int sel = k == s->sel, grab = s->kind == SS_SORT && s->grab == k;

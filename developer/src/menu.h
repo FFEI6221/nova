@@ -1,7 +1,7 @@
 #pragma once
 #include "gfx.h"
 enum { IT_TOGGLE, IT_CHOICE, IT_INT, IT_ACTION, IT_SUB, IT_INFO, IT_HEADER };
-enum { FL_EXP = 1, FL_RESEARCH = 2, FL_DANGER = 4, FL_LIVE = 8, FL_NEW = 16, FL_MHIDE = 32, FL_UNTESTED = 64 };   /* MHIDE / UNTESTED: set per model by model_ui.c */   /* experimental / not implemented yet / risky (asks first) / applies immediately */
+enum { FL_EXP = 1, FL_RESEARCH = 2, FL_DANGER = 4, FL_LIVE = 8, FL_NEW = 16, FL_MHIDE = 32, FL_UNTESTED = 64, FL_NA = 128 };   /* NA: not usable with this card (a film whose LUT is not in its NOVALUTS.BIN): label greyed */   /* MHIDE / UNTESTED: set per model by model_ui.c */   /* experimental / not implemented yet / risky (asks first) / applies immediately */
 struct page;
 typedef struct item {
     const char *label; u8 type, flags; i16 icon;

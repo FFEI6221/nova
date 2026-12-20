@@ -355,7 +355,7 @@ __asm__(".section .rodata.g80s1,\"a\"\n.balign 4\n.global g80_s1_img\ng80_s1_img
 extern const u8 g80_s1_img[], g80_s1_img_end[];
 extern volatile u32 nova_loadmark; int nova_entry(void *arg);
 #define KK_CHUNK 0x4000u
-static fs_file kk_f; static int kk_open; static u32 kk_hw, kk_img_h0, kk_ev; static const char *kk_path;
+static fs_file kk_f; static int kk_open; static u32 kk_hw, kk_wn, kk_img_h0, kk_ev; static const char *kk_path;
 static u32 kk_fnv(u32 h, const u8 *p, u32 n) { for (u32 i = 0; i < n; i++) h = (h ^ p[i]) * 0x01000193u; return h; }
 static u32 kk_base(void) { return ((u32)nova_entry & ~1u) - 8u; }      /* the file image starts 8 bytes (GXLD header) before the entry */
 static u32 kk_len(void) { extern u32 __data_start[], __data_end[], __data_load[]; return (u32)__data_load + ((u32)__data_end - (u32)__data_start) - kk_base(); }
@@ -372,7 +372,7 @@ static int kk_begin(const char *path)
     if (kk_open || !nova_fs_ok()) return -1;
     kk_ev = nova_card_events; kk_path = path;
     if (fs_open(&kk_f, path, 1, 1)) return -1;
-    kk_open = 1; kk_hw = 0x811c9dc5u; return 0;
+    kk_open = 1; kk_hw = 0x811c9dc5u; kk_wn = 0; return 0;
 }
 static int kk_put(const void *src, u32 len)
 {
@@ -382,7 +382,7 @@ static int kk_put(const void *src, u32 len)
         if (!kk_open || !kk_safe()) return -1;
         S.heartbeat = 0; disp_alive();
         if ((u32)fs_write(&kk_f, p, c) != c) return -1;
-        kk_hw = kk_fnv(kk_hw, p, c); p += c; len -= c;
+        kk_hw = kk_fnv(kk_hw, p, c); kk_wn += c; p += c; len -= c;
     }
     return 0;
 }
@@ -396,9 +396,12 @@ static int kk_end(int ok, const char *path)       /* 0 = written and read back e
     }
     fs_close(&kk_f); kk_open = 0;
     {                                     /* read back through the band buffer (free between frames, NOVA task) */
-        u32 wl; u8 *w = (u8 *)p_scratch(&wl); u32 h = 0x811c9dc5u; int n;
+        u32 wl; u8 *w = (u8 *)p_scratch(&wl); u32 h = 0x811c9dc5u, got = 0; int n;
+        if (wl > KK_CHUNK) wl = KK_CHUNK;
         if (p_fopen(path)) ok = 0;
-        else { while ((n = p_fread(w, wl > KK_CHUNK ? KK_CHUNK : wl)) > 0) h = kk_fnv(h, w, (u32)n); p_fclose(); ok = h == kk_hw; }
+        else { int sz = p_fsize();                /* size first: fs_read may fail instead of a short read past the end (cube.c b25) */
+               while (sz >= 0 && got < (u32)sz) { u32 want = (u32)sz - got; if (want > wl) want = wl; if ((n = p_fread(w, want)) <= 0) break; h = kk_fnv(h, w, (u32)n); got += (u32)n; }
+               p_fclose(); ok = sz >= 0 && (u32)sz == kk_wn && got == kk_wn && h == kk_hw; }
     }
     if (!ok && kk_safe()) p_file_remove(path);
     return ok ? 0 : -1;
@@ -421,6 +424,50 @@ int p_keeper_nova(void)                           /* a:\NOVAG80.BIN from RAM: 0 
 }
 int p_keeper_loader(void) { return p_keeper_write("a:\\GX80LDR.BIN", g80_s1_img, (u32)(g80_s1_img_end - g80_s1_img)); }   /* last */
 int p_card_has(const char *path) { if (p_fopen(path)) return 0; p_fclose(); return 1; }
+/* option 2, "Prepare card swap": the card's other NOVA files go into the R1 arena (0x0c000000, the webcam's work area, free in
+ * memory mode 0x18 = shooting live view: p_arena_free) with a hash each. Probe 20 Dec: 16 MiB untouched while the card was out
+ * in live view, written in playback and at some menu changes, so every file is hashed again before it is written to the new
+ * card; a changed one means the copy falls back to option 1. The arena is never left with dirty cache lines of NOVA's (a later
+ * clean would overwrite what the camera put there). Custom LUTs in a:\LUTS are not carried (no folder creation yet). */
+#define KK_ARENA     0x0c000000u
+#define KK_ARENA_MAX 0x00800000u                  /* 8 MiB of the 16 MiB probed */
+static const char *const KK_FILES[] = { "a:\\NOVALUTS.BIN", "a:\\NOVALANG.BIN", "a:\\THEME2UI.BIN", "a:\\THEMEDCW.BIN", "a:\\README.TXT" };
+#define KK_NF ((int)(sizeof KK_FILES / sizeof KK_FILES[0]))
+static struct { u32 off, len, hash; } kk_pf[KK_NF]; static int kk_prep;
+static void kk_cci(u32 a, u32 len) { for (u32 p = a & ~63u; p < a + len; p += 64) __asm__ volatile("mcr p15, 0, %0, c7, c14, 1" :: "r"(p) : "memory"); __asm__ volatile("dsb" ::: "memory"); }
+static u32 kk_hash_mem(u32 a, u32 len) { kk_cci(a, len); return kk_fnv(0x811c9dc5u, (const u8 *)a, len); }
+int p_keeper_prepare(void)                        /* files loaded (>0), 0 none on this card, -1 not now (camera not in live view / busy) */
+{
+    if (!p_arena_free() || !nova_fs_ok()) return -1;
+    kk_prep = 0; u32 off = 0; int n = 0;
+    for (int i = 0; i < KK_NF; i++) {
+        kk_pf[i].len = 0;
+        if (p_fopen(KK_FILES[i])) continue;
+        int sz = p_fsize(); u32 a = KK_ARENA + off, got = 0;
+        if (sz > 0 && off + (u32)sz <= KK_ARENA_MAX) {
+            kk_cci(a, (u32)sz);                   /* no stale lines of ours over the destination */
+            while (got < (u32)sz) { u32 want = (u32)sz - got; if (want > KK_CHUNK) want = KK_CHUNK;   /* never past the end (cube.c b25) */
+                int r = p_fread((void *)(a + got), want); if (r <= 0) break; got += (u32)r; }
+        }
+        p_fclose();
+        if (sz <= 0 || got != (u32)sz) continue;
+        kk_pf[i].off = off; kk_pf[i].len = got; kk_pf[i].hash = kk_hash_mem(a, got);   /* also cleans: nothing of ours stays dirty */
+        off += (got + 63u) & ~63u; n++;
+    }
+    kk_prep = n > 0; return n;
+}
+int p_keeper_prepared(void) { return kk_prep; }
+int p_keeper_prepared_ok(void)                    /* 1 = every prepared file still as loaded */
+{
+    if (!kk_prep) return 0;
+    for (int i = 0; i < KK_NF; i++) if (kk_pf[i].len && kk_hash_mem(KK_ARENA + kk_pf[i].off, kk_pf[i].len) != kk_pf[i].hash) { kk_prep = 0; return 0; }
+    return 1;
+}
+int p_keeper_write_prepared(void)                 /* 0 ok, -1 failed, -3 stopped by a busy camera */
+{
+    for (int i = 0; i < KK_NF; i++) if (kk_pf[i].len) { int r = p_keeper_write(KK_FILES[i], (const void *)(KK_ARENA + kk_pf[i].off), kk_pf[i].len); if (r) return r; }
+    return 0;
+}
 #endif
 /* 20 Dec 2026 card keeper probe (KP_PROBE 1 = test build only, read-only). Two questions for "put NOVA back on a fresh
  * card" (design: memory g80-card-keeper-design):

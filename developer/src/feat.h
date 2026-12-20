@@ -69,6 +69,7 @@ extern int n_luts; extern char lut_name[MAXLUT][20]; extern unsigned char lut_gr
 void feat_ip_edit(u8 *image, u32 type);
 void feat_splash(u32 now_ms);
 void feat_save(void); void feat_load(void); void feat_defaults(void);
+void feat_keeper_prepare_request(void); const char *feat_keeper_state(void);   /* G80 card keeper option 2 (feat.c) */
 void feat_reset_all(void); const char *feat_cfg_state(void); const char *feat_boot_note(void); void feat_autosave_tick(u32 now, int open);   /* slim phase 2: automatic NOVA.CFG */
 #define NOVA_SCRATCH 6144                                 /* build 3: one file scratch for NOVA.CFG save/load, s9 My Menu persist, camset verify (all in NOVA's task, never at once) */
 extern char nova_scratch[NOVA_SCRATCH];

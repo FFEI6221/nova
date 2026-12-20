@@ -1490,6 +1490,10 @@ static void luts_rescan_all(void)
  * tables need no record; a Live LUT on base V-Log L (its table is composed with the lift) is not copied. */
 int p_keeper_nova(void); int p_keeper_loader(void); int p_keeper_write(const char *path, const void *src, u32 len);
 int p_card_has(const char *path); void p_keeper_init(void); int p_keeper_cleanup(void);
+int p_keeper_prepare(void); int p_keeper_prepared(void); int p_keeper_prepared_ok(void); int p_keeper_write_prepared(void);
+static int kk_prep_req, kk_lost;
+void feat_keeper_prepare_request(void) { kk_prep_req = 1; }   /* Tools > Prepare card swap (pages.c): done once the menu is closed */
+const char *feat_keeper_state(void) { return p_keeper_prepared() ? "Ready" : kk_lost ? "Lost" : "Start"; }   /* Lost: the last copy found the prepared files overwritten */
 static int kk_due; static u32 kk_seen; static int kk_init;
 static void keeper_rec(u8 *r, const char *name, int group, const u8 *tab)
 {
@@ -1518,14 +1522,26 @@ static void keeper_tick(int open)
     if (!kk_init) { kk_init = 1; kk_seen = nova_card_events; p_keeper_init(); }   /* the image hash as loaded */
     if (nova_card_events != kk_seen) { kk_seen = nova_card_events; kk_due = 1; }
     { int c = p_keeper_cleanup(); if (c < 0) return; if (c > 0) kk_due = 1; }   /* a copy stopped by a recording: retry */
+    if (kk_prep_req && !kk_due && nova_fs_ok() && cfg_write_safe_now(open)) {      /* option 2: this card's films, languages, themes */
+        kk_prep_req = 0; int n = p_keeper_prepare();
+        kk_lost = 0;                             /* messages: the HUD chip (menu closed) fits about 20 characters */
+        set_status(n > 0 ? "Card swap ready" : n == 0 ? "No films to keep" : "Live view needed");
+        menu_toast(feat_status(), 4000); return; }
     if (!kk_due || !nova_fs_ok() || !cfg_write_safe_now(open)) return;
     kk_due = 0;                                  /* once per card event, also when it fails (a locked card is not retried) */
     if (p_card_has("a:\\GX80LDR.BIN")) return; /* a loader (any version, also a GX80 card): left alone. A NOVAG80.BIN without
                                                     one is an interrupted copy (the loader is written last): written again */
+    int prep = p_keeper_prepared(), full = 0;
     int r = p_keeper_nova();
-    if (r == 0) { keeper_pack(); cfg_write_now(); r = p_keeper_loader(); }        /* pack and settings: NOVA starts without them too */
-    if (r == -3) return;                         /* stopped by a recording / shutter press: p_keeper_cleanup, then again */
-    set_status(r == 0 ? "NOVA copied to this card" : r == -2 ? "NOVA not copied: its memory copy changed" : "NOVA not copied: card full, locked or removed");
+    if (r == 0) {
+        full = prep && p_keeper_prepared_ok();   /* option 2: all prepared files still intact in memory? */
+        int rp = full ? p_keeper_write_prepared() : -1;
+        if (rp == -3) return;                    /* stopped by a recording / shutter press: p_keeper_cleanup, then again */
+        if (rp) { full = 0; keeper_pack(); }     /* option 1: only the film and Live LUT that are on */
+        cfg_write_now(); r = p_keeper_loader(); }  /* pack and settings: NOVA starts without them too */
+    if (r == -3) return;
+    if (r == 0 && prep && !full) kk_lost = 1;    /* Tools row shows "Lost"; missing films are greyed with the reason */
+    set_status(r ? "NOVA copy failed" : full ? "NOVA + films copied" : "NOVA copied");
     menu_toast(feat_status(), 3000);
 }
 #endif

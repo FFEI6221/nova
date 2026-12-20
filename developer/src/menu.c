@@ -902,7 +902,7 @@ static void prow(int i, int y, int sel)
     const item *it = vr[i].it; char b[64];
     if (it->type == IT_HEADER) { header_row(it->label, y, 0); return; }
     int h = L.h[i], cy = y + h / 2, base = cy + 8, rx = P_X + P_W - 18, lx = P_X + 20, right = 0, research = it->flags & FL_RESEARCH;
-    u32 lc = research ? C_TEXT3 : sel ? C_TEXT : ui_gray(205);
+    u32 lc = research || (it->flags & FL_NA) ? C_TEXT3 : sel ? C_TEXT : ui_gray(205);
     value_text(it, b);
     if (research) { right = 0; }
     else switch (it->type) {
