@@ -5,6 +5,35 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 [Semantic Versioning](https://semver.org/). Each release lists the archive's SHA-256 and the
 loader API level it requires.
 
+## [1.0.10-g80-beta] - 2026-12-20
+
+Lumix G80 / G85 (firmware 1.6). Beta.
+
+Archive: `NOVA-1.0.10-g80-beta.zip`, SHA-256 `81ae56e725b114133143de06ffea001a374c9c7f1d1e1acb01fb7f729d32b1a3`, loader API level `1`
+
+### Fixed
+- **Card swap**: taking the card out and putting it back while NOVA ran could make the camera restart, or leave the
+  NOVA menu dead while the LUT label stayed on screen. The release zip of 1.0.9 and earlier carried an old card loader
+  (`GX80LDR.BIN`) without the check that NOVA is already running. This release carries the fixed loader, and the
+  release tool now refuses a loader that does not match the NOVA build.
+
+### Added
+- **NOVA puts itself on new cards.** Put a card without NOVA in while NOVA runs and the camera asks "Copy NOVA to this
+  card?". Yes copies NOVA, its loader, your settings and the film and LUT that are on. Cancel is selected first, so a
+  stray button press writes nothing. Later: Tools > NOVA on this card.
+- **Updates from card to card.** A card with an older NOVA gets "Update NOVA on this card?". Its settings and films stay.
+  A card with a newer NOVA is never touched. Works for cards made with this release or later (see Known issues).
+- **Keep NOVA for swap/format** (Tools). Does not format: it keeps all films, languages and themes in memory. After you
+  swap to a card without NOVA, or format this card with the camera's own Format, NOVA puts everything back without
+  asking, once the camera is back on the shooting screen. Start it from live view, not playback.
+- Films that are not on the card (after a copy with only the active film) are greyed out, with the reason.
+
+### Known issues
+- Cards that still hold the 1.0.9 (or older) loader cannot be updated in the camera: putting one in while NOVA runs
+  hits the old card-swap bug. Update those cards once by copying this release's zip onto them.
+- Your own LUTs in the `LUTS` folder are not copied to a new card yet. NOVA's own films are.
+- The other known issues of 1.0.9 still apply, except "formatting the card erases NOVA": use Keep NOVA for swap/format.
+
 ## [1.0.9-g80-beta] - 2026-12-20
 
 Lumix G80 / G85 (firmware 1.6). Beta.
