@@ -20,8 +20,7 @@ Archive: `NOVA-1.0.10-g80-beta.zip`, SHA-256 `05da88b24c2fa949fe9300f6f2fd2ae736
 ### Added
 - **NOVA puts itself on new cards.** Put a card without NOVA in while NOVA runs and the camera asks "Copy NOVA to this
   card?". Yes copies NOVA, its loader, your settings and the film and LUT that are on (from memory, so also right
-  after a format). Cancel is selected first, so a
-  stray button press writes nothing. Later: Tools > NOVA on this card.
+  after a format). Cancel is selected first, so a stray button press writes nothing. Later: Tools > NOVA on this card.
 - **Updates from card to card.** A card with an older NOVA gets "Update NOVA on this card?". Its settings and films stay.
   A card with a newer NOVA is never touched. Works for cards made with this release or later (see Known issues).
 - **Keep NOVA for swap/format** (Tools). Does not format: it keeps all films, languages and themes in memory. After you
