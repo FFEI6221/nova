@@ -208,7 +208,10 @@ def build_engine(key: str, stage: Path) -> Path:
 
     # Python runtime
     with tarfile.open(python_runtime(triple)) as t:
-        t.extractall(eng, filter="data")
+        # share/terminfo (curses terminal database, unused by the engine) has file names Windows cannot create,
+        # which made the Linux package unbuildable on a Windows machine
+        t.extractall(eng, members=[m for m in t.getmembers() if "/share/terminfo/" not in m.name],
+                     filter="data")
     drop(eng / "python", PY_DROP)
     for p in (eng / "python").rglob("__pycache__"):
         shutil.rmtree(p, ignore_errors=True)
@@ -294,7 +297,7 @@ def check_engine(key: str, eng: Path) -> None:
     if not any((eng / "libusb").glob("libusb-1.0*")):
         raise SystemExit(f"engine for {key} has no libusb")
     py = eng / "python" / ("python.exe" if key.startswith("win") else "bin/python3")
-    if key == "linux-x64" and py.exists():          # the only target this machine can run
+    if key == "linux-x64" and py.exists() and sys.platform.startswith("linux"):   # only runnable on a Linux host
         r = subprocess.run([str(py), "-W", "ignore", "-c",
                             "from gx80inst import card, flow, package, camera, engine; card._nova_card(); print('imports ok')"],
                            cwd=str(eng), capture_output=True, text=True, env={"PATH": "/usr/bin"})
