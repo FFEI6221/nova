@@ -148,6 +148,30 @@ Risks before the camera test:
   16 KiB chunks, 30.4 MB/s at 256 KiB.
 - **Recovery.** A freeze is RAM-only: battery pull. Pull the SD card to boot stock.
 
+## Roadmap (20 Dec 2026, after 1.0.10-g80-beta)
+
+Agreed with the owner; order is a proposal. Estimates are coding time plus one camera test.
+
+**New features**
+
+| Item | What | Estimate |
+|---|---|---|
+| Flicker-safe shutter wheel | Synchro Scan: set the light flicker once (100 Hz EU / 120 Hz US); the rear wheel then snaps only to flicker-safe speeds 1/(f/n): 1/100, 1/50, 1/33.3, 1/25 (EU). Optional shutter-angle display. EC with Smooth ISO moves to the front wheel | 1-2 h |
+| Own LUTs on new cards | Card keeper carries the `LUTS` folder (`.cube`) to a new or formatted card. Needs the firmware's folder-create routine (not found yet) | 2-4 h |
+| Camera settings in Keep NOVA | Add NOVACSnn.BIN (Auto save + reload) to the files Keep NOVA for swap/format carries | 15 min |
+| AF tuning | AF speed / sensitivity for video; next step a live RAM diff AFS vs AFC (see g80-af-tuning notes) | unknown |
+
+**Fixes and checks**
+
+| Item | What | Estimate |
+|---|---|---|
+| Card keeper edge tests | Card pulled during a copy (must retry); write-locked card (fails cleanly) | 15 min test |
+| EV/ISO readout flashes yellow/red | See Known issues: find the overlay plane of the camera's exposure popup | 1-3 h |
+| Untested rows | Hue per colour, Look colour, Texture, Auto level control off, False colour Fn, Live LUT scrolling (table below) | camera tests |
+| Installer key-block layout | Intermittent STOP at the key-block check (0x69e1ce / 0x69e2ce layout shift); make the check layout-aware from live data | 1-2 h + live read |
+
+The "Soon" table below lists the larger ports (camera menu theme, settings save / restore, native ISO display).
+
 ## Soon (portable, not ported yet)
 
 | Feature | What is missing | Estimate | Notes |
