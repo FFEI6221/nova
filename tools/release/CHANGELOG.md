@@ -9,7 +9,7 @@ loader API level it requires.
 
 Lumix G80 / G85 (firmware 1.6). Beta.
 
-Archive: `NOVA-1.0.10-g80-beta.zip`, SHA-256 `88cf76107e210f1279ddc29fba8445fe722823197e3466e6a24d44e2e4de1709`, loader API level `1`
+Archive: `NOVA-1.0.10-g80-beta.zip`, SHA-256 `05da88b24c2fa949fe9300f6f2fd2ae73620cbae9d1801c0240a33b6a880c1f1`, loader API level `1`
 
 ### Fixed
 - **Card swap**: taking the card out and putting it back while NOVA ran could make the camera restart, or leave the
@@ -27,7 +27,8 @@ Archive: `NOVA-1.0.10-g80-beta.zip`, SHA-256 `88cf76107e210f1279ddc29fba8445fe72
 - **Keep NOVA for swap/format** (Tools). Does not format: it keeps all films, languages and themes in memory. After you
   swap to a card without NOVA, or format this card with the camera's own Format, NOVA puts everything back without
   asking, once the camera is back on the shooting screen. Start it from live view, not playback.
-- Films that are not on the card (after a copy with only the active film) are greyed out, with the reason.
+- Films that are not on the card (after a copy with only the active film) are greyed out in the film list and on the
+  film shelf (dimmed roll, grey title, NOT ON CARD), and say why when you pick one.
 
 ### Known issues
 - Cards that still hold the 1.0.9 (or older) loader cannot be updated in the camera: putting one in while NOVA runs
