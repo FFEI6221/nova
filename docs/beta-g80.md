@@ -84,8 +84,10 @@ Click **Install NOVA** and follow the screens:
 4. At the end it copies NOVA onto the memory card. Put the card back in the camera and switch it on: NOVA starts
    by itself.
 
-**Updating NOVA later:** run the installer again with a newer version. If NOVA is already on the camera, the
-installer only updates the card. Your NOVA settings are kept.
+**Updating NOVA later:** no installer and no USB cable needed. The camera part is already done; NOVA itself lives
+on the memory card. From the new release, download `NOVA-<version>.zip` (under Assets), put the camera's card in
+your computer, and copy everything in the zip to the top level of the card, replacing the old files. Your settings
+(`NOVA.CFG`) and your `LUTS` folder stay. Put the card back in the camera and switch it on.
 
 **The camera starts like a normal camera after installing?** Then the NOVA files are missing from the card. Run the
 installer again: it sees that the camera is ready and only copies NOVA onto the card.
