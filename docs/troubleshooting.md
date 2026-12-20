@@ -64,7 +64,8 @@ the installer and choose **Remove NOVA**: see [Removing NOVA](installation-first
 - On a stock (non-region-unlocked) camera, Panasonic hides the `04da:2370` USB interface on normal starts. You must
   either:
   - start the camera in **temporary service mode**: switch it **off**, turn the mode dial to **P**, hold **PLAYBACK +
-    AF/AE LOCK + RIGHT arrow**, and switch it **on** while holding them; **or**
+    AF/AE LOCK + RIGHT arrow** (G80 / G85 / G81: **DISP.** instead of PLAYBACK), and switch it **on** while holding
+    them; **or**
   - do the one-time **[region unlock](region-unlock.md)** *(strongly recommended)* so `04da:2370` is always available
     on normal starts – this avoids repeating the button combo during installation, troubleshooting, and **NOVA Webcam**
     sessions.
@@ -77,6 +78,20 @@ the installer and choose **Remove NOVA**: see [Removing NOVA](installation-first
 - **macOS:** nothing to install. If the camera stops answering, unplug the cable and plug it in again.
 - If it said **"The camera stopped answering"**, unplug the USB cable, plug it in again and press *Try again*. Taking
   the cable out while the installer was only reading is harmless.
+
+## The camera keeps disconnecting
+
+If the camera disappears after a fixed time (for example every 30 seconds), fix that **before** you start an update:
+
+1. **Try another USB cable.** A worn or charge-only cable is the most common cause. Use a short data cable you know
+   works.
+2. Plug it into a port **directly on the computer** (on a desktop: the back panel), not a hub or front-panel port.
+3. On the camera, set **Setup > Economy > Sleep Mode** to **OFF**. Power saving stays on over USB and switches the camera
+   off after a few minutes.
+4. **Windows:** if it still drops, turn off USB power saving: *Control Panel > Power Options > Change plan settings >
+   Change advanced power settings > USB settings > USB selective suspend setting > Disabled*.
+
+The camera should then stay connected for several minutes with nothing running. Only start the update once it does.
 
 ## The installer cannot find my SD card
 

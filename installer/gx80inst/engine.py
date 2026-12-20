@@ -27,7 +27,8 @@ engine -> app (stdout)
         kind "select"    a drop-down list with nothing preselected: "headline", "body", "options":[..], "icon",
                           "button" (disabled until an entry is chosen), "secondary" (e.g. "Refresh the list")
                           reply value: the index of the chosen entry, or "refresh" for the secondary button
-        kind "screen"    a guided screen: "icon", "headline", "body", "actions":[..] (numbered), "button",
+        kind "screen"    a guided screen: "icon", "headline", "body", "actions":[..] (numbered; an action starting with
+                          "• " is an unnumbered sub-line of the one before), "button",
                           "secondary" (label or null), "style" normal|warn|danger (colours; danger = red button),
                           "checkbox" (label or null: the primary button stays disabled until it is ticked),
                           "lock" (true: the app must not be closed while this is shown)

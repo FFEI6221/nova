@@ -21,17 +21,30 @@ DISCLAIMER = [
     "its firmware, it may never start again, and no repair method is known.",
 ]
 
-CONNECT = ("Connect the camera to this computer with its USB cable (straight into the computer, not a hub). "
-           "Turn the mode dial to P. In the camera menu set Setup > Economy > Sleep Mode to OFF: otherwise the "
-           "camera switches itself off after a few minutes, also in the middle of a step. Switch the camera on.")
-SERVICE_START = ("The camera was not found. Switch the camera OFF. Then hold down these three buttons together: "
-                 "PLAYBACK, AF/AE LOCK and the RIGHT arrow, and switch the camera ON while holding them. "
-                 "Let go when the screen comes on. On a G80, G85 or G81 hold DISP. instead of PLAYBACK.")
+SERVICE_COMBO = ["G80, G85, G81: AF/AE LOCK + RIGHT arrow + DISP.",
+                 "GX80: AF/AE LOCK + RIGHT arrow + PLAYBACK"]
+# A step that starts with "• " is shown by the app as an unnumbered sub-line of the step before it.
+SERVICE_ON_STEPS = (["Mode dial on P, drive mode on Single.",
+                     "Hold these buttons while you switch the camera on. Let go when the screen comes on."]
+                    + ["• " + c for c in SERVICE_COMBO]
+                    + ["Check: ROM BACKUP is at the bottom of MENU > Setup."])
+SERVICE_ON = ("Switch the camera on in service mode (mode dial P, drive mode Single), holding "
+              + " / ".join(SERVICE_COMBO) + ". Check: ROM BACKUP is at the bottom of MENU > Setup.")
 
-SERVICE_ACTIONS = ["Switch the camera off.",
-                   "Hold down PLAYBACK, AF/AE LOCK and the RIGHT arrow together "
-                   "(G80, G85, G81: DISP. instead of PLAYBACK).",
-                   "Switch the camera on while holding them, and let go when the screen comes on."]
+CONNECT = ("Turn the mode dial to P and set the drive mode to Single (one photo per press, not burst, "
+           "4K Photo or self-timer). In the camera menu set Setup > Economy > Sleep Mode to OFF: otherwise the "
+           "camera switches itself off after a few minutes, also in the middle of a step. " + SERVICE_ON
+           + " Only then connect the camera to this computer with its USB cable (straight into the computer, not a "
+           "hub): with the cable in, the camera may not start in service mode.")
+SERVICE_START = ("The camera was not found. Unplug the USB cable. Check that the mode dial is on P and the drive mode is Single: "
+                 "the buttons below do nothing otherwise. Switch the camera OFF. Then hold down three buttons together: "
+                 "on a G80, G85 or G81: DISP., AF/AE LOCK and the RIGHT arrow; "
+                 "on a GX80: PLAYBACK, AF/AE LOCK and the RIGHT arrow. "
+                 "Switch the camera ON while holding them and let go when the screen comes on. "
+                 "To check: in MENU > Setup, the bottom of the list now shows ROM BACKUP. Then plug the USB cable back in.")
+
+SERVICE_ACTIONS = (["Unplug the USB cable and switch the camera off."] + SERVICE_ON_STEPS
+                   + ["Then plug the USB cable back in."])
 
 STATE_TEXT = {"stock": "Panasonic firmware, nothing installed yet",
               "keyed": "first update done, second update still to do",
@@ -347,8 +360,8 @@ class Flow:
         self._step("connect and check the camera", phase=0)
         d = self._connect_and_check("first check", first=True, screen=dict(
             key="connect", icon="usb", headline="Connect your camera",
-            actions=["Plug the USB cable into the camera and straight into this computer (not into a hub).",
-                     "Turn the mode dial to P.", "Switch the camera on."],
+            actions=[*SERVICE_ON_STEPS,
+                     "Then plug the USB cable into the camera and straight into this computer (not into a hub)."],
             button="The camera is connected and on"))
         if not d.supported:
             self.result_line = "NOT DONE: this camera cannot be used (see PROBLEM above). Nothing was changed."
@@ -384,7 +397,7 @@ class Flow:
                      if self.card_ejected else "Eject the SD card from the computer (right-click it, then Eject).",
                      "Put the card in the camera.",
                      "Take the battery out, wait 10 seconds, and put it back. It must be fully charged.",
-                     "Switch the camera on (mode dial on P) and plug the USB cable in."],
+                     *SERVICE_ON_STEPS, "Plug the USB cable in."],
             button="The camera is ready"))
         if not d.supported or d.state not in ("installed", "keyed"):
             self.ui.say(f"STOP: the camera is not in the expected state ({STATE_TEXT.get(d.state, d.state)}).")
@@ -473,8 +486,8 @@ class Flow:
         self._step("connect and check the camera", phase=0)
         d = self._connect_and_check("first check", first=True, screen=dict(
             key="connect", icon="usb", headline="Connect your camera",
-            actions=["Plug the USB cable into the camera and straight into this computer (not into a hub).",
-                     "Turn the mode dial to P.", "Switch the camera on."],
+            actions=[*SERVICE_ON_STEPS,
+                     "Then plug the USB cable into the camera and straight into this computer (not into a hub)."],
             button="The camera is connected and on"))
         if not d.supported:
             self.result_line = "NOT DONE: this camera cannot be used (see PROBLEM above). Nothing was changed."
@@ -496,6 +509,7 @@ class Flow:
                             "page and put it in installer/data/nova/ (or pass --nova <zip>). Do not build NOVA "
                             "yourself: only the released files are tested on a camera.")
         installed_start = d.state == "installed"
+        self.installed_start = installed_start
         if installed_start:
             self.ui.say("The project firmware is already installed on this camera. Nothing will be written to its "
                         "firmware again; the installer finishes what is left (the card).")
@@ -533,7 +547,7 @@ class Flow:
             if not self._modern():
                 self.ui.say("Switch the camera off. Take the battery out, wait 10 seconds, put it back. "
                             + ("Put the card back in the camera. " if card_out else "Leave the card in. ")
-                            + "Switch the camera on.")
+                            + SERVICE_ON)
             d = self._connect_and_check("cold-start check", screen=dict(
                 key="final", icon="power", headline="One last restart",
                 text="This checks that everything is in place after a cold start.",
@@ -541,7 +555,7 @@ class Flow:
                 + (["Put the SD card back in the camera."] if card_out else [])
                 + ["Take the battery out, wait 10 seconds, and put it back.",
                    "Leave the SD card in the camera." if not card_out else "Check that the card is all the way in.",
-                   "Switch the camera on and plug the USB cable in."],
+                   *SERVICE_ON_STEPS, "Plug the USB cable in."],
                 button="The camera is on and connected"))
         else:
             self.ui.say("The camera was checked at the start: the firmware is installed and the SD loader works.")
@@ -752,7 +766,11 @@ class Flow:
             cards = self.card_finder()                      # "Refresh the list"
 
     def prepare_card(self, prof: dict, purpose: str) -> None:
-        why = ("The installer takes the update file off the card and copies NOVA onto it. No more camera updates "
+        rel = (self.nova_zip.stem.replace("NOVA-", "NOVA ", 1) if getattr(self, "nova_zip", None) else "NOVA")
+        why = (f"NOVA is already installed on this camera, so the camera itself needs no update. The installer only "
+               f"copies {rel} onto the card. Your NOVA settings are kept."
+               if purpose == "final" and getattr(self, "installed_start", False)
+               else "The installer takes the update file off the card and copies NOVA onto it. No more camera updates "
                "after this." if purpose == "final"
                else "The installer writes the test file to the card again." if purpose == "loader-test"
                else "The installer writes this update's firmware file to the card.")
@@ -855,7 +873,7 @@ class Flow:
                      if self.card_ejected else "Eject the SD card from the computer (right-click it, then Eject).",
                      "Put the card in the camera.",
                      "Take the battery out, wait 10 seconds, and put it back. It must be fully charged.",
-                     "Switch the camera on (mode dial on P) and plug the USB cable in."],
+                     *SERVICE_ON_STEPS, "Plug the USB cable in."],
             button="The camera is ready"))
         if not d.supported or not self._state_matches(prof, d.state, state):
             self.ui.say(f"STOP: the camera is not in the expected state ({STATE_TEXT.get(d.state, d.state)}).")

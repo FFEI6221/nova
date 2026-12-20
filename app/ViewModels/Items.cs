@@ -18,6 +18,9 @@ public sealed class ActionVM
 {
     public int Number { get; init; }
     public string Text { get; init; } = "";
+    /// <summary>An unnumbered sub-line of the step before (the engine starts it with "• ").</summary>
+    public bool IsSub { get; init; }
+    public bool IsStep => !IsSub;
 }
 
 /// <summary>One of the big stages along the top.</summary>

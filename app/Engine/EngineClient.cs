@@ -58,9 +58,12 @@ public sealed class EngineClient : IDisposable
 
         // installed app: <app>/engine/{python, gx80inst, data, project, libusb}. On macOS the app is
         // NOVA Installer.app/Contents/MacOS/..., and the engine sits in Contents/Resources/engine.
+        // A single-file build can run from an extraction folder, so the folder of the .exe itself comes first.
         var baseDir = AppContext.BaseDirectory;
+        var exeDir = Path.GetDirectoryName(Environment.ProcessPath ?? "") ?? baseDir;
         var pyRel = OperatingSystem.IsWindows() ? Path.Combine("python", "python.exe") : Path.Combine("python", "bin", "python3");
-        foreach (var engineDir in new[] { Path.Combine(baseDir, "engine"),
+        foreach (var engineDir in new[] { Path.Combine(exeDir, "engine"), Path.Combine(baseDir, "engine"),
+                                           Path.GetFullPath(Path.Combine(exeDir, "..", "Resources", "engine")),
                                            Path.GetFullPath(Path.Combine(baseDir, "..", "Resources", "engine")) })
         {
             var py = Path.Combine(engineDir, pyRel);

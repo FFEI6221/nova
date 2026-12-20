@@ -303,14 +303,17 @@ def check_engine(key: str, eng: Path) -> None:
         log("engine import check ok")
 
 
-def dotnet_publish(rid: str, out: Path) -> None:
+def dotnet_publish(rid: str, out: Path, single: bool = False) -> None:
+    """single: one executable with every .NET and native library inside (Windows/Linux), so the user's folder
+    shows the program, the engine folder and a few text files instead of hundreds of DLLs."""
     dotnet = shutil.which("dotnet") or str(Path.home() / ".dotnet" / "dotnet")
     env = dict(os.environ, DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1",
                DOTNET_ROOT=str(Path(dotnet).parent))
     log("dotnet publish", rid)
     subprocess.run([dotnet, "publish", str(APP / "Gx80Installer.csproj"), "-c", "Release", "-r", rid,
-                    "--self-contained", "true", "-p:PublishTrimmed=false", "-p:DebugType=none",
-                    "-o", str(out)], check=True, env=env)
+                    "--self-contained", "true", "-p:PublishTrimmed=false", "-p:DebugType=none"]
+                   + (["-p:PublishSingleFile=true", "-p:IncludeNativeLibrariesForSelfExtract=true"] if single else [])
+                   + ["-o", str(out)], check=True, env=env)
 
 
 # ------------------------------------------------------------------------------------------------ packaging
@@ -321,7 +324,10 @@ Unofficial community project. No warranty. Not made, endorsed or supported by Pa
 Licence: see LICENSE.txt (NOVA and this installer: MIT with the Commons Clause, free to use and share, not for
 sale). Third-party components: see THIRD-PARTY-NOTICES.txt.
 
-Prepares a Lumix DMC-GX80 / GX85 / GX7 Mark II for NOVA. You need: the camera with a fully charged battery, its USB
+Prepares a Lumix camera for NOVA:
+  - G80 / G85 / G81 (firmware 1.6)
+  - GX80 / GX85 / GX7 Mark II
+You need: the camera with a fully charged battery, its USB
 cable, its SD card (formatted in the camera, one photo taken) and a card reader. The installer asks for Panasonic's
 official firmware file when it needs it. Full guide: docs/INSTALL-FIRST-TIME.md
 """
@@ -446,7 +452,7 @@ def package(key: str, ver: str) -> Path:
         write_zip(stage, dest)
     else:
         top = stage / "NOVA-Installer"
-        dotnet_publish(rid, top)
+        dotnet_publish(rid, top, single=True)
         eng = build_engine(key, stage / "_engine")
         shutil.move(str(eng), str(top / "engine"))
         shutil.rmtree(stage / "_engine")

@@ -164,7 +164,7 @@ class TestRealFlowSimulated(FlowBase):
         flow, ui, _ = self.real_flow(cam, self.happy(cam, extra=extra), ram_key_fn=lambda prof: 0)
         self.assertEqual(flow.install(), EXIT_OK, ui.out.getvalue()[-2000:])
         self.assertIn("cable unplugged", ui.out.getvalue())
-        self.assertIn("PLAYBACK, AF/AE LOCK and the RIGHT arrow", ui.out.getvalue())   # service-mode hint
+        self.assertIn("ROM BACKUP", " ".join(ui.out.getvalue().split()))   # service-mode hint
 
     def test_camera_never_found_gives_up_cleanly(self):
         cam = FakeCamera(T, "stock")

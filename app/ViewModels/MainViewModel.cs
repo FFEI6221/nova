@@ -275,7 +275,10 @@ public sealed class MainViewModel : Observable
                 icon = m.Str("icon", "info"); style = m.Str("style", "normal");
                 button = m.Str("button", "Continue"); secondary = m.Str("secondary"); checkbox = m.Str("checkbox");
                 var n = 1;
-                foreach (var a in m.Lines("actions")) Actions.Add(new ActionVM { Number = n++, Text = a });
+                foreach (var a in m.Lines("actions"))
+                    Actions.Add(a.StartsWith("• ")
+                        ? new ActionVM { IsSub = true, Text = a }
+                        : new ActionVM { Number = n++, Text = a });
                 break;
             case "select":
                 _currentKey = m.Str("key");
