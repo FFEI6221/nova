@@ -12,10 +12,12 @@ Lumix G80 / G85 (firmware 1.6). Beta.
 Archive: `NOVA-1.0.10-g80-beta.zip`, SHA-256 `05da88b24c2fa949fe9300f6f2fd2ae73620cbae9d1801c0240a33b6a880c1f1`, loader API level `1`
 
 ### Fixed
-- **Card swap**: taking the card out and putting it back while NOVA ran could make the camera restart, or leave the
-  NOVA menu dead while the LUT label stayed on screen. The release zip of 1.0.9 and earlier carried an old card loader
-  (`GX80LDR.BIN`) without the check that NOVA is already running. This release carries the fixed loader, and the
-  release tool now refuses a loader that does not match the NOVA build.
+- **Card swap bug**: if you took the memory card out and put it back in (the same card or another one) while the
+  camera was on, the camera could restart by itself, or NOVA stopped responding: the NOVA menu no longer opened, while
+  the LUT label stayed on screen. Only switching the camera off and on helped.
+  Cause: the release zips up to 1.0.9 carried an old card loader (`GX80LDR.BIN`) that started NOVA a second time on
+  every card insert. This release carries the fixed loader, which sees that NOVA is already running. The release tool
+  now refuses a loader that does not match the NOVA build, so this cannot slip in again.
 
 ### Added
 - **NOVA puts itself on new cards.** Put a card without NOVA in while NOVA runs and the camera asks "Copy NOVA to this
@@ -23,7 +25,7 @@ Archive: `NOVA-1.0.10-g80-beta.zip`, SHA-256 `05da88b24c2fa949fe9300f6f2fd2ae736
   after a format). Cancel is selected first, so a stray button press writes nothing. Later: Tools > NOVA on this card.
 - **Updates from card to card.** A card with an older NOVA gets "Update NOVA on this card?". Its settings and films stay.
   A card with a newer NOVA is never touched. Works for cards made with this release or later (see Known issues).
-- **Keep NOVA for swap/format** (Tools). Does not format: it keeps all films, languages and themes in memory. After you
+- **Keep NOVA for swap/format** (Tools). Does not format: it keeps NOVA's films, languages and themes in memory. After you
   swap to a card without NOVA, or format this card with the camera's own Format, NOVA puts everything back without
   asking, once the camera is back on the shooting screen. Start it from live view, not playback.
 - Films that are not on the card (after a copy with only the active film) are greyed out in the film list and on the
@@ -32,7 +34,10 @@ Archive: `NOVA-1.0.10-g80-beta.zip`, SHA-256 `05da88b24c2fa949fe9300f6f2fd2ae736
 ### Known issues
 - Cards that still hold the 1.0.9 (or older) loader cannot be updated in the camera: putting one in while NOVA runs
   hits the old card-swap bug. Update those cards once by copying this release's zip onto them.
-- Your own LUTs in the `LUTS` folder are not copied to a new card yet. NOVA's own films are.
+- **Your own LUTs (the `.cube` files in the `LUTS` folder) are not supported yet**: they are not copied to a new card
+  and do not come back after a format, also not with Keep NOVA for swap/format. NOVA's own films and LUTs are. Keep a
+  copy of your `LUTS` folder on your computer and copy it back onto the new or formatted card. Planned for a later
+  release.
 - The other known issues of 1.0.9 still apply, except "formatting the card erases NOVA": use Keep NOVA for swap/format.
 
 ## [1.0.9-g80-beta] - 2026-12-20
