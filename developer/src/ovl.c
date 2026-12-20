@@ -285,10 +285,44 @@ static int tiles(hud_elem **pool, int *n, int max, int xs, int ys, int xe, int y
     return k;
 }
 #ifdef NOVA_G80
+/* 20 Dec 2026 (Smooth ISO stutter): nat_bg runs for every pixel NOVA writes, with IRQs off (hud.c task_lock). With a
+ * frame guide on it looped over up to ~70 rectangles a pixel; a readout redrawn every frame (Smooth ISO's changing ISO)
+ * then held IRQs off long enough to make the camera's frame-start gain update late: single frames 0.1-0.35 EV off in
+ * the recording (owner: gone with Frame Guide off). Now one lookup in a 2-bit map of the 360x240 GUI units (1 guide /
+ * safe area, 2 darkening), rebuilt by NOVA's task (ovl_tick) when a list changes; the loop stays as the fallback while
+ * the map is being rebuilt or for a pixel outside it. */
+#define NM_W 360
+#define NM_H 240
+static u8 nat_map[NM_H][NM_W / 4];
+static volatile int nat_map_ok, nat_map_dirty;
+static void nat_map_stale(void) { nat_map_ok = 0; nat_map_dirty = 1; __asm volatile("dmb ish" ::: "memory"); }
+static void nat_map_fill(volatile short (*r)[4], int n, u32 v)
+{
+    for (int i = 0; i < n; i++) {
+        int y0 = r[i][0], y1 = r[i][1], x0 = r[i][2], x1 = r[i][3];
+        if (y0 < 0) y0 = 0; if (x0 < 0) x0 = 0; if (y1 > NM_H) y1 = NM_H; if (x1 > NM_W) x1 = NM_W;
+        for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) {
+            u8 *p = &nat_map[y][x >> 2]; int sh = (x & 3) * 2; *p = (u8)((*p & ~(3u << sh)) | (v << sh)); }
+    }
+}
+static void nat_map_build(void)            /* NOVA task, no lock */
+{
+    if (!nat_map_dirty) return;
+    nat_map_dirty = 0; nat_map_ok = 0; __asm volatile("dmb ish" ::: "memory");
+    for (int y = 0; y < NM_H; y++) for (int x = 0; x < NM_W / 4; x++) nat_map[y][x] = 0;
+    nat_map_fill(nat_d, nat_dn, 2);                                      /* lowest priority first: lines win over darkening */
+    nat_map_fill(nat_s, nat_sn, 1); nat_map_fill(nat_r, nat_n, 1);
+    __asm volatile("dmb ish" ::: "memory");
+    if (!nat_map_dirty) nat_map_ok = 1;
+}
 /* the word the camera's pass left at LCD pixel (x,y): a guide line over a band, or 0 (NOVA's readouts blend onto it) */
 u32 nat_bg(int x, int y)
 {
     int ux = x >> 1, uy = y >> 1;
+    if (nat_map_ok && (unsigned)ux < NM_W && (unsigned)uy < NM_H) {
+        u32 v = (nat_map[uy][ux >> 2] >> ((ux & 3) * 2)) & 3u;
+        return v == 1 ? nat_rgba : v == 2 ? nat_drgba : 0;
+    }
     for (int i = 0, n = nat_n; i < n; i++) if (uy >= nat_r[i][0] && uy < nat_r[i][1] && ux >= nat_r[i][2] && ux < nat_r[i][3]) return nat_rgba;
     for (int i = 0, n = nat_sn; i < n; i++) if (uy >= nat_s[i][0] && uy < nat_s[i][1] && ux >= nat_s[i][2] && ux < nat_s[i][3]) return nat_rgba;
     for (int i = 0, n = nat_dn; i < n; i++) if (uy >= nat_d[i][0] && uy < nat_d[i][1] && ux >= nat_d[i][2] && ux < nat_d[i][3]) return nat_drgba;
@@ -311,7 +345,7 @@ static void dim_update(void)
     for (int i = 0; i < NDIM; i++) if (e_dim[i]) e_dim[i]->want = 0;
 #ifdef NOVA_G80
     if (nat_hooked == 1) {                                               /* 19 Dec: drawn by the camera's GUI pass, under its icons */
-        nat_dn = 0; __asm volatile("dmb ish" ::: "memory");
+        nat_map_stale(); nat_dn = 0; __asm volatile("dmb ish" ::: "memory");
         u32 m = col >= 255u ? 0x000100ffu : col;                         /* the camera drops the marker green on a see-through */
         nat_drgba = m; hud_set_dim_mark(m);                              /* colour (19 Dec: wrote 00000066 for 00010066) */
         int k = 0; short (*d)[4] = (short (*)[4])nat_d;
@@ -344,7 +378,7 @@ static void safe_update(void)
     for (int i = 0; i < NSAFE; i++) if (e_safe[i]) e_safe[i]->want = 0;
 #ifdef NOVA_G80
     if (nat_hooked == 1) {                                               /* 19 Dec: drawn by the camera's GUI pass, like the guides */
-        nat_sn = 0; __asm volatile("dmb ish" ::: "memory");
+        nat_map_stale(); nat_sn = 0; __asm volatile("dmb ish" ::: "memory");
         int k = 0;
         if (cfg.safe == 1 || cfg.safe == 2) {
             int pc = cfg.safe == 1 ? 5 : 10, w = x1 - x0, h = y1 - y0, l = x0 + w * pc / 100, r = x1 - w * pc / 100, t = y0 + h * pc / 100, bo = y1 - h * pc / 100;
@@ -397,7 +431,7 @@ static void guides_update(void)
     if (key == g_key) return;
 #ifdef NOVA_G80
     if (nat_hooked == 1) {                                               /* 19 Dec: drawn by the camera's own GUI pass */
-        nat_n = 0; __asm volatile("dmb ish" ::: "memory");
+        nat_map_stale(); nat_n = 0; __asm volatile("dmb ish" ::: "memory");
         { u32 m = (osd(feat_guide_colour()) & 0xfefefe00u) | 0x000100ffu; nat_rgba = m; hud_set_under_mark(m); }   /* readouts draw over these */
         int n = nat_build(kind, x0, y0, x1, y1, a, b, ca, cb); __asm volatile("dmb ish" ::: "memory"); nat_n = n; nat_redraw = 1;
         kind = 0;                                                        /* NOVA's own pieces off */
@@ -477,6 +511,14 @@ void ovl_tick(u32 now)
     if (!ready || !hud_installed()) { if (!want_any || !ovl_init()) return; }
     /* chip */
     int same = k == chip_kind; for (int i = 0; same && (t[i] || chip_txt[i]); i++) if (t[i] != chip_txt[i]) same = 0;
+#ifdef NOVA_G80
+    /* 20 Dec 2026 (owner): while recording, a readout whose value changes (Smooth ISO's ISO, every frame in a glide) is
+     * redrawn at most 10 times a second: each redraw is HUD work with IRQs off. The picture's gain still changes every
+     * frame; only the number on screen follows at 10 Hz. A change of kind (message, mode) is shown at once. */
+    { static u32 chip_t;
+      if (!same && k == chip_kind && p_recording() && (u32)(now - chip_t) < 100u) same = 1;
+      if (!same) chip_t = now; }
+#endif
     if (!same) { for (int i = 0; i < 80; i++) { chip_txt[i] = t[i]; if (!t[i]) break; } chip_kind = k; hud_invalidate(e_chip); }
     { int boot = (k & 0xff) == 5 || (k & 0xff) == 6;
 #ifdef NOVA_G80
@@ -526,6 +568,9 @@ void ovl_tick(u32 now)
     for (int i = 0; i < NREC; i++) if (e_rec[i] && (e_rec[i]->want != 0) != rf) e_rec[i]->want = rf;
     /* frame guides, darkening outside them, safe area */
     guides_update(); dim_update(); safe_update();
+#ifdef NOVA_G80
+    nat_map_build();
+#endif
     hud_tick(now);
 }
 /* menu opens / closes (fw.c): elements hidden by the HUD's menu-frame mode; the band goes back to the menu */
