@@ -10,8 +10,10 @@ SECTIONS { . = 0x822000;
   .data ALIGN(__data_load + SIZEOF(.data), 64) : AT(__data_load) { __data_start = .; *(.data*) . = ALIGN(4); __data_end = .; }
   ASSERT(__data_end - __data_start <= 0x2000, ".data grew past its 8 KiB slot: raise the gap in the linker scripts")
   . = ALIGN(4); __bss_start = .; .bss : { *(.bss*) *(COMMON) } . = ALIGN(4); __bss_end = .; _end = .;
-  ASSERT(_end <= 0x91f000, "G80: NOVA overlaps the breadcrumbs at 0x91f000 / postboot1 at 0x920000")
+  ASSERT(_end <= 0x918000, "G80: NOVA overlaps its unhook journal at 0x918000 (src/unhook.h NJ_AT; breadcrumbs 0x91f000)")
   ASSERT(__data_load + (__data_end - __data_start) - 0x822000 <= 0xfd000, "G80: payload file > stage 1 read limit 0xfd000")
+  .g80scratch 0x91d700 (NOLOAD) : { __g80scratch_start = .; *(.g80scratch) . = ALIGN(4); __g80scratch_end = .; }
+  ASSERT(__g80scratch_end <= 0x91f000, "G80: .g80scratch overlaps the breadcrumbs at 0x91f000")
   .far 0x91f800 (NOLOAD) : { __far_start = .; *(.far) . = ALIGN(4); __far_end = .; }
   ASSERT(__far_end == __far_start, "G80: no FAR region (GX80's 0x7dd300.. is G80 program data)")
   /DISCARD/ : { *(.ARM.exidx*) *(.ARM.attributes) *(.comment) *(.note*) } }

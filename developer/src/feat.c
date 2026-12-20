@@ -1389,7 +1389,13 @@ void feat_defaults(void)
     EXTRA_ITEMS(X)
 #undef X
 }
+#ifdef NOVA_G80
+/* 20 Dec 2026: on G80 outside the image and BSS, in the free 0x91d700..0x91f000 between the unhook journal's end and the
+ * breadcrumbs (g80_payload.ld .g80scratch, NOLOAD: not zeroed; every user writes it before reading) */
+char nova_scratch[NOVA_SCRATCH] __attribute__((aligned(4), section(".g80scratch")));
+#else
 char nova_scratch[NOVA_SCRATCH] __attribute__((aligned(4)));
+#endif
 static const char CFG_PATH[] = "a:\\NOVA.CFG", NEW_PATH[] = "a:\\NOVA.NEW";
 static const char CFG_HEAD[] = "# NOVA settings v2: written by NOVA automatically. One key per line; unknown keys are ignored; delete the file for defaults.\n";
 static u32 fnv(const char *b, int n) { u32 h = 0x811c9dc5u; for (int i = 0; i < n; i++) h = (h ^ (u8)b[i]) * 0x01000193u; return h; }
@@ -1457,6 +1463,72 @@ void feat_autosave_tick(u32 now, int open)
     if (!cfg_write_safe_now(open)) { cfg_stats[3]++; return; }
     as_force = 0; cfg_write_now();
 }
+/* ---- LUT pack changes with the card (20 Dec 2026): the list was built from the start-up card's NOVALUTS.BIN; a card with
+ * another pack (the card keeper's mini pack, or the full pack again) gets the whole list rescanned, the Live LUT found
+ * again by name, and the film / LUT tables reloaded (same index, other pack: a cached table would be stale). */
+static int pack_count(void)                      /* records in a:\NOVALUTS.BIN as luts_scan() counts them, 0 = none */
+{
+    u8 hd[8]; int n = 0;
+    if (p_fopen(LUT_PATH) == 0) { if (p_fread(hd, 8) == 8 && hd[0] == 'N' && hd[1] == 'L' && hd[2] == 'U' && hd[3] == 'T' && (hd[6] | hd[7] << 8) == LUT_REC) n = hd[4] | hd[5] << 8; p_fclose(); }
+    return n > MAXLUT ? MAXLUT : n;
+}
+static void luts_rescan_all(void)
+{
+    char keep[20]; keep[0] = 0;
+    if (cfg.lut > 0 && cfg.lut <= n_luts) for (int k = 0; k < 20; k++) keep[k] = lut_name[cfg.lut - 1][k];
+    luts_scan(); lut_loaded = -1; film_key = -1;
+    int f = 0; if (keep[0]) for (int i = 0; i < n_luts && !f; i++) if (name19(lut_name[i], keep)) f = i + 1;
+    feat_lut_select(f);                          /* re-applies the look: film and LUT read from this card's pack */
+}
+#ifdef NOVA_G80
+/* ---- card keeper, option 1 (20 Dec 2026, memory g80-card-keeper-design): a card without NOVA that goes in while NOVA
+ * runs gets NOVAG80.BIN (from RAM), a mini NOVALUTS.BIN with only the film and Live LUT that are on, NOVA.CFG, and
+ * GX80LDR.BIN last (fw.c p_keeper_*). Once per card event, with the NOVA.CFG save rules (no menu, no recording, shooting
+ * screen, 4 s after a shutter press). A card that holds NOVAG80.BIN or GX80LDR.BIN (any version) is left alone.
+ * The mini pack: the film's record under its canonical name (feat_film_lut_index finds it by name, variants then read
+ * that record: the variant that was on), the Live LUT under its list name (NOVA.CFG's lutname finds it). Built-in V-Log
+ * tables need no record; a Live LUT on base V-Log L (its table is composed with the lift) is not copied. */
+int p_keeper_nova(void); int p_keeper_loader(void); int p_keeper_write(const char *path, const void *src, u32 len);
+int p_card_has(const char *path); void p_keeper_init(void); int p_keeper_cleanup(void);
+static int kk_due; static u32 kk_seen; static int kk_init;
+static void keeper_rec(u8 *r, const char *name, int group, const u8 *tab)
+{
+    p_memset(r, 0, LUT_REC);
+    for (int k = 0; k < 19 && name[k]; k++) r[k] = (u8)name[k];
+    r[20] = (u8)group; p_memcpy(r + 24, tab, 2187);
+}
+static int keeper_pack(void)
+{
+    u32 wl; u8 *w = (u8 *)p_scratch(&wl); if (wl < 8u + 2u * LUT_REC) return -1;
+    int n = 0; const char *film = 0;
+    if (lutfilm_active() && looks[cfg.look - 1].lutname) {
+        const look *L = &looks[cfg.look - 1]; film = L->lutname;
+        keeper_rec(w + 8, film, L->lut < n_pack_luts ? lut_group[L->lut] : 0, film_tab); n++; }
+    int li = cfg.lut - 1;
+    if (cfg.lut > 0 && li == lut_loaded && lut_loaded_base == 0 && (li < n_pack_luts || li >= first_gx3) && !(film && name19(lut_name[li], film))) {
+        keeper_rec(w + 8 + (u32)n * LUT_REC, lut_name[li], li < n_pack_luts ? lut_group[li] : LUT_GROUP_CARD, lut_tab); n++; }
+    if (!n) return 0;
+    w[0] = 'N'; w[1] = 'L'; w[2] = 'U'; w[3] = 'T'; w[4] = (u8)n; w[5] = 0; w[6] = (u8)(LUT_REC & 255); w[7] = (u8)(LUT_REC >> 8);
+    return p_keeper_write(LUT_PATH, w, 8u + (u32)n * LUT_REC);
+}
+static int keeper_busy(void) { return kk_due; }
+static void keeper_tick(int open)
+{
+    extern volatile u32 nova_card_events; extern int nova_fs_ok(void);
+    if (!kk_init) { kk_init = 1; kk_seen = nova_card_events; p_keeper_init(); }   /* the image hash as loaded */
+    if (nova_card_events != kk_seen) { kk_seen = nova_card_events; kk_due = 1; }
+    { int c = p_keeper_cleanup(); if (c < 0) return; if (c > 0) kk_due = 1; }   /* a copy stopped by a recording: retry */
+    if (!kk_due || !nova_fs_ok() || !cfg_write_safe_now(open)) return;
+    kk_due = 0;                                  /* once per card event, also when it fails (a locked card is not retried) */
+    if (p_card_has("a:\\GX80LDR.BIN")) return; /* a loader (any version, also a GX80 card): left alone. A NOVAG80.BIN without
+                                                    one is an interrupted copy (the loader is written last): written again */
+    int r = p_keeper_nova();
+    if (r == 0) { keeper_pack(); cfg_write_now(); r = p_keeper_loader(); }        /* pack and settings: NOVA starts without them too */
+    if (r == -3) return;                         /* stopped by a recording / shutter press: p_keeper_cleanup, then again */
+    set_status(r == 0 ? "NOVA copied to this card" : r == -2 ? "NOVA not copied: its memory copy changed" : "NOVA not copied: card full, locked or removed");
+    menu_toast(feat_status(), 3000);
+}
+#endif
 /* b21 (F.43): camera settings (NOVACSnn.BIN, G9 port 4) saved automatically and reloaded at NOVA start, switch
  * "Auto save + reload" (default on). Reload: at start-up, only when the file is valid and differs from the camera's current
  * settings (firmware apply chain in the UI task, g9cs_restore). Save: when the settings differ from the file for 10 s,
@@ -1603,6 +1675,9 @@ void feat_tick(u32 now, int open)
       (void)key_t; if (!open) { u32 t0 = p_ticks(); cube_cache_step(); step_max(3, t0); } }   /* b26: never while a menu is open */
     { static u32 lt; if (nova_running() && now - lt >= 500) { lt = now; int l0 = i18n_lang(); i18n_tick(); if (i18n_lang() != l0) { extern void pages_lang_names(void); pages_lang_names(); } } }   /* phase 4: Auto follows the camera */
     static u32 slow; if (now - slow >= 150) { slow = now; c24_poll();
+#if KP_PROBE
+        { extern void kp_poll(u32 now); kp_poll(now); }                     /* card keeper probe (fw.c) */
+#endif
         if (!c24_state_get() && cfg.c24) {             /* [video-fix] say why it was undone */
             int why = c24_reason_get(); cfg.c24 = 0;
             set_status(why == 1 ? "4K 24p off: Rec Quality was changed" : why == 2 ? "4K 24p off: the camera did not keep Rec Quality 4K 24p (qid 0x28)"
@@ -1618,7 +1693,13 @@ void feat_tick(u32 now, int open)
 #endif
         { extern volatile u32 nova_card_events; extern int nova_fs_ok(void); static u32 ce_seen;   /* b20 (D.24): card back in: rescan its LUTs */
           extern void pages_luts_changed(void); static int was_open;
+#ifdef NOVA_G80
+          keeper_tick(open);                    /* card keeper first: the rescan below would drop the film / LUT the copy needs */
+          if (nova_card_events != ce_seen && !open && !keeper_busy() && nova_fs_ok() && p_peek8(0x01d78682u)) { u32 t0 = p_ticks(); ce_seen = nova_card_events;
+              { int pc = pack_count(); if (pc > 0 && pc != n_pack_luts) luts_rescan_all(); else luts_rescan_card(); }   /* no pack: keep the cached look */ pages_luts_changed(); step_max(4, t0); }
+#else
           if (nova_card_events != ce_seen && !open && nova_fs_ok() && p_peek8(0x01d78682u)) { u32 t0 = p_ticks(); ce_seen = nova_card_events; luts_rescan_card(); pages_luts_changed(); step_max(4, t0); }
+#endif
           /* b26: no rescan when the menu opens any more (16 opens + a directory listing on the menu's task); the card part is
            * rescanned when the card comes back (menu closed) */
           was_open = open; }

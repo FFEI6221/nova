@@ -222,6 +222,9 @@ G80_LAYOUT = [
     ("src/natmenu.c", "{0x00a0a380u, 0x71d6f641u}", "{0x00a0a380u, 0x0162f242u}", 1),
     ("build.sh", "-O3 ", "-Oz -DT2_POOL_BYTES=16u -DT2_MAX_PATCH=16 ", 1),
     ("build.sh", 'LIST="fw ', 'LIST="fw aeabi_rt ', 1),
+    # 20 Dec 2026 card keeper: the payload embeds the stage 1 built from this tree (fw.c .incbin out/GX80LDR_s1.BIN), so a
+    # card NOVA writes always gets the loader that matches this build (1.0.9 shipped a stale one from out/g80/keep)
+    ("build.sh", 'FLAVOUR=${FLAVOUR:-both}\n', 'sh tools/port13/mk_stage1.sh out/GX80LDR_s1.BIN || exit 1\nFLAVOUR=${FLAVOUR:-both}\n', 1),
     ("nova.ld", ".far 0x7dd300 ", ".far 0x913000 ", 1),
     ("nova.ld", "__far_end <= 0x800000", "__far_end <= 0x918000", 1),
     ("nova.ld", "_end <= 0x910000", "_end <= 0x920000", 1),

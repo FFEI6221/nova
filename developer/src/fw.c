@@ -341,6 +341,173 @@ int p_ip_hook(int on)
 }
 u32 p_ip_calls(void) { return nova_ip_calls; }
 int p_arena_free(void) { return p_peek32(0x03c5b1f4) == 0x18 && !st_recording(); }      /* current memory mode (what memmode_get 0x2b6fca returns) == live view in recording mode */
+#ifdef NOVA_G80
+/* ---- card keeper (20 Dec 2026, G80): put NOVA back on a card that lacks it (option 1, memory g80-card-keeper-design) ----
+ * NOVAG80.BIN is written from NOVA's own file image in RAM: the linker keeps code, constants and the .data initialiser
+ * unchanged after the load (g80_payload.ld: live .data runs outside the image), only the .loadmark word reads 0 instead of
+ * 'LOAD' (probe 20 Dec: 542640 bytes compared, only those 4 differ). A hash of the image taken at start-up must still match
+ * when copying. GX80LDR.BIN is the stage 1 built with this payload (out/GX80LDR_s1.BIN, embedded below), so a new card
+ * always gets the loader with the alive check. Write order: NOVAG80.BIN, then the caller's files, then GX80LDR.BIN last
+ * (a card without the loader boots stock: the safe failure). Every write is streamed in chunks and stops when the card
+ * leaves or a recording starts (b20: a NOVA file call blocked inside the file system while the camera recorded). */
+__asm__(".section .rodata.g80s1,\"a\"\n.balign 4\n.global g80_s1_img\ng80_s1_img:\n.incbin \"out/GX80LDR_s1.BIN\"\n"
+        ".global g80_s1_img_end\ng80_s1_img_end:\n.previous\n");
+extern const u8 g80_s1_img[], g80_s1_img_end[];
+extern volatile u32 nova_loadmark; int nova_entry(void *arg);
+#define KK_CHUNK 0x4000u
+static fs_file kk_f; static int kk_open; static u32 kk_hw, kk_img_h0, kk_ev; static const char *kk_path;
+static u32 kk_fnv(u32 h, const u8 *p, u32 n) { for (u32 i = 0; i < n; i++) h = (h ^ p[i]) * 0x01000193u; return h; }
+static u32 kk_base(void) { return ((u32)nova_entry & ~1u) - 8u; }      /* the file image starts 8 bytes (GXLD header) before the entry */
+static u32 kk_len(void) { extern u32 __data_start[], __data_end[], __data_load[]; return (u32)__data_load + ((u32)__data_end - (u32)__data_start) - kk_base(); }
+static u32 kk_img_hash(void)                     /* the image as the file holds it: the loadmark word counted as 'LOAD' */
+{
+    u32 b = kk_base(), n = kk_len(), lm = (u32)&nova_loadmark - b; static const u32 load = 0x44414f4cu;
+    u32 h = kk_fnv(0x811c9dc5u, (const u8 *)b, lm); h = kk_fnv(h, (const u8 *)&load, 4); return kk_fnv(h, (const u8 *)(b + lm + 4), n - lm - 4);
+}
+void p_keeper_init(void) { if (!kk_img_h0) kk_img_h0 = kk_img_hash(); }   /* NOVA task, soon after start (image as loaded) */
+static int kk_card_same(void) { return st_card_present() && nova_card_events == kk_ev; }   /* the card the write began on */
+static int kk_safe(void) { return kk_card_same() && !st_recording() && !(nova_raw_keys() & 0x03); }   /* no recording, no shutter press */
+static int kk_begin(const char *path)
+{
+    if (kk_open || !nova_fs_ok()) return -1;
+    kk_ev = nova_card_events; kk_path = path;
+    if (fs_open(&kk_f, path, 1, 1)) return -1;
+    kk_open = 1; kk_hw = 0x811c9dc5u; return 0;
+}
+static int kk_put(const void *src, u32 len)
+{
+    const u8 *p = (const u8 *)src;
+    while (len) {
+        u32 c = len > KK_CHUNK ? KK_CHUNK : len;
+        if (!kk_open || !kk_safe()) return -1;
+        S.heartbeat = 0; disp_alive();
+        if ((u32)fs_write(&kk_f, p, c) != c) return -1;
+        kk_hw = kk_fnv(kk_hw, p, c); p += c; len -= c;
+    }
+    return 0;
+}
+static int kk_end(int ok, const char *path)       /* 0 = written and read back equal; -1 failed (file removed);
+                                                     -3 stopped by a recording / shutter press: p_keeper_cleanup() finishes later */
+{
+    if (!ok) {
+        if (!kk_card_same()) { kk_open = 0; return -1; }                 /* card gone: drop the stale handle (as p_fopen's stream) */
+        if (!kk_safe()) return -3;                                       /* camera busy: no file call now (b20), handle kept */
+        fs_close(&kk_f); kk_open = 0; p_file_remove(path); return -1;
+    }
+    fs_close(&kk_f); kk_open = 0;
+    {                                     /* read back through the band buffer (free between frames, NOVA task) */
+        u32 wl; u8 *w = (u8 *)p_scratch(&wl); u32 h = 0x811c9dc5u; int n;
+        if (p_fopen(path)) ok = 0;
+        else { while ((n = p_fread(w, wl > KK_CHUNK ? KK_CHUNK : wl)) > 0) h = kk_fnv(h, w, (u32)n); p_fclose(); ok = h == kk_hw; }
+    }
+    if (!ok && kk_safe()) p_file_remove(path);
+    return ok ? 0 : -1;
+}
+int p_keeper_cleanup(void)                        /* a write stopped by a busy camera: 0 none, 1 finished (retry), -1 still waiting */
+{
+    if (!kk_open) return 0;
+    if (!kk_card_same()) { kk_open = 0; return 1; }
+    if (!nova_fs_ok() || !kk_safe()) return -1;
+    fs_close(&kk_f); kk_open = 0; p_file_remove(kk_path); return 1;
+}
+int p_keeper_write(const char *path, const void *src, u32 len) { if (kk_begin(path)) return -1; return kk_end(kk_put(src, len) == 0, path); }
+int p_keeper_nova(void)                           /* a:\NOVAG80.BIN from RAM: 0 ok, -2 image changed since start, -1 write failed */
+{
+    if (!kk_img_h0 || kk_img_hash() != kk_img_h0) return -2;
+    u32 b = kk_base(), n = kk_len(), lm = (u32)&nova_loadmark - b; static const u32 load = 0x44414f4cu;
+    if (kk_begin("a:\\NOVAG80.BIN")) return -1;
+    int ok = kk_put((const void *)b, lm) == 0 && kk_put(&load, 4) == 0 && kk_put((const void *)(b + lm + 4), n - lm - 4) == 0;
+    return kk_end(ok, "a:\\NOVAG80.BIN");
+}
+int p_keeper_loader(void) { return p_keeper_write("a:\\GX80LDR.BIN", g80_s1_img, (u32)(g80_s1_img_end - g80_s1_img)); }   /* last */
+int p_card_has(const char *path) { if (p_fopen(path)) return 0; p_fclose(); return 1; }
+#endif
+/* 20 Dec 2026 card keeper probe (KP_PROBE 1 = test build only, read-only). Two questions for "put NOVA back on a fresh
+ * card" (design: memory g80-card-keeper-design):
+ *  1. image: does NOVA's file image in RAM (base .. __data_load + .data) still equal a:\NOVAG80.BIN? Expected: equal
+ *     except the .loadmark word ('LOAD' in the file, 0 in RAM). Checked once, the first time the card is usable.
+ *  2. buffer: is RAM that could hold ~0.9 MB (NOVALUTS + NOVALANG) left untouched while the card is out and while the
+ *     camera formats? Read-only checksums of 16 x 1 MiB blocks of the R1 arena (UCAM_ARENA 0x0c000000, used by the
+ *     webcam in memory mode 0x18) and of 0x91d700..0x91f000 (between the journal end and the breadcrumbs), every slow
+ *     tick (~150 ms). A checksum that changes rules the block out; an unchanged one does not prove it free (a second,
+ *     writing probe would). Sampled lines are cleaned + invalidated first so DMA writes are seen.
+ * Log: a ring of state changes (memory mode, card, recording, blocks changed) written to a:\KPPRB.BIN once at start-up
+ * and after every card re-insert (never in between: the camera may be formatting the card). Read with developer/tools/kpprobe.py. */
+#if KP_PROBE
+/* v2 (20 Dec, after the camera rebooted on card re-insert and the log was lost): the log lives at a fixed address in the
+ * breadcrumb page (0x91f100, above _end, below the empty FAR at 0x91f800), cache-cleaned on every change, so if RAM
+ * survives a self-restart the next start saves it as a:\KPPRV.BIN first. `step` says what the probe was doing.
+ * Lighter scan: one word per 4 KiB, a 1 ms yield after each 1 MiB block. */
+#define KP_N    80
+#define KP_BLK  16
+#define KP_ARENA 0x0c000000u
+#define KP_GAP0 0x0091d700u
+#define KP_GAP1 0x0091f000u
+#define KP_MAGIC 0x3250504bu                                                    /* "KPP2" */
+typedef struct { u32 t0, t1, mask; u16 n; u8 mm, fl; } kp_e_t;                 /* 16 B: first / last tick, blocks changed */
+typedef struct { u32 magic, n, idx, esz, img_len, img_diff, img_first, img_lm, img_state, samples, writes, step, boot, t_last;
+                 u32 ever[2]; kp_e_t e[KP_N]; } kp_t;                           /* ever[0] changed with card in, [1] card out */
+#define kp (*(kp_t *)0x0091f100u)
+static u32 kp_h[KP_BLK + 1], kp_last_w, kp_dirty, kp_t0; static int kp_state;  /* 0 first call, 1 saving the previous log, 2 on */
+extern u32 __data_start[], __data_end[], __data_load[];
+extern volatile u32 nova_loadmark; int nova_entry(void *arg);
+static void kp_flush(void) { dcache_clean((void *)&kp, sizeof(kp_t)); }
+static void kp_step(u32 s, u32 now) { kp.step = s; kp.t_last = now; dcache_clean((void *)&kp, 64); }
+static u32 kp_hash(u32 a, u32 len, u32 step)
+{
+    u32 h = 0x811c9dc5u;
+    for (u32 o = 0; o < len; o += step) {
+        __asm__ volatile("mcr p15, 0, %0, c7, c14, 1" :: "r"((a + o) & ~63u) : "memory");   /* DCCIMVAC: see DMA writes */
+        h = (h ^ *(volatile u32 *)(a + o)) * 0x01000193u; }
+    __asm__ volatile("dsb" ::: "memory");
+    return h;
+}
+static void kp_image(void)                       /* 1: RAM image vs a:\NOVAG80.BIN, once */
+{
+    u32 base = ((u32)nova_entry & ~1u) - 8u, len = (u32)__data_load + ((u32)__data_end - (u32)__data_start) - base;
+    u32 wl; u8 *w = (u8 *)p_scratch(&wl); if (wl > 0x8000u) wl = 0x8000u;
+    kp.img_len = len; kp.img_first = 0xffffffffu; kp.img_lm = (u32)&nova_loadmark - base;
+    if (p_fopen("a:\\NOVAG80.BIN")) { kp.img_state = 2; return; }
+    u32 off = 0; int n;
+    while (off < len && (n = p_fread(w, wl)) > 0) {
+        for (int i = 0; i < n && off + (u32)i < len; i++)
+            if (w[i] != *(volatile u8 *)(base + off + (u32)i)) { kp.img_diff++; if (kp.img_first == 0xffffffffu) kp.img_first = off + (u32)i; }
+        off += (u32)n; }
+    p_fclose();
+    kp.img_state = off >= len ? 1 : 3;                 /* 1 compared, 3 file shorter than the image */
+}
+static void kp_log(u32 now, u32 mask, int mm, int fl)
+{
+    kp_e_t *p = kp.n ? &kp.e[(kp.idx + KP_N - 1) % KP_N] : 0;
+    if (p && p->mask == mask && p->mm == (u8)mm && p->fl == (u8)fl) { p->t1 = now; if (p->n < 0xffff) p->n++; return; }
+    kp_e_t *x = &kp.e[kp.idx]; x->t0 = x->t1 = now; x->mask = mask; x->n = 1; x->mm = (u8)mm; x->fl = (u8)fl;
+    kp.idx = (kp.idx + 1) % KP_N; if (kp.n < KP_N) kp.n++; kp_dirty = 1;
+}
+void kp_poll(u32 now)                            /* NOVA task, slow tick */
+{
+    int card = st_card_present(), rec = st_recording(), mm = (int)p_peek32(0x03c5b1f4);
+    if (kp_state == 0) { kp_t0 = now; kp_state = kp.magic == KP_MAGIC && kp.esz == sizeof(kp_e_t) && kp.n <= KP_N ? 1 : 2;
+        if (kp_state == 2) { u32 b = 0; p_memset(&kp, 0, sizeof(kp_t)); kp.magic = KP_MAGIC; kp.esz = sizeof(kp_e_t); kp.boot = b; kp_flush(); } }
+    if (kp_state == 1) {                         /* the previous start's log survived in RAM: save it before anything else */
+        int done = card && nova_fs_ok() && p_file_write("a:\\KPPRV.BIN", &kp, sizeof(kp_t)) > 0;
+        if (!done && now - kp_t0 < 20000u) return;
+        u32 b = kp.boot + 1; p_memset(&kp, 0, sizeof(kp_t)); kp.magic = KP_MAGIC; kp.esz = sizeof(kp_e_t); kp.boot = b; kp_flush(); kp_state = 2; }
+    u32 mask = 0;
+    kp_step(1, now);
+    for (int b = 0; b < KP_BLK; b++) { u32 h = kp_hash(KP_ARENA + ((u32)b << 20), 1u << 20, 4096); if (kp.samples && h != kp_h[b]) mask |= 1u << b; kp_h[b] = h; dly_tsk(1); }
+    kp_step(2, now);
+    { u32 h = kp_hash(KP_GAP0, KP_GAP1 - KP_GAP0, 4); if (kp.samples && h != kp_h[KP_BLK]) mask |= 1u << KP_BLK; kp_h[KP_BLK] = h; }
+    kp.samples++; kp.ever[card ? 0 : 1] |= mask;
+    kp_log(now, mask, mm, (card ? 1 : 0) | (rec ? 2 : 0) | (p_arena_free() ? 4 : 0));
+    kp_step(0, now); kp_flush();
+    if (!card || !nova_fs_ok()) return;
+    if (!kp.img_state) { kp_step(3, now); kp_image(); kp_dirty = 1; kp_step(0, now); }
+    /* write only at start-up and after a card re-insert: never while the camera may be formatting the card */
+    if (kp_dirty && (kp.writes == 0 || nova_card_events != kp_last_w)) {
+        kp_step(4, now); kp.writes++; if (p_file_write("a:\\KPPRB.BIN", &kp, sizeof(kp_t)) > 0) kp_dirty = 0;
+        kp_last_w = nova_card_events; kp_step(0, now); kp_flush(); }
+}
+#endif
 /* ---- native UI integration (native.c): calls in the UI task, Cinelike in the camera's own menu, an Fn button for NOVA ---- */
 int p_ui_call(u32 fn, u32 a0, u32 a1, u32 a2, u32 a3) { if (ui_hook_enable() < 0) return -1; return ui_call(fn, a0, a1, a2, a3); }
 static void sleep_ms(u32 ms) { S.heartbeat = 0; disp_alive(); dly_tsk(ms ? ms : 1); }   /* also declared above p_block_flip */
