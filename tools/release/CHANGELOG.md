@@ -20,14 +20,17 @@ Archive: `NOVA-1.0.10-g80-beta.zip`, SHA-256 `05da88b24c2fa949fe9300f6f2fd2ae736
   now refuses a loader that does not match the NOVA build, so this cannot slip in again.
 
 ### Added
+- **Keep NOVA for swap/format** (Tools). Does not format: it keeps NOVA's films, languages and themes in memory,
+  including all film sims and LUTs that come with NOVA (your own LUTs are not supported yet, see Known issues). After
+  you swap to a card without NOVA, or format this card with the camera's own Format, NOVA puts everything back without
+  asking, once the camera is back on the shooting screen.
 - **NOVA puts itself on new cards.** Put a card without NOVA in while NOVA runs and the camera asks "Copy NOVA to this
-  card?". Yes copies NOVA, its loader, your settings and the film and LUT that are on (from memory, so also right
-  after a format). Cancel is selected first, so a stray button press writes nothing. Later: Tools > NOVA on this card.
+  card?". Yes copies NOVA, its loader and your settings. Without Keep NOVA for swap/format first, it only restores the
+  film sim and LUT that are active at that moment (from memory, so also right after a format); the other films show
+  as greyed out on that card. Cancel is selected first, so a stray button press writes nothing. Later: Tools > NOVA on
+  this card.
 - **Updates from card to card.** A card with an older NOVA gets "Update NOVA on this card?". Its settings and films stay.
   A card with a newer NOVA is never touched. Works for cards made with this release or later (see Known issues).
-- **Keep NOVA for swap/format** (Tools). Does not format: it keeps NOVA's films, languages and themes in memory. After you
-  swap to a card without NOVA, or format this card with the camera's own Format, NOVA puts everything back without
-  asking, once the camera is back on the shooting screen. Start it from live view, not playback.
 - Films that are not on the card (after a copy with only the active film) are greyed out in the film list and on the
   film shelf (dimmed roll, grey title, NOT ON CARD), and say why when you pick one.
 
