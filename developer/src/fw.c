@@ -423,6 +423,28 @@ int p_keeper_nova(void)                           /* a:\NOVAG80.BIN from RAM: 0 
     return kk_end(ok, "a:\\NOVAG80.BIN");
 }
 int p_keeper_loader(void) { return p_keeper_write("a:\\GX80LDR.BIN", g80_s1_img, (u32)(g80_s1_img_end - g80_s1_img)); }   /* last */
+/* NOVA version (20 Dec 2026, src/nova_ver.h): the last 16 bytes of NOVAG80.BIN are {'NVER', version, ~version, 0}
+ * (g80_payload.ld puts .nver at the end of .data, the end of the file). A card file without them is older (<= 1.0.9). */
+#include "nova_ver.h"
+__attribute__((section(".nver"), used)) const u32 nova_ver_trailer[4] = { 0x5245564eu, NOVA_G80_VER, ~NOVA_G80_VER, 0 };
+u32 p_nova_ver(void) { return nova_ver_trailer[1]; }
+int p_card_nova_ver(void)                         /* -1 no a:\NOVAG80.BIN, 0 one without a version (older), else its version */
+{
+    u32 t[4]; if (p_fopen("a:\\NOVAG80.BIN")) return -1;
+    int sz = p_fsize(), v = 0;                    /* size first, then only the last 16 bytes (fs_read past the end may fail) */
+    if (sz >= 16 && !p_fseek((u32)sz - 16u) && p_fread(t, 16) == 16 && t[0] == 0x5245564eu && t[2] == ~t[1] && t[1]) v = (int)t[1];
+    p_fclose(); return v;
+}
+int p_card_has(const char *path);
+int p_keeper_update(void)                         /* an older NOVA on this card replaced by this one: 0 ok, -1 failed, -2 image
+                                                     changed, -3 stopped by a busy camera. GX80LDR.BIN goes first (a card with
+                                                     half a NOVAG80.BIN must not start it) and comes back last, the new one */
+{
+    if (!kk_img_h0 || kk_img_hash() != kk_img_h0) return -2;
+    if (p_card_has("a:\\GX80LDR.BIN") && p_file_remove("a:\\GX80LDR.BIN")) return -1;
+    int r = p_keeper_nova(); if (r) return r;
+    return p_keeper_loader();
+}
 int p_card_has(const char *path) { if (p_fopen(path)) return 0; p_fclose(); return 1; }
 /* option 2, "Prepare card swap": the card's other NOVA files go into the R1 arena (0x0c000000, the webcam's work area, free in
  * memory mode 0x18 = shooting live view: p_arena_free) with a hash each. Probe 20 Dec: 16 MiB untouched while the card was out
@@ -570,6 +592,10 @@ int p_cinelike(int on)
 }
 /* slim: "Open NOVA" is a NOVA Fn function now (g9menu.c, UI task): only flags NOVA's task */
 void nova_request_open(void) { if (!S.open) { S.open = 1; q_push(0x80000000u); } }
+#ifdef NOVA_G80
+static void *ask_item;
+void nova_request_ask(void *it) { if (!S.open) { ask_item = it; S.open = 1; q_push(0x80000002u); } }   /* 20 Dec: menu_ask from NOVA's task */
+#endif
 /* ---- touch: the panel record (0x01fc3bcc, 640x480 space) is produced in task 14; while NOVA is open the firmware never
  * hears about touches and NOVA gets them instead ---- */
 extern void touch_tramp(void); static int touch_hooked, touch_hold;
@@ -837,6 +863,9 @@ static void nova_task(u32 exinf)
             u32 k = q_keys[q_tail % QN]; q_tail++;
             if (k == 0x80000000u) { menu_open(); dirty = 1; continue; }
             if (k == 0x80000001u) { menu_open_classic(); dirty = 1; continue; }   /* S9: held MENU while the S9 style is on */
+#ifdef NOVA_G80
+            if (k == 0x80000002u) { menu_open_classic(); menu_ask((item *)ask_item); ask_item = 0; dirty = 1; continue; }
+#endif
             if (k & 0x40000000u) { menu_touch((int)((k >> 12) & 0xfff), (int)(k & 0xfff), (int)((k >> 24) & 3)); dirty = 1; continue; }
             menu_key(k, S.raw_keys); dirty = 1;
         }

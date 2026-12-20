@@ -24,6 +24,11 @@ static const char *inf_cfg(item *it) { (void)it; return feat_cfg_state(); }
 #ifdef NOVA_G80
 static void act_prep(item *it) { (void)it; feat_keeper_prepare_request(); menu_close(); }   /* the work runs in NOVA's task, menu closed */
 static const char *inf_prep(item *it) { (void)it; return feat_keeper_state(); }
+static void act_kcard(item *it) { (void)it; feat_keeper_card_request(); menu_close(); }
+static const char *inf_kcard(item *it) { (void)it; return feat_keeper_card_state(); }
+static item ask_copy = {"Copy NOVA to this card", IT_ACTION, FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_kcard, 0, "No NOVA on this card. Copies NOVA, its settings and the film and LUT that are on. Later: Tools > NOVA on this card", 0};
+static item ask_upd = {"Update NOVA on this card", IT_ACTION, FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_kcard, 0, "This card has an older NOVA. Replaces it with this one; the card keeps its settings and films", 0};
+void pages_keeper_ask(int older) { extern void nova_request_ask(void *); nova_request_ask(older ? &ask_upd : &ask_copy); }
 #endif
 /* word-wrapped small text */
 static int wrap(const char *s, int x, int y, int w, u32 c)
@@ -403,7 +408,8 @@ static item it_tools[] = {
  {"NOVA settings", IT_INFO, FL_LIVE, IC_SAVE, 0, 0,0, 0,0,0,0, 0, 0, "Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up", inf_cfg},
  {"Reset NOVA settings", IT_ACTION, FL_DANGER, IC_RESTART_ALT, 0, 0,0, 0,0,0,0, act_reset, 0, "Every NOVA setting back to its default and switched off; deletes NOVA.CFG", 0},
 #ifdef NOVA_G80
- {"Prepare card swap", IT_ACTION, FL_NEW | FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_prep, 0, "Before swapping to a card without NOVA: keeps all films, languages and themes in memory, so the next card gets everything. Without it, NOVA copies itself with only the active film and LUT", inf_prep},
+ {"NOVA on this card", IT_ACTION, FL_NEW | FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_kcard, 0, "Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched", inf_kcard},
+ {"Prepare card swap", IT_ACTION, FL_NEW | FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_prep, 0, "Before swapping to a card without NOVA: keeps all films, languages and themes in memory, and the next card without NOVA gets all of it without asking. Without it, NOVA on this card copies only the film and LUT that are on", inf_prep},
 #endif
  {"USB webcam", IT_TOGGLE, FL_EXP, IC_USB, &ucam_ui_on, 0,0, 0,0,0,0, act_webcam, 0, "Streams the camera picture over USB to the GX80 Webcam app on the PC", 0},
  {"Webcam: camera HUD (experimental)", IT_TOGGLE, FL_EXP, IC_USB, &ucam_hud_on, 0,0, 0,0,0,0, 0, 0, "Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode", 0},

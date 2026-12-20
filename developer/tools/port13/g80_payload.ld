@@ -7,7 +7,8 @@ SECTIONS { . = 0x822000;
   .text : { *(.text.entry) . = ALIGN(0x800); *(.text*) *(.rodata*) }
   .loadmark : { KEEP(*(.loadmark)) }
   . = ALIGN(4); __data_load = .;
-  .data ALIGN(__data_load + SIZEOF(.data), 64) : AT(__data_load) { __data_start = .; *(.data*) . = ALIGN(4); __data_end = .; }
+  .data ALIGN(__data_load + SIZEOF(.data), 64) : AT(__data_load) { __data_start = .; *(.data*) . = ALIGN(4); KEEP(*(.nver)) __data_end = .; }
+  ASSERT(__data_end - nova_ver_trailer == 16, "G80: the version trailer (fw.c nova_ver_trailer) must be the last 16 bytes of the file")
   ASSERT(__data_end - __data_start <= 0x2000, ".data grew past its 8 KiB slot: raise the gap in the linker scripts")
   . = ALIGN(4); __bss_start = .; .bss : { *(.bss*) *(COMMON) } . = ALIGN(4); __bss_end = .; _end = .;
   ASSERT(_end <= 0x918000, "G80: NOVA overlaps its unhook journal at 0x918000 (src/unhook.h NJ_AT; breadcrumbs 0x91f000)")

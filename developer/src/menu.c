@@ -102,6 +102,14 @@ static item *picker, *confirm; static int pick_sel; static spring sheet;
 /* touch pass: the adjust sheet (numbers: big - / + with hold-to-repeat, a wide slider), picker layout, pending choice */
 static item *adj;                                    /* the number being adjusted (the Live LUT opacity uses lut_op_item) */
 static int pick_cols, pick_chip_w, pick_list, pick_pend = -1, conf_focus;
+#ifdef NOVA_G80
+static int ask_close;                               /* 20 Dec: the menu was opened only for menu_ask's question: closed with it */
+#define ASK_END(x) if (ask_close && !confirm && g_open) { menu_close(); x; }
+#define ASK_CLR ask_close = 0;
+#else
+#define ASK_END(x)
+#define ASK_CLR
+#endif
 static spring sh_scroll; static int sh_scroll_to, sh_fling;  /* long picker list: scroll in px (spring + fling) */
 /* touch */
 enum { M_NONE, M_SCROLL, M_SHELF, M_SHELFV, M_EDGE, M_SWIPE, M_SCRUB, M_SLIDER, M_SHEET };
@@ -213,13 +221,18 @@ static void (*s9_ret)(int);                         /* S9: set while a NOVA scre
 static void s9_return(int closed) { void (*r)(int) = s9_ret; s9_ret = 0; g_open = 0; app_draw = 0; picker = confirm = 0; adj = 0; sp = 0; if (r) r(closed); }   /* S9: */
 static int force_classic;                           /* S9 (build 3): held MENU opens this menu even in the S9 style */
 void menu_open_classic(void) { force_classic = 1; menu_open(); force_classic = 0; }
+/* 20 Dec 2026 (G80 card keeper): a question NOVA asks on its own (card without NOVA / older NOVA): the menu opens with only
+ * this item's Yes / Cancel sheet, Cancel focused (a stray press writes nothing); either answer closes the menu again. */
+#ifdef NOVA_G80
+void menu_ask(item *it) { if (!g_open || !it) return; confirm = it; conf_focus = 0; ask_close = 1; }
+#endif
 void menu_open(void)
 {
     if (s9_enabled && !s9_ret && !force_classic) { s9_open(); return; }   /* S9: the S9-style menu replaces this one */
     g_open = 1; opened_at = now; picker = confirm = 0; adj = 0; compact = 0; tc.down = 0;
     sheet.x = sheet.v = 0; enter(0); home_spin.x = -Q16(1) / 4;
 }
-void menu_close(void) { g_open = 0; picker = confirm = 0; adj = 0; app_draw = 0; if (stk[sp].scr == SC_APP) sp--;
+void menu_close(void) { g_open = 0; picker = confirm = 0; ASK_CLR adj = 0; app_draw = 0; if (stk[sp].scr == SC_APP) sp--;
     if (s9_ret) s9_return(1); else if (s9_is_open()) s9_close(); }   /* S9: */
 void menu_run_app(void (*draw)(int, int, int, int, u32), int (*key)(u32))
 {
@@ -582,7 +595,8 @@ void menu_key(u32 k, u32 held)
     if (k & K_HALF) { menu_close(); return; }
     if (stk[sp].scr == SC_APP) { if ((k & K_FN2) || (app_key && !app_key(k))) pop(); return; }
     if (confirm) { if (k & (K_UP | K_DOWN | K_RIGHT | K_DIAL)) conf_focus = !conf_focus;
-        if (k & K_MENU) { item *it = confirm; confirm = 0; if (conf_focus && it->changed) it->changed(it); } else if (k & (K_FN2 | K_LEFT)) confirm = 0; return; }
+        if (k & K_MENU) { item *it = confirm; confirm = 0; if (conf_focus && it->changed) it->changed(it); } else if (k & (K_FN2 | K_LEFT)) confirm = 0;
+        ASK_END() return; }
     if (adj) { key_adjust(k); return; }
     if (picker) { key_picker(k); return; }
     if (compact) { key_peek(k); return; }
@@ -692,6 +706,7 @@ static void fire(int id, int x, int y)
     case T_DTNAV: detail_step(i ? 1 : -1); break;
     case T_PEEK: if (i == 3) compact = 1; else if (i == 0) key_peek(K_LEFT); else if (i == 1) key_peek(K_RIGHT); else compact = 0; break;
     }
+    ASK_END(return)
     if (ui_sig() != sig) { tap_t = now; tap_x = x; tap_y = y; }
 }
 static int drag_mode(void)

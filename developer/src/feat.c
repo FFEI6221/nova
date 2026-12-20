@@ -1515,31 +1515,64 @@ static int keeper_pack(void)
     w[0] = 'N'; w[1] = 'L'; w[2] = 'U'; w[3] = 'T'; w[4] = (u8)n; w[5] = 0; w[6] = (u8)(LUT_REC & 255); w[7] = (u8)(LUT_REC >> 8);
     return p_keeper_write(LUT_PATH, w, 8u + (u32)n * LUT_REC);
 }
+/* Asked, not automatic (owner, 20 Dec 2026): a card without NOVA or with an older NOVA gets a Yes / Cancel question at once
+ * (menu_ask), and Tools > "NOVA on this card" (confirm) does the same later. Automatic only after Prepare card swap (that confirm already said yes). A format
+ * fires no card event: the card is checked again whenever the camera comes back to the shooting screen. */
+#define KK_AUTO_COPY 0                           /* 1 = the first design: every card without NOVA gets it unasked */
+enum { KC_UNKNOWN, KC_MISSING, KC_OLDER, KC_CURRENT, KC_NEWER, KC_OTHER };
+static int kk_card, kk_go, kk_req, kk_rescan, kk_app_was = 1;
+u32 p_nova_ver(void); int p_card_nova_ver(void); int p_keeper_update(void); void pages_keeper_ask(int older);
+void feat_keeper_card_request(void) { kk_req = 1; }
+const char *feat_keeper_card_state(void)
+{
+    static const char *const t[] = { "-", "Missing", "Older", "Current", "Newer", "Other" };
+    return t[kk_card];
+}
 static int keeper_busy(void) { return kk_due; }
+static int keeper_rescan(void) { int r = kk_rescan; kk_rescan = 0; return r; }
 static void keeper_tick(int open)
 {
     extern volatile u32 nova_card_events; extern int nova_fs_ok(void);
-    if (!kk_init) { kk_init = 1; kk_seen = nova_card_events; p_keeper_init(); }   /* the image hash as loaded */
+    if (!kk_init) { kk_init = 1; kk_seen = nova_card_events; kk_due = 1; p_keeper_init(); }   /* the image hash as loaded; the start-up card classified */
     if (nova_card_events != kk_seen) { kk_seen = nova_card_events; kk_due = 1; }
-    { int c = p_keeper_cleanup(); if (c < 0) return; if (c > 0) kk_due = 1; }   /* a copy stopped by a recording: retry */
+    { int app = p_peek32(0x01d6dbd4) == 1; if (app && !kk_app_was && !kk_due) kk_due = 2; kk_app_was = app; }   /* 2: back on the shooting screen (after a format) */
+    { int c = p_keeper_cleanup(); if (c < 0) return; if (c > 0) kk_go = 1; }   /* a copy / update stopped by a recording: finished as a copy */
     if (kk_prep_req && !kk_due && nova_fs_ok() && cfg_write_safe_now(open)) {      /* option 2: this card's films, languages, themes */
         kk_prep_req = 0; int n = p_keeper_prepare();
         kk_lost = 0;                             /* messages: the HUD chip (menu closed) fits about 20 characters */
         set_status(n > 0 ? "Card swap ready" : n == 0 ? "No films to keep" : "Live view needed");
         menu_toast(feat_status(), 4000); return; }
-    if (!kk_due || !nova_fs_ok() || !cfg_write_safe_now(open)) return;
-    kk_due = 0;                                  /* once per card event, also when it fails (a locked card is not retried) */
-    if (p_card_has("a:\\GX80LDR.BIN")) return; /* a loader (any version, also a GX80 card): left alone. A NOVAG80.BIN without
-                                                    one is an interrupted copy (the loader is written last): written again */
-    int prep = p_keeper_prepared(), full = 0;
-    int r = p_keeper_nova();
+    if (kk_req && !kk_due && nova_fs_ok() && cfg_write_safe_now(open)) {          /* Tools > NOVA on this card (confirmed) */
+        kk_req = 0;
+        if (kk_card == KC_MISSING) kk_go = 1;
+        else if (kk_card == KC_OLDER) {
+            int r = p_keeper_update(); if (r == -3) return;   /* p_keeper_cleanup, then copied as a card without NOVA */
+            if (!r) kk_card = KC_CURRENT;
+            set_status(r ? "NOVA update failed" : "NOVA updated"); menu_toast(feat_status(), 3000); return; }
+        else { set_status(kk_card == KC_CURRENT ? "NOVA is up to date" : kk_card == KC_NEWER ? "Newer NOVA: kept" : "No NOVA card"); menu_toast(feat_status(), 3000); return; }
+    }
+    if ((!kk_due && !kk_go) || !nova_fs_ok() || !cfg_write_safe_now(open)) return;
+    int ev = kk_due; kk_due = 0;
+    if (p_card_has("a:\\GX80LDR.BIN")) {        /* a loader: never copied over. NOVAG80.BIN without one = an interrupted copy */
+        int v = p_card_nova_ver(), was = kk_card; kk_go = 0;
+        kk_card = v < 0 ? KC_OTHER : (u32)v < p_nova_ver() ? KC_OLDER : (u32)v == p_nova_ver() ? KC_CURRENT : KC_NEWER;
+        if (kk_card == KC_OLDER && (ev == 1 || was != KC_OLDER)) pages_keeper_ask(1);   /* "Update NOVA on this card?" */
+        return; }
+    int prep = p_keeper_prepared();
+    if (!kk_go && !KK_AUTO_COPY && !prep) {      /* ask: the chip once per card (and once after a format) */
+        if (ev == 1 || kk_card != KC_MISSING) pages_keeper_ask(0);                     /* "Copy NOVA to this card?" */
+        kk_card = KC_MISSING; return; }
+    kk_go = 0; kk_card = KC_MISSING;
+    int full = 0, r = p_keeper_nova();
     if (r == 0) {
         full = prep && p_keeper_prepared_ok();   /* option 2: all prepared files still intact in memory? */
         int rp = full ? p_keeper_write_prepared() : -1;
         if (rp == -3) return;                    /* stopped by a recording / shutter press: p_keeper_cleanup, then again */
-        if (rp) { full = 0; keeper_pack(); }     /* option 1: only the film and Live LUT that are on */
+        if (rp) { full = 0; if (!pack_count()) keeper_pack(); }   /* option 1: only the film and Live LUT that are on; a pack
+                                                                     already on the card (an interrupted update) is kept */
         cfg_write_now(); r = p_keeper_loader(); }  /* pack and settings: NOVA starts without them too */
     if (r == -3) return;
+    if (r == 0) { kk_card = KC_CURRENT; kk_rescan = 1; }   /* the list follows the card's new pack (greyed films) */
     if (r == 0 && prep && !full) kk_lost = 1;    /* Tools row shows "Lost"; missing films are greyed with the reason */
     set_status(r ? "NOVA copy failed" : full ? "NOVA + films copied" : "NOVA copied");
     menu_toast(feat_status(), 3000);
@@ -1711,7 +1744,7 @@ void feat_tick(u32 now, int open)
           extern void pages_luts_changed(void); static int was_open;
 #ifdef NOVA_G80
           keeper_tick(open);                    /* card keeper first: the rescan below would drop the film / LUT the copy needs */
-          if (nova_card_events != ce_seen && !open && !keeper_busy() && nova_fs_ok() && p_peek8(0x01d78682u)) { u32 t0 = p_ticks(); ce_seen = nova_card_events;
+          if ((nova_card_events != ce_seen || kk_rescan) && !open && !keeper_busy() && nova_fs_ok() && p_peek8(0x01d78682u)) { u32 t0 = p_ticks(); ce_seen = nova_card_events; keeper_rescan();
               { int pc = pack_count(); if (pc > 0 && pc != n_pack_luts) luts_rescan_all(); else luts_rescan_card(); }   /* no pack: keep the cached look */ pages_luts_changed(); step_max(4, t0); }
 #else
           if (nova_card_events != ce_seen && !open && nova_fs_ok() && p_peek8(0x01d78682u)) { u32 t0 = p_ticks(); ce_seen = nova_card_events; luts_rescan_card(); pages_luts_changed(); step_max(4, t0); }

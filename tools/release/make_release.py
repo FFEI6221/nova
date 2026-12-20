@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import hashlib
+import struct
 import io
 import json
 import os
@@ -105,6 +106,25 @@ def check_version(version: str) -> str:
     if not SEMVER_RE.match(version):
         raise ReleaseError(f"version {version!r} is not a semantic version (e.g. 0.9.0 or 0.9.0-dev)")
     return version
+
+
+def check_g80(data: dict[str, bytes], version: str) -> None:
+    """G80 (20 Dec 2026): NOVAG80.BIN ends in {'NVER', code, ~code, 0} (developer/src/nova_ver.h), which must be this
+    release's major.minor.patch, so a running NOVA can tell an older NOVA on a card. GX80LDR.BIN must be the stage 1
+    embedded in that payload (the card keeper writes the embedded copy; 1.0.9 shipped a stale loader beside it)."""
+    nova = data.get("NOVAG80.BIN")
+    if nova is None:
+        return
+    magic, code, inv, zero = struct.unpack("<4I", nova[-16:]) if len(nova) >= 16 else (0, 0, 0, 0)
+    if magic != 0x5245564E or inv != (~code & 0xFFFFFFFF):
+        raise ReleaseError("NOVAG80.BIN has no version trailer: build it from a tree with developer/src/nova_ver.h")
+    m = SEMVER_RE.match(version)
+    want = int(m.group(1)) << 16 | int(m.group(2)) << 8 | int(m.group(3))
+    if code != want:
+        raise ReleaseError(f"NOVAG80.BIN is version {code >> 16}.{code >> 8 & 255}.{code & 255}, release is {version}: "
+                           f"raise NOVA_G80_VER in developer/src/nova_ver.h and rebuild")
+    if data["GX80LDR.BIN"] not in nova:
+        raise ReleaseError("GX80LDR.BIN is not the stage 1 built into NOVAG80.BIN: take out/GX80LDR_s1.BIN from the same build")
 
 
 def find_source(build_dirs: list[Path], names: list[str]) -> list[Path]:
@@ -279,6 +299,7 @@ def make_release(build_dirs: list[Path], version: str, out_dir: Path, api_level:
         raise ReleaseError("--api-level must be a positive integer")
     sources = collect([Path(d) for d in build_dirs], include_luts, extras)
     data = {p: src.read_bytes() for p, src in sources.items()}
+    check_g80(data, version)
     build_date = check_build_date(build_date) if build_date else default_build_date(list(sources.values()))
     fws = firmware if firmware else (list(DISPATCHER_FIRMWARE) if ("NOVA12.BIN" in data and "NOVA13.BIN" in data)
                                      else None)

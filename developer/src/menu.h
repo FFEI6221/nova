@@ -16,7 +16,8 @@ extern theme T;
 void menu_init(const page *const *tabs, int ntabs);
 void model_ui_apply(const page *const *tabs, int n);  /* model_ui.c: per-model hidden / untested rows */
 void menu_open(void); void menu_close(void); int menu_is_open(void);
-void menu_open_classic(void);                          /* S9 (build 3): NOVA's own menu even when the S9 style is on (held MENU) */
+void menu_open_classic(void);
+void menu_ask(item *it);                              /* NOVA's own Yes / Cancel question, menu closes after it */                          /* S9 (build 3): NOVA's own menu even when the S9 style is on (held MENU) */
 void menu_key(u32 pressed_mask, u32 held_mask);        /* newly pressed keys / all held keys (for repeat) */
 void menu_tick(u32 now_ms);                            /* once per frame */
 int  menu_animating(void);
