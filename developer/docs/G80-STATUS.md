@@ -158,14 +158,14 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 |---|---|
 | Own files on new and formatted cards | Keep NOVA for swap/format carries `LUTnn.GX3`, `LOOKnn.GXL`, `NOVACSnn.BIN` and `LUTS\*.cube` (16 MiB, fit what fits). Camera-tested: Keep NOVA, then Format, gave every file back byte-identical (long cube names come back as their 8.3 name). Folder create = fs_mkdir 0x1eb15a; its return value and fs_is_dir are not trustworthy, the write is the check |
 | Plain copy (no Keep NOVA) | Also writes the Live LUT, if a card LUT, as `LUTnn.GX3` (camera-tested: V-Log .cube, base kept after a restart) and the looks (`LOOKnn.GXL`, untested) |
-| Film/LUT tag style | Settings: Classic (pill with accent dot, top centre, default) or Native (white LOOK / LUT tags like the camera's ISO tag, top left). Label look camera-approved; left placement untested |
+| HUD style Nova / Native-like | Settings > HUD style (default Native-like). Native-like: one column of white tags at the left, LOOK / LUT / GATE / SYNC, only as wide as the text, top centre when the left is full; camera-tested (4:3 next to the frame line, 16:9 at the edge). Nova: the LOOK / LUT pill top centre. Both styles share the GATE row ("4:3 · 2.3K", "CROP 1.1×", hollow "PAUSED"; the reason for a pause shows 3 s in the middle) and the SYNC row (hollow = on, not holding); the two-line / compact Open gate tags and the Hz tag on the shutter are gone. Open gate tag setting is On / Off. A shutter wheel turn Synchro holds back shows "Shutter held: Synchro 50Hz" (2 s). GATE short text, pause message, SYNC both styles: untested |
 
 **New features**
 
 | Item | What | Estimate |
 |---|---|---|
 | Flicker-safe shutter wheel | Synchro Scan: set the light flicker once (100 Hz EU / 120 Hz US); the rear wheel then snaps only to flicker-safe speeds 1/(f/n): 1/100, 1/50, 1/33.3, 1/25 (EU). Optional shutter-angle display. EC with Smooth ISO moves to the front wheel | 1-2 h |
-| RAM cleanup | NOVA has ~1.1 KB left below its journal (0x918000, fixed by stage 1). Shrink the journal capacity and move tables that need no zeroing into NOLOAD space above it; then size the LUT list to the card (~24 KB). Unblocks the items below | ½ day + boot test |
+| RAM cleanup | 21 Dec: ~7 KB left below the journal (0x918000, fixed by stage 1) after the Hz / SET tag sprites moved into the band buffer and the old Open gate tags went. Leasing the band from the firmware is not possible (p_scratch users in live view; p_lease has one slot, taken by the shelf). Next: spr_chip (38.7 KB) and small tables to NOLOAD / band; measure again | 1-2 h |
 | Auto keep (proposal) | Keep NOVA prepared in the background (live view, idle), so a swap or format without preparation still carries everything. Costs card reads after each playback visit (the arena is overwritten there) and conflicts with the webcam's use of the arena | 1-2 h, needs RAM |
 | Film/LUT tag styles C and D | Parked (owner 21 Dec: Native left-aligned covers it) | - |
 | Card keeper messages visible | "NOVA + files copied", "Ready…" go to the HUD chip, which the owner does not see; show them as the camera-style message box | ~30 min |
