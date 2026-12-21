@@ -53,7 +53,7 @@ static void rec_blend(const u8 *a, const u8 *b, int pct, u8 *out)      /* out = 
 int n_user_looks; static look user_looks[MAX_USER_LOOKS]; static char user_names[MAX_USER_LOOKS][17]; static short user_sat[MAX_USER_LOOKS];
 #ifdef NOVA_G80
 static u8 user_look_no[MAX_USER_LOOKS];          /* the file number nn of LOOKnn.GXL (card keeper: written back under it) */
-int look_tag_style;                              /* 21 Dec (owner): live-view film / LUT tag, 0 Classic pill (top centre), 1 Native tags (top left) (NOVA.CFG look_tag) */
+int look_tag_style = 1;                          /* 21 Dec (agreed): HUD style, 0 Nova (pills), 1 Native-like (left tag column LOOK / LUT / GATE / SYNC, ovl.c); default Native-like (NOVA.CFG look_tag) */
 #endif
 const look *look_get(int i) { return i <= n_looks ? &looks[i - 1] : &user_looks[i - 1 - n_looks]; }
 int look_count(void) { return n_looks + n_user_looks; }
@@ -1176,6 +1176,16 @@ int feat_boot_chip(int *kind, int *alpha)                  /* 0 = nothing; kind 
 }
 /* chip text: start-up message, then messages while the menu is closed, then the active look */
 int feat_sscan_text(char *b);
+#ifdef NOVA_G80
+/* 21 Dec (agreed): HUD style Native-like: the LOOK and LUT rows of the left tag column, "look\x01lut" (either may be "") */
+int feat_tag_rows(char *b)
+{
+    b[0] = 0; if (!cfg.hud || !(cfg.look || (cfg.lut > 0 && cfg.lut <= n_luts) || tone_active())) { b[0] = '\x01'; b[1] = 0; return 0; }
+    char *p = s_cat(b, cfg.look ? look_get(cfg.look)->name : (tone_active() ? "Tone" : "")); if (cfg.look && tone_active()) p = s_cat(p, tr(" +tone"));
+    *p++ = '\x01'; *p = 0; if (cfg.lut > 0 && cfg.lut <= n_luts) s_cat(p, lut_name[cfg.lut - 1]);
+    return 1;
+}
+#endif
 int feat_chip_text(char *b)
 {
     u32 now = p_ticks(); b[0] = 0;
@@ -1214,11 +1224,7 @@ int feat_chip_text(char *b)
     if (cfg.hud && cfg.sscan) { feat_sscan_text(b); if (cfg.look) { s_cat(b, "  ·  "); s_cat(b, look_get(cfg.look)->name); } return 1; }   /* Synchro Scan first: the camera shows the standard Tv */
 #endif
 #ifdef NOVA_G80
-    if (look_tag_style == 1 && cfg.hud && (cfg.look || (cfg.lut > 0 && cfg.lut <= n_luts) || tone_active())) {   /* 21 Dec: Native style */
-        char *p = s_cat(b, cfg.look ? look_get(cfg.look)->name : (tone_active() ? "Tone" : "")); if (cfg.look && tone_active()) p = s_cat(p, tr(" +tone"));
-        *p++ = '\x01'; *p = 0; if (cfg.lut > 0 && cfg.lut <= n_luts) s_cat(p, lut_name[cfg.lut - 1]);
-        return 10;
-    }
+    if (look_tag_style == 1) return 0;                     /* 21 Dec (agreed): Native-like: the look / LUT are rows of the left tag column (ovl.c) */
 #endif
     if (cfg.hud && (cfg.look || (cfg.lut > 0 && cfg.lut <= n_luts) || tone_active())) {   /* owner 19 Dec: no "no limit" pill, all models */
         s_cat(b, cfg.look ? look_get(cfg.look)->name : (tone_active() ? "Tone" : "")); if (cfg.look && tone_active()) s_cat(b, tr(" +tone"));
@@ -1235,6 +1241,22 @@ static void chip_alpha(int w, int h, int a)               /* fade: scale the alp
 #ifdef NOVA_G80
 /* native-looking parts (17 Dec 2026, mock-ups approved): white label box with dark text like the camera's "ISO" tag,
  * and outlined numerals shaded white -> light grey like the camera's bottom row */
+/* 21 Dec (agreed, HUD style Native-like): the left tag column. Rows LOOK / LUT / GATE / SYNC from b, separated by \x01,
+ * empty rows skipped; white label tag (hollow: bit r of hol) + outlined white name in F_MD, 24 px a row. Tags one width
+ * so the names line up. */
+void feat_draw_tag(int x, int y, int w, int h, const char *t, int hollow);
+void feat_draw_tags(int w, const char *b, int hol)
+{
+    static const char *const tg[4] = { "LOOK", "LUT", "GATE", "SYNC" };
+    int tw = 0, y = 2; for (int r = 0; r < 4; r++) { int a = g_text_w(&F_SM, tg[r]); if (a > tw) tw = a; } tw += 12;
+    for (int r = 0; r < 4 && *b; r++) {
+        char nm[64]; int n = 0; while (*b && *b != '\x01') { if (n < 63) nm[n++] = *b; b++; } nm[n] = 0; if (*b) b++;
+        if (!n) continue;
+        feat_draw_tag(0, y, tw, 20, tg[r], (hol >> r) & 1);
+        for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) if (dx || dy) g_textb_fit(&F_MD, tw + 6 + dx, y + 17 + dy, nm, RGB(8, 8, 8), 0, w - tw - 8);
+        g_textb_fit(&F_MD, tw + 6, y + 17, nm, RGB(245, 245, 245), 0, w - tw - 8); y += 24;
+    }
+}
 void feat_draw_tag(int x, int y, int w, int h, const char *t, int hollow)   /* hollow: on but not acting (greyed, like Lumix) */
 {
     if (hollow) { g_fill(x, y, w, h, RGB(150, 150, 150)); g_fill(x + 1, y + 1, w - 2, h - 2, RGBA(16, 16, 16, 200));
@@ -1270,17 +1292,6 @@ void feat_draw_chip(int w, int h, const char *b, int kind)
     }
     if (k == 9) {                                          /* 19 Dec: clean view, ISO out of reach: the ISO alone, blinking */
         if (!((kind >> 8) & 1)) { int iw = ev_digits(&F_EVS, 0, 0, 27, b, 0); ev_digits(&F_EVS, (w - iw) / 2, 2, 27, b, 1); }
-        g_noclip(); return;
-    }
-    if (k == 10) {                                         /* 21 Dec (owner, mock-up B): Film/LUT tag style "Native": white label tag
-                                                              + outlined white name like the camera's ISO tag; film row, LUT row */
-        char f[48]; int n = 0; const char *l = b; while (*l && *l != '\x01' && n < 47) f[n++] = *l++; f[n] = 0; if (*l) l++;
-        /* 21 Dec (owner): names one size up (F_MD), tag 20 high, rows 24 apart; fits the 200 x 48 chip */
-        int rows = (f[0] != 0) + (l[0] != 0), y0 = rows == 2 ? 2 : (h - 20) / 2;
-        for (int r = 0; r < 2; r++) { const char *nm = r ? l : f, *tg = r ? "LUT" : "LOOK"; if (!nm[0]) continue;
-            int tw = g_text_w(&F_SM, tg) + 12; feat_draw_tag(0, y0, tw, 20, tg, 0);
-            for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) if (dx || dy) g_textb_fit(&F_MD, tw + 6 + dx, y0 + 17 + dy, nm, RGB(8, 8, 8), 0, w - tw - 8);
-            g_textb_fit(&F_MD, tw + 6, y0 + 17, nm, RGB(245, 245, 245), 0, w - tw - 8); y0 += 24; }
         g_noclip(); return;
     }
     if (k == 8) {                                          /* EV numerals + tag, then the exact ISO + AUTO / MAN tag (mock-up F) */
@@ -1404,7 +1415,7 @@ extern int og_uv; void og_uv_changed(void);
 /* settings that are not fields of cfg: {key, variable, min, max, default} */
 #ifdef NOVA_G80
 extern int sg_menu_on, sg_glide, sg_ec_rev, sg_ecrange, sg_ec_wheel, og_area;
-#define G80_EXTRA_ITEMS(X) X(og_area, og_area, 0, 2, 0) X(og_tag, og_tag_mode, 0, 3, 2) X(look_tag, look_tag_style, 0, 1, 0) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2) X(smooth_ecwheel, sg_ec_wheel, 0, 2, 0)
+#define G80_EXTRA_ITEMS(X) X(og_area, og_area, 0, 2, 0) X(og_tag, og_tag_mode, 0, 3, 2) X(look_tag, look_tag_style, 0, 1, 1) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2) X(smooth_ecwheel, sg_ec_wheel, 0, 2, 0)
 #else
 #define G80_EXTRA_ITEMS(X)
 #endif
