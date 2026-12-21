@@ -260,7 +260,7 @@ static int g80_menu_left(u32 fb, u32 n, int x0, int y0, int x1, int y1)
     /* owner video 21 Dec: a 9-point vote passed sparse camera icons (top left) as a leftover: drawn over. Now every
      * foreign pixel is compared with the other buffer: a leftover shares under 10 % of them, camera icons ~all */
     int w = x1 - x0 + 1, h = y1 - y0 + 1;
-    if (!n || w < 200 || h < 40) return 0;
+    if (!n || w < 150 || h < 40) return 0;                         /* owner video: the column itself can be 192 wide */
     u32 ob = fb == OSD0 ? OSD1 : OSD0, f = 0, same = 0;
     for (int r = y0; r <= y1; r++) {
         const u32 *p = (const u32 *)(fb + (u32)r * OSD_STRIDE) + x0, *q = (const u32 *)(ob + (u32)r * OSD_STRIDE) + x0;
