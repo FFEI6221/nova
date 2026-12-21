@@ -78,7 +78,7 @@ static void d_ogc(hud_elem *e, u32 *px, int w, int h, void *u);
 #define COL_W 340
 #define COL_H 96
 extern int look_tag_style; int feat_tag_rows(char *b); void feat_draw_tags(int w, const char *b, int hol);
-static hud_elem *e_col; static char col_txt[160]; static int col_hol, col_rows = -1;
+static hud_elem *e_col; static char col_txt[160]; static int col_hol, col_rows = -1, col_w;
 static void d_col(hud_elem *e, u32 *px, int w, int h, void *u);
 /* 19 Dec: the ISO alone at the bottom (clean view, ISO out of reach) */
 #define ISO_W 100
@@ -583,20 +583,24 @@ void ovl_tick(u32 now)
       if (e_ogt && fo != ogt_on) { ogt_on = fo; if (fo) hud_invalidate(e_ogt); hud_show(e_ogt, fo != 0); }
       if (e_ogc && co != ogc_on) { ogc_on = co; if (co) hud_invalidate(e_ogc); hud_show(e_ogc, co != 0); }
       /* the tag column: rebuilt each tick, redrawn when its text or hollow tags change */
-      if (e_col) { char c[160], *p = c; int hol = 0, rows = 0;
+      if (e_col) { char c[160], *p = c; int hol = 0, rows = 0, cw = 0;
           if (nat) { feat_tag_rows(p); while (*p) p++;
               *p++ = '\x01'; *p = 0;
               if (gate) { char t1[64], t2[64]; og_text(&oi, t1, t2, 1); const char *q = t1; if (q[0] == 'O' && q[4] == ' ' && q[9] == ' ') q += 10;   /* "OPEN GATE " */
                           while (*q && p < c + 120) *p++ = *q++; if (amb) hol |= 4; }
               *p++ = '\x01'; *p = 0;
               if (ss_s) { int hz = cfg.sscan_hz; p += fmt_int(p, hz / 100); if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); } *p++ = 'H'; *p++ = 'z'; *p = 0; if (ss_s == 1) hol |= 8; }
-              for (const char *r = c; ; ) { const char *e0 = r; while (*r && *r != '\x01') r++; if (r > e0) rows++; if (!*r) break; r++; } }
+              for (const char *r = c; ; ) { const char *e0 = r; while (*r && *r != '\x01') r++;   /* rows, and the widest name: the box */
+                  if (r > e0) { char nm[64]; int n = (int)(r - e0) < 63 ? (int)(r - e0) : 63; for (int i = 0; i < n; i++) nm[i] = e0[i]; nm[n] = 0;
+                                rows++; int a = g_text_w(&F_MD, nm); if (a > cw) cw = a; }                       /* is only as wide as the text */
+                  if (!*r) break; r++; }
+              { static const char *const tg[4] = { "LOOK", "LUT", "GATE", "SYNC" }; int tw = 0; for (int i = 0; i < 4; i++) { int a = g_text_w(&F_SM, tg[i]); if (a > tw) tw = a; } cw += tw + 12 + 6 + 6; }   /* as feat_draw_tags */ cw = (cw + HUD_ALIGN - 1) & ~(HUD_ALIGN - 1); if (cw > COL_W) cw = COL_W; }
           else c[0] = 0;
           int same = hol == col_hol; for (int i = 0; same && (c[i] || col_txt[i]); i++) if (c[i] != col_txt[i]) same = 0;
-          if (!same || rows != col_rows) { u32 irq;
+          if (!same || rows != col_rows || cw != col_w) { u32 irq;
               for (int i = 0; i < 160; i++) { col_txt[i] = c[i]; if (!c[i]) break; } col_hol = hol;
-              if (rows != col_rows) { hud_lock(&irq); e_col->h = rows ? rows * 24 : 24; e_col->placed = 0; e_col->seq++; hud_unlock(irq); }
-              col_rows = rows; if (rows) hud_invalidate(e_col); hud_show(e_col, rows != 0); if (rows) hud_layout(); }
+              if (rows != col_rows || cw != col_w) { hud_lock(&irq); e_col->h = rows ? rows * 24 : 24; if (cw) e_col->w = cw; e_col->placed = 0; e_col->seq++; hud_unlock(irq); }
+              col_rows = rows; col_w = cw; if (rows) hud_invalidate(e_col); hud_show(e_col, rows != 0); if (rows) hud_layout(); }
           e_col->info = !(gate && amb); } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
