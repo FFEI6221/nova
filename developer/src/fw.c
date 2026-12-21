@@ -548,12 +548,14 @@ int p_keeper_write_prepared(int *lost)            /* 0 done (*lost = files not w
 #define KP_ARENA 0x0c000000u
 #define KP_GAP0 0x0091d700u
 #define KP_GAP1 0x0091f000u
+#define KP_PB1T0 (0xcec4u << 8)                                                /* 21 Dec: G80 postboot1 0xFF tail = the language arena (i18n.c) */
+#define KP_PB1T1 ((0xd2u << 16) - 8u)
 #define KP_MAGIC 0x3250504bu                                                    /* "KPP2" */
 typedef struct { u32 t0, t1, mask; u16 n; u8 mm, fl; } kp_e_t;                 /* 16 B: first / last tick, blocks changed */
 typedef struct { u32 magic, n, idx, esz, img_len, img_diff, img_first, img_lm, img_state, samples, writes, step, boot, t_last;
                  u32 ever[2]; kp_e_t e[KP_N]; } kp_t;                           /* ever[0] changed with card in, [1] card out */
 #define kp (*(kp_t *)0x0091f100u)
-static u32 kp_h[KP_BLK + 1], kp_last_w, kp_dirty, kp_t0; static int kp_state;  /* 0 first call, 1 saving the previous log, 2 on */
+static u32 kp_h[KP_BLK + 2], kp_last_w, kp_dirty, kp_t0; static int kp_state;  /* 0 first call, 1 saving the previous log, 2 on */
 extern u32 __data_start[], __data_end[], __data_load[];
 extern volatile u32 nova_loadmark; int nova_entry(void *arg);
 static void kp_flush(void) { dcache_clean((void *)&kp, sizeof(kp_t)); }
@@ -602,6 +604,7 @@ void kp_poll(u32 now)                            /* NOVA task, slow tick */
     for (int b = 0; b < KP_BLK; b++) { u32 h = kp_hash(KP_ARENA + ((u32)b << 20), 1u << 20, 4096); if (kp.samples && h != kp_h[b]) mask |= 1u << b; kp_h[b] = h; dly_tsk(1); }
     kp_step(2, now);
     { u32 h = kp_hash(KP_GAP0, KP_GAP1 - KP_GAP0, 4); if (kp.samples && h != kp_h[KP_BLK]) mask |= 1u << KP_BLK; kp_h[KP_BLK] = h; }
+    { u32 h = kp_hash(KP_PB1T0, KP_PB1T1 - KP_PB1T0, 64); if (kp.samples && h != kp_h[KP_BLK + 1]) mask |= 1u << (KP_BLK + 1); kp_h[KP_BLK + 1] = h; }   /* keep the language on English for this test */
     kp.samples++; kp.ever[card ? 0 : 1] |= mask;
     kp_log(now, mask, mm, (card ? 1 : 0) | (rec ? 2 : 0) | (p_arena_free() ? 4 : 0));
     kp_step(0, now); kp_flush();

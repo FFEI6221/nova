@@ -3,7 +3,7 @@
 
 1. image: did NOVA's file image in RAM still equal a:\\NOVAG80.BIN? Expected: exactly 4 bytes differ, all in the
    .loadmark word ('LOAD' in the file, 0 in RAM).
-2. buffer: which 1 MiB blocks of the R1 arena (0x0c000000..0x0d000000) and the gap 0x91d700..0x91f000 changed, per
+2. buffer: which 1 MiB blocks of the R1 arena (0x0c000000..0x0d000000) and the gap 0x91d700..0x91f000 (and "pb1tail" 0xcec400..0xd20000) changed, per
    state (memory mode, card in/out, recording). A block that changed while the card was out cannot hold the copy.
 
 usage: python kpprobe.py D:/KPPRB.BIN
@@ -21,6 +21,8 @@ def blocks(mask):
     out = ["%X" % b for b in range(16) if mask >> b & 1]
     if mask >> 16 & 1:
         out.append("gap")
+    if mask >> 17 & 1:
+        out.append("pb1tail")          # 0xcec400..0xd1fff8, the G80 language arena (keep NOVA on English while probing)
     return ",".join(out) if out else "-"
 
 

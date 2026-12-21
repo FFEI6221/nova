@@ -61,7 +61,33 @@ const glyph *i18n_glyph(const font *f, unsigned cp, const u8 **blob)
 }
 /* ---- loading ---- */
 static const char LANG_PATH[] = "a:\\NOVALANG.BIN";
-#ifdef __arm__
+#if defined(__arm__) && defined(NOVA_G80)
+/* port13 G80 (21 Dec 2026): NOVA's image runs to ~0x917c00, past GX80's 0x90a800 arena end, so there was no arena and no
+ * language ever loaded. The block goes into the 0xFF tail of the postboot1 window instead: the G80 1.6 image ends at
+ * 0xcec398, the window at 0xd20000 (postboot2), ~207 KiB (ru, the largest block, is 74 KB). 0xFF in the file image and in
+ * two live service-mode captures (G80 1.6, G85 1.61); normal use: KP probe (fw.c). Used only while every word NOVA did not
+ * write itself is still 0xFFFFFFFF, else English. The last 8 bytes say how much NOVA wrote ('NLAR', size): a warm restart
+ * (postboot1 not reloaded) finds its own block there. Addresses as shifts: mkg80 leaves them alone. */
+#define G80_LANG_LO  (0xcec4u << 8)
+#define G80_LANG_HI  (0xd2u << 16)
+#define G80_LANG_TAG 0x52414c4eu                       /* "NLAR" */
+static u8 *arena(u32 *len)
+{
+    volatile u32 *t = (volatile u32 *)(G80_LANG_HI - 8);
+    u32 cap = G80_LANG_HI - 8 - G80_LANG_LO, ours = t[0] == G80_LANG_TAG && t[1] <= cap, used = ours ? t[1] : 0;
+    if (!ours && (t[0] != 0xffffffffu || t[1] != 0xffffffffu)) { *len = 0; return 0; }
+    for (u32 a = G80_LANG_LO + ((used + 3) & ~3u); a < G80_LANG_HI - 8; a += 4)
+        if (*(volatile u32 *)a != 0xffffffffu) { *len = 0; return 0; }   /* the camera uses it: no languages */
+    t[0] = G80_LANG_TAG; t[1] = cap;                   /* claimed whole until load() says how much it wrote */
+    *len = cap; return (u8 *)G80_LANG_LO;
+}
+static void arena_done(u32 size)                       /* what load() wrote; the rest back to 0xFF (a smaller block than before) */
+{
+    volatile u32 *t = (volatile u32 *)(G80_LANG_HI - 8);
+    for (u32 a = G80_LANG_LO + ((size + 3) & ~3u); a < G80_LANG_HI - 8; a += 4) *(volatile u32 *)a = 0xffffffffu;
+    t[1] = size;
+}
+#elif defined(__arm__)
 extern char _end[];
 #define I18N_ARENA_END 0x0090a800u   /* b25: up to the warm-restart journal (unhook.h NJ_AT). Until b24 it ran to 0x90f800 and a
                                         large block (ru, 74 KB) overwrote the journal at 0x90a000 */
@@ -70,13 +96,16 @@ static u8 *arena(u32 *len) { u32 a = ((u32)_end + 63) & ~63u; *len = I18N_ARENA_
 static u8 sim_arena[160 * 1024] __attribute__((aligned(64)));      /* PC simulator: the payload's free RAM, roughly */
 static u8 *arena(u32 *len) { *len = sizeof sim_arena; return sim_arena; }
 #endif
+#if !(defined(__arm__) && defined(NOVA_G80))
+static void arena_done(u32 size) { (void)size; }
+#endif
 static u32 rd32(const u8 *p) { return (u32)p[0] | (u32)p[1] << 8 | (u32)p[2] << 16 | (u32)p[3] << 24; }
 static void unload(void) { nents = 0; ents = 0; pool = 0; for (int i = 0; i < I18N_NFONTS; i++) packs[i].n = 0; loaded = 1; gen_no++; }
 static int load(int li)                                 /* 0 = ok; English needs nothing */
 {
     unload(); if (li <= 1) return 0;
     u8 hd[8]; if (p_fopen(LANG_PATH)) { i18n_stats[1]++; return -1; }
-    int r = -2; u32 al; u8 *A = arena(&al);
+    int r = -2; u32 al, wrote = 0; u8 *A = arena(&al);
     if (p_fread(hd, 8) == 8 && hd[0] == 'N' && hd[1] == 'L' && hd[2] == 'N' && hd[3] == 'G') {
         u32 n = hd[6] | hd[7] << 8, off = 0, size = 0; u8 d[I18N_DIRENT];
         for (u32 i = 0; i < n && i < 64; i++) { if (p_fread(d, I18N_DIRENT) != I18N_DIRENT) break;
@@ -90,10 +119,11 @@ static int load(int li)                                 /* 0 = ok; English needs
                 pack_t *p = &packs[i]; p->n = rd32(q); p->blob = rd32(q + 4); q += 8;
                 p->cp = (const u16 *)q; q += (p->n * 2 + 3) & ~3u; p->g = (const glyph *)q; q += p->n * sizeof(glyph); p->data = q; q += (p->blob + 3) & ~3u;
             }
-            if ((u32)(q - A) <= size) { nents = ns; loaded = li; i18n_stats[2] = ns; i18n_stats[4] = size; r = 0; }
+            if ((u32)(q - A) <= size) { nents = ns; loaded = li; i18n_stats[2] = ns; i18n_stats[4] = size; wrote = size; r = 0; }
             else { for (int i = 0; i < I18N_NFONTS; i++) packs[i].n = 0; ents = 0; r = -5; }
         }
     }
+    if (A && al) arena_done(wrote);          /* G80: the arena's tail back to 0xFF */
     p_fclose(); i18n_stats[3] = al;
     if (r) i18n_stats[1]++; else i18n_stats[0]++;
     gen_no++; return r;
