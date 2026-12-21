@@ -576,6 +576,12 @@ u32 sscan_entry(i32 tv, u32 timing)
         u32 k = p_peek16(timing + 0x12), vd = p_peek16(timing + 4), mg = p_peek16(timing + 0xc);
         if (n < k) n = k;
 #ifdef NOVA_G80
+        /* owner 21 Dec (hardware): a half press starts AF, which reads the sensor much faster (~240 fps) for a moment;
+         * 1/hz no longer fits, the clamp gave a broken frame and a "242 Hz or more" warning. While the shutter button is
+         * pressed (and 300 ms after) a frame 1/hz does not fit is left to the camera, without a warning. */
+        { static u32 key_t; extern u32 nova_raw_keys(void); u32 now = p_ticks();
+          if (nova_raw_keys() & 0x03) key_t = now ? now : 1;
+          if (vd > mg + k && n > vd - mg && key_t && (u32)(now - key_t) < 300u) return fw_lines(tv, timing); }
         if (vd > mg + k && n > vd - mg) {                     /* never longer than one frame (VD - 2 lines) */
             ss_need = (hz * n + (vd - mg) - 1) / (vd - mg);   /* lines scale with 1/hz: the hz that just fits */
             n = vd - mg;
