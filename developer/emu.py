@@ -193,7 +193,7 @@ if os.environ.get('EMU_TRACE'):
     mu.hook_add(UC_HOOK_BLOCK, _blk)
 import signal as _sig                                               # night 4 (debug aid): kill -USR1 <pid> prints where the emulation is
 def _where(*_): print('WHERE pc %#x lr %#x last blocks %s' % (R(UC_ARM_REG_PC), R(UC_ARM_REG_LR), [hex(x) for x in BLK[-24:]]), flush=True)
-_sig.signal(_sig.SIGUSR1, _where)
+if hasattr(_sig, 'SIGUSR1'): _sig.signal(_sig.SIGUSR1, _where)   # not on Windows
 def run_ctx(ctx, max_ins=400_000_000):
     load(ctx)
     try: mu.emu_start(ctx[15] | 1, RET, count=max_ins)
