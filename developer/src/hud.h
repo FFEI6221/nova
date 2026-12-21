@@ -125,6 +125,9 @@ void hud_swap_begin(u32 back);            /* back = LCD buffer about to be shown
 void hud_swap_end(u32 new_front);         /* releases the lock */
 void hud_buffer_copied(u32 dst, u32 src); /* disp.c copied src over dst (inside begin/end) */
 void hud_buffer_lost(u32 fb);             /* NOVA overwrote fb completely */
+#ifdef NOVA_G80
+void hud_swap_site(int begin);            /* disp.c, before hud_swap_begin: 1 = the frame-begin swap (the standby buffer goes on screen) */
+#endif
 
 hud_elem *hud_add(int id, int slot, int w, int h, u32 *spr0, u32 *spr1, hud_draw_fn draw, void *user);
 hud_elem *hud_add_solid(int id, int w, int h, u32 colour);   /* HUD_SLOT_FIXED, one colour, no sprite memory */

@@ -189,6 +189,9 @@ int disp_swap_pre(u32 eglsurf, u32 *idxp, u32 caller)
         if (disp_sync_on) ((u32 (*)(void))EGL_WAIT_CLIENT)();
         state = DISP_RELEASING; DMB();
     }
+#ifdef NOVA_G80
+    if (lcd && rl) hud_swap_site(si == DSC_BEGIN_LCD && state == DISP_STOCK);
+#endif
     hud_swap_begin(lcd && rl ? back_of(rl, p_peek16(rl + 0xe)) : 0);    /* HUD: compose into the buffer about to be shown */
     return 1;
 }
