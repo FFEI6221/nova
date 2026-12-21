@@ -161,6 +161,11 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | HUD style Nova / Native-like | Settings > HUD style (default Native-like). Native-like: one column of white tags at the left, LOOK / LUT / GATE / SYNC, only as wide as the text, top centre when the left is full; camera-tested (4:3 next to the frame line, 16:9 at the edge). Nova: the LOOK / LUT pill top centre. Both styles share the GATE row ("4:3 · 2.3K", "CROP 1.1×", hollow "PAUSED"; the reason for a pause shows 3 s in the middle) and the SYNC row (hollow = on, not holding); the two-line / compact Open gate tags and the Hz tag on the shutter are gone. Open gate tag setting is On / Off. A shutter wheel turn Synchro holds back shows "Shutter held: Synchro 50Hz" (2 s). GATE short text, pause message, SYNC both styles: untested |
 | Tag column steady | Camera-tested 21 Dec (62f4e4d): no blinking after a Rec Quality change, top-left icons never covered. Cause (firmware 0x942fce / 0x943394): a live-view frame is swap, draw, swap back; the standby OSD buffer is never repainted and kept the picker's panel, NOVA checked against it and gave way every frame. Fix: the column mirrors itself into the standby buffer at the frame-begin swap, never draws over a foreign pixel, gives way only after 0.3 s, moves only when a new spot is found twice. Screen edge in every picture shape (b2dea92, bdf3b8c): the camera's frame line (2 px, 0x6c6c6cff, found by g80_find_line up to x 160) is background for the column only; owner 21 Dec: 4:3 consistent, 1:1 photo acceptable for now |
 | Live-view messages | One rule for every message (open gate reason, Shutter held, card keeper, warnings): one fixed spot (centred, y 290; the tag column stays above y 280), 3 s, the same text at most every 5 s, on top of everything, also in clean view; only the camera's menu and playback hide it. Fixes the column vanishing / duplicating while a message showed. Camera-tested earlier build: Shutter held works; this build untested |
+| EV/ISO readout steady | Camera-tested 21 Dec (3ac307f): no more yellow/red flashes. Cause: the compositor read a one-buffer sprite while the task was redrawing it (outline in renderer byte order read as red); the sprite is now skipped for that frame |
+| Smooth ISO Auto transition speed | Exposure > Auto transition speed Slow / Normal / Fast / Very fast (c8c162d); "Manual transition time" renamed. Eased start and soft landing, with the meter's 8-frame lag taken off the error (935708f). Camera-tested 21 Dec: works |
+| Synchro Scan half press | Half press (AF reads the sensor at ~240 fps) gave a broken frame and a "242 Hz or more" warning; frames 1/hz does not fit while the button is pressed (+300 ms) go to the camera (0a24ce9). Camera-tested 21 Dec: fixed, the warning was seen once for one frame |
+| Installer key-block check | Verifies only the 64 key bytes (neighbours are volatile), 5ce2615; stored block hashes relabelled (be3cd4d). Confirm on the next live install |
+| Tag column while recording | Goes top centre (timer and red card icon fill the left); y bound lowered to 388 where the message spot allows, no change seen. Owner 21 Dec: acceptable |
 
 **New features**
 
@@ -180,9 +185,8 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | Item | What | Estimate |
 |---|---|---|
 | Card keeper edge tests | Card pulled during a copy (must retry); write-locked card (fails cleanly); Keep NOVA then swap to a blank card; a target card that already has LUT01.GX3 keeps it; exFAT card (> 32 GB) folder create | 20 min test |
-| EV/ISO readout flashes yellow/red | See Known issues: find the overlay plane of the camera's exposure popup; may instead be the standby buffer shown mid-frame (same cause as the tag column). Fable analysis running 21 Dec | 1-3 h |
 | Untested rows | Hue per colour, Look colour, Texture, Auto level control off, False colour Fn, Live LUT scrolling (table below) | camera tests |
-| Installer key-block layout | Intermittent STOP at the key-block check (0x69e1ce / 0x69e2ce layout shift); make the check layout-aware from live data. Fable analysis running 21 Dec | 1-2 h + live read |
+| G80 languages never load | Emulator find: the language arena ends at a GX80 address (0x90a800), below NOVA's G80 image end, so Deutsch etc. stay English. Other session working on it 21 Dec (postboot1 0xFF tail) | in progress |
 
 The "Soon" table below lists the larger ports (camera menu theme, settings save / restore, native ISO display).
 
