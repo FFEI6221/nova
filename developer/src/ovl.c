@@ -523,7 +523,9 @@ void ovl_tick(u32 now)
       static u32 hn0, held_t; u32 hn = sscan_held();
       if (hn != hn0) { hn0 = hn; extern u32 sscan_held_why(u32 *hz); u32 wz, why = sscan_held_why(&wz);
         if (s == 2 && (why || (u32)(now - held_t) > 5000u)) { held_t = now; char m[48]; m[0] = 0; char *p;   /* flicker-safe limits: every click */
-          if (!why) { p = s_cat(m, "Shutter held: Synchro "); int hz = cfg.sscan_hz;
+          extern int sh_ang; extern u32 sh_angle10(void); extern char *sh_fmt_angle(char *p, u32 a10);
+          if (why >= 4 || (!why && sh_ang)) { p = sh_fmt_angle(s_cat(m, why == 4 ? "Smallest angle: " : why == 5 ? "Largest angle: " : "Shutter held: "), sh_angle10()); }
+          else if (!why) { p = s_cat(m, "Shutter held: Synchro "); int hz = cfg.sscan_hz;
               p += fmt_int(p, hz / 100); if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); } *p++ = 'H'; *p++ = 'z'; *p = 0; }
           else { p = s_cat(m, why == 2 ? "Fastest flicker-safe: 1/" : "Slowest flicker-safe: 1/"); p += fmt_int(p, (int)(wz / 100));
               if (wz % 100) { *p++ = '.'; *p++ = (char)('0' + (wz / 10) % 10); } *p = 0; }
@@ -578,12 +580,14 @@ void ovl_tick(u32 now)
                 for (int k = 0; k < 4; k++) { *p++ = ' '; *p++ = L[k]; *p++ = (char)('0' + v[k] / 10 % 10); *p++ = (char)('0' + v[k] % 10); } *p = 0; }
 #endif
               *p++ = '\x01'; *p = 0;
-              if (ss_s) { int hz = cfg.sscan_hz; p += fmt_int(p, hz / 100); if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); } *p++ = 'H'; *p++ = 'z'; *p = 0; if (ss_s == 1) hol |= 8; }
+              if (ss_s) { extern int sh_ang; if (sh_ang) { extern u32 sh_angle10(void); extern char *sh_fmt_angle(char *p, u32 a10); p = sh_fmt_angle(p, sh_angle10()); hol |= 16; }   /* 21 Dec: ANGL row */
+                          else { int hz = cfg.sscan_hz; p += fmt_int(p, hz / 100); if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); } *p++ = 'H'; *p++ = 'z'; *p = 0; }
+                          if (ss_s == 1) hol |= 8; }
               for (const char *r = c; ; ) { const char *e0 = r; while (*r && *r != '\x01') r++;   /* rows, and the widest name: the box */
                   if (r > e0) { char nm[64]; int n = (int)(r - e0) < 63 ? (int)(r - e0) : 63; for (int i = 0; i < n; i++) nm[i] = e0[i]; nm[n] = 0;
                                 rows++; int a = g_text_w(&F_MD, nm); if (a > cw) cw = a; }                       /* is only as wide as the text */
                   if (!*r) break; r++; }
-              { static const char *const tg[4] = { "LOOK", "LUT", "GATE", "SYNC" }; int tw = 0; for (int i = 0; i < 4; i++) { int a = g_text_w(&F_SM, tg[i]); if (a > tw) tw = a; } cw += tw + 12 + 6 + 6; }   /* as feat_draw_tags */ cw = (cw + HUD_ALIGN - 1) & ~(HUD_ALIGN - 1); if (cw > COL_W) cw = COL_W; }
+              { static const char *const tg[5] = { "LOOK", "LUT", "GATE", "SYNC", "ANGL" }; int tw = 0; for (int i = 0; i < 5; i++) { int a = g_text_w(&F_SM, tg[i]); if (a > tw) tw = a; } cw += tw + 12 + 6 + 6; }   /* as feat_draw_tags */ cw = (cw + HUD_ALIGN - 1) & ~(HUD_ALIGN - 1); if (cw > COL_W) cw = COL_W; }
           int same = hol == col_hol; for (int i = 0; same && (c[i] || col_txt[i]); i++) if (c[i] != col_txt[i]) same = 0;
           if (!same || rows != col_rows || cw != col_w) { u32 irq;
               for (int i = 0; i < 160; i++) { col_txt[i] = c[i]; if (!c[i]) break; } col_hol = hol;

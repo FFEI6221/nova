@@ -737,7 +737,7 @@ static volatile u32 sg_held_n; u32 sscan_held(void) { return sg_held_n; }   /* s
  * 120 Hz: 1/120, 1/60, 1/40, 1/30), every one a whole number of flicker periods. NOVA.CFG
  * sscan_wheel. The EC wheel, if Rear, moves to the front wheel (sg_dial_ec). */
 int ss_flk;
-static volatile u32 ss_why, ss_why_hz;       /* why the last wheel click did not move: 0 locked, 2 fastest, 3 slowest */
+static volatile u32 ss_why, ss_why_hz;       /* why the last wheel click did not move: 0 locked, 2 fastest, 3 slowest, 4 / 5 smallest / largest angle */
 u32 sscan_held_why(u32 *hz) { *hz = ss_why_hz; return ss_why; }
 u32 sscan_flk_base(void) { return ss_flk == 1 ? 10000u : ss_flk == 2 ? 12000u : 0u; }
 u32 sscan_hz_now(void) { return ss_hz; }
@@ -749,11 +749,43 @@ static void ss_flk_step(int dir)             /* +1 = slower (longer exposure) */
     n += dir; if (n < 1 || n > 4) { ss_why = n < 1 ? 2 : 3; ss_why_hz = h; sg_held_n++; return; }
     ss_hz = f / n;
 }
+/* 21 Dec 2026 (agreed with the owner): Shutter mode Angle. The angle (sh_ai into SH_A10, tenths of a degree) is held in every
+ * frame rate through the Synchro engine: hz = fps x 360 / angle, nominal fps from the Rec Quality code (MP4 only; AVCHD and
+ * hidden qualities read no known code: 0 = unknown, Synchro then stays off). Flicker-safe (ss_flk) rounds the exposure to a
+ * whole number of flicker periods, never longer than a frame. The rear wheel steps the list (locked while recording); the
+ * Frequency setting is not touched. NOVA.CFG shutter_ang (Angle mode), shutter_angle (index). */
+int sh_ang, sh_ai = 3;
+static const u16 SH_A10[6] = { 450, 900, 1728, 1800, 2700, 3600 };
+u32 sh_a10_of(int i) { return SH_A10[i < 0 ? 0 : i > 5 ? 5 : i]; }
+u32 sh_fps100(void)
+{
+    extern int og_qcode(void);
+    switch (og_qcode()) { case 0x12: return 6000; case 0x13: return 5000; case 0x14: case 0x17: case 0x28: return 3000;
+                          case 0x15: case 0x18: case 0x29: return 2500; case 0x2d: return 2400; }
+    return 0;
+}
+static u32 sh_hz_for(int ai, u32 fps)        /* Synchro hz x 100 for angle ai; 0 = frame rate unknown */
+{
+    if (!fps) return 0;
+    u32 h = fps * 3600u / sh_a10_of(ai), f = sscan_flk_base();
+    if (f) { u32 n = (f + h / 2) / h; if (n < 1) n = 1; while (n > 1 && f / n < fps) n--; h = f / n; }
+    return h;
+}
+u32 sh_angle_hz(void) { return sh_hz_for(sh_ai, sh_fps100()); }
+u32 sh_angle10(void) { u32 f = sh_fps100(), h = ss_hz; return f && h ? (f * 3600u + h / 2) / h : sh_a10_of(sh_ai); }   /* what is set */
+static void sh_step(int dir)                 /* +1 = larger angle */
+{
+    u32 fps = sh_fps100(); if (!fps || p_recording()) { ss_why = 0; sg_held_n++; return; }
+    int a = sh_ai; u32 h0 = sh_hz_for(a, fps);
+    for (;;) { a += dir; if (a < 0 || a > 5) { ss_why = dir < 0 ? 4 : 5; sg_held_n++; return; } if (sh_hz_for(a, fps) != h0) break; }
+    sh_ai = a; ss_hz = sh_hz_for(a, fps);
+}
 void sg_tv_click(u32 tv)                     /* replaces BL 0x2e2c14 at 0x2f739e (UI task) */
 {
     sg_clicks++;
     if (sg_wheel_hold && sg_wheel_on()) { i32 anc = sg_anchor_tv();
-        if ((i16)tv != (i16)anc) { if (ss_flk) ss_flk_step((i16)tv > (i16)anc ? -1 : 1); else { ss_why = 0; sg_held_n++; } }
+        if ((i16)tv != (i16)anc) { int dir = (i16)tv > (i16)anc ? -1 : 1;   /* faster = shorter */
+            if (sh_ang) sh_step(dir); else if (ss_flk) ss_flk_step(dir); else { ss_why = 0; sg_held_n++; } }
         tv = (u32)sg_anchor_tv(); }   /* 21 Dec: counted for the "Shutter held" message (ovl.c) */   /* user 17 Dec: the shutter is locked while Synchro holds it;
                                                                  19 Dec: the EC clicks themselves are taken at the key scan (sg_dial_ec) */
     ((sg_tvset_t)(SG_TVSET | 1))(tv);
@@ -772,7 +804,7 @@ int p_plain_shooting(void);
 int sg_dial_ec(int rear, int front)          /* + = right; key-scan task */
 {
     if (!sg_ec_wheel || !sg_live || !SG_ON(SG_REQ) || sg_state != 1 || !sg_cvm() || !p_plain_shooting()) return 0;
-    int w = sg_ec_wheel == 1 && ss_flk && sg_wheel_on() ? 2 : sg_ec_wheel;   /* the rear wheel steps Synchro: EC on the front */
+    int w = sg_ec_wheel == 1 && (ss_flk || sh_ang) && sg_wheel_on() ? 2 : sg_ec_wheel;   /* the rear wheel steps Synchro: EC on the front */
     int d = w == 2 ? front : rear; if (!d) return 0;
     i32 n = sg_ec_rev ? d : -d;                              /* right = like a faster shutter / smaller aperture = darker */
     n += sg_uclk; if (n > sg_ecmax) n = sg_ecmax; if (n < -sg_ecmax) n = -sg_ecmax;

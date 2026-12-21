@@ -613,3 +613,6 @@ void og_diagram(int x, int y, int w, int h, const og_info_t *o)
     for (int j = 0; j < kh; j += 10) { int n = j + 6 > kh ? kh - j : 6; g_fill(kx, ky + j, 1, n, d); g_fill(kx + kw - 1, ky + j, 1, n, d); }
 }
 #endif /* NOVA_G80 */
+#ifdef NOVA_G80
+int og_qcode(void) { return p_peek8(G80_QUALITY); }   /* Rec Quality code (expo.c shutter angle: code -> frame rate, owner 21 Dec) */
+#endif

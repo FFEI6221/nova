@@ -235,12 +235,32 @@ static void ss_preset_changed(item *it) { (void)it; if (ss_preset > 0) { cfg.ssc
 static void sscan_hz_changed(item *it) { (void)it; ss_preset_sync(); if (cfg.sscan) feat_apply_sscan(); }
 static const char *inf_sspre(item *it) { (void)it; ss_preset_sync(); return SSPRE[ss_preset]; }
 extern int ss_flk; extern u32 sscan_flk_base(void);
-static const char *const SSWHEEL[] = {"Locked", "50 Hz mains", "60 Hz mains"};   /* owner 21 Dec: name the mains, not the 100 / 120 Hz flicker */
+static const char *const SSWHEEL[] = {"Off", "50 Hz mains", "60 Hz mains"};   /* owner 21 Dec: name the mains, not the 100 / 120 Hz flicker */
 static void ss_wheel_changed(item *it)       /* on a flicker-safe step: the nearest of f/1..f/4 */
 {
     (void)it; u32 f = sscan_flk_base(); if (!f) return;
     int n = (int)((f + (u32)cfg.sscan_hz / 2) / (u32)cfg.sscan_hz); if (n < 1) n = 1; if (n > 4) n = 4;
+    extern int sh_ang; if (sh_ang) { if (cfg.sscan) feat_apply_sscan(); return; }   /* Angle: the flicker-safe angle */
     if (cfg.sscan_hz != (int)(f / n)) { cfg.sscan_hz = (int)(f / n); if (cfg.sscan) feat_apply_sscan(); }
+}
+/* 21 Dec 2026 (agreed with the owner): Shutter section. Shutter mode Camera / Angle / Synchro Scan (cfg.sscan + sh_ang);
+ * rows that do nothing in the current mode are greyed (FL_NA, redrawn live in both menus) */
+extern int sh_ang, sh_ai; extern u32 sh_a10_of(int i), sh_angle10(void); extern char *sh_fmt_angle(char *p, u32 a10);
+static int sh_mode;
+static const char *const SHMODE[] = {"Camera", "Angle", "Synchro Scan"};
+static const char *const SHANG[] = {"45\xc2\xb0", "90\xc2\xb0", "172.8\xc2\xb0", "180\xc2\xb0", "270\xc2\xb0", "360\xc2\xb0"};
+static void sh_rows(void);
+static void sh_mode_changed(item *it)
+{
+    (void)it; sh_ang = sh_mode == 1; cfg.sscan = sh_mode != 0; feat_apply_sscan();
+    sh_mode = !cfg.sscan ? 0 : sh_ang ? 1 : 2; sh_rows(); menu_toast(feat_status(), 1800);
+}
+static void sh_angle_changed(item *it) { (void)it; if (cfg.sscan && sh_ang) feat_apply_sscan(); }
+static const char *inf_shang(item *it)       /* the set angle, and what flicker-safe makes of it: "180° (172.8°)" */
+{
+    (void)it; static char b[32]; char *p = sh_fmt_angle(b, sh_a10_of(sh_ai)); u32 a = sh_angle10();
+    if (cfg.sscan && sh_ang && a != sh_a10_of(sh_ai)) { p = s_cat(p, " ("); p = sh_fmt_angle(p, a); s_cat(p, ")"); }
+    return b;
 }
 #define SS_HELP "Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. " \
     "50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there"
@@ -270,7 +290,7 @@ static int fr_pal_area(void)                         /* the areas G80 0xbf3f6 tu
     for (u32 i = 0; i < sizeof A / sizeof A[0]; i++) if (a == A[i]) return 1;
     return 0;
 }
-void fr_poll(void) { if (!menu_is_open() || !fr_init) { fr_sel = p_peek16(FR_STATE) != 0; fr_init = 1; } }
+void fr_poll(void) { if (!menu_is_open() || !fr_init) { fr_sel = p_peek16(FR_STATE) != 0; fr_init = 1; } sh_rows(); }
 static void fr_changed(item *it)
 {
     (void)it;
@@ -309,18 +329,33 @@ static item it_video[] = {
 #ifndef NOVA_G80
  {"Ultraviolet", IT_TOGGLE, FL_EXP, IC_VIGNETTE, &og_uv, 0,0, 0,0,0,0, uv_changed, 0, "Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look", 0},
 #endif
+#ifdef NOVA_G80
+ {"Shutter", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
+ {"Shutter mode", IT_CHOICE, FL_EXP, IC_SHUTTER_SPEED, &sh_mode, SHMODE, N(SHMODE), 0,0,0,0, sh_mode_changed, 0, "Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180\xc2\xb0 = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed", 0},
+ {"Shutter angle", IT_CHOICE, FL_EXP, IC_SHUTTER_SPEED, &sh_ai, SHANG, N(SHANG), 0,0,0,0, sh_angle_changed, 0, "Angle mode. 180\xc2\xb0: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8\xc2\xb0: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)", inf_shang},
+#else
  {"Synchro Scan", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
  {"Synchro Scan", IT_TOGGLE, FL_EXP, IC_SHUTTER_SPEED, &cfg.sscan, 0,0, 0,0,0,0, sscan_changed, 0, SS_HELP, 0},
+#endif
 #ifdef NOVA_G80
  {"Preset", IT_CHOICE, FL_EXP, IC_SHUTTER_SPEED, &ss_preset, SSPRE, N(SSPRE), 0,0,0,0, ss_preset_changed, 0, "One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure", inf_sspre},
 #endif
  {"Frequency", IT_INT, FL_EXP, IC_TUNE, &cfg.sscan_hz, 0,0, 2400,100000,10,0, sscan_hz_changed, 0, "0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture", inf_sshz},
 #ifdef NOVA_G80
- {"Shutter wheel", IT_CHOICE, FL_EXP, IC_SHUTTER_SPEED, &ss_flk, SSWHEEL, N(SSWHEEL), 0,0,0,0, ss_wheel_changed, 0, "Locked: the rear wheel stays at 1/frequency. 50 / 60 Hz mains: the rear wheel steps through shutter speeds that never flicker under that light (lights flicker at twice the mains): 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel", 0},
+ {"Flicker-safe", IT_CHOICE, FL_EXP, IC_SHUTTER_SPEED, &ss_flk, SSWHEEL, N(SSWHEEL), 0,0,0,0, ss_wheel_changed, 0, "Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel", 0},
 #endif
  {"Audio", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
  {"Auto level control off", IT_TOGGLE, FL_EXP, IC_MIC, &cfg.alc_off, 0,0, 0,0,0,0, assist_changed2, 0, "Fixed microphone gain: no pumping, but watch for clipping", 0},
 };
+#ifdef NOVA_G80
+static void sh_rows(void)                    /* grey what the Shutter mode does not use; also keeps the mode row true */
+{
+    sh_mode = !cfg.sscan ? 0 : sh_ang ? 1 : 2;
+    for (int i = 0; i < (int)N(it_video); i++) { item *it = &it_video[i]; int na = -1;
+        if (it->val == &sh_ai) na = sh_mode != 1; else if (it->val == &ss_preset || it->val == &cfg.sscan_hz) na = sh_mode != 2; else if (it->val == &ss_flk) na = sh_mode == 0;
+        if (na >= 0) it->flags = (u8)(na ? it->flags | FL_NA : it->flags & ~FL_NA); }
+}
+#endif
 static const char *const GUIDES[] = {"Off", "2.39:1", "2:1", "1.85:1", "16:9", "4:3", "1:1", "4:5", "9:16"
 #ifdef NOVA_G80
     , "16:9 + 9:16"

@@ -613,7 +613,12 @@ void feat_apply_ecm(void) { ecm_set(cfg.ecm, 0); set_status(cfg.ecm ? "Exposure 
 void feat_apply_sscan(void)
 {
     if (!cfg.sscan) { sscan_off(); set_status("Synchro Scan off"); return; }
-    int r = sscan_set((u32)cfg.sscan_hz);
+    u32 hz = (u32)cfg.sscan_hz;
+#ifdef NOVA_G80
+    extern int sh_ang; extern u32 sh_angle_hz(void);
+    if (sh_ang) { hz = sh_angle_hz(); if (!hz) { sscan_off(); set_status("Shutter angle: MP4 only"); return; } }   /* stays on: acts again in MP4 */
+#endif
+    int r = sscan_set(hz);
     if (r == -2) { cfg.sscan = 0; set_status("Synchro Scan works in Creative Video mode (M or S): switch the mode dial first"); return; }
     if (r == -3) { cfg.sscan = 0; set_status("Synchro Scan: set the Creative Video exposure mode to S or M"); return; }
     if (r < 0) { cfg.sscan = 0; set_status("Synchro Scan: frequency out of range"); return; }
@@ -633,6 +638,20 @@ static void sscan_warn_poll(void)
       p = s_cat(m, "Synchro Scan: too low for this mode, use "); p += fmt_int(p, (int)(h / 10)); *p++ = '.';
       *p++ = (char)('0' + h % 10); s_cat(p, " Hz or more");
       set_status(m); if (menu_is_open()) menu_toast(feat_status(), 5000); }   /* closed: the chip says it (fits 176 px) */
+}
+#endif
+#ifdef NOVA_G80
+/* 21 Dec 2026 (agreed): Shutter mode Angle (expo.c). "180°" / "172.8°" from tenths of a degree; "1/100" / "1/33.3" from hz x 100 */
+char *sh_fmt_angle(char *p, u32 a10) { p += fmt_int(p, (int)(a10 / 10)); if (a10 % 10) { *p++ = '.'; *p++ = (char)('0' + a10 % 10); } *p = 0; return s_cat(p, "\xc2\xb0"); }
+char *sh_fmt_tv(char *p, u32 hz) { p = s_cat(p, "1/"); p += fmt_int(p, (int)(hz / 100)); if (hz % 100 >= 10) { *p++ = '.'; *p++ = (char)('0' + hz / 10 % 10); } *p = 0; return p; }
+/* slow loop: the angle follows the frame rate (not while recording); AVCHD / unknown quality: Synchro off until MP4 */
+static void sh_poll(u32 now, u32 h)
+{
+    extern u32 sh_fps100(void), sh_angle_hz(void), sh_angle10(void); static u32 f0; u32 fps = sh_fps100(); (void)now;
+    if (!fps) { if (h) { sscan_off(); feat_note("Shutter angle: MP4 only", 3000); } }
+    else if (!p_recording()) { u32 w = sh_angle_hz();
+        if (w != h && sscan_set(w) == 0 && h && fps != f0) { char m[40], *p = sh_fmt_angle(m, sh_angle10()); p = s_cat(p, " = "); sh_fmt_tv(p, w); feat_note(m, 2000); } }
+    f0 = fps;
 }
 #endif
 int feat_sscan_text(char *b)                     /* "SS 50.00 Hz"; 0 = off */
@@ -1259,12 +1278,12 @@ static void chip_alpha(int w, int h, int a)               /* fade: scale the alp
 void feat_draw_tag(int x, int y, int w, int h, const char *t, int hollow);
 void feat_draw_tags(int w, const char *b, int hol)
 {
-    static const char *const tg[4] = { "LOOK", "LUT", "GATE", "SYNC" };
-    int tw = 0, y = 2; for (int r = 0; r < 4; r++) { int a = g_text_w(&F_SM, tg[r]); if (a > tw) tw = a; } tw += 12;
+    static const char *const tg[5] = { "LOOK", "LUT", "GATE", "SYNC", "ANGL" };   /* hol bit 4: the SYNC row shows a shutter angle */
+    int tw = 0, y = 2; for (int r = 0; r < 5; r++) { int a = g_text_w(&F_SM, tg[r]); if (a > tw) tw = a; } tw += 12;
     for (int r = 0; r < 4 && *b; r++) {
         char nm[64]; int n = 0; while (*b && *b != '\x01') { if (n < 63) nm[n++] = *b; b++; } nm[n] = 0; if (*b) b++;
         if (!n) continue;
-        feat_draw_tag(0, y, tw, 20, tg[r], (hol >> r) & 1);
+        feat_draw_tag(0, y, tw, 20, tg[r == 3 && (hol & 16) ? 4 : r], (hol >> r) & 1);
         for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) if (dx || dy) g_textb_fit(&F_MD, tw + 6 + dx, y + 17 + dy, nm, RGB(8, 8, 8), 0, w - tw - 8);
         g_textb_fit(&F_MD, tw + 6, y + 17, nm, RGB(245, 245, 245), 0, w - tw - 8); y += 24;
     }
@@ -1426,8 +1445,8 @@ void feat_screenshot(void)
 extern int og_uv; void og_uv_changed(void);
 /* settings that are not fields of cfg: {key, variable, min, max, default} */
 #ifdef NOVA_G80
-extern int sg_menu_on, sg_glide, sg_aspeed, sg_ec_rev, sg_ecrange, sg_ec_wheel, og_area, ss_flk;
-#define G80_EXTRA_ITEMS(X) X(og_area, og_area, 0, 2, 0) X(og_tag, og_tag_mode, 0, 3, 2) X(og_tags, og_tag_off, 0, 1, 0) X(look_tag, look_tag_style, 0, 1, 1) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_aspeed, sg_aspeed, 0, 3, 0) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2) X(smooth_ecwheel, sg_ec_wheel, 0, 2, 0) X(sscan_wheel, ss_flk, 0, 2, 0)
+extern int sg_menu_on, sg_glide, sg_aspeed, sg_ec_rev, sg_ecrange, sg_ec_wheel, og_area, ss_flk, sh_ang, sh_ai;
+#define G80_EXTRA_ITEMS(X) X(og_area, og_area, 0, 2, 0) X(og_tag, og_tag_mode, 0, 3, 2) X(og_tags, og_tag_off, 0, 1, 0) X(look_tag, look_tag_style, 0, 1, 1) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_aspeed, sg_aspeed, 0, 3, 0) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2) X(smooth_ecwheel, sg_ec_wheel, 0, 2, 0) X(sscan_wheel, ss_flk, 0, 2, 0) X(shutter_ang, sh_ang, 0, 1, 0) X(shutter_angle, sh_ai, 0, 5, 3)
 #else
 #define G80_EXTRA_ITEMS(X)
 #endif
@@ -1976,7 +1995,8 @@ void feat_tick(u32 now, int open)
               sg_set_glide(GL[sg_glide >= 0 && sg_glide <= 5 ? sg_glide : 2]); }
             { extern void sg_set_aspeed(int n); sg_set_aspeed(sg_aspeed); }
             { extern int ss_flk; extern u32 sscan_hz_now(void); u32 h = sscan_hz_now();   /* the flicker-safe wheel stepped Synchro: keep the setting */
-              if (ss_flk && cfg.sscan && h && cfg.sscan_hz != (int)h) cfg.sscan_hz = (int)h; }
+              extern int sh_ang; if (ss_flk && !sh_ang && cfg.sscan && h && cfg.sscan_hz != (int)h) cfg.sscan_hz = (int)h;
+              if (cfg.sscan && sh_ang) sh_poll(now, h); }
             { extern void sg_set_ecmax(i32 ev); sg_set_ecmax(sg_ecrange >= 0 && sg_ecrange <= 4 ? sg_ecrange + 1 : 3); }
             sg_poll(); }   /* ISO 200 = -256, 1/3 EV a step; AUTO = 3200 */
 #endif
