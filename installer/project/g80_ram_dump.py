@@ -51,10 +51,21 @@ def _block_frame(start: int) -> bytes:                                       # 0
 
 class Camera:
     def __init__(self):
-        import libusb_package, usb.core
-        dev = usb.core.find(idVendor=VID, idProduct=PID, backend=libusb_package.get_libusb1_backend())
+        import usb.core
+        backend = None
+        try:                                    # the libusb copy bundled with the libusb_package wheel (Windows, most Macs)
+            import libusb_package
+            backend = libusb_package.get_libusb1_backend()
+        except Exception:
+            pass
+        if backend is None:                     # else the system libusb (macOS: brew install libusb; Linux: libusb-1.0-0)
+            import usb.backend.libusb1
+            backend = usb.backend.libusb1.get_backend()
+        if backend is None:
+            raise SystemExit("no libusb found: pip install libusb_package, or on macOS: brew install libusb")
+        dev = usb.core.find(idVendor=VID, idProduct=PID, backend=backend)
         if dev is None:
-            raise SystemExit("camera 04DA:2370 not found — service mode (or region-unlocked)? data cable? WinUSB (Zadig)?")
+            raise SystemExit("camera 04DA:2370 not found — service mode (or region-unlocked)? data cable? Windows: WinUSB (Zadig)?")
         try:
             dev.set_configuration()
         except Exception:
