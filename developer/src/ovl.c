@@ -498,7 +498,14 @@ void ovl_tick(u32 now)
     { int m = (k & 0xff) == 7 ? 1 : (k & 0xff) == 8 ? 2 : (k & 0xff) == 9 ? 3 : 0, mw = 0;   /* 0 chip slot, 1 message, 2 EV readout, 3 ISO alone */
       if (m == 1) { mw = (g_text_w(&F_MD, t) + 32 + 3) & ~3; if (mw > MSG_W) mw = MSG_W; if (mw < 96) mw = 96; }
       if (m != chip_mode || mw != chip_mw) { u32 irq; hud_lock(&irq);
-          if (m == 1) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = mw; e_chip->h = MSG_H; hud_place(e_chip, (SCR_W - mw) / 2, MSG_Y); }
+          e_chip->force = m == 1;                         /* 21 Dec (owner): a message draws on top and never gives way (the
+                                                             camera's menu / playback still hide it: hidden reason) */
+          if (m == 1) { int my = MSG_Y, mx = (SCR_W - mw) / 2;   /* ... below the tag column if they would overlap, so neither
+                                                             covers the other (hardware 21 Dec: the column gave way, moved
+                                                             and left a copy; the message did not always show) */
+              if (e_col && e_col->want && e_col->placed && e_col->x < mx + mw && mx < e_col->x + e_col->w && e_col->y < MSG_Y + MSG_H + 4) {
+                  int yb = e_col->y + e_col->h + 8; if (yb > my) my = yb; if (my > SCR_H - MSG_H - 70) my = SCR_H - MSG_H - 70; }
+              e_chip->slot = HUD_SLOT_FIXED; e_chip->w = mw; e_chip->h = MSG_H; hud_place(e_chip, mx, my); }
           else if (m == 2) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = EV_W; e_chip->h = EV_H; hud_place(e_chip, EV_X, EV_Y); }
           else if (m == 3) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = ISO_W; e_chip->h = ISO_H; hud_place(e_chip, ISO_X, ISO_Y); }
           else { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = CHIP_W; e_chip->h = CHIP_H; e_chip->placed = 0; }
