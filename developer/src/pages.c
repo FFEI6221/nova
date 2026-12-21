@@ -14,7 +14,7 @@
 #endif
 static void look_changed(item *it) { (void)it; feat_apply_look(); }
 static void limit_changed(item *it) { (void)it; feat_apply_rec_limit(); menu_toast(feat_status(), 1800); }
-#ifdef NOVA_TEST
+#if defined(NOVA_TEST) && !defined(NOVA_G80)   /* GX80 test builds only: see fw.c p_screenshot */
 static void act_shot(item *it) { (void)it; feat_screenshot(); }   /* slim: developer tool, TEST build only */
 #endif
 void pages_lang_names(void);
@@ -402,7 +402,7 @@ static void act_webcam(item *it)       /* plain On/Off: On starts the basic stre
     if (want && !*it->val) menu_toast(feat_status(), 2200);   /* only a refusal is reported */
 }
 static item it_tools[] = {
-#ifdef NOVA_TEST
+#if defined(NOVA_TEST) && !defined(NOVA_G80)   /* GX80 test builds only: see fw.c p_screenshot */
  {"Screenshot", IT_ACTION, FL_EXP, IC_SCREENSHOT_MONITOR, 0, 0,0, 0,0,0,0, act_shot, 0, "Save the screen overlay to the card as a BMP", 0},
 #endif
  {"NOVA settings", IT_INFO, FL_LIVE, IC_SAVE, 0, 0,0, 0,0,0,0, 0, 0, "Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up", inf_cfg},

@@ -1332,7 +1332,7 @@ int feat_guide_lines(int x0, int y0, int x1, int y1, int *a, int *b)
     int x = x0 + (lw - w) / 2; *a = x; *b = x + w - 2; return 2;
 }
 /* ---------- tools ---------- */
-#ifdef NOVA_TEST
+#if defined(NOVA_TEST) && !defined(NOVA_G80)   /* GX80 test builds only: see fw.c p_screenshot */
 void feat_screenshot(void)
 {
     /* 24-bit BMP of the camera's OSD plane as currently shown (written by the platform layer on the camera) */

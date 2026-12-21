@@ -11,7 +11,9 @@ SECTIONS { . = 0x822000;
   ASSERT(__data_end - nova_ver_trailer == 16, "G80: the version trailer (fw.c nova_ver_trailer) must be the last 16 bytes of the file")
   ASSERT(__data_end - __data_start <= 0x2000, ".data grew past its 8 KiB slot: raise the gap in the linker scripts")
   . = ALIGN(4); __bss_start = .; .bss : { *(.bss*) *(COMMON) } . = ALIGN(4); __bss_end = .; _end = .;
-  ASSERT(_end <= 0x918000, "G80: NOVA overlaps its unhook journal at 0x918000 (src/unhook.h NJ_AT; breadcrumbs 0x91f000)")
+  /* NJ_LIMIT = the journal start (src/unhook.h NJ_AT): 0x918000; the emulator-only test flavour links with
+   * --defsym=NJ_LIMIT=0x918400 and moves its journal there (mkg80.py G80_LAYOUT: its test entry points do not fit below 0x918000) */
+  ASSERT(_end <= (DEFINED(NJ_LIMIT) ? NJ_LIMIT : 0x918000), "G80: NOVA overlaps its unhook journal (src/unhook.h NJ_AT; breadcrumbs 0x91f000)")
   ASSERT(__data_load + (__data_end - __data_start) - 0x822000 <= 0xfd000, "G80: payload file > stage 1 read limit 0xfd000")
   .g80scratch 0x91d700 (NOLOAD) : { __g80scratch_start = .; *(.g80scratch) . = ALIGN(4); __g80scratch_end = .; }
   ASSERT(__g80scratch_end <= 0x91f000, "G80: .g80scratch overlaps the breadcrumbs at 0x91f000")

@@ -179,7 +179,7 @@ void *p_lease(u32 size)
 }
 void p_unlease(void *p) { if (p && p == lease_p) { p_call(0x2f244u | 1, 3, (u32)p, 0, 0); lease_p = 0; lease_n = 0; nova_lease_stats[2]++; } }
 static void lease_forget(void) { lease_p = 0; lease_n = 0; }     /* warm restart: the kernel re-created the pools */
-#ifdef NOVA_TEST
+#if defined(NOVA_TEST) && !defined(NOVA_G80)   /* the screenshot tool: GX80 test builds only (on G80 its 2 KiB row buffer pushes the test payload into the unhook journal at 0x918000) */
 int p_screenshot(void)                       /* slim: developer tool, TEST build only */
 {
     static u32 seq; static char name[20] = "a:\\NOVA0000.BMP"; static u8 row[720 * 3 + 54];
