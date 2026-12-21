@@ -104,6 +104,11 @@ static void ev_put(u32 fb, int x, int y, int w, const u32 *d)            /* LCD 
     }
 }
 #endif
+#ifdef NOVA_G80
+#define YIELD_MS(e) ((e)->id == HUD_ID_LEFT ? 1000u : 250u)   /* 21 Dec: the tag column waits out the camera's repaint (owner: blinked twice) */
+#else
+#define YIELD_MS(e) 250u
+#endif
 static u32 rect_hash(u32 fb, int x, int y, int w, int h, int *zero)
 {
     u32 hsh = HASH0, any = 0;
@@ -362,7 +367,7 @@ static void compose_in(hud_elem *e, u32 fb, int b, u32 now)
     if (e->dimk) { dim_in(e, fb, b); return; }
 #endif
     int o = owner(e, fb, b, e->x, e->y, e->w, e->h);
-    if (o == OWN_NATIVE && !e->force) { e->yield_until = now + 250; e->n_yield++; ST.yields++; e->bw[b] = 0; return; }
+    if (o == OWN_NATIVE && !e->force) { e->yield_until = now + YIELD_MS(e); e->n_yield++; ST.yields++; e->bw[b] = 0; return; }
 #ifdef NOVA_G80
     if (o == OWN_FREE && e->over) { e->bw[b] = 0; return; }
 #endif
@@ -483,7 +488,7 @@ static void task_write(hud_elem *e, u32 now)
     if (e->bw[b] && e->bseq[b] == e->seq && e->bx[b] == e->x && e->by[b] == e->y) return;   /* already current */
     /* 2. ownership check (read-only, no lock: the hook never writes the displayed buffer) */
     int o = owner(e, fb, b, e->x, e->y, e->w, e->h);
-    if (o == OWN_NATIVE && !e->force) { e->yield_until = now + 250; e->n_yield++; ST.yields++; return; }
+    if (o == OWN_NATIVE && !e->force) { e->yield_until = now + YIELD_MS(e); e->n_yield++; ST.yields++; return; }
 #ifdef NOVA_G80
     if (o == OWN_FREE && e->over) return;
 #endif
