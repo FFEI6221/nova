@@ -585,7 +585,8 @@ u32 sscan_entry(i32 tv, u32 timing)
           if (vd > mg + k && n > vd - mg && key_t && (u32)(now - key_t) < 300u) return fw_lines(tv, timing);
           if (vd > mg + k && !(key_t && (u32)(now - key_t) < 300u)) ss_maxns = ns / n * (vd - mg); }   /* ns a line x lines */
         if (vd > mg + k && n > vd - mg) {                     /* never longer than one frame (VD - 2 lines) */
-            ss_need = (hz * n + (vd - mg) - 1) / (vd - mg);   /* lines scale with 1/hz: the hz that just fits */
+            ss_need = n > (vd - mg) + (vd - mg) / 50 ? (hz * n + (vd - mg) - 1) / (vd - mg) : 0;   /* lines scale with 1/hz: the hz that
+                                                              * just fits; up to 2 % over (1/60 in a 60 fps readout) is cut without a word */
             n = vd - mg;
         } else ss_need = 0;
 #else                                                         /* GX80: image full to the byte (b25), no warning */
@@ -739,6 +740,8 @@ static volatile u32 sg_held_n; u32 sscan_held(void) { return sg_held_n; }   /* s
  * 120 Hz: 1/120, 1/60, 1/40, 1/30), every one a whole number of flicker periods, never longer than one frame. NOVA.CFG
  * sscan_wheel. The EC wheel, if Rear, moves to the front wheel (sg_dial_ec). */
 int ss_flk;
+static volatile u32 ss_why, ss_why_hz;       /* why the last wheel click did not move: 0 locked, 1 longer than a frame, 2 fastest, 3 slowest */
+u32 sscan_held_why(u32 *hz) { *hz = ss_why_hz; return ss_why; }
 u32 sscan_flk_base(void) { return ss_flk == 1 ? 10000u : ss_flk == 2 ? 12000u : 0u; }
 u32 sscan_hz_now(void) { return ss_hz; }
 static void ss_flk_step(int dir)             /* +1 = slower (longer exposure) */
@@ -746,15 +749,15 @@ static void ss_flk_step(int dir)             /* +1 = slower (longer exposure) */
     u32 f = sscan_flk_base(), h = ss_hz; if (!f || !h) return;
     int n = (int)((f + h / 2) / h); if (n < 1) n = 1; if (n > 4) n = 4;
     if ((u32)(f / n) != h) { ss_hz = f / n; return; }       /* off the steps (custom frequency): first click snaps */
-    n += dir; if (n < 1 || n > 4) return;
-    { u32 ns = (u32)n * (1000000000u / (f / 100)); if (dir > 0 && ss_maxns && ns > ss_maxns + ss_maxns / 50) return; }   /* would not fit a frame */
+    n += dir; if (n < 1 || n > 4) { ss_why = n < 1 ? 2 : 3; ss_why_hz = h; sg_held_n++; return; }
+    { u32 ns = (u32)n * (1000000000u / (f / 100)); if (dir > 0 && ss_maxns && ns > ss_maxns + ss_maxns / 50) { ss_why = 1; ss_why_hz = f / n; sg_held_n++; return; } }   /* would not fit a frame */
     ss_hz = f / n;
 }
 void sg_tv_click(u32 tv)                     /* replaces BL 0x2e2c14 at 0x2f739e (UI task) */
 {
     sg_clicks++;
     if (sg_wheel_hold && sg_wheel_on()) { i32 anc = sg_anchor_tv();
-        if ((i16)tv != (i16)anc) { if (ss_flk) ss_flk_step((i16)tv > (i16)anc ? -1 : 1); else sg_held_n++; }
+        if ((i16)tv != (i16)anc) { if (ss_flk) ss_flk_step((i16)tv > (i16)anc ? -1 : 1); else { ss_why = 0; sg_held_n++; } }
         tv = (u32)sg_anchor_tv(); }   /* 21 Dec: counted for the "Shutter held" message (ovl.c) */   /* user 17 Dec: the shutter is locked while Synchro holds it;
                                                                  19 Dec: the EC clicks themselves are taken at the key scan (sg_dial_ec) */
     ((sg_tvset_t)(SG_TVSET | 1))(tv);

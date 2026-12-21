@@ -521,8 +521,13 @@ void ovl_tick(u32 now)
       /* 21 Dec (agreed): the Hz is the SYNC row of the tag column in both styles (no tag on the shutter any more). A turn
        * of the shutter wheel while Synchro holds it: why nothing moves, 2 s, at most every 5 s */
       static u32 hn0, held_t; u32 hn = sscan_held();
-      if (hn != hn0) { hn0 = hn; if (s == 2 && (u32)(now - held_t) > 5000u) { held_t = now; char m[40]; m[0] = 0; char *p = s_cat(m, "Shutter held: Synchro "); int hz = cfg.sscan_hz;
-          p += fmt_int(p, hz / 100); if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); } *p++ = 'H'; *p++ = 'z'; *p = 0; feat_note(m, 3000); } }
+      if (hn != hn0) { hn0 = hn; extern u32 sscan_held_why(u32 *hz); u32 wz, why = sscan_held_why(&wz);
+        if (s == 2 && (why || (u32)(now - held_t) > 5000u)) { held_t = now; char m[48]; m[0] = 0; char *p;   /* flicker-safe limits: every click */
+          if (!why) { p = s_cat(m, "Shutter held: Synchro "); int hz = cfg.sscan_hz;
+              p += fmt_int(p, hz / 100); if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); } *p++ = 'H'; *p++ = 'z'; *p = 0; }
+          else { p = s_cat(m, why == 1 ? "1/" : why == 2 ? "Fastest flicker-safe: 1/" : "Slowest flicker-safe: 1/"); p += fmt_int(p, (int)(wz / 100));
+              if (wz % 100) { *p++ = '.'; *p++ = (char)('0' + (wz / 10) % 10); } *p = 0; if (why == 1) s_cat(p, " is longer than a frame here"); }
+          feat_note(m, 3000); } }
       ss_on = s; }
 #if EVT_DIAG                                         /* 21 Dec diag (hud.c hud_evt), as a message once 20 live-view frames were seen and
                                                         again 2 s after t / d stop counting: "EVT t<n> d<n> s<n>/<n>" */
