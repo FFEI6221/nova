@@ -770,6 +770,8 @@ void sg_set_glide(i32 ms) { sg_glide_ms = ms < 100 ? 100 : ms; }
  * at 30p). Auto transition speed 0..3: Slow (as before) / Normal / Fast / Very fast = cap 2/4/8/16 and a share of
  * the (8-frame averaged) error of 1/16, 1/16, 1/12, 1/8 a frame; never faster than the meter's average can follow */
 static volatile i32 sg_adiv = 128;
+static i32 sg_v16, sg_f16;                                 /* Auto: speed and leftover, 1/16 of a gain step */
+static u32 sg_isqrt(u32 x) { u32 r = 0, b = 1u << 30; while (b > x) b >>= 2; while (b) { if (x >= r + b) { x -= r + b; r = (r >> 1) + b; } else r >>= 1; b >>= 2; } return r; }
 void sg_set_aspeed(int n) { static const unsigned char CAP[4] = {2, 4, 8, 16}, DIV[4] = {128, 128, 96, 64};
     if (n < 0 || n > 3) n = 0; sg_rate = CAP[n]; sg_adiv = DIV[n]; }
 static i32 sg_s1q, sg_totq, sg_mlive;          /* gain x256 */
@@ -807,21 +809,35 @@ static void sg_control(i32 gain, i32 real, int manual)   /* gain: the user's ISO
     sg_err = err; if (seeded) sg_errf8 = err * 8; else sg_errf8 += err - sg_errf8 / 8;   /* ~8-frame average: the Bv reading is noisy */
     { int rec = p_recording() != 0;
       if (rec != sg_wasrec) { sg_wasrec = rec; sg_hold = SG_HOLD; sg_acq = 0; } }
+    if (sg_hold || sg_acq || seeded) sg_v16 = sg_f16 = 0;
     if (sg_hold) {                                              /* record start / stop: exposure held, the meter re-zeroed */
         if (--sg_hold == 0) { sg_moff += sg_errf8 / 8; sg_errf8 = 0; }
     } else if (sg_acq) {                                        /* first approach: a quarter of the error a frame, up to 1/4 EV */
         if (sg_errf8 < 128 && sg_errf8 > -128) sg_acq = 0;
         else { st = sg_errf8 / 32; if (st > 64) st = 64; if (st < -64) st = -64; sg_tot -= st; }
-    } else if (sg_errf8 > 64 || sg_errf8 < -64) {              /* dead zone 1/32 EV: no hunting */
-        st = sg_errf8 / sg_adiv; if (st > sg_rate) st = sg_rate; if (st < -sg_rate) st = -sg_rate;
-        if (!st) st = sg_errf8 > 0 ? 1 : -1;
+    } else {
+        /* owner 21 Dec: on Very fast the end felt like an abrupt stop (full speed, then the dead zone). Now a speed
+         * (sg_v16, 1/16 of a gain step a frame) that eases in (sg_rate in ~6 frames) and brakes on the way in: never
+         * faster than sqrt(2 a d) for the error d still left, so it lands softly; inside the dead zone it just slows
+         * down to 0 */
+        i32 cap = sg_rate * 16, acc = cap / 6 > 0 ? cap / 6 : 1, vt = 0;
+        i32 e = sg_errf8 * 2 - 8 * sg_v16;                       /* error left in 1/16 steps; the 8-frame average lags
+                                                                   * ~8 frames of speed behind, so take those off */
+        if ((sg_errf8 > 64 || sg_errf8 < -64) && (e > 128 || e < -128)) {   /* dead zone 1/32 EV: no hunting */
+            i32 d = e < 0 ? -e : e;
+            vt = d * 8 / sg_adiv; if (vt > cap) vt = cap;
+            { u32 b = sg_isqrt((u32)(2 * acc * d)); if ((u32)vt > b) vt = (i32)b; }
+            if (vt < 4) vt = 4;                                   /* still crawls in to the dead zone */
+            if (e < 0) vt = -vt; }
+        { i32 dv = vt - sg_v16; if (dv > acc) dv = acc; if (dv < -acc) dv = -acc; sg_v16 += dv; }
+        sg_f16 += sg_v16; st = sg_f16 / 16; sg_f16 -= st * 16;   /* whole steps; the rest carries over */
         sg_tot -= st;
     }
     tot = sg_tot;                                               /* total gain ISO 200 .. ISO Auto max (video) */
     sg_clamp = 0;
-    if (tot < sg_gmin) { sg_tot = sg_gmin; sg_clamp = sg_errf8 > 64; }
+    if (tot < sg_gmin) { sg_tot = sg_gmin; sg_clamp = sg_errf8 > 64; sg_v16 = sg_f16 = 0; }
     { i32 mx = sg_umax < sg_gmax ? sg_umax : sg_gmax;          /* never past 6400 (sg_gmax): higher is untested */
-      if (tot > mx) { sg_tot = mx; sg_clamp = sg_errf8 < -64; } }
+      if (tot > mx) { sg_tot = mx; sg_clamp = sg_errf8 < -64; sg_v16 = sg_f16 = 0; } }
     sg_auto = sg_tot - gain;   /* the TOTAL is the state: a change of the camera's own gain (its ISO setting) is made up in the same frame */
 }
 /* for the HUD chip: 1 (Auto) / 2 (Manual) while NOVA's Smooth ISO runs; *iso = the real ISO, *ec = the EC aimed at (1/256 EV),
