@@ -207,7 +207,7 @@ extern int og_area;
 #ifdef NOVA_G80
 extern int og_tag_mode;
 static const char *const OGTAG[] = { "Full", "Compact", "Auto", "Off" };
-static const char *const LTAG[] = { "Classic", "Label" }; extern int look_tag_style;   /* 21 Dec: live-view film / LUT tag (feat.c) */
+static const char *const LTAG[] = { "Classic", "Native" }; extern int look_tag_style;   /* 21 Dec: live-view film / LUT tag (feat.c) */
 #endif
 #else
 static const char *const GATE[] = {"Off", "4:3 24p"};
@@ -388,7 +388,7 @@ static item it_disp[] = {
  {"Open NOVA with", IT_CHOICE, 0, IC_SETTINGS, &cfg.open_combo, COMBO, N(COMBO), 0,0,0,0, 0, 0, "A short press keeps its normal camera function", 0},
  {"Status chip in live view", IT_TOGGLE, 0, IC_VISIBILITY, &cfg.hud, 0,0, 0,0,0,0, 0, 0, "Shows the active look while shooting", 0},
 #ifdef NOVA_G80
- {"Film/LUT tag style", IT_CHOICE, 0, IC_VISIBILITY, &look_tag_style, LTAG, 2, 0,0,0,0, 0, 0, "Classic: NOVA's pill with the accent dot. Label: white LOOK / LUT tags like the camera's ISO tag", 0},
+ {"Film/LUT tag style", IT_CHOICE, 0, IC_VISIBILITY, &look_tag_style, LTAG, 2, 0,0,0,0, 0, 0, "Classic: NOVA's pill with the accent dot, top centre. Native: white LOOK / LUT tags like the camera's ISO tag, top left", 0},
 #endif
  {"Start-up indicator", IT_CHOICE, 0, IC_AUTO_AWESOME, &cfg.splash, SPLASH, N(SPLASH), 0,0,0,0, 0, 0, "Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp", 0},
  {"Touch control", IT_TOGGLE, 0, IC_TOUCH_APP, &menu_touch_on, 0,0, 0,0,0,0, 0, 0, "On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)", 0},

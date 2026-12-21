@@ -536,7 +536,8 @@ void ovl_tick(u32 now)
           if (m == 1) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = mw; e_chip->h = MSG_H; hud_place(e_chip, (SCR_W - mw) / 2, MSG_Y); }
           else if (m == 2) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = EV_W; e_chip->h = EV_H; hud_place(e_chip, EV_X, EV_Y); }
           else if (m == 3) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = ISO_W; e_chip->h = ISO_H; hud_place(e_chip, ISO_X, ISO_Y); }
-          else { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = m == 4 ? EV_W : CHIP_W; e_chip->h = m == 4 ? EV_H : CHIP_H; e_chip->placed = 0; }
+          else { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = m == 4 ? EV_W : CHIP_W; e_chip->h = m == 4 ? EV_H : CHIP_H; e_chip->placed = 0;
+                 e_chip->id = m == 4 ? HUD_ID_LEFT : 1; }   /* 21 Dec (owner): the Native tags sit top left, below the camera's icons */
           e_chip->seq++; hud_unlock(irq); hud_invalidate(e_chip); chip_mode = m; chip_mw = mw; if (!m || m == 4) hud_layout(); }
       e_chip->info = (m == 2 && act) || m == 3 ? 0 : 1; }
     { u32 inf = act ? 0 : 1; if (e_ss) e_ss->info = inf; if (e_ist) e_ist->info = inf; for (int i = 0; i < 2; i++) if (e_isd[i]) e_isd[i]->info = inf; }

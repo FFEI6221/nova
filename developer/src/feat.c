@@ -53,7 +53,7 @@ static void rec_blend(const u8 *a, const u8 *b, int pct, u8 *out)      /* out = 
 int n_user_looks; static look user_looks[MAX_USER_LOOKS]; static char user_names[MAX_USER_LOOKS][17]; static short user_sat[MAX_USER_LOOKS];
 #ifdef NOVA_G80
 static u8 user_look_no[MAX_USER_LOOKS];          /* the file number nn of LOOKnn.GXL (card keeper: written back under it) */
-int look_tag_style;                              /* 21 Dec (owner): live-view film / LUT tag, 0 Classic pill, 1 Label tags (NOVA.CFG look_tag) */
+int look_tag_style;                              /* 21 Dec (owner): live-view film / LUT tag, 0 Classic pill (top centre), 1 Native tags (top left) (NOVA.CFG look_tag) */
 #endif
 const look *look_get(int i) { return i <= n_looks ? &looks[i - 1] : &user_looks[i - 1 - n_looks]; }
 int look_count(void) { return n_looks + n_user_looks; }
@@ -1214,7 +1214,7 @@ int feat_chip_text(char *b)
     if (cfg.hud && cfg.sscan) { feat_sscan_text(b); if (cfg.look) { s_cat(b, "  ·  "); s_cat(b, look_get(cfg.look)->name); } return 1; }   /* Synchro Scan first: the camera shows the standard Tv */
 #endif
 #ifdef NOVA_G80
-    if (look_tag_style == 1 && cfg.hud && (cfg.look || (cfg.lut > 0 && cfg.lut <= n_luts) || tone_active())) {   /* 21 Dec: Label style */
+    if (look_tag_style == 1 && cfg.hud && (cfg.look || (cfg.lut > 0 && cfg.lut <= n_luts) || tone_active())) {   /* 21 Dec: Native style */
         char *p = s_cat(b, cfg.look ? look_get(cfg.look)->name : (tone_active() ? "Tone" : "")); if (cfg.look && tone_active()) p = s_cat(p, tr(" +tone"));
         *p++ = '\x01'; *p = 0; if (cfg.lut > 0 && cfg.lut <= n_luts) s_cat(p, lut_name[cfg.lut - 1]);
         return 10;
@@ -1272,7 +1272,7 @@ void feat_draw_chip(int w, int h, const char *b, int kind)
         if (!((kind >> 8) & 1)) { int iw = ev_digits(&F_EVS, 0, 0, 27, b, 0); ev_digits(&F_EVS, (w - iw) / 2, 2, 27, b, 1); }
         g_noclip(); return;
     }
-    if (k == 10) {                                         /* 21 Dec (owner, mock-up B): Film/LUT tag style "Label": white label tag
+    if (k == 10) {                                         /* 21 Dec (owner, mock-up B): Film/LUT tag style "Native": white label tag
                                                               + outlined white name like the camera's ISO tag; film row, LUT row */
         char f[48]; int n = 0; const char *l = b; while (*l && *l != '\x01' && n < 47) f[n++] = *l++; f[n] = 0; if (*l) l++;
         int rows = (f[0] != 0) + (l[0] != 0), y0 = rows == 2 ? 2 : (h - 17) / 2;
