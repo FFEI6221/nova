@@ -28,6 +28,7 @@ import argparse, hashlib, sys, time
 from pathlib import Path
 
 BASE, SERVICE = 0x20000, 0x80000000
+GUARD = 0x00020000                          # dump guard: the program's first code block (not patched by NOVA)
 PUB = 0x0069E1CE                           # G80 update-verify pubkey, live-RAM address (program file is +0x100... see note)
 KEYLEN = 64
 VID, PID = 0x04DA, 0x2370
@@ -136,6 +137,11 @@ def cmd_dump(cam: Camera, start: int, end: int, out: str) -> int:
     gaps = []
     t0 = time.time()
     total = (end - start) // 1024
+    # guard (21 Dec 2026): after an unmapped block the camera can return shifting garbage instead of failing
+    # (g80-ram-debug, 11 Dec), which no timeout catches. A fixed program-code block is re-read at every checkpoint; if it
+    # changes, everything since the last good checkpoint is dropped and the dump stops (power-cycle, run again: resumes).
+    sentinel = cam.read_block(service(GUARD), timeout=3000)
+    good = len(buf)
     print(f"dump phys [{start:#x},{end:#x}) = {total} blocks -> {out}"
           + (f"  (resuming at {resume:#x})" if resume > start else ""))
     for phys in range(resume, end, 1024):
@@ -147,6 +153,17 @@ def cmd_dump(cam: Camera, start: int, end: int, out: str) -> int:
         buf += blk
         done = (phys - start) // 1024 + 1
         if done % 256 == 0 or phys + 1024 >= end:
+            try:
+                ok = cam.read_block(service(GUARD), timeout=3000) == sentinel
+            except Exception:
+                ok = False
+            if not ok:
+                outp.write_bytes(bytes(buf[:good]))
+                print(f"  STOP at {phys:#x}: the guard block {GUARD:#x} reads differently, so the last 256 blocks may be"
+                      f" garbage and were dropped. Power-cycle the camera (battery out/in), re-enter service mode and run the"
+                      f" same command again: it resumes at {start + good:#x}.")
+                return 4
+            good = len(buf)
             outp.write_bytes(bytes(buf))                                   # checkpoint
             print(f"  {done}/{total}  {phys:#x}  gaps={len(gaps)}  {time.time()-t0:.0f}s")
     outp.write_bytes(bytes(buf))

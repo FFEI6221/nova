@@ -123,12 +123,23 @@ def hook_report(tree, work, log):
         if x == y: v = 'same'; same += 1
         elif hw(x)[0] == hw(y)[0] or sum(p == q for p, q in zip(hw(x), hw(y))) >= 2: v = 'near'; near += 1   # same prologue; a bl / literal offset differs
         else: v = 'DIFFER'; differ += 1
-        rows.append((f[1], f[4], '%#x' % a12, '%#x' % a80, x.hex(), y.hex(), v))
-    rows = sorted(set(rows), key=lambda r: (r[6] != 'DIFFER', int(r[0] or 0)))
+        rows.append(('emu.py', f[1], f[4], '%#x' % a12, '%#x' % a80, x.hex(), y.hex(), v))
+    # the literals mkg80 could not map stay GX80 values in the tree: a test that depends on one is not a G80 result
+    os.environ.setdefault('GX80_ROOT', PRES); sys.path.insert(0, HERE)
+    import extract_addrs as X, mkg80
+    pr = mkg80.PortReloc(); un = 0
+    for r in X.collect(os.path.abspath(os.path.join(HERE, '..', '..')))[0]:
+        if not (r['file'] == 'emu.py' or r['file'].replace('\\', '/').startswith('test/boot/')) or not r['kind'].startswith('addr:'): continue
+        rr = pr.reloc(r['value'])
+        if rr['new'] is None or rr['conf'] != 'high':
+            rows.append((r['file'].replace('\\', '/'), str(r['line']), r['kind'], '%#x' % r['value'], '-', '', '', 'UNMAPPED')); un += 1
+    order = {'DIFFER': 0, 'UNMAPPED': 1}
+    rows = sorted(set(rows), key=lambda r: (order.get(r[7], 2), r[0], int(r[1] or 0)))
     with open(os.path.join(work, 'emug80_hooks.tsv'), 'w', encoding='utf-8', newline='') as fh:
-        fh.write('line\tkind\tgx80_v12\tg80\tgx80_bytes\tg80_bytes\tverdict\n')
+        fh.write('file\tline\tkind\tgx80_v12\tg80\tgx80_bytes\tg80_bytes\tverdict\n')
         for r in rows: fh.write('\t'.join(r) + '\n')
-    log('hook sites (emu.py call/hook/patch addresses in code): %d same, %d near, %d DIFFER -> emug80_hooks.tsv' % (same, near, differ))
+    log('hook sites (emu.py call/hook/patch addresses in code): %d same, %d near, %d DIFFER; %d emu.py/test/boot literals'
+        ' UNMAPPED (still GX80 values) -> emug80_hooks.tsv' % (same, near, differ, un))
     return differ
 
 
