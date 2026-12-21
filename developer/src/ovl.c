@@ -62,6 +62,9 @@ static hud_elem *e_ist, *e_isd[2]; static int ist_on;
 #define COL_W 340
 #define COL_H 96
 extern int look_tag_style; void feat_note(const char *m, u32 ms); int feat_tag_rows(char *b); void feat_draw_tags(int w, const char *b, int hol);
+#ifndef COL_CNT
+#define COL_CNT 0
+#endif
 #ifndef COL_DIAG
 #define COL_DIAG 0                           /* 21 Dec diag: GATE row + yields / band claims / no-spot / live-view returns */
 #endif
@@ -554,7 +557,7 @@ void ovl_tick(u32 now)
           { if (nat) feat_tag_rows(p); else { p[0] = '\x01'; p[1] = 0; } while (*p) p++;
               *p++ = '\x01'; *p = 0;
               if (gate) { og_ctext(&oi, p); while (*p) p++; if (amb) hol |= 4; }
-#if COL_DIAG
+#if COL_DIAG && COL_CNT                              /* counters in the GATE row: the sprite changes each yield (leaves copies) */
               { u32 v[4] = { e_col->n_yield, col_claims, g80_dg_fail, g80_dg_ret }; static const char L[4] = { 'y', 'c', 'f', 'r' };
                 for (int k = 0; k < 4; k++) { *p++ = ' '; *p++ = L[k]; *p++ = (char)('0' + v[k] / 10 % 10); *p++ = (char)('0' + v[k] % 10); } *p = 0; }
 #endif

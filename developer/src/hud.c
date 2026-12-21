@@ -257,16 +257,18 @@ static int only_ours(hud_elem *e, u32 fb, int x, int y, int w, int h)
  * icon is that big. */
 static int g80_menu_left(u32 fb, u32 n, int x0, int y0, int x1, int y1)
 {
+    /* owner video 21 Dec: a 9-point vote passed sparse camera icons (top left) as a leftover: drawn over. Now every
+     * foreign pixel is compared with the other buffer: a leftover shares under 10 % of them, camera icons ~all */
     int w = x1 - x0 + 1, h = y1 - y0 + 1;
-    if (!n || w < 200 || h < 40) return 0;                         /* 21 Dec video: leftovers can be sparse (22..37 % filled) */
-    u32 ob = fb == OSD0 ? OSD1 : OSD0; int same = 0;
-    for (int a = 0; a < 3; a++) for (int c = 0; c < 3; c++) {
-        int X = x0 + (x1 - x0) * a / 2, Y = y0 + (y1 - y0) * c / 2;
-        u32 *p = evf ? PX(fb, X, Y) : (u32 *)(fb + (u32)Y * OSD_STRIDE) + X, *q = evf ? PX(ob, X, Y) : (u32 *)(ob + (u32)Y * OSD_STRIDE) + X;
-        DC_CLEAN_INV((void *)((u32)q & ~31u), 32);
-        if (*p && *p == *q) same++;                                    /* empty in both is no vote */
+    if (!n || w < 200 || h < 40) return 0;
+    u32 ob = fb == OSD0 ? OSD1 : OSD0, f = 0, same = 0;
+    for (int r = y0; r <= y1; r++) {
+        const u32 *p = (const u32 *)(fb + (u32)r * OSD_STRIDE) + x0, *q = (const u32 *)(ob + (u32)r * OSD_STRIDE) + x0;
+        if (!evf) DC_CLEAN_INV((void *)q, (u32)w * 4);
+        for (int i = 0; i < w; i++) { u32 v = evf ? *PX(fb, x0 + i, r) : p[i]; if (!v || IS_MARK(v)) continue;
+            f++; if ((evf ? *PX(ob, x0 + i, r) : q[i]) == v) same++; }
     }
-    return same < 3;
+    return same * 10u < f;
 }
 static int picker_only(hud_elem *e, u32 fb, int x, int y, int w, int h)
 {
