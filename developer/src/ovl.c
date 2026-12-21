@@ -36,7 +36,7 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
  * (bottom row: shutter 211..267, meter labels from y 429, frame line y ~442; an element yields to any native pixel). */
 #define MSG_W 320                            /* 320 x 30 still fits spr_chip (EV_W x EV_H = 9680 px) */
 #define MSG_H 30
-#define MSG_Y 140
+#define MSG_Y 290                            /* 21 Dec (agreed): one fixed spot, centred low; the tag column stays above y 280 (hud.c) */
 #define EV_W 220
 #define EV_H 44
 #define EV_X 324
@@ -498,26 +498,21 @@ void ovl_tick(u32 now)
     { int m = (k & 0xff) == 7 ? 1 : (k & 0xff) == 8 ? 2 : (k & 0xff) == 9 ? 3 : 0, mw = 0;   /* 0 chip slot, 1 message, 2 EV readout, 3 ISO alone */
       if (m == 1) { mw = (g_text_w(&F_MD, t) + 32 + 3) & ~3; if (mw > MSG_W) mw = MSG_W; if (mw < 96) mw = 96; }
       if (m != chip_mode || mw != chip_mw) { u32 irq; hud_lock(&irq);
-          e_chip->force = m == 1;                         /* 21 Dec (owner): a message draws on top and never gives way (the
+          e_chip->force = m == 1;                         /* 21 Dec (agreed): a message draws on top and never gives way (the
                                                              camera's menu / playback still hide it: hidden reason) */
-          if (m == 1) { int my = MSG_Y, mx = (SCR_W - mw) / 2;   /* ... below the tag column if they would overlap, so neither
-                                                             covers the other (hardware 21 Dec: the column gave way, moved
-                                                             and left a copy; the message did not always show) */
-              if (e_col && e_col->want && e_col->placed && e_col->x < mx + mw && mx < e_col->x + e_col->w && e_col->y < MSG_Y + MSG_H + 4) {
-                  int yb = e_col->y + e_col->h + 8; if (yb > my) my = yb; if (my > SCR_H - MSG_H - 70) my = SCR_H - MSG_H - 70; }
-              e_chip->slot = HUD_SLOT_FIXED; e_chip->w = mw; e_chip->h = MSG_H; hud_place(e_chip, mx, my); }
+          if (m == 1) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = mw; e_chip->h = MSG_H; hud_place(e_chip, (SCR_W - mw) / 2, MSG_Y); }
           else if (m == 2) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = EV_W; e_chip->h = EV_H; hud_place(e_chip, EV_X, EV_Y); }
           else if (m == 3) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = ISO_W; e_chip->h = ISO_H; hud_place(e_chip, ISO_X, ISO_Y); }
           else { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = CHIP_W; e_chip->h = CHIP_H; e_chip->placed = 0; }
           e_chip->seq++; hud_unlock(irq); hud_invalidate(e_chip); chip_mode = m; chip_mw = mw; if (!m) hud_layout(); }
-      e_chip->info = (m == 2 && act) || m == 3 ? 0 : 1; }
+      e_chip->info = (m == 2 && act) || m == 3 || m == 1 ? 0 : 1; }   /* messages show in clean view too (agreed 21 Dec) */
     { u32 inf = act ? 0 : 1; if (e_ist) e_ist->info = inf; for (int i = 0; i < 2; i++) if (e_isd[i]) e_isd[i]->info = inf; }
     { int s = !(cfg.hud && cfg.sscan) ? 0 : sscan_locked() > 0 ? 2 : sscan_cv() ? 1 : 0;   /* 2 holds the shutter, 1 on but not acting */
       /* 21 Dec (agreed): the Hz is the SYNC row of the tag column in both styles (no tag on the shutter any more). A turn
        * of the shutter wheel while Synchro holds it: why nothing moves, 2 s, at most every 5 s */
       static u32 hn0, held_t; u32 hn = sscan_held();
       if (hn != hn0) { hn0 = hn; if (s == 2 && (u32)(now - held_t) > 5000u) { held_t = now; char m[40]; m[0] = 0; char *p = s_cat(m, "Shutter held: Synchro "); int hz = cfg.sscan_hz;
-          p += fmt_int(p, hz / 100); if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); } *p++ = 'H'; *p++ = 'z'; *p = 0; feat_note(m, 2000); } }
+          p += fmt_int(p, hz / 100); if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); } *p++ = 'H'; *p++ = 'z'; *p = 0; feat_note(m, 3000); } }
       ss_on = s; }
     int nat = look_tag_style == 1, ss_s = ss_on;
     { int iso, ec, lim, on = cfg.hud && sg_hud(&iso, &ec, &lim) != 0;   /* the camera's ISO is a setting while Smooth ISO runs */

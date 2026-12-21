@@ -695,7 +695,7 @@ static void g80_chip_place(hud_elem *e)
     if (fb && e->id == HUD_ID_LEFT)                                      /* 19 Dec: the compact Open gate tag: left edge, top down to the
                                                                             middle (hardware: y 8..120 is all camera icons in full info) */
         for (int j = 0, lx = 8; j < 3 && ny < 0; j++, lx = j == 1 ? (g80_lx1 >= 0 ? (g80_lx1 + 8) & ~(HUD_ALIGN - 1) : 8) : 48)   /* 21 Dec: x 8; else just right of the 4:3 frame line; else 48 */
-            for (int y = 8; y <= 240 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, lx, y, e->w, e->h)) { ny = y; cx = lx; }
+            for (int y = 8; y + e->h <= 280 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, lx, y, e->w, e->h)) { ny = y; cx = lx; }   /* 21 Dec: above the message spot (ovl.c MSG_Y 290) */
     if (fb && ny < 0) for (int y = 8; y <= 120 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, cx, y, e->w, e->h)) ny = y;   /* else top centre */
     u32 irq; hud_lock(&irq);
     if (ny >= 0) { e->x = cx; e->y = ny; e->placed = 1; } else e->placed = 0;

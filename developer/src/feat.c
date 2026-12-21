@@ -1101,7 +1101,19 @@ void feat_apply_native(void)
  * into the current target (g_target on the element's sprite), in LOCAL coordinates (0,0 = top left of the sprite);
  * ovl.c converts the result to the OSD word format. Also used by host/sim.c for previews. */
 static char note_txt[80]; static u32 note_until;
+#ifdef NOVA_G80
+/* 21 Dec (agreed): every live-view message 3 s, one fixed spot (ovl.c MSG_Y), the same text at most once every 5 s */
+void feat_note(const char *m, u32 ms)
+{
+    static u32 last_h, last_t; u32 now = p_ticks(), h = 0x811c9dc5u; (void)ms;
+    for (int i = 0; m[i]; i++) h = (h ^ (u8)m[i]) * 0x01000193u;
+    if (h == last_h && (u32)(now - last_t) < 5000u) return;
+    last_h = h; last_t = now;
+    int i = 0; while (m[i] && i < 78) { note_txt[i] = m[i]; i++; } note_txt[i] = 0; note_until = now + 3000; if (!note_until) note_until = 1;
+}
+#else
 void feat_note(const char *m, u32 ms) { int i = 0; while (m[i] && i < 78) { note_txt[i] = m[i]; i++; } note_txt[i] = 0; note_until = p_ticks() + (ms < 1200 ? 1200 : ms); if (!note_until) note_until = 1; }
+#endif
 /* ---------- start-up indicator (phase 3): cfg.splash 0 Off, 1 LED, 2 Screen, 3 LED + Screen (default) ----------
  * Screen: the HUD chip (the only way NOVA draws while the firmware owns the screen) shows "NOVA" with three progress dots
  * while NOVA brings itself up (HUD, settings, hooks, features), then a check mark "NOVA ready" for 2.5 s, then it fades out
