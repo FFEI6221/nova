@@ -169,12 +169,14 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | Flicker-safe shutter wheel | Synchro Scan > Shutter wheel: Locked / 50 Hz mains / 60 Hz mains (b3432f4, 7c8412d). The rear wheel steps Synchro through 1/100, 1/50, 1/33, 1/25 (60 Hz: 1/120, 1/60, 1/40, 1/30); at the ends "Fastest / Slowest flicker-safe" shows; EC wheel Rear moves to the front. Camera-tested 21 Dec: works |
 | Synchro Scan not cut to a frame | NOVA cut Synchro to one readout frame (GX80 code), so FHD / 4K 30p (60 fps readout) allowed only 1/60 and faster. The camera itself exposes up to 1/fps; without the cut 1/50 and 1/33 in FHD 30p were clean and flicker-free (3e79769). The "Hz or more" warning is gone. Untested: 1/33 or 1/25 in 60p |
 | Languages on the G80 | Arena moved to the postboot1 0xFF tail (66f7e95, other session). Camera-tested 21 Dec with upstream 1.3 NOVALANG.BIN: Deutsch works. Strings added since 1.3 stay English until mklang runs (needs its font) |
+| Shutter section: Camera / Angle / Synchro Scan | Video > Shutter (3f85181, agreed 21 Dec). Angle holds 45 / 90 / 172.8 / 180 / 270 / 360° in every MP4 frame rate through the Synchro engine (fps from the Rec Quality code, hardware map 21 Dec; AVCHD: "MP4 only"). Flicker-safe (Off / 50 / 60 Hz mains) gives the nearest flicker-free angle, or the stepping wheel in Synchro Scan mode. Rear wheel steps angles, locked while recording; tag row ANGL 180°. Camera-tested 21 Dec: works great |
 
 **New features**
 
 | Item | What | Estimate |
 |---|---|---|
-| Shutter-angle display | Optional, from the flicker-safe wheel plan: show the Synchro shutter as an angle (180° at 1/50 in 25p) | 30 min |
+| Card keeper: language file | A card NOVA fills by itself (option 1) gets no NOVALANG.BIN, so it starts in English. Write a 1-language file from the loaded block (RAM 0xcec400, size in the 'NLAR' tag at 0xd1fff8). Found by the other session 21 Dec | 1 h, needs RAM |
+| Language arena probe | KP_PROBE=1 build (does not fit together with other test code), NOVA on English, normal use incl. playback, recording, Wi-Fi, card swap; pass = kpprobe.py never lists "pb1tail" | 30 min test |
 | RAM cleanup | 21 Dec: ~7 KB left below the journal (0x918000, fixed by stage 1) after the Hz / SET tag sprites moved into the band buffer and the old Open gate tags went. Leasing the band from the firmware is not possible (p_scratch users in live view; p_lease has one slot, taken by the shelf). Next: spr_chip (38.7 KB) and small tables to NOLOAD / band; measure again | 1-2 h |
 | Auto keep (proposal) | Keep NOVA prepared in the background (live view, idle), so a swap or format without preparation still carries everything. Costs card reads after each playback visit (the arena is overwritten there) and conflicts with the webcam's use of the arena | 1-2 h, needs RAM |
 | Top-left NOVA space (owner idea, 21 Dec) | Option: NOVA takes over the camera's mode / Photo Style icon corner (top left) and shows mode and colour profile small in its own column; saves space. Later |  - |
