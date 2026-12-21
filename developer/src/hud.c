@@ -635,7 +635,26 @@ int hud_rect_free(int x, int y, int w, int h) { nbn = hud_native_boxes(nb, 32); 
 /* port13 G80: the native layout is not the GX80's (NB_INFO): the chip goes to the highest free spot in the top centre,
  * judged by the pixels of the displayed OSD buffer with a 4 px margin (our own chip pixels count as free; every other
  * pixel, native or NOVA, as taken), and is re-placed while it is shown (g80_chip_tick). No spot: not shown. */
-static int g80_dark_ok;
+static int g80_dark_ok, g80_lx0 = -1, g80_lx1 = -1;
+/* 21 Dec (owner: tags at the screen's edge): the camera draws a thin light line down the edge of a 4:3 frame (x ~27);
+ * find it in rows 90 / 160 / 230 so the left tags may cover it. Light = any of r/g/b >= 0x40 (OSD = RGBA) */
+static int g80_light(u32 v) { return v && !IS_MARK(v) && ((v >> 24) >= 0x40 || ((v >> 16) & 0xff) >= 0x40 || ((v >> 8) & 0xff) >= 0x40); }
+static void g80_find_line(u32 fb)
+{
+    static const short ry[3] = { 90, 160, 230 }; u32 *row[3];
+    for (int k = 0; k < 3; k++) { row[k] = (u32 *)(fb + (u32)ry[k] * OSD_STRIDE); if (evf) ev_inv(fb, 0, ry[k], 72); else DC_CLEAN_INV(row[k], 72 * 4); }
+    g80_lx0 = g80_lx1 = -1;
+    for (int x = 4; x < 64; x++) {
+        int line = 1;
+        for (int k = 0; k < 3 && line; k++) {
+            u32 a = evf ? *PX(fb, x, ry[k]) : row[k][x], b = evf ? *PX(fb, x + 4, ry[k]) : row[k][x + 4];
+            line = g80_light(a) && !g80_light(b);
+        }
+        if (line) { if (g80_lx0 < 0) g80_lx0 = x; g80_lx1 = x; }
+        else if (g80_lx0 >= 0) break;
+    }
+    if (g80_lx0 >= 0 && g80_lx1 - g80_lx0 > 3) g80_lx0 = g80_lx1 = -1;   /* thin lines only */
+}
 static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
 {
     int x0 = x - 4, y0 = y - 4, x1 = x + w + 4, y1 = y + h + 4, b = bufidx(fb);
@@ -647,6 +666,7 @@ static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
             if (self->bw[b] && i >= self->bx[b] && i < self->bx[b] + self->bw[b] && r >= self->by[b] && r < self->by[b] + self->bh[b]) continue;
             /* our own chip where it stands now also counts as free in a buffer whose bookkeeping says otherwise (a write
              * cut by a swap): seen on the camera as "no spot" -> chip hidden -> found again -> shown, i.e. flashing */
+            if (g80_dark_ok && i >= g80_lx0 && i <= g80_lx1) continue;
             if (g80_dark_ok && (pv >> 24) < 0x18 && ((pv >> 16) & 0xff) < 0x18 && ((pv >> 8) & 0xff) < 0x18) continue;   /* OSD = RGBA */
             /* 21 Dec (owner): the left tags may sit on the camera's black side bar (4:3 picture on the 3:2 screen) */
             if (self->want && i >= self->x && i < self->x + self->w && r >= self->y && r < self->y + self->h) continue;
@@ -673,7 +693,7 @@ static void g80_block(int y, int h, u32 now)
 static void g80_chip_place(hud_elem *e)
 {
     u32 fb = osd_front(), now = p_ticks(); int cx = ((SCR_W - e->w) / 2) & ~(HUD_ALIGN - 1), ny = -1;
-    if (fb && e->id == HUD_ID_LEFT) g80_dark_ok = 1;
+    if (fb && e->id == HUD_ID_LEFT) { g80_dark_ok = 1; g80_find_line(fb); }
     if (fb && e->id == HUD_ID_LEFT)                                      /* 19 Dec: the compact Open gate tag: left edge, top down to the
                                                                             middle (hardware: y 8..120 is all camera icons in full info) */
         for (int lx = 8; lx <= 48 && ny < 0; lx += 40)   /* 21 Dec: 48 = past the black side bar of a 4:3 picture (photo 4:3 on the 3:2 screen) */
