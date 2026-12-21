@@ -535,6 +535,14 @@ void ovl_tick(u32 now)
                                                              each time live view comes back) */
           pend = 0; if (amb) { char h[48]; og_hint(&oi, h); if (h[0]) feat_note(h, 3000); } }
       was_hid = hid;
+#if COL_DIAG                                         /* 21 Dec diag: why the tag column gave way (hud.c YDIAG must be 1 too) */
+      { extern volatile u32 ydg_n, ydg_x, ydg_y, ydg_v, ydg_b, ydg_path, ydg_sp; static u32 n0;   /* 21 Dec diag (hud.c YDIAG) */
+        if (ydg_n != n0) { n0 = ydg_n; char m[64], *q = m; static const char hx[] = "0123456789abcdef";
+            *q++ = 'Y'; q += fmt_int(q, (int)(ydg_n % 100)); *q++ = ' '; *q++ = ydg_path == 1 ? 'h' : 't'; *q++ = (char)('0' + ydg_b);
+            *q++ = ' '; q += fmt_int(q, (int)ydg_x); *q++ = ','; q += fmt_int(q, (int)ydg_y); *q++ = ' ';
+            for (int k = 28; k >= 0; k -= 4) *q++ = hx[(ydg_v >> k) & 15]; *q++ = '/';
+            for (int k = 28; k >= 16; k -= 4) *q++ = hx[(ydg_sp >> k) & 15]; *q = 0; feat_note(m, 3000); } }
+#endif
       /* the tag column: rebuilt each tick, redrawn when its text or hollow tags change */
       if (e_col) { char c[160], *p = c; int hol = 0, rows = 0, cw = 0;
           { if (nat) feat_tag_rows(p); else { p[0] = '\x01'; p[1] = 0; } while (*p) p++;

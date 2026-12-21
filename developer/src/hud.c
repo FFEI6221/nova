@@ -105,7 +105,7 @@ static void ev_put(u32 fb, int x, int y, int w, const u32 *d)            /* LCD 
 }
 #endif
 #ifdef NOVA_G80
-#define YIELD_MS(e) ((e)->id == HUD_ID_LEFT ? 1000u : 250u)   /* 21 Dec: the tag column waits out the camera's repaint (owner: blinked twice) */
+#define YIELD_MS(e) 250u                                    /* 21 Dec: 1 s for the tag column made it worse (owner video): back to 250 ms */
 #else
 #define YIELD_MS(e) 250u
 #endif
@@ -249,6 +249,34 @@ static int only_ours(hud_elem *e, u32 fb, int x, int y, int w, int h)
     }
     return 1;
 }
+/* 21 Dec (camera diag YDIAG: the tag column gave way to the camera's Rec Quality picker, 0x01010180 backdrop and
+ * 0xedc414ff gold, left in the buffer NOT shown after the picker closed): for the tag column a foreign pixel counts
+ * only if the other OSD buffer has the same word there. What sits in one buffer only is a leftover the camera will not
+ * repaint: drawn over (rows_write clears it where the sprite is transparent). */
+/* owner 21 Dec: that rule clipped the camera's mode icon. A fresh camera icon is in one buffer for a frame or two too:
+ * one-buffer pixels count as a leftover only once they have stayed 0.4 s (meanwhile: give way, no block, no move) */
+static u32 g80_st_since, g80_st_seen; volatile u32 g80_st_young;
+static int stale_only(hud_elem *e, u32 fb, int x, int y, int w, int h)
+{
+    const u32 *s0 = e->spr[0], *s1 = e->spr[1]; u32 ob = fb == OSD0 ? OSD1 : OSD0; int one = 0;
+    for (int r = 0; r < h; r++) {
+        const u32 *p = (const u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4), *q = (const u32 *)(ob + (u32)(y + r) * OSD_STRIDE + (u32)x * 4);
+        if (evf) ev_inv(ob, x, y + r, w); else DC_CLEAN_INV((void *)q, (u32)w * 4);
+        for (int i = 0; i < w; i++) { u32 v = evf ? *PX(fb, x + i, y + r) : p[i]; if (!v || IS_MARK(v)) continue;
+            u32 bg = nat_bg(x + i, y + r);
+            if (s0 && v == over_bg(s0[r * w + i], bg)) continue;
+            if (s1 && v == over_bg(s1[r * w + i], bg)) continue;
+            u32 o = evf ? *PX(ob, x + i, y + r) : q[i];
+            if (o == v) { g80_st_since = 0; return 0; }                   /* in both buffers: the camera's, yield */
+            one = 1;
+        }
+    }
+    if (one) { u32 now = p_ticks();
+        if (!g80_st_since || (int)(now - g80_st_seen) > 1000) g80_st_since = now | 1;
+        g80_st_seen = now;
+        if ((int)(now - g80_st_since) < 400) { g80_st_young++; return 0; } }
+    return 1;
+}
 #endif
 static int owner(hud_elem *e, u32 fb, int b, int x, int y, int w, int h)
 {
@@ -258,6 +286,7 @@ static int owner(hud_elem *e, u32 fb, int b, int x, int y, int w, int h)
     if (e->bw[b] && e->bx[b] == x && e->by[b] == y && e->bw[b] == w && e->bh[b] == h && e->bhash[b] == hs) return OWN_OURS;
 #ifdef NOVA_G80
     if ((under_mark || dim_mark) && !e->under && !e->dimk && w == e->w && h == e->h && only_ours(e, fb, x, y, w, h)) return OWN_OURS;
+    if (e->id == HUD_ID_LEFT && e->slot == HUD_SLOT_CHIP && w == e->w && h == e->h && stale_only(e, fb, x, y, w, h)) return OWN_OURS;
 #endif
     return OWN_NATIVE;
 }
@@ -354,6 +383,33 @@ static void under_in(hud_elem *e, u32 fb, int b, int show)
     e->bx[b] = e->x; e->by[b] = e->y; e->bw[b] = e->w; e->bh[b] = e->h; e->bseq[b] = e->seq; e->bunk[b] = 0; e->bhash[b] = m;
 }
 #endif
+#ifdef NOVA_G80
+/* 21 Dec diag (YDIAG): why the tag column gives way: the first pixel in its box that is neither empty, a mark, nor its
+ * own sprite pixel; shown by ovl.c as a message */
+#ifndef YDIAG
+#define YDIAG 0
+#endif
+volatile u32 ydg_n, ydg_x, ydg_y, ydg_v, ydg_b, ydg_path, ydg_sp;
+static void ydiag(hud_elem *e, u32 fb, int b, int path)
+{
+#if YDIAG
+    if (e->id != HUD_ID_LEFT) return;
+    const u32 *s = e->spr[0];
+    for (int r = 0; r < e->h; r++) {
+        const u32 *p = (const u32 *)(fb + (u32)(e->y + r) * OSD_STRIDE + (u32)e->x * 4);
+        for (int i = 0; i < e->w; i++) { u32 v = evf ? *PX(fb, e->x + i, e->y + r) : p[i]; if (!v || IS_MARK(v)) continue;
+            if (s && v == s[r * e->w + i]) continue;
+            ydg_x = (u32)(e->x + i); ydg_y = (u32)(e->y + r); ydg_v = v; ydg_b = (u32)b; ydg_path = (u32)path; ydg_sp = s ? s[r * e->w + i] : 0; ydg_n++; return; }
+    }
+    ydg_x = ydg_y = 0xfff; ydg_v = 0; ydg_b = (u32)b; ydg_path = (u32)path; ydg_n++;   /* nothing foreign: the hash said native */
+#else
+    (void)e; (void)fb; (void)b; (void)path;
+#endif
+}
+#define YDIAG_AT(e, fb, b, p) ydiag(e, fb, b, p)
+#else
+#define YDIAG_AT(e, fb, b, p)
+#endif
 /* hook path: whole element in one go (GPU idle, buffer not displayed) */
 static void compose_in(hud_elem *e, u32 fb, int b, u32 now)
 {
@@ -367,7 +423,7 @@ static void compose_in(hud_elem *e, u32 fb, int b, u32 now)
     if (e->dimk) { dim_in(e, fb, b); return; }
 #endif
     int o = owner(e, fb, b, e->x, e->y, e->w, e->h);
-    if (o == OWN_NATIVE && !e->force) { e->yield_until = now + YIELD_MS(e); e->n_yield++; ST.yields++; e->bw[b] = 0; return; }
+    if (o == OWN_NATIVE && !e->force) { YDIAG_AT(e, fb, b, 1); e->yield_until = now + YIELD_MS(e); e->n_yield++; ST.yields++; e->bw[b] = 0; return; }
 #ifdef NOVA_G80
     if (o == OWN_FREE && e->over) { e->bw[b] = 0; return; }
 #endif
@@ -488,7 +544,7 @@ static void task_write(hud_elem *e, u32 now)
     if (e->bw[b] && e->bseq[b] == e->seq && e->bx[b] == e->x && e->by[b] == e->y) return;   /* already current */
     /* 2. ownership check (read-only, no lock: the hook never writes the displayed buffer) */
     int o = owner(e, fb, b, e->x, e->y, e->w, e->h);
-    if (o == OWN_NATIVE && !e->force) { e->yield_until = now + YIELD_MS(e); e->n_yield++; ST.yields++; return; }
+    if (o == OWN_NATIVE && !e->force) { YDIAG_AT(e, fb, b, 2); e->yield_until = now + YIELD_MS(e); e->n_yield++; ST.yields++; return; }
 #ifdef NOVA_G80
     if (o == OWN_FREE && e->over) return;
 #endif
@@ -673,6 +729,9 @@ static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
             /* our own chip where it stands now also counts as free in a buffer whose bookkeeping says otherwise (a write
              * cut by a swap): seen on the camera as "no spot" -> chip hidden -> found again -> shown, i.e. flashing */
             if (self->want && i >= self->x && i < self->x + self->w && r >= self->y && r < self->y + self->h) continue;
+            if (self->id == HUD_ID_LEFT) {                               /* 21 Dec: a leftover in this buffer only (stale_only) is free */
+                u32 ob = fb == OSD0 ? OSD1 : OSD0, *q = evf ? PX(ob, i, r) : (u32 *)(ob + (u32)r * OSD_STRIDE) + i;
+                DC_CLEAN_INV((void *)((u32)q & ~31u), 32); if (*q != pv) continue; }
             return 0;
         } }
     }
@@ -711,14 +770,14 @@ static void g80_chip_place(hud_elem *e)
 }
 static void g80_chip_tick(u32 now)
 {
-    static u32 t_last, ny_last[HUD_MAX];                                 /* per element: the chip and the Open gate tag */
+    static u32 t_last, ny_last[HUD_MAX], young_last;                                 /* per element: the chip and the Open gate tag */
     /* back on live view (after the camera's menu, Q.MENU, playback): its own OSD comes back over a few frames. Wait for
      * it before placing, and forget the spots blocked during the change (hardware 18 Dec: the Open gate tag flickered
      * from spot to spot for seconds after a Rec Quality change) */
     static int was_hidden = 1; int hid = hidden_reason_now() != 0;
     if (was_hidden && !hid) {
         for (int i = 0; i < G80_NBLK; i++) g80_blk[i].until = now;
-        g80_settle = now + 2000; g80_dg_ret++;
+        g80_settle = now + 2000; g80_dg_ret++; g80_st_since = 0;
         u32 irq; hud_lock(&irq);
         for (int i = 0; i < n_elem; i++) if (E[i].slot == HUD_SLOT_CHIP) { E[i].yield_until = now + 600; ny_last[i] = E[i].n_yield; }
         hud_unlock(irq);
@@ -729,6 +788,7 @@ static void g80_chip_tick(u32 now)
         hud_elem *e = &E[i];
         if (e->n_yield != ny_last[i]) {                                  /* gave way: block that spot, move now */
             ny_last[i] = e->n_yield;
+            if (e->id == HUD_ID_LEFT && g80_st_young != young_last) { young_last = g80_st_young; continue; }   /* waiting out a one-buffer pixel: keep the spot */
             if (e->placed) g80_block(e->y, e->h, now, e->id == HUD_ID_LEFT);   /* 21 Dec diag (y +2, no-spot +60..100 a Rec Quality
                                                                     change): the column has one natural spot; a 4 s block kept it off 3-5 s */
             if (e->want) { g80_chip_place(e); t_last = now; }
