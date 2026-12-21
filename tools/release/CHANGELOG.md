@@ -5,6 +5,51 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 [Semantic Versioning](https://semver.org/). Each release lists the archive's SHA-256 and the
 loader API level it requires.
 
+## [1.0.11-g80-beta] - 2026-12-21
+
+Lumix G80 / G85 (firmware 1.6). Beta.
+
+Archive: `NOVA-1.0.11-g80-beta.zip`, SHA-256 `79eb444f63702c119b4397baecc298d809b2c4558d398b12561403d29f7bcf14`, loader API level `1`
+
+### Added
+- **Shutter angle** (Video > Shutter > Shutter mode: Angle). Pick 45° to 360° once and NOVA keeps it in every frame
+  rate: 180° is 1/50 at 25p and 1/100 at 50p, the film look without doing the maths. Flicker-safe (50 / 60 Hz mains)
+  picks the nearest angle that doesn't flicker under lamps, e.g. 172.8° at 24p in Europe. The rear wheel steps through
+  the angles and is locked while recording. MP4 only.
+- **Flicker-safe Synchro Scan wheel.** With Synchro Scan and Flicker-safe on, the rear wheel steps only through shutter
+  speeds that never flicker: 1/100, 1/50, 1/33, 1/25 (50 Hz mains) or 1/120, 1/60, 1/40, 1/30 (60 Hz mains).
+- **Camera-style HUD** (Settings > HUD style: Native-like, the default). One slim column of white tags at the left edge
+  (LOOK, LUT, GATE, SYNC/ANGL), styled like the camera's own labels. Nova keeps the previous pill style.
+- **Smooth ISO: Auto transition speed** (Slow / Normal / Fast / Very fast). Every speed now starts and stops softly,
+  with no abrupt end.
+- **Your own LUTs are kept.** Keep NOVA for swap/format and Copy NOVA now also carry your own `.cube` files, LUT files
+  and colour settings to a new or formatted card.
+
+### Fixed
+- **Synchro Scan is no longer limited to 1/60 in 30p.** NOVA cut the shutter to one sensor frame, so 50 Hz in FHD or
+  4K 30p never worked. 1/50 and 1/33 now work, clean and flicker-free.
+- **Half-pressing the shutter with Synchro Scan on** caused a broken frame and a wrong "Hz or more" message.
+- **Translations didn't load on the G80/G85.** Choosing Deutsch etc. kept English. They load again.
+- **Live view:** the tag column blinked after changing Rec Quality and could cover the camera's mode icon; the EV/ISO
+  readout flashed yellow or red; messages could hide or duplicate the column.
+- **Installer:** on some cameras the key check stopped with STOP; Linux no longer powers off the card reader; falls
+  back to its own libusb when the system copy is broken.
+- **G80 dump tool** (`g80_dump`): works on macOS with Homebrew's libusb (`brew install libusb`).
+
+### Changed
+- The Synchro Scan options moved into a new **Shutter** section with one Shutter mode switch: Camera / Angle / Synchro
+  Scan. If you used Synchro Scan before, your setting carries over.
+- Live-view messages (open gate reason, Shutter held, card keeper) all show in one place, below the centre, for 3 s.
+
+### Known issues
+- **Shutter angle in AVCHD:** not supported, because NOVA can't read the frame rate there. The tag shows outlined with
+  "MP4 only".
+- **Untested:** 360° at 50p/60p, and Synchro 1/33 or 1/25 in 60p. Reports welcome.
+- **Some new texts stay English** in other languages (texts added since NOVA 1.3).
+- **While recording,** the tag column moves to the top centre, because the left edge is taken by the recording timer.
+- **Looks copied to a new card** (`LOOKnn.GXL`) are untested.
+- The other known issues of 1.0.10 still apply, except "own LUTs are not supported".
+
 ## [1.0.10-g80-beta] - 2026-12-20
 
 Lumix G80 / G85 (firmware 1.6). Beta.

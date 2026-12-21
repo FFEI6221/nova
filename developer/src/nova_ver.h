@@ -3,5 +3,5 @@
  * tools/release/make_release.py checks it matches --version. Raise it with every G80 release. */
 #ifndef NOVA_VER_H
 #define NOVA_VER_H
-#define NOVA_G80_VER 0x01000Au   /* 1.0.10 */
+#define NOVA_G80_VER 0x01000Bu   /* 1.0.11 */
 #endif
