@@ -635,6 +635,7 @@ int hud_rect_free(int x, int y, int w, int h) { nbn = hud_native_boxes(nb, 32); 
 /* port13 G80: the native layout is not the GX80's (NB_INFO): the chip goes to the highest free spot in the top centre,
  * judged by the pixels of the displayed OSD buffer with a 4 px margin (our own chip pixels count as free; every other
  * pixel, native or NOVA, as taken), and is re-placed while it is shown (g80_chip_tick). No spot: not shown. */
+static int g80_dark_ok;
 static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
 {
     int x0 = x - 4, y0 = y - 4, x1 = x + w + 4, y1 = y + h + 4, b = bufidx(fb);
@@ -646,6 +647,8 @@ static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
             if (self->bw[b] && i >= self->bx[b] && i < self->bx[b] + self->bw[b] && r >= self->by[b] && r < self->by[b] + self->bh[b]) continue;
             /* our own chip where it stands now also counts as free in a buffer whose bookkeeping says otherwise (a write
              * cut by a swap): seen on the camera as "no spot" -> chip hidden -> found again -> shown, i.e. flashing */
+            if (g80_dark_ok && (pv >> 24) < 0x18 && ((pv >> 16) & 0xff) < 0x18 && ((pv >> 8) & 0xff) < 0x18) continue;   /* OSD = RGBA */
+            /* 21 Dec (owner): the left tags may sit on the camera's black side bar (4:3 picture on the 3:2 screen) */
             if (self->want && i >= self->x && i < self->x + self->w && r >= self->y && r < self->y + self->h) continue;
             return 0;
         } }
@@ -670,10 +673,12 @@ static void g80_block(int y, int h, u32 now)
 static void g80_chip_place(hud_elem *e)
 {
     u32 fb = osd_front(), now = p_ticks(); int cx = ((SCR_W - e->w) / 2) & ~(HUD_ALIGN - 1), ny = -1;
+    if (fb && e->id == HUD_ID_LEFT) g80_dark_ok = 1;
     if (fb && e->id == HUD_ID_LEFT)                                      /* 19 Dec: the compact Open gate tag: left edge, top down to the
                                                                             middle (hardware: y 8..120 is all camera icons in full info) */
         for (int lx = 8; lx <= 48 && ny < 0; lx += 40)   /* 21 Dec: 48 = past the black side bar of a 4:3 picture (photo 4:3 on the 3:2 screen) */
             for (int y = 8; y <= 240 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, lx, y, e->w, e->h)) { ny = y; cx = lx; }
+    g80_dark_ok = 0;
     if (fb && ny < 0) for (int y = 8; y <= 120 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, cx, y, e->w, e->h)) ny = y;   /* else top centre */
     u32 irq; hud_lock(&irq);
     if (ny >= 0) { e->x = cx; e->y = ny; e->placed = 1; } else e->placed = 0;

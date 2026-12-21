@@ -39,6 +39,8 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
 #define MSG_Y 140
 #define EV_W 220
 #define EV_H 44
+#define NT_W 200                             /* Native Film/LUT tags: 200 x 48 = 9600 px, fits spr_chip */
+#define NT_H 48
 #define EV_X 324
 #define EV_Y 376
 #define SS_W 52                             /* "120Hz" / "50.3" (user: "SS" reads as shutter speed) */
@@ -536,7 +538,7 @@ void ovl_tick(u32 now)
           if (m == 1) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = mw; e_chip->h = MSG_H; hud_place(e_chip, (SCR_W - mw) / 2, MSG_Y); }
           else if (m == 2) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = EV_W; e_chip->h = EV_H; hud_place(e_chip, EV_X, EV_Y); }
           else if (m == 3) { e_chip->slot = HUD_SLOT_FIXED; e_chip->w = ISO_W; e_chip->h = ISO_H; hud_place(e_chip, ISO_X, ISO_Y); }
-          else { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = m == 4 ? EV_W : CHIP_W; e_chip->h = m == 4 ? EV_H : CHIP_H; e_chip->placed = 0;
+          else { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = m == 4 ? NT_W : CHIP_W; e_chip->h = m == 4 ? NT_H : CHIP_H; e_chip->placed = 0;
                  e_chip->id = m == 4 ? HUD_ID_LEFT : 1; }   /* 21 Dec (owner): the Native tags sit top left, below the camera's icons */
           e_chip->seq++; hud_unlock(irq); hud_invalidate(e_chip); chip_mode = m; chip_mw = mw; if (!m || m == 4) hud_layout(); }
       e_chip->info = (m == 2 && act) || m == 3 ? 0 : 1; }

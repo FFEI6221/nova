@@ -1275,11 +1275,12 @@ void feat_draw_chip(int w, int h, const char *b, int kind)
     if (k == 10) {                                         /* 21 Dec (owner, mock-up B): Film/LUT tag style "Native": white label tag
                                                               + outlined white name like the camera's ISO tag; film row, LUT row */
         char f[48]; int n = 0; const char *l = b; while (*l && *l != '\x01' && n < 47) f[n++] = *l++; f[n] = 0; if (*l) l++;
-        int rows = (f[0] != 0) + (l[0] != 0), y0 = rows == 2 ? 2 : (h - 17) / 2;
+        /* 21 Dec (owner): names one size up (F_MD), tag 20 high, rows 24 apart; fits the 200 x 48 chip */
+        int rows = (f[0] != 0) + (l[0] != 0), y0 = rows == 2 ? 2 : (h - 20) / 2;
         for (int r = 0; r < 2; r++) { const char *nm = r ? l : f, *tg = r ? "LUT" : "LOOK"; if (!nm[0]) continue;
-            int tw = g_text_w(&F_SM, tg) + 12; feat_draw_tag(0, y0, tw, 17, tg, 0);
-            for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) if (dx || dy) g_textb_fit(&F_SMALL, tw + 6 + dx, y0 + 14 + dy, nm, RGB(8, 8, 8), 0, w - tw - 8);
-            g_textb_fit(&F_SMALL, tw + 6, y0 + 14, nm, RGB(245, 245, 245), 0, w - tw - 8); y0 += 22; }
+            int tw = g_text_w(&F_SM, tg) + 12; feat_draw_tag(0, y0, tw, 20, tg, 0);
+            for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) if (dx || dy) g_textb_fit(&F_MD, tw + 6 + dx, y0 + 17 + dy, nm, RGB(8, 8, 8), 0, w - tw - 8);
+            g_textb_fit(&F_MD, tw + 6, y0 + 17, nm, RGB(245, 245, 245), 0, w - tw - 8); y0 += 24; }
         g_noclip(); return;
     }
     if (k == 8) {                                          /* EV numerals + tag, then the exact ISO + AUTO / MAN tag (mock-up F) */
