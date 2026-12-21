@@ -148,24 +148,34 @@ Risks before the camera test:
   16 KiB chunks, 30.4 MB/s at 256 KiB.
 - **Recovery.** A freeze is RAM-only: battery pull. Pull the SD card to boot stock.
 
-## Roadmap (20 Dec 2026, after 1.0.10-g80-beta)
+## Roadmap (20 Dec 2026, after 1.0.10-g80-beta; updated 21 Dec)
 
 Agreed with the owner; order is a proposal. Estimates are coding time plus one camera test.
+
+**Done since 1.0.10 (21 Dec, not released yet)**
+
+| Item | State |
+|---|---|
+| Own files on new and formatted cards | Keep NOVA for swap/format carries `LUTnn.GX3`, `LOOKnn.GXL`, `NOVACSnn.BIN` and `LUTS\*.cube` (16 MiB, fit what fits). Camera-tested: Keep NOVA, then Format, gave every file back byte-identical (long cube names come back as their 8.3 name). Folder create = fs_mkdir 0x1eb15a; its return value and fs_is_dir are not trustworthy, the write is the check |
+| Plain copy (no Keep NOVA) | Also writes the Live LUT, if a card LUT, as `LUTnn.GX3` (camera-tested: V-Log .cube, base kept after a restart) and the looks (`LOOKnn.GXL`, untested) |
+| Film/LUT tag style | Settings: Classic (pill with accent dot, default) or Label (white LOOK / LUT tags like the camera's ISO tag). Untested |
 
 **New features**
 
 | Item | What | Estimate |
 |---|---|---|
 | Flicker-safe shutter wheel | Synchro Scan: set the light flicker once (100 Hz EU / 120 Hz US); the rear wheel then snaps only to flicker-safe speeds 1/(f/n): 1/100, 1/50, 1/33.3, 1/25 (EU). Optional shutter-angle display. EC with Smooth ISO moves to the front wheel | 1-2 h |
-| Own LUTs on new and formatted cards | Card keeper carries the `LUTS` folder (`.cube`) to a new card and back onto a card formatted in the camera (with Keep NOVA for swap/format, like NOVA's own films). Needs the firmware's folder-create routine (not found yet) | 2-4 h |
-| Camera settings in Keep NOVA | Add NOVACSnn.BIN (Auto save + reload) to the files Keep NOVA for swap/format carries | 15 min |
+| RAM cleanup | NOVA has ~1.1 KB left below its journal (0x918000, fixed by stage 1). Shrink the journal capacity and move tables that need no zeroing into NOLOAD space above it; then size the LUT list to the card (~24 KB). Unblocks the items below | ½ day + boot test |
+| Film/LUT tag styles C and D | Mock-ups C (framed icons in the camera's left column) and D (icon + name, greyed when not acting). Needs RAM cleanup and a left-column placement rule | ~2 h |
+| Card keeper messages visible | "NOVA + files copied", "Ready…" go to the HUD chip, which the owner does not see; show them as the camera-style message box | ~30 min |
+| Long cube names | Copies keep the 8.3 name (CINEMA~1.CUB); needs the firmware's long-name listing | unknown |
 | AF tuning | AF speed / sensitivity for video; next step a live RAM diff AFS vs AFC (see g80-af-tuning notes) | unknown |
 
 **Fixes and checks**
 
 | Item | What | Estimate |
 |---|---|---|
-| Card keeper edge tests | Card pulled during a copy (must retry); write-locked card (fails cleanly) | 15 min test |
+| Card keeper edge tests | Card pulled during a copy (must retry); write-locked card (fails cleanly); Keep NOVA then swap to a blank card; a target card that already has LUT01.GX3 keeps it; exFAT card (> 32 GB) folder create | 20 min test |
 | EV/ISO readout flashes yellow/red | See Known issues: find the overlay plane of the camera's exposure popup | 1-3 h |
 | Untested rows | Hue per colour, Look colour, Texture, Auto level control off, False colour Fn, Live LUT scrolling (table below) | camera tests |
 | Installer key-block layout | Intermittent STOP at the key-block check (0x69e1ce / 0x69e2ce layout shift); make the check layout-aware from live data | 1-2 h + live read |
