@@ -62,6 +62,10 @@ static hud_elem *e_ist, *e_isd[2]; static int ist_on;
 #define COL_W 340
 #define COL_H 96
 extern int look_tag_style; void feat_note(const char *m, u32 ms); int feat_tag_rows(char *b); void feat_draw_tags(int w, const char *b, int hol);
+#ifndef COL_DIAG
+#define COL_DIAG 0                           /* 21 Dec diag: GATE row + yields / band claims / no-spot / live-view returns */
+#endif
+static u32 col_claims; extern volatile u32 g80_dg_fail, g80_dg_ret;
 static hud_elem *e_col; static char col_txt[160]; static int col_hol, col_rows = -1, col_w;
 static void d_col(hud_elem *e, u32 *px, int w, int h, void *u);
 /* 19 Dec: the ISO alone at the bottom (clean view, ISO out of reach) */
@@ -379,7 +383,7 @@ int ovl_init(void)
 }
 int ovl_refused(void) { return refused; }
 #ifdef NOVA_G80
-void ovl_band_claim(void) { if (e_col) { if (e_col->want) hud_show_sync(e_col, 0); col_rows = -1; }
+void ovl_band_claim(void) { if (e_col && e_col->want) col_claims++; if (e_col) { if (e_col->want) hud_show_sync(e_col, 0); col_rows = -1; }
                             if (e_ist) { if (e_ist->want) hud_show_sync(e_ist, 0); hud_invalidate(e_ist); ist_on = -1; } }
 #else
 void ovl_band_claim(void) {}                /* slim: no element borrows the band buffer any more */
@@ -536,6 +540,10 @@ void ovl_tick(u32 now)
           { if (nat) feat_tag_rows(p); else { p[0] = '\x01'; p[1] = 0; } while (*p) p++;
               *p++ = '\x01'; *p = 0;
               if (gate) { og_ctext(&oi, p); while (*p) p++; if (amb) hol |= 4; }
+#if COL_DIAG
+              { u32 v[4] = { e_col->n_yield, col_claims, g80_dg_fail, g80_dg_ret }; static const char L[4] = { 'y', 'c', 'f', 'r' };
+                for (int k = 0; k < 4; k++) { *p++ = ' '; *p++ = L[k]; *p++ = (char)('0' + v[k] / 10 % 10); *p++ = (char)('0' + v[k] % 10); } *p = 0; }
+#endif
               *p++ = '\x01'; *p = 0;
               if (ss_s) { int hz = cfg.sscan_hz; p += fmt_int(p, hz / 100); if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); } *p++ = 'H'; *p++ = 'z'; *p = 0; if (ss_s == 1) hol |= 8; }
               for (const char *r = c; ; ) { const char *e0 = r; while (*r && *r != '\x01') r++;   /* rows, and the widest name: the box */
