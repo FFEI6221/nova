@@ -143,6 +143,37 @@ def hook_report(tree, work, log):
     return differ
 
 
+# S2 (UI/camera working struct) fields with a known G80 twin: src/gx80_state.h #ifdef NOVA_G80 (ST_S2_REC, _REC_BST, _SDBUSY)
+G80_S2_OFF = {0x3d1: 0x449, 0x8f7: 0x973, 0x474: 0x4ec}
+
+
+def struct_offsets(tree, log):
+    """mkg80 maps settings-struct field offsets (S + 0xNNN) only in src/; the emulator files write the same fields with
+    GX80 offsets (e.g. the recording flag S2 + 0x3d1, which NOVA on G80 reads at S2 + 0x449), so a test would set a field
+    NOVA never reads. Map S_ / S2 offsets in emu.py and test/boot/ the same way; offsets without a G80 twin are reported."""
+    import re
+    sys.path.insert(0, HERE); os.environ.setdefault('GX80_ROOT', PRES)
+    import mkg80
+    pat = re.compile(r"((?:\bS_|0x0?1f8af28u?)\s*\+\s*)0x([0-9a-f]+)\b|(\bS2\s*\+\s*)0x([0-9a-f]+)\b")
+    paths = [os.path.join(tree, 'emu.py')] + [os.path.join(tree, 'test', 'boot', f) for f in sorted(os.listdir(os.path.join(tree, 'test', 'boot'))) if f.endswith('.py')]
+    n = 0; miss = set()
+    for p in paths:
+        t = open(p, encoding='utf-8').read()
+        def rep(mo):
+            nonlocal n
+            if mo.group(1):
+                o = int(mo.group(2), 16); m = mkg80.G80_S_OFF.get(o); pre = mo.group(1); tag = 'S'
+            else:
+                o = int(mo.group(4), 16); m = G80_S2_OFF.get(o); pre = mo.group(3); tag = 'S2'
+            if m is None: miss.add((os.path.basename(p), tag, o)); return mo.group(0)
+            n += 1; return '%s%#x' % (pre, m)
+        t2 = pat.sub(rep, t)
+        if t2 != t: open(p, 'w', encoding='utf-8', newline='').write(t2)
+    log('struct offsets: %d S_/S2 field offsets mapped to G80 in emu.py + test/boot' % n)
+    for f, tag, o in sorted(miss):
+        log('UNMAPPED %s offset %s+%#x in %s (still the GX80 field: a test using it is not a G80 result)' % (tag, tag, o, f))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('tree'); ap.add_argument('work')
@@ -184,10 +215,19 @@ def main():
     e = e[:i] + 'for base, f in [%s]:' % dl + e[j + 2:]
     log('emu.py: dump list -> %s' % dl)
     rep.append(("open(G + '/dumps/' + f, 'rb')", "open(%r + f, 'rb')" % (ddir + '/')))
+    # G80 firmware code calls into postboot2 at start-up and after a restart (e.g. 0x1bfeea bl 0xd27958); the GX80 emulator
+    # loads 0xd20000.. only for the S9 menu tests. Load postboot2..5 as captured live (g80_postboot_ram.bin, base 0x920000).
+    pbr = os.path.join(PRES, 'g80_postboot_ram.bin')
+    if os.path.exists(pbr):
+        rep.append(("mu.mem_write(0x920000, PB1)\nmu.mem_write(%#x" % PROG_END_G80,   # after the program-end rewrite above
+                    "mu.mem_write(0x920000, PB1)\nmu.mem_write(0xd20000, open(%r, 'rb').read()[0xd20000 - 0x920000:])   # G80: postboot2..5 as loaded (mkemug80)\nmu.mem_write(%#x" % (pbr, PROG_END_G80)))
+    else:
+        log('WARN no g80_postboot_ram.bin: postboot2..5 not loaded (G80 code calling into 0xd20000.. will crash)')
     for old, new in rep:
         c = e.count(old); e = e.replace(old, new); log('emu.py: %dx %s -> %s' % (c, old, new))
         if c == 0: log('WARN emu.py: pattern not found: %s' % old)
     open(os.path.join(tree, 'emu.py'), 'w', encoding='utf-8', newline='').write(e)
+    struct_offsets(tree, log)
     left = sorted(set(l.strip() for l in e.splitlines() if "G + '/" in l))
     for l in left: log("GX80 workspace path left (tests that need it fail on G80): " + l[:150])
     logf.close()

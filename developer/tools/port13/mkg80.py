@@ -238,11 +238,11 @@ G80_LAYOUT = [
     ("src/fwdisp.c", "0x0090ff00u", "0x0091d700u", 1),
     ("src/plat.h", "(0x7dd300..0x800000", "(0x913000..0x918000", None),
     # 21 Dec 2026 emulator: the TEST flavour (-DNOVA_TEST, emulator entry points kept) ends ~0x9183b4, past the journal at
-    # 0x918000. It is emulator-only (never on a card: stage 1 replays 0x918000), so it moves its journal up 0x400 (883
+    # 0x918000. It is emulator-only (never on a card: stage 1 replays 0x918000), so it moves its journal up 0x1000 (755
     # entries instead of 926) and links against that limit; the release payload keeps 0x918000, byte for byte.
-    ("src/unhook.h", "#define NJ_END ", "#ifdef NOVA_TEST\n#undef NJ_AT\n#define NJ_AT     0x00918400u   /* G80 test flavour only: emulator-only, see mkg80.py */\n#endif\n#define NJ_END ", 1),
+    ("src/unhook.h", "#define NJ_END ", "#ifdef NOVA_TEST\n#undef NJ_AT\n#define NJ_AT     0x00919000u   /* G80 test flavour only: emulator-only, see mkg80.py */\n#endif\n#define NJ_END ", 1),
     ("build.sh", 'T=$(mktemp -d -p .); FX=""; LU=""', 'T=$(mktemp -d -p .); FX=""; LU=""; PLD=""', 1),
-    ("build.sh", 'then FX="-DNOVA_TEST";', 'then FX="-DNOVA_TEST"; PLD="--defsym=NJ_LIMIT=0x918400";', 1),
+    ("build.sh", 'then FX="-DNOVA_TEST";', 'then FX="-DNOVA_TEST"; PLD="--defsym=NJ_LIMIT=0x919000";', 1),
     ("build.sh", "ld.lld -T nova_payload.ld --gc-sections $LU", "ld.lld -T nova_payload.ld --gc-sections $PLD $LU", 1),
 ]
 
