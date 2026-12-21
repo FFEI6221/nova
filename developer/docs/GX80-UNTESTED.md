@@ -53,3 +53,9 @@ the Rec Quality list (`natmenu.c`, G80 only), front-dial paging in the S9 menu (
 - **The v1.3 release `NOVA.BIN` overflows by 0x200 bytes** (`_end` 0x90aa00), so `FW=13` / `CARD=1` (`NOVA13.BIN`)
   does not build on this branch. Not fixed yet: any fix changes GX80 bytes.
 - The GX80 test flavour (emulator only) links at 0x800000 since 4c23e0b, because it does not fit below the journal.
+
+## Open decision (waits for a GX80 tester)
+
+Fixing the v1.3 overflow changes how something looks on GX80, so it is decided only after a GX80 user has tested
+this branch (checklist step 3). Cheapest candidate: keep the HUD element table at 120 on GX80 with coarser frame-guide
+dashes there (frees ~5.6 KiB RAM). Until then, no GX80 bytes change.
