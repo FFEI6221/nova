@@ -43,6 +43,35 @@ static hud_stats ST;
 static int cur_style = -1;
 static volatile u32 suspended;            /* hud_suspend: NOVA's task is gone / NOVA stays out of the way */
 static int gui_got;                       /* the GUI task holds hlock between hud_swap_begin and hud_swap_end */
+#ifdef NOVA_G80
+/* 21 Dec: the EV/ISO readout flashing in colour while a wheel turns. A one-buffer sprite (nbuf 1: the chip = EV/ISO
+ * readout and messages, the SET tag, the tag column) is drawn IN PLACE by NOVA's task: cleared, drawn in the renderer's
+ * 0xAARRGGBB words, and only at the very end turned into OSD words 0xRRGGBBAA (ovl.c draw_end). The swap hook (GUI
+ * task, runs beside NOVA's task) copied the sprite whenever a swap came, also in the middle of that. Such a frame
+ * carries a half-drawn readout read in the wrong byte order: the dark outline 0xff080808 becomes red ff with alpha 08,
+ * so numerals get a red edge or are red shapes, and fields are missing. A wheel makes it likely: the readout is redrawn
+ * every tick and the camera swaps all the time.
+ * Now the task names the sprite it is about to redraw while it holds the compositor lock (no swap is composing then),
+ * and a swap leaves that element alone: the buffer keeps the last complete sprite, the task writes the new one.
+ * Read from the firmware, not yet measured on a camera (EVT_DIAG [2] / [3] does): the UI plane's source is programmed
+ * only at mode set-up (pb1 0x942114, 0x943372) and after the swap of a full frame (0x9434fc -> 0x943150 -> AVIO
+ * 0xf644a). The two swaps of a live-view frame (begin 0x9430c0, back 0x943404) only move the GPU's render target: the
+ * camera draws that frame into the buffer that is on the scan-out, and what the hook writes at the second swap shows
+ * at once. */
+static hud_elem *volatile spr_busy;                                      /* the one-buffer sprite the task is redrawing now */
+#ifndef EVT_DIAG
+#define EVT_DIAG 0                           /* 21 Dec diag (ovl.c shows it; set both, or build with -DEVT_DIAG=1) */
+#endif
+#if EVT_DIAG
+/* [0] swaps that met a sprite being redrawn (each one was a flash before); [1] times the camera's own ISO numerals had
+ * to be dimmed again (= it repainted them); second swap of a live-view frame: [2] its buffer already was the plane's
+ * source (the camera drew into the shown buffer), [3] it was not */
+volatile u32 hud_evt[4];
+#define EVT(i) (hud_evt[i]++)
+#else
+#define EVT(i) ((void)0)
+#endif
+#endif
 
 /* ---------------- helpers ---------------- */
 static int lock_try(void)
@@ -374,6 +403,7 @@ static void dim_in(hud_elem *e, u32 fb, int b)     /* hook, or the task with the
 {
     int o = owner(e, fb, b, e->x, e->y, e->w, e->h);
     if (o != OWN_NATIVE) { if (o == OWN_FREE) e->bw[b] = 0; return; }   /* nothing shown there / already dimmed */
+    EVT(1);
     u32 any = 0, hs = rows_dim(fb, e->x, e->y, e->w, e->h, e->dimk, 0, &any);
     e->bx[b] = e->x; e->by[b] = e->y; e->bw[b] = e->w; e->bh[b] = e->h; e->bseq[b] = e->seq; e->bunk[b] = 0; e->bhash[b] = hs;
 }
@@ -525,6 +555,9 @@ void hud_swap_begin(u32 fb)
     int b = bufidx(fb); ST.last_back = fb;
 #ifdef NOVA_G80
     swap_t = p_ticks();
+#if EVT_DIAG
+    if (g80_inframe && !g80_site) EVT((p_peek32(SHADOW_D) & ~0x10000000u) == fb ? 2 : 3);
+#endif
     int begin = (int)g80_site; g80_site = 0; g80_inframe = (u32)begin; g80_frame_t = swap_t;
 #endif
     if (!any_shown(b)) return;                                           /* nothing of ours: leave the frame alone, no GPU wait */
@@ -537,6 +570,7 @@ void hud_swap_begin(u32 fb)
         hud_elem *e = &E[i];
 #ifdef NOVA_G80
         if (begin && IS_COL(e)) { col_mirror(e, fb, b); continue; }
+        if (e == spr_busy && !hide) { EVT(0); continue; }                /* its sprite is half drawn: this buffer keeps what it has (hidden: erased as ever) */
 #endif
         if (hide) { if (e->bw[b]) erase_in(e, fb, b); continue; }
         compose_in(e, fb, b, now);
@@ -1029,8 +1063,14 @@ void hud_tick(u32 now)
         hud_elem *e = &E[i];
         if (e->dirty && e->want && e->draw) {                            /* render into the unpublished sprite buffer */
             u32 k = e->nbuf == 2 ? (e->pub ^ 1) & 1 : 0;
+#ifdef NOVA_G80
+            if (e->nbuf != 2) { u32 irq; hud_lock(&irq); spr_busy = e; hud_unlock(irq); }   /* no swap is composing now; the next ones skip e */
+#endif
             e->draw(e, e->spr[k], e->w, e->h, e->user);
             DMB(); e->pub = k; e->seq++; DMB(); e->dirty = 0;
+#ifdef NOVA_G80
+            spr_busy = 0; DMB();                                         /* complete (and in OSD words) again */
+#endif
         }
         task_write(e, now);
     }

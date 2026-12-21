@@ -68,6 +68,9 @@ extern int look_tag_style; void feat_note(const char *m, u32 ms); int feat_tag_r
 #ifndef COL_DIAG
 #define COL_DIAG 0                           /* 21 Dec diag: GATE row + yields / band claims / no-spot / live-view returns */
 #endif
+#ifndef EVT_DIAG
+#define EVT_DIAG 0                           /* 21 Dec diag (hud.c EVT_DIAG must be 1 too): readout flashes, see hud.c spr_busy */
+#endif
 static u32 col_claims; extern volatile u32 g80_dg_fail, g80_dg_ret;
 static hud_elem *e_col; static char col_txt[160]; static int col_hol, col_rows = -1, col_w;
 static void d_col(hud_elem *e, u32 *px, int w, int h, void *u);
@@ -521,6 +524,14 @@ void ovl_tick(u32 now)
       if (hn != hn0) { hn0 = hn; if (s == 2 && (u32)(now - held_t) > 5000u) { held_t = now; char m[40]; m[0] = 0; char *p = s_cat(m, "Shutter held: Synchro "); int hz = cfg.sscan_hz;
           p += fmt_int(p, hz / 100); if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); } *p++ = 'H'; *p++ = 'z'; *p = 0; feat_note(m, 3000); } }
       ss_on = s; }
+#if EVT_DIAG                                         /* 21 Dec diag (hud.c hud_evt), as a message once 20 live-view frames were seen and
+                                                        again 2 s after t / d stop counting: "EVT t<n> d<n> s<n>/<n>" */
+    { extern volatile u32 hud_evt[4]; static u32 k0 = ~0u, k1, kt; u32 kn = hud_evt[0] + hud_evt[1];
+      if (kn != k1) { k1 = kn; kt = now; }
+      else if (k1 != k0 && (u32)(now - kt) > 2000u && hud_evt[2] + hud_evt[3] >= 20u) { k0 = k1; char m[56], *q = m; m[0] = 0; q = s_cat(q, "EVT t");
+          q += fmt_int(q, (int)hud_evt[0]); *q++ = ' '; *q++ = 'd'; q += fmt_int(q, (int)hud_evt[1]); *q++ = ' '; *q++ = 's';
+          q += fmt_int(q, (int)hud_evt[2]); *q++ = '/'; q += fmt_int(q, (int)hud_evt[3]); *q = 0; feat_note(m, 4000); } }
+#endif
     int nat = look_tag_style == 1, ss_s = ss_on;
     { int iso, ec, lim, on = cfg.hud && sg_hud(&iso, &ec, &lim) != 0;   /* the camera's ISO is a setting while Smooth ISO runs */
       if (on != ist_on) { ist_on = on; hud_show(e_ist, on); hud_show(e_isd[0], on); hud_show(e_isd[1], on); } }
