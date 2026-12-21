@@ -1603,13 +1603,19 @@ const char *feat_keeper_card_state(void)
     static const char *const t[] = { "-", "Missing", "Older", "Current", "Newer", "Other" };
     return t[kk_card];
 }
-static int keeper_busy(void) { return kk_due; }
+/* the card LUT rescan waits while a "Copy NOVA?" answer is open or the copy still has to run: it would drop a Live LUT that
+ * is not on the new card, and the copy writes that LUT from memory (keeper_live_gx3). 1 asked, 2 menu seen open; cleared when
+ * the menu is closed again with nothing queued, at the next card event, or 5 s after an ask that never opened */
+static int kk_hold; static u32 kk_hold_t;
+static int keeper_busy(void) { return kk_due || kk_hold; }
 static int keeper_rescan(void) { int r = kk_rescan; kk_rescan = 0; return r; }
 static void keeper_tick(int open)
 {
     extern volatile u32 nova_card_events; extern int nova_fs_ok(void);
     if (!kk_init) { kk_init = 1; kk_seen = nova_card_events; kk_due = 1; p_keeper_init(); }   /* the image hash as loaded; the start-up card classified */
-    if (nova_card_events != kk_seen) { kk_seen = nova_card_events; kk_due = 1; }
+    if (nova_card_events != kk_seen) { kk_seen = nova_card_events; kk_due = 1; kk_hold = 0; }
+    if (kk_hold == 1 && open) kk_hold = 2;
+    if (!open && !kk_req && !kk_go && (kk_hold == 2 || (kk_hold == 1 && p_ticks() - kk_hold_t > 5000u))) kk_hold = 0;
     { int app = p_peek32(0x01d6dbd4) == 1; if (app && !kk_app_was && !kk_due) kk_due = 2; kk_app_was = app; }   /* 2: back on the shooting screen (after a format) */
     { int c = p_keeper_cleanup(); if (c < 0) return; if (c > 0) kk_go = 1; }   /* a copy / update stopped by a recording: finished as a copy */
     if (kk_prep_req && !kk_due && nova_fs_ok() && cfg_write_safe_now(open)) {      /* option 2: this card's films, languages, themes */
@@ -1636,7 +1642,7 @@ static void keeper_tick(int open)
         return; }
     int prep = p_keeper_prepared();
     if (!kk_go && !KK_AUTO_COPY && !prep) {      /* ask: the chip once per card (and once after a format) */
-        if (ev == 1 || kk_card != KC_MISSING) pages_keeper_ask(0);                     /* "Copy NOVA to this card?" */
+        if (ev == 1 || kk_card != KC_MISSING) { pages_keeper_ask(0); kk_hold = 1; kk_hold_t = p_ticks(); }   /* "Copy NOVA to this card?" */
         kk_card = KC_MISSING; return; }
     kk_go = 0; kk_card = KC_MISSING;
     int full = 0, lost = 0, r = p_keeper_nova();
