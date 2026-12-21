@@ -318,7 +318,7 @@ def settle_card(card, expected, ui, nova: bool = False, run=None, which=None, sy
     file did exactly that on 2026-11-23: the camera's loader then found no GX80LDR.BIN). So after writing:
       * everything is flushed to the device (sync);
       * Linux: the card is unmounted, mounted again and the files are CHECKED again from what really is on it, then
-        it is unmounted and the reader powered off. This is the only check that proves the data is on the card;
+        it is unmounted (the reader stays powered, so the card can be read again later). This is the only check that proves the data is on the card;
       * macOS / Windows: flushed and ejected as far as the system allows (not yet tested there)."""
     import platform
     import re
@@ -347,8 +347,8 @@ def settle_card(card, expected, ui, nova: bool = False, run=None, which=None, sy
         is_card = (src.startswith("/dev/") and fields.get("FSTYPE") in ("vfat", "exfat")
                    and os.path.realpath(fields.get("TARGET", "")) == os.path.realpath(str(card)))
         if is_card:
-            rc, parent = out(["lsblk", "-no", "PKNAME", src])
-            parent = f"/dev/{parent.splitlines()[0]}" if rc == 0 and parent else None
+            # The reader is never powered off: on a built-in reader (/dev/mmcblk0) `udisksctl power-off` takes it off
+            # the USB bus until the next boot, so the card cannot come back after the firmware update.
             if out(["udisksctl", "unmount", "-b", src, "--no-user-interaction"])[0] == 0:
                 rc, text = out(["udisksctl", "mount", "-b", src, "--no-user-interaction"])
                 m = re.search(r" at (.+?)\.?$", text) if rc == 0 else None
@@ -362,11 +362,10 @@ def settle_card(card, expected, ui, nova: bool = False, run=None, which=None, sy
                                              + "; ".join(probs) + ". Do not use this card for the update; run this "
                                              "step again (or try another card).", EXIT_WRITE)
                     ui.say("  checked again after unmounting and mounting the card: all files are on it")
-                    out(["udisksctl", "unmount", "-b", src, "--no-user-interaction"])
+                    if out(["udisksctl", "unmount", "-b", src, "--no-user-interaction"])[0] != 0:
+                        return "synced"
                 else:
                     ui.say("  (the card could not be mounted again to check it; it was flushed when unmounted)")
-                if parent:
-                    out(["udisksctl", "power-off", "-b", parent, "--no-user-interaction"])
                 return "ejected"
         return "synced"
     if system == "Darwin":

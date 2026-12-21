@@ -366,8 +366,9 @@ class TestSettleCard(unittest.TestCase):
         card.mkdir()
         return card, post, expected
 
-    def runner(self, post, card, fstype="exfat", target=None, unmount_rc=0, calls=None):
+    def runner(self, post, card, fstype="exfat", target=None, unmount_rc=0, calls=None, final_unmount_rc=None):
         calls = calls if calls is not None else []
+        unmounts = [0]
 
         def run(cmd, **kw):
             calls.append(cmd)
@@ -376,6 +377,9 @@ class TestSettleCard(unittest.TestCase):
             if cmd[0] == "lsblk":
                 return self.R("sdz")
             if cmd[:2] == ["udisksctl", "unmount"]:
+                unmounts[0] += 1
+                if unmounts[0] > 1 and final_unmount_rc is not None:
+                    return self.R("", final_unmount_rc)
                 return self.R("", unmount_rc)
             if cmd[:2] == ["udisksctl", "mount"]:
                 return self.R(f"Mounted /dev/sdz1 at {post}.")
@@ -390,8 +394,13 @@ class TestSettleCard(unittest.TestCase):
         run, calls = self.runner(post, card)
         self.assertEqual(self.settle(card, expected, run), "ejected")
         verbs = [c[1] for c in calls if c[0] == "udisksctl"]
-        self.assertEqual(verbs, ["unmount", "mount", "unmount", "power-off"])
-        self.assertIn(["udisksctl", "power-off", "-b", "/dev/sdz", "--no-user-interaction"], calls)
+        self.assertEqual(verbs, ["unmount", "mount", "unmount"], "the reader is never powered off")
+
+    def test_a_failed_final_unmount_is_not_reported_as_ejected(self):
+        card, post, expected = self.setup_card()
+        run, calls = self.runner(post, card, final_unmount_rc=1)
+        self.assertEqual(self.settle(card, expected, run), "synced")
+        self.assertFalse([c for c in calls if c[:2] == ["udisksctl", "power-off"]])
 
     def test_a_rename_that_never_reached_the_card_is_caught(self):
         card, post, expected = self.setup_card(leftover=True)         # only 'GX80LDR.BIN.novatmp' is there
