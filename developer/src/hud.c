@@ -117,8 +117,9 @@ static void ev_put(u32 fb, int x, int y, int w, const u32 *d)            /* LCD 
  * way, blinked and hopped. Now the standby buffer decides nothing for the column:
  *  - at a frame-begin swap it gets the displayed buffer's pixels in the column's rects (col_mirror), no ownership test;
  *  - while it is on the scan-out nothing is judged, written or placed (g80_standby);
- *  - the column never draws over a foreign pixel (no leftover rules), and gives way (hide, block, move) only to pixels
- *    that stay COL_HOLD_MS in presented frames (col_soft); until then it is just not drawn into that frame. */
+ *  - the column never draws over a foreign pixel (no leftover rules; one exception: the 4:3 frame line, LN_X below), and
+ *    gives way (hide, block, move) only to pixels that stay COL_HOLD_MS in presented frames (col_soft); until then it is
+ *    just not drawn into that frame. */
 #define IS_COL(e) ((e)->id == HUD_ID_LEFT && (e)->slot == HUD_SLOT_CHIP)
 #define COL_HOLD_MS 300u
 static volatile u32 g80_site, g80_inframe, g80_frame_t;
@@ -153,6 +154,32 @@ static void col_mirror(hud_elem *e, u32 fb, int b)
     if (e->bw[o]) box_copy(fb, src, e->bx[o], e->by[o], e->bw[o], e->bh[o]);
     e->bx[b] = e->bx[o]; e->by[b] = e->by[o]; e->bw[b] = e->bw[o]; e->bh[b] = e->bh[o]; e->bhash[b] = e->bhash[o]; e->bseq[b] = e->bseq[o]; e->bunk[b] = e->bunk[o];
 }
+/* 21 Dec, later (owner: the column at the screen's edge in 4:3 / open gate too, not right of the frame line). With a 4:3
+ * picture on the LCD (rect 40..680) the camera's GUI pass draws a frame line one GUI unit left of the picture: LCD
+ * x 38..39, every row, palette 0x3a = 0x6c6c6cff, opaque. Nothing else is drawn in the side bar (it is black because
+ * there is no picture, not because of OSD pixels): camera diag "P 38,188 6c6c6cff" = x 4..37 empty, first pixel the
+ * line. The line is static: the camera draws it with the screen and does not repaint a cleared piece (owner video: the
+ * piece under a column drawn at 8,8 and erased stayed away); like the icons it lives in the picture buffer only.
+ * For the column only, on the LCD only, that exact word in those two columns is background, like a guide mark:
+ *  - it counts as free (placement) and as ours (ownership); any other word there, and that word in any other column,
+ *    is the camera's as before: never drawn over (an icon across the line still keeps the column away);
+ *  - where the line runs on next to the rect (ln_ctx: the row above or below it, never our own pixels, holds the word
+ *    in both columns and not left or right of them), the two columns are written as sprite over line, and line where
+ *    the sprite is transparent: also on an erase, which puts the covered piece back. No line next to the rect (16:9,
+ *    3:2): written as before, nothing is ever made up. */
+#define LN_X 38
+#define LN_RGBA 0x6c6c6cffu
+static int ln_x = -1;                                                    /* rows_write: LN_X = this call's rect lies on the line */
+static int ln_li(const hud_elem *e, int x, int w) { return IS_COL(e) && !evf && x <= LN_X && LN_X + 2 <= x + w ? LN_X - x : -9; }   /* index of LN_X in the rect, or none */
+static __attribute__((noinline)) int ln_own(u32 v, u32 sv) { return v == LN_RGBA || v == over_bg(sv, LN_RGBA); }   /* in a line column: the line, bare or under sprite word sv */
+static __attribute__((noinline)) void ln_ctx(const hud_elem *e, u32 fb, int x, int y, int w, int h)   /* before rows_write (writers hold the lock); after it: ln_x = -1 */
+{
+    ln_x = -1;
+    if (ln_li(e, x, w) < 0) return;
+    for (int k = 0, r = y - 1; k < 2; k++, r = y + h) { if (r < 0 || r >= SCR_H) continue;
+        u32 *p = (u32 *)(fb + (u32)r * OSD_STRIDE) + LN_X; DC_CLEAN_INV(p - 1, 16);
+        if (p[0] == LN_RGBA && p[1] == LN_RGBA && p[-1] != LN_RGBA && p[2] != LN_RGBA) { ln_x = LN_X; return; } }
+}
 #endif
 static u32 rect_hash(u32 fb, int x, int y, int w, int h, int *zero)
 {
@@ -181,12 +208,16 @@ static u32 rows_write(u32 fb, int x, int y, int w, int r0, int r1, const u32 *sr
 {
     u32 a = 0;
 #ifdef NOVA_G80
-    if ((under_mark || dim_mark) && !solid) {                                          /* 19 Dec: guide pixels (the mark colour, drawn by the
+    int li = ln_x >= 0 ? ln_x - x : -9;                                                /* 21 Dec: the 4:3 frame line under the tag column (ln_ctx) */
+    if ((under_mark || dim_mark || li >= 0) && !solid) {                               /* 19 Dec: guide pixels (the mark colour, drawn by the
                                            camera's GUI pass) stay where the sprite is transparent, and survive an erase */
         for (int r = r0; r < r1; r++) {
             u32 *d = evf ? ev_get(fb, x, y + r, w) : (u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4); const u32 *s = src ? src + r * w : 0;
             if (!evf) DC_CLEAN_INV(d, (u32)w * 4);
             for (int i = 0; i < w; i++) { u32 v = s ? s[i] : 0, o = d[i], bg = IS_MARK(o) ? o : nat_bg(x + i, y + r);
+                if (!bg && (unsigned)(i - li) < 2u) {                       /* a line column: sprite over the line; the line shows / comes
+                                           back where the sprite is transparent. Hashed as written (rect_hash reads the same words) */
+                    v = v ? over_bg(v, LN_RGBA) : LN_RGBA; if (o != v) d[i] = v; a |= v; hsh = (hsh ^ v) * 0x01000193u; continue; }
                 if (!v && bg) { if (o != bg) d[i] = bg; hsh = hsh * 0x01000193u; continue; }   /* the camera's line/band shows through */
                 if (v && bg) v = over_bg(v, bg);                            /* premultiplied: sprite over the line/band */
                 d[i] = v; a |= v; hsh = (hsh ^ v) * 0x01000193u; }
@@ -283,13 +314,15 @@ static u32 over_bg(u32 v, u32 bg)
  * pixels of either sprite buffer) is still ours to redraw at once. Any other pixel is the camera's: yield. */
 static int only_ours(hud_elem *e, u32 fb, int x, int y, int w, int h)
 {
-    const u32 *s0 = e->spr[0], *s1 = e->spr[1];
+    const u32 *s0 = e->spr[0], *s1 = e->spr[1]; int li = ln_li(e, x, w);
     for (int r = 0; r < h; r++) {
         const u32 *p = (const u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4);
         for (int i = 0; i < w; i++) { u32 v = evf ? *PX(fb, x + i, y + r) : p[i]; if (!v || IS_MARK(v)) continue;
             u32 bg = nat_bg(x + i, y + r);
             if (s0 && v == over_bg(s0[r * w + i], bg)) continue;
             if (s1 && v == over_bg(s1[r * w + i], bg)) continue;
+            if (!bg && (unsigned)(i - li) < 2u && ln_own(v, s0[r * w + i])) continue;   /* the tag column (one sprite): the camera's 4:3
+                                           frame line, bare or under our pixel (LN_X) */
             return 0; }
     }
     return 1;
@@ -327,11 +360,11 @@ static void erase_in(hud_elem *e, u32 fb, int b)
 #endif
     if (owner(e, fb, b, e->bx[b], e->by[b], e->bw[b], e->bh[b]) == OWN_OURS)
 #ifdef NOVA_G80
-        { if (e->dimk) rows_dim(fb, e->bx[b], e->by[b], e->bw[b], e->bh[b], e->dimk, 1, 0); else
+        { if (e->dimk) rows_dim(fb, e->bx[b], e->by[b], e->bw[b], e->bh[b], e->dimk, 1, 0); else { ln_ctx(e, fb, e->bx[b], e->by[b], e->bw[b], e->bh[b]);
 #endif
         rows_write(fb, e->bx[b], e->by[b], e->bw[b], 0, e->bh[b], 0, 0, 0, 0);
 #ifdef NOVA_G80
-        }
+        ln_x = -1; } }
 #endif
     e->bw[b] = 0; e->bunk[b] = 0;
 }
@@ -458,7 +491,13 @@ static void compose_in(hud_elem *e, u32 fb, int b, u32 now)
 #endif
     u32 k = e->pub & 1; const u32 *s = e->spr[k];
     u32 sq = e->seq;
+#ifdef NOVA_G80
+    ln_ctx(e, fb, e->x, e->y, e->w, e->h);
+#endif
     u32 any = 0, hs = rows_write(fb, e->x, e->y, e->w, 0, e->h, e->solid ? 0 : s, HASH0, &any, e->solid);
+#ifdef NOVA_G80
+    ln_x = -1;
+#endif
     e->bx[b] = e->x; e->by[b] = e->y; e->bw[b] = e->w; e->bh[b] = e->h; e->bseq[b] = sq; e->bunk[b] = 0;
     e->bhash[b] = hs;
     if (!any) e->bw[b] = 0;                                              /* fully transparent sprite: nothing of ours there */
@@ -595,7 +634,13 @@ static void task_write(hud_elem *e, u32 now)
         int r1 = r + CHUNK_ROWS < e->h ? r + CHUNK_ROWS : e->h;
         u32 irq; if (!task_lock(&irq)) { if (r) cut(e, b); return; }
         int ok = swaps == s0 && osd_front() == fb;
+#ifdef NOVA_G80
+        if (ok) ln_ctx(e, fb, e->x, e->y, e->w, e->h);
+#endif
         if (ok) hs = rows_write(fb, e->x, e->y, e->w, r, r1, e->solid ? 0 : s, hs, &any, e->solid);
+#ifdef NOVA_G80
+        ln_x = -1;
+#endif
         lock_rel(); irq_restore(irq);
         if (!ok) { if (r) cut(e, b); return; }   /* buffer became the back buffer mid-element: 'ours, hash unknown'; the next hook rewrites it */
     }
@@ -737,9 +782,10 @@ int hud_rect_free(int x, int y, int w, int h) { nbn = hud_native_boxes(nb, 32); 
  * judged by the pixels of the displayed OSD buffer with a 4 px margin (our own chip pixels count as free; every other
  * pixel, native or NOVA, as taken), and is re-placed while it is shown (g80_chip_tick). No spot: not shown. */
 static int g80_lx0 = -1, g80_lx1 = -1;
-/* 21 Dec (owner: tags at the screen's edge): the camera draws a thin light line down the edge of a 4:3 frame (x ~27);
- * find it in rows 90 / 160 / 230; the left tags sit just right of it (they may not cover it: the draw step yields
- * to any camera pixel, hardware 21 Dec: tags never shown). Light = any of r/g/b >= 0x40 (OSD = RGBA) */
+/* 21 Dec (owner: tags at the screen's edge): the camera draws a thin light line down the edge of a 4:3 frame (x 38..39);
+ * find it in rows 90 / 160 / 230. Later 21 Dec: the tag column sits on that line (LN_X: exactly that word in those columns is
+ * its background); this search only serves the second candidate, just right of a line the column may not cover (another
+ * colour or place: the draw step yields to any other camera pixel). Light = any of r/g/b >= 0x40 (OSD = RGBA) */
 static int g80_light(u32 v) { return v && !IS_MARK(v) && ((v >> 24) >= 0x40 || ((v >> 16) & 0xff) >= 0x40 || ((v >> 8) & 0xff) >= 0x40); }
 static void g80_find_line(u32 fb)
 {
@@ -761,16 +807,20 @@ static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
 {
     int x0 = x - 4, y0 = y - 4, x1 = x + w + 4, y1 = y + h + 4, b = bufidx(fb);
     if (x0 < 0 || y0 < 0 || x1 > SCR_W || y1 > SCR_H) return 0;
+    int lc = ln_li(self, x0, x1 - x0) < 0 ? -9 : LN_X;                  /* the tag column: the 4:3 frame line is free (LN_X) */
     for (int r = y0; r < y1; r++) {
         u32 *p = (u32 *)(fb + (u32)r * OSD_STRIDE);
         if (evf) ev_inv(fb, x0, r, x1 - x0); else DC_CLEAN_INV(p + x0, (u32)(x1 - x0) * 4);
         for (int i = x0; i < x1; i++) { u32 pv = evf ? *PX(fb, i, r) : p[i]; if (pv && !IS_MARK(pv)) {
             if (self->bw[b] && i >= self->bx[b] && i < self->bx[b] + self->bw[b] && r >= self->by[b] && r < self->by[b] + self->bh[b]) continue;
+            int ln = (unsigned)(i - lc) < 2u;
+            if (ln && pv == LN_RGBA) continue;
             /* our own chip where it stands now also counts as free in a buffer whose bookkeeping says otherwise (a write
              * cut by a swap): seen on the camera as "no spot" -> chip hidden -> found again -> shown, i.e. flashing */
             if (self->want && i >= self->x && i < self->x + self->w && r >= self->y && r < self->y + self->h) {
                 if (!IS_COL(self)) continue;
-                if (pv == over_bg(self->spr[0][(r - self->y) * self->w + (i - self->x)], nat_bg(i, r))) continue;   /* the column: as the draw step (only_ours) */
+                u32 sv = self->spr[0][(r - self->y) * self->w + (i - self->x)];
+                if (pv == over_bg(sv, nat_bg(i, r)) || (ln && ln_own(pv, sv))) continue;   /* the column: as the draw step (only_ours) */
             }
             return 0;
         } }
@@ -796,19 +846,17 @@ static void g80_block(int y, int h, u32 now, int left)
                                                                     seconds to come back after a Rec Quality change (the camera's repaint blocked its spot 4 s) */
 }
 static u32 g80_t_place;                                                 /* tick of the last periodic placement */
-static int g80_lxm = -1;                                                /* where the 4:3 frame line was last seen */
 static void g80_chip_place(hud_elem *e)
 {
     for (int i = 0; i < 30 && g80_standby(); i++) dly_tsk(1);          /* the standby buffer is shown: look at the presented frame */
-    u32 fb = osd_front(), now = p_ticks(); int cx = ((SCR_W - e->w) / 2) & ~(HUD_ALIGN - 1), ny = -1, col = IS_COL(e), bar = 0;
-    if (fb && e->id == HUD_ID_LEFT) { g80_find_line(fb); if (g80_lx1 >= 0) g80_lxm = g80_lx1; }
-    if (fb && col && !evf) { extern int og_is24(void); if (og_is24()) { int a, t, c2, d2; image_rect_lcd(&a, &t, &c2, &d2); bar = a > 8; } }   /* open gate
-                                           on the LCD: the camera's side bar comes (or is there): never the screen edge */
+    u32 fb = osd_front(), now = p_ticks(); int cx = ((SCR_W - e->w) / 2) & ~(HUD_ALIGN - 1), ny = -1, col = IS_COL(e);
+    if (fb && e->id == HUD_ID_LEFT) g80_find_line(fb);
     if (fb && e->id == HUD_ID_LEFT)                                      /* 19 Dec: the compact Open gate tag: left edge, top down to the
                                                                             middle (hardware: y 8..120 is all camera icons in full info) */
-        for (int j = bar; j < 3 && ny < 0; j++) {                       /* x 8; else just right of the 4:3 frame line; else 48 */
-            int l = g80_lx1 >= 0 ? g80_lx1 : bar ? g80_lxm : -1, lx = j == 0 ? 8 : j == 1 ? (l >= 0 ? (l + 8) & ~(HUD_ALIGN - 1) : 8) : 48;
-            if (j == 1 && bar && l < 0) continue;
+        for (int j = 0; j < 3 && ny < 0; j++) {                         /* x 8, in every picture shape (21 Dec: on the 4:3 frame line, LN_X);
+                                                                            else just right of a line it may not cover; else 48 */
+            int lx = j == 0 ? 8 : j == 1 ? (g80_lx1 >= 0 ? (g80_lx1 + 8) & ~(HUD_ALIGN - 1) : 8) : 48;
+            if (j == 1 && lx == 8) continue;
             for (int y = 8; y + e->h <= 280 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, lx, y, e->w, e->h)) { ny = y; cx = lx; }   /* 21 Dec: above the message spot (ovl.c MSG_Y 290) */
         }
     if (fb && ny < 0) for (int y = 8; y <= 120 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, cx, y, e->w, e->h)) ny = y;   /* else top centre */
