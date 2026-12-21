@@ -1922,7 +1922,12 @@ void feat_tick(u32 now, int open)
         /* [video-fix 3] 24p open gate re-points readout + encoder entry 13: undo if Rec Quality leaves 4K 24p */
 #ifdef NOVA_G80
         { extern int og_poll(void); int r = og_poll();  /* G80: pause / resume with Rec Quality; Open gate stays on */
-          if (r) { gate_status(); menu_toast(feat_status(), 4000); } }
+          if (r) { gate_status();                          /* menu open: the full text in its toast; live view (21 Dec, owner:
+                                                             cut off): the short one, one line of the message box */
+              extern int menu_is_open(void); if (menu_is_open()) menu_toast(feat_status(), 4000);
+              else { og_info_t o; char m[48], *q; og_info(-1, 0, &o); og_hint(&o, m);
+                     if (!m[0] && cfg.open_gate) { m[0] = 0; q = s_cat(m, "Open gate: "); og_ctext(&o, q); }
+                     if (m[0]) feat_note(m, 3000); } } }
 #else
         if (og_is24() && !p_recording() && p_peek8(S_BASE + 0x1db) != 0x28) { og_set(0); cfg.open_gate = 0; set_status("Open gate off: Rec Quality was changed"); menu_toast(feat_status(), 2500); }
 #endif
