@@ -894,7 +894,8 @@ static void g80_chip_place(hud_elem *e)
                                                                             else just right of a line it may not cover; else 48 */
             int lx = j == 0 ? 8 : j == 1 ? (g80_lx1 >= 0 ? (g80_lx1 + 8) & ~(HUD_ALIGN - 1) : 8) : 48;
             if (j == 1 && lx == 8) continue;
-            for (int y = 8; y + e->h <= 280 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, lx, y, e->w, e->h)) { ny = y; cx = lx; }   /* 21 Dec: above the message spot (ovl.c MSG_Y 290) */
+            for (int y = 8, yb = lx + e->w <= (SCR_W - 320) / 2 ? 388 : 280; y + e->h <= yb && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, lx, y, e->w, e->h)) { ny = y; cx = lx; }   /* 21 Dec: above the message spot (ovl.c MSG_Y 290, centred, <= 320 wide); owner 21 Dec
+                                            (recording: the timer and card icon take the top left): lower down when clear of it sideways */
         }
     if (fb && ny < 0) for (int y = 8; y <= 120 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, cx, y, e->w, e->h)) ny = y;   /* else top centre */
 #if YDIAG

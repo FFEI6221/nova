@@ -766,6 +766,12 @@ static volatile i32 sg_moff, sg_hold, sg_wasrec, sg_acq;
  * click during a glide just bends the curve. 95 % of a change is reached after sg_glide_ms (= 4.74 time constants). */
 static volatile i32 sg_glide_ms = 1000;
 void sg_set_glide(i32 ms) { sg_glide_ms = ms < 100 ? 100 : ms; }
+/* owner 21 Dec: Auto was fixed at the slowest speed (1/16 of the error a frame, at most 2/256 EV a frame: ~1/4 EV/s
+ * at 30p). Auto transition speed 0..3: Slow (as before) / Normal / Fast / Very fast = cap 2/4/8/16 and a share of
+ * the (8-frame averaged) error of 1/16, 1/16, 1/12, 1/8 a frame; never faster than the meter's average can follow */
+static volatile i32 sg_adiv = 128;
+void sg_set_aspeed(int n) { static const unsigned char CAP[4] = {2, 4, 8, 16}, DIV[4] = {128, 128, 96, 64};
+    if (n < 0 || n > 3) n = 0; sg_rate = CAP[n]; sg_adiv = DIV[n]; }
 static i32 sg_s1q, sg_totq, sg_mlive;          /* gain x256 */
 static u32 sg_t;
 static void sg_manual(i32 gain)
@@ -807,7 +813,7 @@ static void sg_control(i32 gain, i32 real, int manual)   /* gain: the user's ISO
         if (sg_errf8 < 128 && sg_errf8 > -128) sg_acq = 0;
         else { st = sg_errf8 / 32; if (st > 64) st = 64; if (st < -64) st = -64; sg_tot -= st; }
     } else if (sg_errf8 > 64 || sg_errf8 < -64) {              /* dead zone 1/32 EV: no hunting */
-        st = sg_errf8 / 128; if (st > sg_rate) st = sg_rate; if (st < -sg_rate) st = -sg_rate;
+        st = sg_errf8 / sg_adiv; if (st > sg_rate) st = sg_rate; if (st < -sg_rate) st = -sg_rate;
         if (!st) st = sg_errf8 > 0 ? 1 : -1;
         sg_tot -= st;
     }

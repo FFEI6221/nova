@@ -344,6 +344,8 @@ extern int sg_menu_on;
 static const char *const SGMODE[] = {"Off", "Auto", "Manual"};
 static const char *const SGGLIDE[] = {"0.25 s", "0.5 s", "1 s", "2 s", "4 s", "8 s"};
 int sg_glide = 2;                                            /* NOVA.CFG smooth_glide */
+static const char *const SGASPD[] = {"Slow", "Normal", "Fast", "Very fast"};
+int sg_aspeed = 0;                                           /* NOVA.CFG smooth_aspeed */
 extern int sg_ec_rev;
 static const char *const SGDIR[] = {"Normal", "Reversed"};
 extern int sg_ec_wheel;
@@ -358,7 +360,8 @@ static item it_expo[] = {
  {"EC wheel", IT_CHOICE, FL_EXP, IC_TUNE, &sg_ec_wheel, SGWHEEL, N(SGWHEEL), 0,0,0,0, 0, 0, "Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal", 0},
  {"EC wheel direction", IT_CHOICE, FL_EXP, IC_TUNE, &sg_ec_rev, SGDIR, N(SGDIR), 0,0,0,0, 0, 0, "Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens", 0},
  {"EC wheel range", IT_CHOICE, FL_EXP, IC_TUNE, &sg_ecrange, SGECR, N(SGECR), 0,0,0,0, 0, 0, "How far the EC wheel goes either way", 0},
- {"Transition time (Manual)", IT_CHOICE, FL_EXP, IC_TUNE, &sg_glide, SGGLIDE, N(SGGLIDE), 0,0,0,0, 0, 0, "Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve", 0},
+ {"Auto transition speed", IT_CHOICE, FL_EXP, IC_TUNE, &sg_aspeed, SGASPD, N(SGASPD), 0,0,0,0, 0, 0, "Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more", 0},
+ {"Manual transition time", IT_CHOICE, FL_EXP, IC_TUNE, &sg_glide, SGGLIDE, N(SGGLIDE), 0,0,0,0, 0, 0, "Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve", 0},
 #endif
  G9P_EXPO_ITEMS,   /* G9P */
 };
