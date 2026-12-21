@@ -677,6 +677,7 @@ static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
  * blocked for 4 s, so the chip does not hop back and flash */
 #define G80_NBLK 4
 static struct { int y0, y1; u32 until; } g80_blk[G80_NBLK];
+static u32 g80_settle;                                              /* 21 Dec: until then (2 s after live view comes back) a block lasts 0.8 s */
 static int g80_blocked(int y, int h, u32 now)
 {
     for (int i = 0; i < G80_NBLK; i++) if ((int)(g80_blk[i].until - now) > 0 && y < g80_blk[i].y1 && g80_blk[i].y0 < y + h) return 1;
@@ -686,7 +687,8 @@ static void g80_block(int y, int h, u32 now)
 {
     int k = 0;
     for (int i = 1; i < G80_NBLK; i++) if ((int)(g80_blk[i].until - g80_blk[k].until) < 0) k = i;   /* replace the oldest */
-    g80_blk[k].y0 = y - 4; g80_blk[k].y1 = y + h + 4; g80_blk[k].until = now + 4000;
+    g80_blk[k].y0 = y - 4; g80_blk[k].y1 = y + h + 4; g80_blk[k].until = now + ((int)(g80_settle - now) > 0 ? 800 : 4000);   /* owner 21 Dec: the column took
+                                                                    seconds to come back after a Rec Quality change (the camera's repaint blocked its spot 4 s) */
 }
 static void g80_chip_place(hud_elem *e)
 {
@@ -710,6 +712,7 @@ static void g80_chip_tick(u32 now)
     static int was_hidden = 1; int hid = hidden_reason_now() != 0;
     if (was_hidden && !hid) {
         for (int i = 0; i < G80_NBLK; i++) g80_blk[i].until = now;
+        g80_settle = now + 2000;
         u32 irq; hud_lock(&irq);
         for (int i = 0; i < n_elem; i++) if (E[i].slot == HUD_SLOT_CHIP) { E[i].yield_until = now + 600; ny_last[i] = E[i].n_yield; }
         hud_unlock(irq);
