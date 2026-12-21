@@ -223,6 +223,11 @@ def main():
                     "mu.mem_write(0x920000, PB1)\nmu.mem_write(0xd20000, open(%r, 'rb').read()[0xd20000 - 0x920000:])   # G80: postboot2..5 as loaded (mkemug80)\nmu.mem_write(%#x" % (pbr, PROG_END_G80)))
     else:
         log('WARN no g80_postboot_ram.bin: postboot2..5 not loaded (G80 code calling into 0xd20000.. will crash)')
+    # a real card NOVA starts from always holds the loader. Without it the G80 card keeper takes the emulated card for one
+    # without NOVA and opens its "Copy NOVA to this card?" question at start-up: the menu stays open and every NOVA.CFG
+    # save waits for it (scenario D). No NOVAG80.BIN: the keeper then leaves the card alone (KC_OTHER).
+    card = "for f in ('THEME2UI.BIN', 'THEMEDCW.BIN'): files['a:\\\\' + f] = open(HERE + '/out/' + f, 'rb').read()"
+    rep.append((card, card + "\nif os.path.exists(HERE + '/out/test/GX80LDR_nova.BIN'): files['a:\\\\GX80LDR.BIN'] = open(HERE + '/out/test/GX80LDR_nova.BIN', 'rb').read()   # G80: the loader on the card (mkemug80)"))
     for old, new in rep:
         c = e.count(old); e = e.replace(old, new); log('emu.py: %dx %s -> %s' % (c, old, new))
         if c == 0: log('WARN emu.py: pattern not found: %s' % old)
