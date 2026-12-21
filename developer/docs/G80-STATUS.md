@@ -166,12 +166,15 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | Synchro Scan half press | Half press (AF reads the sensor at ~240 fps) gave a broken frame and a "242 Hz or more" warning; frames 1/hz does not fit while the button is pressed (+300 ms) go to the camera (0a24ce9). Camera-tested 21 Dec: fixed, the warning was seen once for one frame |
 | Installer key-block check | Verifies only the 64 key bytes (neighbours are volatile), 5ce2615; stored block hashes relabelled (be3cd4d). Confirm on the next live install |
 | Tag column while recording | Goes top centre (timer and red card icon fill the left); y bound lowered to 388 where the message spot allows, no change seen. Owner 21 Dec: acceptable |
+| Flicker-safe shutter wheel | Synchro Scan > Shutter wheel: Locked / 50 Hz mains / 60 Hz mains (b3432f4, 7c8412d). The rear wheel steps Synchro through 1/100, 1/50, 1/33, 1/25 (60 Hz: 1/120, 1/60, 1/40, 1/30); at the ends "Fastest / Slowest flicker-safe" shows; EC wheel Rear moves to the front. Camera-tested 21 Dec: works |
+| Synchro Scan not cut to a frame | NOVA cut Synchro to one readout frame (GX80 code), so FHD / 4K 30p (60 fps readout) allowed only 1/60 and faster. The camera itself exposes up to 1/fps; without the cut 1/50 and 1/33 in FHD 30p were clean and flicker-free (3e79769). The "Hz or more" warning is gone. Untested: 1/33 or 1/25 in 60p |
+| Languages on the G80 | Arena moved to the postboot1 0xFF tail (66f7e95, other session). Camera-tested 21 Dec with upstream 1.3 NOVALANG.BIN: Deutsch works. Strings added since 1.3 stay English until mklang runs (needs its font) |
 
 **New features**
 
 | Item | What | Estimate |
 |---|---|---|
-| Flicker-safe shutter wheel | Synchro Scan: set the light flicker once (100 Hz EU / 120 Hz US); the rear wheel then snaps only to flicker-safe speeds 1/(f/n): 1/100, 1/50, 1/33.3, 1/25 (EU). Optional shutter-angle display. EC with Smooth ISO moves to the front wheel | 1-2 h |
+| Shutter-angle display | Optional, from the flicker-safe wheel plan: show the Synchro shutter as an angle (180° at 1/50 in 25p) | 30 min |
 | RAM cleanup | 21 Dec: ~7 KB left below the journal (0x918000, fixed by stage 1) after the Hz / SET tag sprites moved into the band buffer and the old Open gate tags went. Leasing the band from the firmware is not possible (p_scratch users in live view; p_lease has one slot, taken by the shelf). Next: spr_chip (38.7 KB) and small tables to NOLOAD / band; measure again | 1-2 h |
 | Auto keep (proposal) | Keep NOVA prepared in the background (live view, idle), so a swap or format without preparation still carries everything. Costs card reads after each playback visit (the arena is overwritten there) and conflicts with the webcam's use of the arena | 1-2 h, needs RAM |
 | Top-left NOVA space (owner idea, 21 Dec) | Option: NOVA takes over the camera's mode / Photo Style icon corner (top left) and shows mode and colour profile small in its own column; saves space. Later |  - |
@@ -186,7 +189,7 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 |---|---|---|
 | Card keeper edge tests | Card pulled during a copy (must retry); write-locked card (fails cleanly); Keep NOVA then swap to a blank card; a target card that already has LUT01.GX3 keeps it; exFAT card (> 32 GB) folder create | 20 min test |
 | Untested rows | Hue per colour, Look colour, Texture, Auto level control off, Live LUT scrolling (False colour Fn camera-tested 21 Dec) (table below) | camera tests |
-| G80 languages never load | Emulator find: the language arena ends at a GX80 address (0x90a800), below NOVA's G80 image end, so Deutsch etc. stay English. Other session working on it 21 Dec (postboot1 0xFF tail) | in progress |
+| NOVALANG.BIN rebuild | gen/mklang.py needs its font (PIL "cannot open resource"); without it the fork's new strings stay English | 30 min |
 
 The "Soon" table below lists the larger ports (camera menu theme, settings save / restore, native ISO display).
 
