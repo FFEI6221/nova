@@ -551,7 +551,6 @@ static u32 fw_lines(i32 tv, u32 timing)  /* exact re-implementation of 0x28498e 
  * without a word and the banding stayed. sscan_need_hz() lets the UI say so. */
 #ifdef NOVA_G80
 static volatile u32 ss_need, ss_hit;     /* ss_hit: tick of the last frame Synchro Scan set the exposure */
-static volatile u32 ss_maxns;            /* longest exposure that fits one frame of the current readout (ns), 0 unknown */
 #endif
 u32 sscan_entry(i32 tv, u32 timing)
 {
@@ -582,13 +581,11 @@ u32 sscan_entry(i32 tv, u32 timing)
          * pressed (and 300 ms after) a frame 1/hz does not fit is left to the camera, without a warning. */
         { static u32 key_t; extern u32 nova_raw_keys(void); u32 now = p_ticks();
           if (nova_raw_keys() & 0x03) key_t = now ? now : 1;
-          if (vd > mg + k && n > vd - mg && key_t && (u32)(now - key_t) < 300u) return fw_lines(tv, timing);
-          if (vd > mg + k && !(key_t && (u32)(now - key_t) < 300u)) ss_maxns = ns / n * (vd - mg); }   /* ns a line x lines */
-        if (vd > mg + k && n > vd - mg) {                     /* never longer than one frame (VD - 2 lines) */
-            ss_need = n > (vd - mg) + (vd - mg) / 50 ? (hz * n + (vd - mg) - 1) / (vd - mg) : 0;   /* lines scale with 1/hz: the hz that
-                                                              * just fits; up to 2 % over (1/60 in a 60 fps readout) is cut without a word */
-            n = vd - mg;
-        } else ss_need = 0;
+          if (vd > mg + k && n > vd - mg && key_t && (u32)(now - key_t) < 300u) return fw_lines(tv, timing); }
+        /* owner 21 Dec (hardware, experiment 5828c952): no cut to one frame of the readout. The camera itself exposes up to
+         * 1/fps (1/30 in 30p) on a 60 fps readout, and Synchro 1/50 and 1/33 in FHD 30p gave a clean, flicker-free picture
+         * and a good clip. The cut (from the GX80 code, reason unknown) and its "Hz or more" warning are gone on the G80. */
+        ss_need = 0;
 #else                                                         /* GX80: image full to the byte (b25), no warning */
         if (vd > mg + k && n > vd - mg) n = vd - mg;          /* never longer than one frame (VD - 2 lines) */
 #endif
@@ -737,10 +734,10 @@ static volatile u32 sg_clicks;               /* 19 Dec: rear-wheel clicks, for t
 static volatile u32 sg_held_n; u32 sscan_held(void) { return sg_held_n; }   /* shutter wheel turns Synchro held back */
 /* 21 Dec 2026 (roadmap, agreed 20 Dec): Synchro Scan > Shutter wheel. 0 Locked (the wheel stays at 1/hz), 1 / 2 Flicker-safe
  * 100 / 120 Hz: the rear wheel steps the Synchro frequency through f/n, n = 1..4 (100 Hz light: 1/100, 1/50, 1/33.3, 1/25 s;
- * 120 Hz: 1/120, 1/60, 1/40, 1/30), every one a whole number of flicker periods, never longer than one frame. NOVA.CFG
+ * 120 Hz: 1/120, 1/60, 1/40, 1/30), every one a whole number of flicker periods. NOVA.CFG
  * sscan_wheel. The EC wheel, if Rear, moves to the front wheel (sg_dial_ec). */
 int ss_flk;
-static volatile u32 ss_why, ss_why_hz;       /* why the last wheel click did not move: 0 locked, 1 longer than a frame, 2 fastest, 3 slowest */
+static volatile u32 ss_why, ss_why_hz;       /* why the last wheel click did not move: 0 locked, 2 fastest, 3 slowest */
 u32 sscan_held_why(u32 *hz) { *hz = ss_why_hz; return ss_why; }
 u32 sscan_flk_base(void) { return ss_flk == 1 ? 10000u : ss_flk == 2 ? 12000u : 0u; }
 u32 sscan_hz_now(void) { return ss_hz; }
@@ -750,7 +747,6 @@ static void ss_flk_step(int dir)             /* +1 = slower (longer exposure) */
     int n = (int)((f + h / 2) / h); if (n < 1) n = 1; if (n > 4) n = 4;
     if ((u32)(f / n) != h) { ss_hz = f / n; return; }       /* off the steps (custom frequency): first click snaps */
     n += dir; if (n < 1 || n > 4) { ss_why = n < 1 ? 2 : 3; ss_why_hz = h; sg_held_n++; return; }
-    { u32 ns = (u32)n * (1000000000u / (f / 100)); if (dir > 0 && ss_maxns && ns > ss_maxns + ss_maxns / 50) { ss_why = 1; ss_why_hz = f / n; sg_held_n++; return; } }   /* would not fit a frame */
     ss_hz = f / n;
 }
 void sg_tv_click(u32 tv)                     /* replaces BL 0x2e2c14 at 0x2f739e (UI task) */

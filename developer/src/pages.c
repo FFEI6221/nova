@@ -316,7 +316,7 @@ static item it_video[] = {
 #endif
  {"Frequency", IT_INT, FL_EXP, IC_TUNE, &cfg.sscan_hz, 0,0, 2400,100000,10,0, sscan_hz_changed, 0, "0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture", inf_sshz},
 #ifdef NOVA_G80
- {"Shutter wheel", IT_CHOICE, FL_EXP, IC_SHUTTER_SPEED, &ss_flk, SSWHEEL, N(SSWHEEL), 0,0,0,0, ss_wheel_changed, 0, "Locked: the rear wheel stays at 1/frequency. 50 / 60 Hz mains: the rear wheel steps through shutter speeds that never flicker under that light (lights flicker at twice the mains): 50 Hz (EU) 1/100, 1/50, 1/33, 1/25; 60 Hz (US) 1/120, 1/60, 1/40, 1/30, never longer than one frame. An EC wheel set to Rear moves to the front wheel", 0},
+ {"Shutter wheel", IT_CHOICE, FL_EXP, IC_SHUTTER_SPEED, &ss_flk, SSWHEEL, N(SSWHEEL), 0,0,0,0, ss_wheel_changed, 0, "Locked: the rear wheel stays at 1/frequency. 50 / 60 Hz mains: the rear wheel steps through shutter speeds that never flicker under that light (lights flicker at twice the mains): 50 Hz (EU) 1/100, 1/50, 1/33, 1/25; 60 Hz (US) 1/120, 1/60, 1/40, 1/30. An EC wheel set to Rear moves to the front wheel", 0},
 #endif
  {"Audio", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
  {"Auto level control off", IT_TOGGLE, FL_EXP, IC_MIC, &cfg.alc_off, 0,0, 0,0,0,0, assist_changed2, 0, "Fixed microphone gain: no pumping, but watch for clipping", 0},
