@@ -167,7 +167,8 @@ static void col_mirror(hud_elem *e, u32 fb, int b)
  *    in both columns and not left or right of them), the two columns are written as sprite over line, and line where
  *    the sprite is transparent: also on an erase, which puts the covered piece back. No line next to the rect (16:9,
  *    3:2): written as before, nothing is ever made up. */
-#define LN_X 38
+static int g80_lnx = 38;                                                 /* owner 21 Dec: 1:1 photo has its line near x 115: follows g80_find_line */
+#define LN_X g80_lnx
 #define LN_RGBA 0x6c6c6cffu
 static int ln_x = -1;                                                    /* rows_write: LN_X = this call's rect lies on the line */
 static int ln_li(const hud_elem *e, int x, int w) { return IS_COL(e) && !evf && x <= LN_X && LN_X + 2 <= x + w ? LN_X - x : -9; }   /* index of LN_X in the rect, or none */
@@ -790,9 +791,9 @@ static int g80_light(u32 v) { return v && !IS_MARK(v) && ((v >> 24) >= 0x40 || (
 static void g80_find_line(u32 fb)
 {
     static const short ry[3] = { 90, 160, 230 }; u32 *row[3];
-    for (int k = 0; k < 3; k++) { row[k] = (u32 *)(fb + (u32)ry[k] * OSD_STRIDE); if (evf) ev_inv(fb, 0, ry[k], 72); else DC_CLEAN_INV(row[k], 72 * 4); }
+    for (int k = 0; k < 3; k++) { row[k] = (u32 *)(fb + (u32)ry[k] * OSD_STRIDE); if (evf) ev_inv(fb, 0, ry[k], 168); else DC_CLEAN_INV(row[k], 168 * 4); }
     g80_lx0 = g80_lx1 = -1;
-    for (int x = 4; x < 64; x++) {
+    for (int x = 4; x < 160; x++) {                                     /* 1:1 photo: the line sits near x 115 */
         int line = 1;
         for (int k = 0; k < 3 && line; k++) {
             u32 a = evf ? *PX(fb, x, ry[k]) : row[k][x], b = evf ? *PX(fb, x + 4, ry[k]) : row[k][x + 4];
@@ -802,6 +803,8 @@ static void g80_find_line(u32 fb)
         else if (g80_lx0 >= 0) break;
     }
     if (g80_lx0 >= 0 && g80_lx1 - g80_lx0 > 3) g80_lx0 = g80_lx1 = -1;   /* thin lines only */
+    if (g80_lx0 >= 0 && g80_lx1 == g80_lx0 + 1 && (evf ? *PX(fb, g80_lx0, ry[0]) : row[0][g80_lx0]) == LN_RGBA) g80_lnx = g80_lx0;   /* the
+                                            line the column may sit on (LN_X); kept when not seen (it may be under the column) */
 }
 static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
 {
