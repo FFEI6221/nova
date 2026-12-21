@@ -6,7 +6,8 @@
 #            no emulator test hooks, no developer tools (screenshot)
 #   test     out/test/NOVA.BIN, out/test/nova.sym, out/test/GX80LDR_nova.BIN, out/test/nova_payload.sym
 #            -DNOVA_TEST: the test entry points emu.py calls are kept (-u below) and the screenshot tool is in the menu.
-#            emu.py and the test/ scripts run this flavour by default (NOVA_OUT=out/test).
+#            emulator only: emu.py and the test/ scripts run this flavour by default (NOVA_OUT=out/test). Its NOVA.BIN
+#            links at 0x800000, not 0x80c000 (default base only), because it does not fit below the journal: never PC-load it.
 #   FLAVOUR=release / FLAVOUR=test builds only one of them.
 #
 # Firmware version (port13): FW=12 (default) builds for v1.2 as above. FW=13 ./build.sh builds for v1.3 into out/v13/
@@ -45,6 +46,10 @@ TESTSYMS="menu_test_screen menu_test_sel menu_test_select menu_test_row_y s9_tes
 one() {   # $1 = flavour (release|test), $2 = output dir
   T=$(mktemp -d -p .); FX=""; LU=""
   if [ "$1" = test ]; then FX="-DNOVA_TEST"; for s in $TESTSYMS; do LU="$LU -u $s"; done; fi
+  # 21 Dec 2026: the test NOVA.BIN (entry points + screenshot tool) no longer fits 0x80c000..0x90a800 (the release
+  # NOVA.BIN ends exactly at the journal). It is emulator-only (emu.py takes its base from nova.sym), so it links 48 KiB
+  # lower, at 0x800000 (the SD monitor's place on a camera: never PC-load it). Release bytes and the journal are unchanged.
+  if [ "$1" = test ] && [ "$BASE" = 0x80c000 ]; then local BASE=0x800000; fi
   for f in $LIST; do X=""; if [ "$S9" = 1 ]; then case $f in s9menu|natmenu) X="-Os";; esac; else case $f in fw|menu|pages|feat) X="-DNOVA_NO_S9";; esac; fi
     [ -f src/$f.c ] && clang $CF $FX $X -c src/$f.c -o $T/$f.o & done; wait
   clang $CF $FX -c src/tramp.S -o $T/tramp.o
