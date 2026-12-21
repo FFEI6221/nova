@@ -725,10 +725,11 @@ static i32 sg_anchor_tv(void)
 }
 typedef void (*sg_tvset_t)(u32);
 static volatile u32 sg_clicks;               /* 19 Dec: rear-wheel clicks, for the clean-view readout (ovl.c) */
+static volatile u32 sg_held_n; u32 sscan_held(void) { return sg_held_n; }   /* shutter wheel turns Synchro held back */
 void sg_tv_click(u32 tv)                     /* replaces BL 0x2e2c14 at 0x2f739e (UI task) */
 {
     sg_clicks++;
-    if (sg_wheel_hold && sg_wheel_on()) tv = (u32)sg_anchor_tv();   /* user 17 Dec: the shutter is locked while Synchro holds it;
+    if (sg_wheel_hold && sg_wheel_on()) { if ((i16)tv != (i16)sg_anchor_tv()) sg_held_n++; tv = (u32)sg_anchor_tv(); }   /* 21 Dec: counted for the "Shutter held" message (ovl.c) */   /* user 17 Dec: the shutter is locked while Synchro holds it;
                                                                  19 Dec: the EC clicks themselves are taken at the key scan (sg_dial_ec) */
     ((sg_tvset_t)(SG_TVSET | 1))(tv);
 }

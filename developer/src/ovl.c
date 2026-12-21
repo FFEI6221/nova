@@ -41,10 +41,6 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
 #define EV_H 44
 #define EV_X 324
 #define EV_Y 376
-#define SS_W 52                             /* "120Hz" / "50.3" (user: "SS" reads as shutter speed) */
-#define SS_H 17
-#define SS_X 212                             /* centred over the shutter numerals (211..267): right of them the meter's "0" can sit (bright scene, hardware 17 Dec) */
-#define SS_Y 419
 static u32 spr_chip[EV_W * EV_H] __attribute__((aligned(64)));   /* >= MSG_W * MSG_H */
 /* 21 Dec: the Hz tag's and the SET tag's sprites live in the band buffer's tail (after the tag column, 130,560 B), lent like
  * the Open gate tags': ovl_band_claim hides them, the next tick redraws them */
@@ -76,9 +72,9 @@ static void d_col(hud_elem *e, u32 *px, int w, int h, void *u);
 int og_paused(void);
 static void d_ist(hud_elem *e, u32 *px, int w, int h, void *u);
 int sg_hud(int *iso, int *ec, int *lim);
-static hud_elem *e_ss; static int chip_mode, chip_mw, ss_on = -1, ss_hz_drawn;
+static int chip_mode, chip_mw, ss_on = -1;
 void feat_draw_tag(int x, int y, int w, int h, const char *t, int hollow);
-static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u);
+u32 sscan_held(void);
 int sscan_locked(void); int sscan_cv(void);
 #else
 static u32 spr_chip[CHIP_W * CHIP_H] __attribute__((aligned(64)));
@@ -103,15 +99,6 @@ static void draw_end(u32 *px, int w, int h) { g_to_osd(px, w, h, w); ovl_counts[
 static void d_chip(hud_elem *e, u32 *px, int w, int h, void *u) { (void)e; (void)u; draw_begin(px, w, h); feat_draw_chip(w, h, chip_txt, chip_kind); draw_end(px, w, h); }
 static u32 osd(u32 c) { u32 a = c >> 24; return a ? (c << 8) | a : 0; }
 #ifdef NOVA_G80
-static void d_ss(hud_elem *e, u32 *px, int w, int h, void *u)    /* the Synchro frequency as a tag on the shutter value */
-{
-    (void)e; (void)u; char t[12], *p = t; int hz = cfg.sscan_hz;               /* Hz x100 */
-    p += fmt_int(p, hz / 100);
-    if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); *p = 0; } else { *p++ = 'H'; *p++ = 'z'; *p = 0; }
-    draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h);
-    int tw = g_text_w(&F_SM, t) + 12; if (tw > w) tw = w;
-    feat_draw_tag((w - tw) / 2, 0, tw, h, t, ss_on == 1); g_noclip(); draw_end(px, w, h);
-}
 static void d_col(hud_elem *e, u32 *px, int w, int h, void *u)
 { (void)e; (void)u; draw_begin(px, w, h); g_clear(0); g_clip(0, 0, w, h); feat_draw_tags(w, col_txt, col_hol); g_noclip(); draw_end(px, w, h); }
 static void d_ist(hud_elem *e, u32 *px, int w, int h, void *u)
@@ -226,9 +213,7 @@ static void setup(void)
     e_chip = hud_add(1, HUD_SLOT_CHIP, CHIP_W, CHIP_H, spr_chip, 0, d_chip, 0);
 #ifdef NOVA_G80
     u32 bl; u32 *bp = nova_band(&bl);
-    if (bl >= (COL_W * COL_H + SS_W * SS_H + IST_W * IST_H) * 4u) {
-        e_ss = hud_add(2, HUD_SLOT_FIXED, SS_W, SS_H, bp + COL_W * COL_H, 0, d_ss, 0); hud_place(e_ss, SS_X, SS_Y); hud_invalidate(e_ss);
-        e_ist = hud_add(3, HUD_SLOT_FIXED, IST_W, IST_H, bp + COL_W * COL_H + SS_W * SS_H, 0, d_ist, 0); }
+    if (bl >= (COL_W * COL_H + IST_W * IST_H) * 4u) e_ist = hud_add(3, HUD_SLOT_FIXED, IST_W, IST_H, bp + COL_W * COL_H, 0, d_ist, 0);
     {
       if (bl >= COL_W * COL_H * 4u) e_col = hud_add(HUD_ID_LEFT, HUD_SLOT_CHIP, COL_W, 24, bp, 0, d_col, 0); }
     if (e_ist) { hud_place(e_ist, IST_X, IST_Y); e_ist->force = 1; e_ist->over = 1; }
@@ -243,7 +228,7 @@ static void setup(void)
                                   e_rec[14 + i] = hud_add(10, HUD_SLOT_FIXED, 4, 118, spr_rec, 0, 0, 0); hud_place(e_rec[14 + i], SCR_W - 4, 4 + i * 118); }
     for (int i = 0; i < NREC; i++) if (e_rec[i]) { e_rec[i]->seq = 1; e_rec[i]->dirty = 0; e_rec[i]->force = 1; }
 #ifdef NOVA_G80
-    { hud_elem *inf[] = { e_chip, e_ss, e_ist, e_isd[0], e_isd[1] }; for (unsigned i = 0; i < sizeof inf / sizeof inf[0]; i++) if (inf[i]) inf[i]->info = 1; }
+    { hud_elem *inf[] = { e_chip, e_ist, e_isd[0], e_isd[1] }; for (unsigned i = 0; i < sizeof inf / sizeof inf[0]; i++) if (inf[i]) inf[i]->info = 1; }
 #endif
     for (int i = 0; i < NGUIDE; i++) { e_guide[i] = hud_add(20, HUD_SLOT_FIXED, 72, 2, spr_gh, 0, 0, 0); if (e_guide[i]) { e_guide[i]->seq = 1; e_guide[i]->dirty = 0; } }
     for (int i = 0; i < NDIM; i++) e_dim[i] = hud_add_solid(30, 4, 4, 0xffu);
@@ -395,7 +380,6 @@ int ovl_init(void)
 int ovl_refused(void) { return refused; }
 #ifdef NOVA_G80
 void ovl_band_claim(void) { if (e_col) { if (e_col->want) hud_show_sync(e_col, 0); col_rows = -1; }
-                            if (e_ss) { if (e_ss->want) hud_show_sync(e_ss, 0); ss_on = -1; }
                             if (e_ist) { if (e_ist->want) hud_show_sync(e_ist, 0); hud_invalidate(e_ist); ist_on = -1; } }
 #else
 void ovl_band_claim(void) {}                /* slim: no element borrows the band buffer any more */
@@ -520,11 +504,13 @@ void ovl_tick(u32 now)
           else { e_chip->slot = HUD_SLOT_CHIP; e_chip->w = CHIP_W; e_chip->h = CHIP_H; e_chip->placed = 0; }
           e_chip->seq++; hud_unlock(irq); hud_invalidate(e_chip); chip_mode = m; chip_mw = mw; if (!m) hud_layout(); }
       e_chip->info = (m == 2 && act) || m == 3 ? 0 : 1; }
-    { u32 inf = act ? 0 : 1; if (e_ss) e_ss->info = inf; if (e_ist) e_ist->info = inf; for (int i = 0; i < 2; i++) if (e_isd[i]) e_isd[i]->info = inf; }
+    { u32 inf = act ? 0 : 1; if (e_ist) e_ist->info = inf; for (int i = 0; i < 2; i++) if (e_isd[i]) e_isd[i]->info = inf; }
     { int s = !(cfg.hud && cfg.sscan) ? 0 : sscan_locked() > 0 ? 2 : sscan_cv() ? 1 : 0;   /* 2 holds the shutter, 1 on but not acting */
-      if (e_ss && s && (cfg.sscan_hz != ss_hz_drawn || s != ss_on)) { ss_hz_drawn = cfg.sscan_hz; ss_on = s; hud_invalidate(e_ss); }
-      int sv = s && look_tag_style != 1;                 /* Native-like: SYNC row of the tag column instead */
-      if (e_ss && (e_ss->want != 0) != sv) hud_show(e_ss, sv);
+      /* 21 Dec (agreed): the Hz is the SYNC row of the tag column in both styles (no tag on the shutter any more). A turn
+       * of the shutter wheel while Synchro holds it: why nothing moves, 2 s, at most every 5 s */
+      static u32 hn0, held_t; u32 hn = sscan_held();
+      if (hn != hn0) { hn0 = hn; if (s == 2 && (u32)(now - held_t) > 5000u) { held_t = now; char m[40]; m[0] = 0; char *p = s_cat(m, "Shutter held: Synchro "); int hz = cfg.sscan_hz;
+          p += fmt_int(p, hz / 100); if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); } *p++ = 'H'; *p++ = 'z'; *p = 0; feat_note(m, 2000); } }
       ss_on = s; }
     int nat = look_tag_style == 1, ss_s = ss_on;
     { int iso, ec, lim, on = cfg.hud && sg_hud(&iso, &ec, &lim) != 0;   /* the camera's ISO is a setting while Smooth ISO runs */
@@ -549,7 +535,7 @@ void ovl_tick(u32 now)
               *p++ = '\x01'; *p = 0;
               if (gate) { og_ctext(&oi, p); while (*p) p++; if (amb) hol |= 4; }
               *p++ = '\x01'; *p = 0;
-              if (ss_s && nat) { int hz = cfg.sscan_hz; p += fmt_int(p, hz / 100); if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); } *p++ = 'H'; *p++ = 'z'; *p = 0; if (ss_s == 1) hol |= 8; }
+              if (ss_s) { int hz = cfg.sscan_hz; p += fmt_int(p, hz / 100); if (hz % 100) { *p++ = '.'; *p++ = (char)('0' + (hz / 10) % 10); } *p++ = 'H'; *p++ = 'z'; *p = 0; if (ss_s == 1) hol |= 8; }
               for (const char *r = c; ; ) { const char *e0 = r; while (*r && *r != '\x01') r++;   /* rows, and the widest name: the box */
                   if (r > e0) { char nm[64]; int n = (int)(r - e0) < 63 ? (int)(r - e0) : 63; for (int i = 0; i < n; i++) nm[i] = e0[i]; nm[n] = 0;
                                 rows++; int a = g_text_w(&F_MD, nm); if (a > cw) cw = a; }                       /* is only as wide as the text */
