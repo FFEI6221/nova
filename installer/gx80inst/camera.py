@@ -201,14 +201,19 @@ def ram_key_apply_builtin(cam: "RealCamera", t: Targets, prof: dict, ui) -> int:
                        "nothing written.")
                 return 3
             off = hits[0]
-            want = before[:off] + custom + before[off + 64:]
             for i in range(0, 64, 2):
                 gx80_policy_probe.write_word(cam.usb, 0x80000000 + base + off + i,
                                              int.from_bytes(custom[i:i + 2], "little"))
             after = cam.read(base, 1024)
-            ok = after == want and sha(after[off:off + 64]) == sha(custom)
-            ui.say("  full-block verification: "
-                   + (f"OK (only the 64 key bytes changed, at block offset 0x{off:x})" if ok else "MISMATCH"))
+            # Verify only the 64 key bytes, not the whole 1 KiB block. The bytes around the key in
+            # this block are runtime-volatile (14 of them differed between two live captures of the
+            # same official block), so a whole-block compare (after == want) intermittently reported
+            # MISMATCH and aborted the reinstall even though the key write had in fact landed. The
+            # expected custom-key hash is identical in both boot layouts, so this stays layout-aware
+            # through `off`; the write itself only ever touches these 64 bytes.
+            ok = sha(after[off:off + 64]) == sha(custom)
+            ui.say("  key verification: "
+                   + (f"OK (project key written at block offset 0x{off:x})" if ok else "MISMATCH"))
             return 0 if ok else 1
         # --- GX80 whole-block path (unchanged) ---
         key_addr = h(rk["key_addr"])
