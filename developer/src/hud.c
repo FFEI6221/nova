@@ -253,10 +253,10 @@ static int only_ours(hud_elem *e, u32 fb, int x, int y, int w, int h)
  * buffer not shown (0x01010180 dim backdrop, 0xedc414ff gold) and blinked for seconds. Those two colours, and only
  * those (below), do not count as the camera's in the column's box (drawn over). A cross-buffer rule clipped the mode icon
  * (owner video 21 Dec): once drawn over in one buffer, the icon was in the other one only, i.e. "a leftover" too. */
-/* owner diag videos 21 Dec: also 0xafafafd7, 0x4040409f and white, every one at y 104: the picker box's top edge. Rows
- * 102..106 only: the camera's own icons (the mode icon, white text) are never drawn over elsewhere */
-#define G80_PICKER_PX(v, y) ((u32)((y) - 102) <= 4u && ((v) == 0x01010180u || (v) == 0xedc414ffu || (v) == 0xafafafd7u || \
-                                                     (v) == 0x4040409fu || (v) == 0xffffffffu))
+/* owner diag videos 21 Dec: every leftover sits on y 104, the picker box's top edge, in whatever colour its selected
+ * cell gave it (0x01010180, 0xedc414ff, 0xafafafd7, 0x4040409f, white, 0xcfcfcfe7 ...). So rows 102..106, any colour:
+ * the camera's own icons elsewhere (the mode icon) are never drawn over */
+#define G80_PICKER_PX(v, y) ((void)(v), (u32)((y) - 102) <= 4u)
 static int picker_only(hud_elem *e, u32 fb, int x, int y, int w, int h)
 {
     const u32 *s0 = e->spr[0], *s1 = e->spr[1];
