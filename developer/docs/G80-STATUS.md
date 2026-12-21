@@ -158,7 +158,7 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 |---|---|
 | Own files on new and formatted cards | Keep NOVA for swap/format carries `LUTnn.GX3`, `LOOKnn.GXL`, `NOVACSnn.BIN` and `LUTS\*.cube` (16 MiB, fit what fits). Camera-tested: Keep NOVA, then Format, gave every file back byte-identical (long cube names come back as their 8.3 name). Folder create = fs_mkdir 0x1eb15a; its return value and fs_is_dir are not trustworthy, the write is the check |
 | Plain copy (no Keep NOVA) | Also writes the Live LUT, if a card LUT, as `LUTnn.GX3` (camera-tested: V-Log .cube, base kept after a restart) and the looks (`LOOKnn.GXL`, untested) |
-| Film/LUT tag style | Settings: Classic (pill with accent dot, default) or Label (white LOOK / LUT tags like the camera's ISO tag). Untested |
+| Film/LUT tag style | Settings: Classic (pill with accent dot, top centre, default) or Native (white LOOK / LUT tags like the camera's ISO tag, top left). Label look camera-approved; left placement untested |
 
 **New features**
 
@@ -166,7 +166,8 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 |---|---|---|
 | Flicker-safe shutter wheel | Synchro Scan: set the light flicker once (100 Hz EU / 120 Hz US); the rear wheel then snaps only to flicker-safe speeds 1/(f/n): 1/100, 1/50, 1/33.3, 1/25 (EU). Optional shutter-angle display. EC with Smooth ISO moves to the front wheel | 1-2 h |
 | RAM cleanup | NOVA has ~1.1 KB left below its journal (0x918000, fixed by stage 1). Shrink the journal capacity and move tables that need no zeroing into NOLOAD space above it; then size the LUT list to the card (~24 KB). Unblocks the items below | ½ day + boot test |
-| Film/LUT tag styles C and D | Mock-ups C (framed icons in the camera's left column) and D (icon + name, greyed when not acting). Needs RAM cleanup and a left-column placement rule | ~2 h |
+| Auto keep (proposal) | Keep NOVA prepared in the background (live view, idle), so a swap or format without preparation still carries everything. Costs card reads after each playback visit (the arena is overwritten there) and conflicts with the webcam's use of the arena | 1-2 h, needs RAM |
+| Film/LUT tag styles C and D | Parked (owner 21 Dec: Native left-aligned covers it) | - |
 | Card keeper messages visible | "NOVA + files copied", "Ready…" go to the HUD chip, which the owner does not see; show them as the camera-style message box | ~30 min |
 | Long cube names | Copies keep the 8.3 name (CINEMA~1.CUB); needs the firmware's long-name listing | unknown |
 | AF tuning | AF speed / sensitivity for video; next step a live RAM diff AFS vs AFC (see g80-af-tuning notes) | unknown |
