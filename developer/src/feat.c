@@ -1577,6 +1577,45 @@ static void keeper_tick(int open)
     set_status(r ? "NOVA copy failed" : full ? "NOVA + films copied" : "NOVA copied");
     menu_toast(feat_status(), 3000);
 }
+#if MK_PROBE
+/* 21 Dec 2026 folder-create probe (test build only): can NOVA make a folder on the card (a formatted card has no a:\LUTS)?
+ * Once per card event, with the NOVA.CFG save rules: fs_is_dir / fs_mkdir (fw.c p_mkdir_rc) on test folders NOVAMK1 (A:\)
+ * and NOVAMK2 (a:\), mkdir again on an existing folder (its rc), a file written into the new folder and read back, then
+ * \LUTS: made if missing, and a 2-point identity cube a:\LUTS\MKPROBE.CUB written (it must show in the Custom LUT list).
+ * Log (text, all runs of this power-on): a:\MKPRB.TXT. */
+int p_is_dir(const char *path); int p_mkdir_rc(const char *path);
+static char mk_log[1024]; static int mk_len, mk_run; static u32 mk_ev; static int mk_done;
+static void mk_put(const char *k, u32 v)
+{
+    if (mk_len > (int)sizeof mk_log - 40) return;
+    while (*k) mk_log[mk_len++] = *k++;
+    mk_len += fmt_hex(mk_log + mk_len, v, 8); mk_log[mk_len++] = ' '; mk_log[mk_len] = 0;
+}
+static void mk_probe(int open)
+{
+    extern volatile u32 nova_card_events; extern int nova_fs_ok(void);
+    if ((mk_done && mk_ev == nova_card_events) || keeper_busy() || !nova_fs_ok() || !cfg_write_safe_now(open)) return;
+    mk_done = 1; mk_ev = nova_card_events; mk_run++;
+    static const char cube[] = "TITLE \"NOVA mkdir probe\"\nLUT_3D_SIZE 2\n0 0 0\n1 0 0\n0 1 0\n1 1 0\n0 0 1\n1 0 1\n0 1 1\n1 1 1\n";
+    char rb[8];
+    mk_put("run=", (u32)mk_run); mk_put("ev=", mk_ev);
+    mk_put("d1a=", (u32)p_is_dir("\\NOVAMK1"));
+    mk_put("mk1=", (u32)p_mkdir_rc("A:\\NOVAMK1"));
+    mk_put("d1b=", (u32)p_is_dir("\\NOVAMK1"));
+    mk_put("mk1again=", (u32)p_mkdir_rc("A:\\NOVAMK1"));
+    mk_put("mk2=", (u32)p_mkdir_rc("a:\\NOVAMK2"));
+    mk_put("d2=", (u32)p_is_dir("\\NOVAMK2"));
+    mk_put("w=", (u32)p_file_write("a:\\NOVAMK1\\TEST.TXT", "NOVA ok\n", 8));
+    rb[0] = 0; mk_put("r=", (u32)p_file_read("a:\\NOVAMK1\\TEST.TXT", rb, 8)); mk_put("rb0=", (u32)(u8)rb[0]);
+    int had = p_is_dir("\\LUTS"); mk_put("luts=", (u32)had);
+    if (!had) { mk_put("mkluts=", (u32)p_mkdir_rc("A:\\LUTS")); mk_put("luts2=", (u32)p_is_dir("\\LUTS")); }
+    mk_put("cube=", (u32)p_file_write("a:\\LUTS\\MKPROBE.CUB", cube, sizeof cube - 1));
+    mk_log[mk_len++] = '\n'; mk_log[mk_len] = 0;
+    p_file_write("a:\\MKPRB.TXT", mk_log, (u32)mk_len);
+    kk_rescan = 1;                                /* the Custom list picks MKPROBE up (feat_tick rescan) */
+    set_status("mkdir probe logged"); menu_toast(feat_status(), 3000);
+}
+#endif
 #endif
 /* b21 (F.43): camera settings (NOVACSnn.BIN, G9 port 4) saved automatically and reloaded at NOVA start, switch
  * "Auto save + reload" (default on). Reload: at start-up, only when the file is valid and differs from the camera's current
@@ -1743,6 +1782,9 @@ void feat_tick(u32 now, int open)
         { extern volatile u32 nova_card_events; extern int nova_fs_ok(void); static u32 ce_seen;   /* b20 (D.24): card back in: rescan its LUTs */
           extern void pages_luts_changed(void); static int was_open;
 #ifdef NOVA_G80
+#if MK_PROBE
+          mk_probe(open);
+#endif
           keeper_tick(open);                    /* card keeper first: the rescan below would drop the film / LUT the copy needs */
           if ((nova_card_events != ce_seen || kk_rescan) && !open && !keeper_busy() && nova_fs_ok() && p_peek8(0x01d78682u)) { u32 t0 = p_ticks(); ce_seen = nova_card_events; int own = keeper_rescan();
               { int pc = pack_count(); if (own || (pc > 0 && pc != n_pack_luts)) luts_rescan_all(); else luts_rescan_card(); }   /* no pack: keep the cached look; after NOVA's own copy the list

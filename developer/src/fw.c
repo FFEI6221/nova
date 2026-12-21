@@ -446,6 +446,12 @@ int p_keeper_update(void)                         /* an older NOVA on this card 
     return p_keeper_loader();
 }
 int p_card_has(const char *path) { if (p_fopen(path)) return 0; p_fclose(); return 1; }
+/* folders (21 Dec 2026): fs_mkdir = GX80 v1.2 0x2da8ce / G80 0x1eb15a, the wrapper after fs_remove (same path resolver
+ * 0x2da7c0, then 0x2ba808 (volume, path, 0)); the firmware's own caller makes A:\LCD_PIC1 .. A:\TV_PIC2 with it and then
+ * writes A:\TV_PIC2\%08d.DYC into them (G80 0x1f77fc: four calls, results ORed, 0 = all made). fs_is_dir 0x2da914:
+ * nonzero = a folder (cube.c). */
+int p_is_dir(const char *path) { if (!nova_fs_ok()) return 0; return ((int (*)(const char *))(0x2da914u | 1))(path) != 0; }
+int p_mkdir_rc(const char *path) { if (!nova_fs_ok()) return -1; return ((int (*)(const char *))(0x2da8ceu | 1))(path); }
 /* option 2, Tools > "Keep NOVA for swap/format" (was "Prepare card swap"): the card's other NOVA files go into the R1 arena (0x0c000000, the webcam's work area, free in
  * memory mode 0x18 = shooting live view: p_arena_free) with a hash each. Probe 20 Dec: 16 MiB untouched while the card was out
  * in live view, written in playback and at some menu changes, so every file is hashed again before it is written to the new

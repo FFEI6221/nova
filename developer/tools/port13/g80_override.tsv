@@ -222,3 +222,4 @@ gx80_v13	g80	source
 0x519ce00	0x519ce00	usbcam: SMALL_RING inside the firmware JPEG buffer region: allocator 11 base handle 0x15144500 is unchanged on the G80 (twin 0x2f3296 loads the same literal)
 0x285bca	0x29c8aa	smooth gain: SG_SITE, BL to sensor-apply right after the exposure-apply call (v12 0x285b0a/G80 0x29c896 -> 0x284ad4/0x29b804, sole callers); v12 0x285b1e
 0x2877a8	0x29e480	smooth gain: SG_FN sensor-apply, the BL target at SG_SITE (sole caller on G80); v12 0x2876fc
+0x2da97a	0x1eb15a	fs_mkdir (v12 0x2da8ce): wrapper after fs_remove 0x1eb132, identical body (path resolver 0x1eb04c, inner 0x2cc4cc vol,path,0); sole firmware caller 0x1f77fc makes A:\\LCD_PIC1..TV_PIC2 then writes A:\\TV_PIC2\\%08d.DYC
