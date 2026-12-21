@@ -253,18 +253,18 @@ static int only_ours(hud_elem *e, u32 fb, int x, int y, int w, int h)
  * picker's panel: the tag column's whole box (8,104..339,199) foreign, every pixel. The column gave way to it and
  * blinked for seconds. Colour lists never ended (the panel edge takes the selected cell's colour), and a cross-buffer
  * rule alone clipped the camera's mode icon. A menu leftover is: a solid block (>= 200 px wide, >= 16 rows, >= 95 %
- * filled) that the other buffer does not have (an open menu is in both: the column still gives way to it). No live-view
+ * filled; owner video: also sparse, so >= 40 rows, any fill) that the other buffer does not have (an open menu is in both: the column still gives way to it). No live-view
  * icon is that big. */
 static int g80_menu_left(u32 fb, u32 n, int x0, int y0, int x1, int y1)
 {
     int w = x1 - x0 + 1, h = y1 - y0 + 1;
-    if (!n || w < 200 || h < 16 || n * 100u < (u32)w * (u32)h * 95u) return 0;
+    if (!n || w < 200 || h < 40) return 0;                         /* 21 Dec video: leftovers can be sparse (22..37 % filled) */
     u32 ob = fb == OSD0 ? OSD1 : OSD0; int same = 0;
     for (int a = 0; a < 3; a++) for (int c = 0; c < 3; c++) {
         int X = x0 + (x1 - x0) * a / 2, Y = y0 + (y1 - y0) * c / 2;
         u32 *p = evf ? PX(fb, X, Y) : (u32 *)(fb + (u32)Y * OSD_STRIDE) + X, *q = evf ? PX(ob, X, Y) : (u32 *)(ob + (u32)Y * OSD_STRIDE) + X;
         DC_CLEAN_INV((void *)((u32)q & ~31u), 32);
-        if (*p == *q) same++;
+        if (*p && *p == *q) same++;                                    /* empty in both is no vote */
     }
     return same < 3;
 }
@@ -394,7 +394,7 @@ static void under_in(hud_elem *e, u32 fb, int b, int show)
 #ifndef YDIAG
 #define YDIAG 0
 #endif
-volatile u32 ydg_n, ydg_x, ydg_y, ydg_v, ydg_b, ydg_path, ydg_sp;
+volatile u32 ydg_n, ydg_x, ydg_y, ydg_v, ydg_b, ydg_path, ydg_sp, pdg_n, pdg_x, pdg_y, pdg_lv;
 static void ydiag(hud_elem *e, u32 fb, int b, int path)
 {
 #if YDIAG
@@ -777,6 +777,13 @@ static void g80_chip_place(hud_elem *e)
         for (int j = 0, lx = 8; j < 3 && ny < 0; j++, lx = j == 1 ? (g80_lx1 >= 0 ? (g80_lx1 + 8) & ~(HUD_ALIGN - 1) : 8) : 48)   /* 21 Dec: x 8; else just right of the 4:3 frame line; else 48 */
             for (int y = 8; y + e->h <= 280 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, lx, y, e->w, e->h)) { ny = y; cx = lx; }   /* 21 Dec: above the message spot (ovl.c MSG_Y 290) */
     if (fb && ny < 0) for (int y = 8; y <= 120 && ny < 0; y += 4) if (!g80_blocked(y, e->h, now) && g80_px_free(e, fb, cx, y, e->w, e->h)) ny = y;   /* else top centre */
+#if YDIAG
+    if (fb && e->id == HUD_ID_LEFT && ny >= 0 && cx != 8) {               /* 21 Dec diag: what kept the column off the screen edge */
+        int got = 0;
+        for (int r = ny - 4; r < ny + e->h + 4 && !got; r++) for (int i = 4; i < 8 + e->w + 4; i++) { u32 v = *((u32 *)(fb + (u32)r * OSD_STRIDE) + i);
+            if (v && !IS_MARK(v) && !(e->want && i >= e->x && i < e->x + e->w && r >= e->y && r < e->y + e->h)) { pdg_lv = v; pdg_x = (u32)i; pdg_y = (u32)r; pdg_n++; got = 1; break; } }
+    }
+#endif
     u32 irq; hud_lock(&irq);
     if (ny >= 0) { e->x = cx; e->y = ny; e->placed = 1; } else { e->placed = 0; if (e->id == HUD_ID_LEFT) g80_dg_fail++; }
     hud_unlock(irq);

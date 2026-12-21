@@ -536,6 +536,10 @@ void ovl_tick(u32 now)
           pend = 0; if (amb) { char h[48]; og_hint(&oi, h); if (h[0]) feat_note(h, 3000); } }
       was_hid = hid;
 #if COL_DIAG                                         /* 21 Dec diag: why the tag column gave way (hud.c YDIAG must be 1 too) */
+      { extern volatile u32 pdg_n, pdg_x, pdg_y, pdg_lv; static u32 p0;        /* what kept it off the screen edge */
+        if (pdg_n != p0) { p0 = pdg_n; char m[48], *q = m; static const char hx[] = "0123456789abcdef";
+            *q++ = 'P'; *q++ = ' '; q += fmt_int(q, (int)pdg_x); *q++ = ','; q += fmt_int(q, (int)pdg_y); *q++ = ' ';
+            for (int k = 28; k >= 0; k -= 4) *q++ = hx[(pdg_lv >> k) & 15]; *q = 0; feat_note(m, 3000); } }
       { extern volatile u32 ydg_n, ydg_x, ydg_y, ydg_v, ydg_b, ydg_path, ydg_sp; static u32 n0;   /* 21 Dec diag (hud.c YDIAG) */
         if (ydg_n != n0) { n0 = ydg_n; char m[80], *q = m;      /* Y<n> <h|t><buf> <count> x0,y0-x1,y1 o<same> */
             *q++ = 'Y'; q += fmt_int(q, (int)(ydg_n % 100)); *q++ = ' '; *q++ = ydg_path == 1 ? 'h' : 't'; *q++ = (char)('0' + (ydg_b & 1));
