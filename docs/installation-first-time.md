@@ -193,7 +193,7 @@ To only switch NOVA off for now, you do not need this: take the card out, or del
 | Regions other than EG, GX85 and GX7 Mark II | not tested by me yet; according to Panasonic's service manual the same firmware serves all of them |
 | The installer on Linux | full installation, card steps and Remove NOVA on my GX80 (1.2 and 1.3) |
 | The installer on Windows | full installation tested on Windows with my GX80 |
-| The installer on macOS | built, but I don't own a Mac to test it on yet |
+| The installer on macOS | the app is built but not run with a camera yet; a tester ran the read-only camera check from the command line on an Apple Silicon Mac with a G85 (service mode and the checks work) |
 
 ### First run on your camera: what to watch
 - At the camera check: model, region and firmware are shown and there is no problem message.

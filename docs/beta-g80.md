@@ -10,7 +10,9 @@ tell me how it goes.
 ## What you need
 
 1. **A computer with Windows, macOS or Linux.** On Windows the installer has been run on a G80. Linux was tested
-   with the GX80 (the G80 uses the same installer). The Mac version has not been tested with a camera yet.
+   with the GX80 (the G80 uses the same installer). On an Apple Silicon Mac a tester ran the read-only camera check
+   from the command line with a G85 (service mode and the checks work); the Mac app itself has not been run with a
+   camera yet.
 2. **Panasonic's own update file for your camera, version 1.6.** Download it from Panasonic's website (search for
    "DMC-G80 firmware", "DMC-G85 firmware" or "DMC-G81 firmware") and unpack it. You get `G80__V16.bin`,
    `G85__V16.bin` or `G81__V16.bin`. Any of the three works; you do not rename anything.

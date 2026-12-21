@@ -223,8 +223,9 @@ Please read this – it is short.
 - **Firmware version matters.** NOVA is made for firmware **1.2** and **1.3** (one card works for both; each build
   refuses to run on a version it was not made for). I have fully tested both firmware 1.2 and 1.3 on my **Lumix GX80
   (region EG)**.
-- **macOS is not tested yet.** I have tested the installer and NOVA Webcam on Windows and Linux with my GX80, but I
-  haven't been able to test the Mac builds on a Mac yet.
+- **macOS is only partly tested.** I have tested the installer and NOVA Webcam on Windows and Linux with my GX80. A
+  tester ran the installer engine's read-only camera check from the command line on an Apple Silicon Mac with a G85:
+  service mode and the read-only checks work there. The Mac app itself has not been run with a camera yet.
 
 ## FAQ
 

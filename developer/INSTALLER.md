@@ -430,7 +430,7 @@ On the developer's camera (DMC-GX80, region EG), the only camera so far:
 |---|---|
 | Linux | full runs on a real camera; the card steps, the repair and Remove NOVA included |
 | Windows | one installation on 1.2 on a real camera (an earlier build of the installer); Wine for the rest. **Not yet with 1.3** |
-| macOS | built, structure and architectures checked; **never run** (Gatekeeper, `Fix-macOS.command`, libusb loading, `/Volumes`, `diskutil eject`) |
+| macOS | app built, structure and architectures checked; **app never run** (Gatekeeper, `Fix-macOS.command`, libusb loading, `/Volumes`, `diskutil eject`). Engine only: read-only `gx80inst check` and `0x5c` block reads run by a tester on Apple Silicon (Python 3.14, Homebrew libusb 1.0.29) with a G85 in service mode, December 2026 |
 
 Known limits: the Windows driver (WinUSB through Zadig) is a manual step; Panasonic's 1.2 download is a Windows
 self-extracting `.exe` that the installer cannot open itself (Mac and Linux users need 7-Zip or The Unarchiver); the NOVA release
