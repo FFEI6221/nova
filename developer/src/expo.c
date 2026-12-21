@@ -551,6 +551,7 @@ static u32 fw_lines(i32 tv, u32 timing)  /* exact re-implementation of 0x28498e 
  * without a word and the banding stayed. sscan_need_hz() lets the UI say so. */
 #ifdef NOVA_G80
 static volatile u32 ss_need, ss_hit;     /* ss_hit: tick of the last frame Synchro Scan set the exposure */
+static volatile u32 ss_maxns;            /* longest exposure that fits one frame of the current readout (ns), 0 unknown */
 #endif
 u32 sscan_entry(i32 tv, u32 timing)
 {
@@ -581,7 +582,8 @@ u32 sscan_entry(i32 tv, u32 timing)
          * pressed (and 300 ms after) a frame 1/hz does not fit is left to the camera, without a warning. */
         { static u32 key_t; extern u32 nova_raw_keys(void); u32 now = p_ticks();
           if (nova_raw_keys() & 0x03) key_t = now ? now : 1;
-          if (vd > mg + k && n > vd - mg && key_t && (u32)(now - key_t) < 300u) return fw_lines(tv, timing); }
+          if (vd > mg + k && n > vd - mg && key_t && (u32)(now - key_t) < 300u) return fw_lines(tv, timing);
+          if (vd > mg + k && !(key_t && (u32)(now - key_t) < 300u)) ss_maxns = ns / n * (vd - mg); }   /* ns a line x lines */
         if (vd > mg + k && n > vd - mg) {                     /* never longer than one frame (VD - 2 lines) */
             ss_need = (hz * n + (vd - mg) - 1) / (vd - mg);   /* lines scale with 1/hz: the hz that just fits */
             n = vd - mg;
@@ -732,10 +734,28 @@ static i32 sg_anchor_tv(void)
 typedef void (*sg_tvset_t)(u32);
 static volatile u32 sg_clicks;               /* 19 Dec: rear-wheel clicks, for the clean-view readout (ovl.c) */
 static volatile u32 sg_held_n; u32 sscan_held(void) { return sg_held_n; }   /* shutter wheel turns Synchro held back */
+/* 21 Dec 2026 (roadmap, agreed 20 Dec): Synchro Scan > Shutter wheel. 0 Locked (the wheel stays at 1/hz), 1 / 2 Flicker-safe
+ * 100 / 120 Hz: the rear wheel steps the Synchro frequency through f/n, n = 1..4 (100 Hz light: 1/100, 1/50, 1/33.3, 1/25 s;
+ * 120 Hz: 1/120, 1/60, 1/40, 1/30), every one a whole number of flicker periods, never longer than one frame. NOVA.CFG
+ * sscan_wheel. The EC wheel, if Rear, moves to the front wheel (sg_dial_ec). */
+int ss_flk;
+u32 sscan_flk_base(void) { return ss_flk == 1 ? 10000u : ss_flk == 2 ? 12000u : 0u; }
+u32 sscan_hz_now(void) { return ss_hz; }
+static void ss_flk_step(int dir)             /* +1 = slower (longer exposure) */
+{
+    u32 f = sscan_flk_base(), h = ss_hz; if (!f || !h) return;
+    int n = (int)((f + h / 2) / h); if (n < 1) n = 1; if (n > 4) n = 4;
+    if ((u32)(f / n) != h) { ss_hz = f / n; return; }       /* off the steps (custom frequency): first click snaps */
+    n += dir; if (n < 1 || n > 4) return;
+    { u32 ns = (u32)n * (1000000000u / (f / 100)); if (dir > 0 && ss_maxns && ns > ss_maxns + ss_maxns / 50) return; }   /* would not fit a frame */
+    ss_hz = f / n;
+}
 void sg_tv_click(u32 tv)                     /* replaces BL 0x2e2c14 at 0x2f739e (UI task) */
 {
     sg_clicks++;
-    if (sg_wheel_hold && sg_wheel_on()) { if ((i16)tv != (i16)sg_anchor_tv()) sg_held_n++; tv = (u32)sg_anchor_tv(); }   /* 21 Dec: counted for the "Shutter held" message (ovl.c) */   /* user 17 Dec: the shutter is locked while Synchro holds it;
+    if (sg_wheel_hold && sg_wheel_on()) { i32 anc = sg_anchor_tv();
+        if ((i16)tv != (i16)anc) { if (ss_flk) ss_flk_step((i16)tv > (i16)anc ? -1 : 1); else sg_held_n++; }
+        tv = (u32)sg_anchor_tv(); }   /* 21 Dec: counted for the "Shutter held" message (ovl.c) */   /* user 17 Dec: the shutter is locked while Synchro holds it;
                                                                  19 Dec: the EC clicks themselves are taken at the key scan (sg_dial_ec) */
     ((sg_tvset_t)(SG_TVSET | 1))(tv);
 }
@@ -753,11 +773,12 @@ int p_plain_shooting(void);
 int sg_dial_ec(int rear, int front)          /* + = right; key-scan task */
 {
     if (!sg_ec_wheel || !sg_live || !SG_ON(SG_REQ) || sg_state != 1 || !sg_cvm() || !p_plain_shooting()) return 0;
-    int d = sg_ec_wheel == 2 ? front : rear; if (!d) return 0;
+    int w = sg_ec_wheel == 1 && ss_flk && sg_wheel_on() ? 2 : sg_ec_wheel;   /* the rear wheel steps Synchro: EC on the front */
+    int d = w == 2 ? front : rear; if (!d) return 0;
     i32 n = sg_ec_rev ? d : -d;                              /* right = like a faster shutter / smaller aperture = darker */
     n += sg_uclk; if (n > sg_ecmax) n = sg_ecmax; if (n < -sg_ecmax) n = -sg_ecmax;
     sg_uclk = n; sg_clicks++;
-    return sg_ec_wheel == 2 ? 2 : 1;
+    return w == 2 ? 2 : 1;
 }
 /* 19 Dec 2026 (open gate 4K 24p, hardware): in record mode the camera works out Bv differently, by an amount that
  * depends on the ISO set (ISO 6400: the same scene read 1.1 EV brighter, ISO 800: 0.1 EV darker), so the meter walked

@@ -185,7 +185,7 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | Item | What | Estimate |
 |---|---|---|
 | Card keeper edge tests | Card pulled during a copy (must retry); write-locked card (fails cleanly); Keep NOVA then swap to a blank card; a target card that already has LUT01.GX3 keeps it; exFAT card (> 32 GB) folder create | 20 min test |
-| Untested rows | Hue per colour, Look colour, Texture, Auto level control off, False colour Fn, Live LUT scrolling (table below) | camera tests |
+| Untested rows | Hue per colour, Look colour, Texture, Auto level control off, Live LUT scrolling (False colour Fn camera-tested 21 Dec) (table below) | camera tests |
 | G80 languages never load | Emulator find: the language arena ends at a GX80 address (0x90a800), below NOVA's G80 image end, so Deutsch etc. stay English. Other session working on it 21 Dec (postboot1 0xFF tail) | in progress |
 
 The "Soon" table below lists the larger ports (camera menu theme, settings save / restore, native ISO display).

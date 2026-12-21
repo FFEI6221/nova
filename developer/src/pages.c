@@ -234,6 +234,14 @@ static void ss_preset_sync(void) { ss_preset = 0; for (int i = 1; i < (int)N(SSP
 static void ss_preset_changed(item *it) { (void)it; if (ss_preset > 0) { cfg.sscan_hz = SSPRE_HZ[ss_preset]; if (cfg.sscan) feat_apply_sscan(); } }
 static void sscan_hz_changed(item *it) { (void)it; ss_preset_sync(); if (cfg.sscan) feat_apply_sscan(); }
 static const char *inf_sspre(item *it) { (void)it; ss_preset_sync(); return SSPRE[ss_preset]; }
+extern int ss_flk; extern u32 sscan_flk_base(void);
+static const char *const SSWHEEL[] = {"Locked", "Flicker-safe 100 Hz", "Flicker-safe 120 Hz"};
+static void ss_wheel_changed(item *it)       /* on a flicker-safe step: the nearest of f/1..f/4 */
+{
+    (void)it; u32 f = sscan_flk_base(); if (!f) return;
+    int n = (int)((f + (u32)cfg.sscan_hz / 2) / (u32)cfg.sscan_hz); if (n < 1) n = 1; if (n > 4) n = 4;
+    if (cfg.sscan_hz != (int)(f / n)) { cfg.sscan_hz = (int)(f / n); if (cfg.sscan) feat_apply_sscan(); }
+}
 #define SS_HELP "Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. " \
     "50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there"
 #else
@@ -307,6 +315,9 @@ static item it_video[] = {
  {"Preset", IT_CHOICE, FL_EXP, IC_SHUTTER_SPEED, &ss_preset, SSPRE, N(SSPRE), 0,0,0,0, ss_preset_changed, 0, "One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure", inf_sspre},
 #endif
  {"Frequency", IT_INT, FL_EXP, IC_TUNE, &cfg.sscan_hz, 0,0, 2400,100000,10,0, sscan_hz_changed, 0, "0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture", inf_sshz},
+#ifdef NOVA_G80
+ {"Shutter wheel", IT_CHOICE, FL_EXP, IC_SHUTTER_SPEED, &ss_flk, SSWHEEL, N(SSWHEEL), 0,0,0,0, ss_wheel_changed, 0, "Locked: the rear wheel stays at 1/frequency. Flicker-safe: the rear wheel steps through shutter speeds that never flicker under that light: 100 Hz (50 Hz mains, EU) 1/100, 1/50, 1/33, 1/25; 120 Hz (60 Hz mains, US) 1/120, 1/60, 1/40, 1/30, never longer than one frame. An EC wheel set to Rear moves to the front wheel", 0},
+#endif
  {"Audio", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
  {"Auto level control off", IT_TOGGLE, FL_EXP, IC_MIC, &cfg.alc_off, 0,0, 0,0,0,0, assist_changed2, 0, "Fixed microphone gain: no pumping, but watch for clipping", 0},
 };
