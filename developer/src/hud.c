@@ -251,15 +251,17 @@ static int only_ours(hud_elem *e, u32 fb, int x, int y, int w, int h)
 }
 /* 21 Dec (camera diag YDIAG): the tag column gave way to leftovers of the camera's Rec Quality picker in the OSD
  * buffer not shown (0x01010180 dim backdrop, 0xedc414ff gold) and blinked for seconds. Those two colours, and only
- * those, do not count as the camera's in the column's box (drawn over). A cross-buffer rule clipped the mode icon
+ * those (below), do not count as the camera's in the column's box (drawn over). A cross-buffer rule clipped the mode icon
  * (owner video 21 Dec): once drawn over in one buffer, the icon was in the other one only, i.e. "a leftover" too. */
-#define G80_PICKER_PX(v) ((v) == 0x01010180u || (v) == 0xedc414ffu)
+/* owner diag video 21 Dec: also 0xafafafd7 and 0x4040409f; all four at y 104, the picker box's top edge. From y 100 down
+ * only: the camera's top icons (the mode icon) are never drawn over */
+#define G80_PICKER_PX(v, y) ((y) >= 100 && ((v) == 0x01010180u || (v) == 0xedc414ffu || (v) == 0xafafafd7u || (v) == 0x4040409fu))
 static int picker_only(hud_elem *e, u32 fb, int x, int y, int w, int h)
 {
     const u32 *s0 = e->spr[0], *s1 = e->spr[1];
     for (int r = 0; r < h; r++) {
         const u32 *p = (const u32 *)(fb + (u32)(y + r) * OSD_STRIDE + (u32)x * 4);
-        for (int i = 0; i < w; i++) { u32 v = evf ? *PX(fb, x + i, y + r) : p[i]; if (!v || IS_MARK(v) || G80_PICKER_PX(v)) continue;
+        for (int i = 0; i < w; i++) { u32 v = evf ? *PX(fb, x + i, y + r) : p[i]; if (!v || IS_MARK(v) || G80_PICKER_PX(v, y + r)) continue;
             u32 bg = nat_bg(x + i, y + r);
             if (s0 && v == over_bg(s0[r * w + i], bg)) continue;
             if (s1 && v == over_bg(s1[r * w + i], bg)) continue;
@@ -388,8 +390,9 @@ static void ydiag(hud_elem *e, u32 fb, int b, int path)
     const u32 *s = e->spr[0];
     for (int r = 0; r < e->h; r++) {
         const u32 *p = (const u32 *)(fb + (u32)(e->y + r) * OSD_STRIDE + (u32)e->x * 4);
-        for (int i = 0; i < e->w; i++) { u32 v = evf ? *PX(fb, e->x + i, e->y + r) : p[i]; if (!v || IS_MARK(v)) continue;
-            if (s && v == s[r * e->w + i]) continue;
+        for (int i = 0; i < e->w; i++) { u32 v = evf ? *PX(fb, e->x + i, e->y + r) : p[i]; if (!v || IS_MARK(v) || G80_PICKER_PX(v, e->y + r)) continue;
+            if (s && v == over_bg(s[r * e->w + i], nat_bg(e->x + i, e->y + r))) continue;
+            if (e->spr[1] && v == over_bg(e->spr[1][r * e->w + i], nat_bg(e->x + i, e->y + r))) continue;
             ydg_x = (u32)(e->x + i); ydg_y = (u32)(e->y + r); ydg_v = v; ydg_b = (u32)b; ydg_path = (u32)path; ydg_sp = s ? s[r * e->w + i] : 0; ydg_n++; return; }
     }
     ydg_x = ydg_y = 0xfff; ydg_v = 0; ydg_b = (u32)b; ydg_path = (u32)path; ydg_n++;   /* nothing foreign: the hash said native */
@@ -720,7 +723,7 @@ static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
             /* our own chip where it stands now also counts as free in a buffer whose bookkeeping says otherwise (a write
              * cut by a swap): seen on the camera as "no spot" -> chip hidden -> found again -> shown, i.e. flashing */
             if (self->want && i >= self->x && i < self->x + self->w && r >= self->y && r < self->y + self->h) continue;
-            if (self->id == HUD_ID_LEFT && G80_PICKER_PX(pv)) continue;   /* 21 Dec: picker leftovers are free (picker_only) */
+            if (self->id == HUD_ID_LEFT && G80_PICKER_PX(pv, r)) continue;   /* 21 Dec: picker leftovers are free (picker_only) */
             return 0;
         } }
     }
