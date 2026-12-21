@@ -572,11 +572,24 @@ int og_text(const og_info_t *o, char *l1, char *l2, int u)
     return 0;
 }
 /* 19 Dec (agreed): the compact tag, one line: "OG 4:3 · 2.3K" / "OG 4:3 · CROP"; "" when there is nothing to record */
-int og_tag_mode = 2;                                      /* Open gate tag: 0 Full, 1 Compact, 2 Auto, 3 Off (NOVA.CFG) */
+int og_tag_mode = 2;                                      /* NOVA.CFG og_tag: 3 Off, else On; kept in step with og_tag_off (ovl.c) */
+int og_tag_off;                                           /* 21 Dec (agreed): Open gate tag On / Off (NOVA.CFG og_tags) */
+/* 21 Dec (agreed): the GATE row of the tag column, both HUD styles: "4:3  ·  2.3K", "4:3  ·  CROP 1.1×", "4:3  ·  PAUSED" */
 void og_ctext(const og_info_t *o, char *b)
 {
-    b[0] = 0; if (o->set < 0) return;
-    char *p = put(b, "OG "); p = put(p, o->asp == 2 ? "3:2" : "4:3"); p = put(p, "  ·  "); put(p, o->used == 2 ? "2.3K" : "CROP");
+    char *p = put(b, o->asp == 2 ? "3:2" : "4:3"); p = put(p, "  ·  ");
+    if (o->set < 0) { put(p, "PAUSED"); return; }
+    if (o->used == 2) { put(p, "2.3K"); return; }
+    int c = o->sw ? (45920 + o->sw / 2) / o->sw : 10; p = put(p, "CROP "); p = num(p, c / 10); *p++ = '.'; p = num(p, c % 10); put(p, "×");
+}
+/* 21 Dec (agreed): why a paused open gate is paused, short enough for the 3 s live-view message; "" = not paused */
+void og_hint(const og_info_t *o, char *b)
+{
+    b[0] = 0; if (o->set >= 0 || o->why == OGW_OFF) return;
+    if (o->why == OGW_4KPHOTO) put(b, "Open gate: 4K Photo is on");
+    else if (o->why == OGW_REC) put(b, o->asp == 2 ? "Open gate: set 4K 30p" : "Open gate: set 4K 24/25/30p");
+    else if (o->asp == 2) put(b, p_peek8(G80_QUALITY) == 0x28 ? "Open gate 3:2: set Crop/Auto" : "Open gate 3:2: set 4K 30p");
+    else put(b, "Open gate Crop: 24p only");
 }
 /* sensor diagram (menu preview card / S9 help): outer = the 4592x3448 sensor, filled = recorded area (checker = 2x2),
  * dashed = native 4K (4128x2322); amber outline when paused / not possible. Drawn from the numbers: no images. */

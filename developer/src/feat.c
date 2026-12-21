@@ -1415,7 +1415,7 @@ extern int og_uv; void og_uv_changed(void);
 /* settings that are not fields of cfg: {key, variable, min, max, default} */
 #ifdef NOVA_G80
 extern int sg_menu_on, sg_glide, sg_ec_rev, sg_ecrange, sg_ec_wheel, og_area;
-#define G80_EXTRA_ITEMS(X) X(og_area, og_area, 0, 2, 0) X(og_tag, og_tag_mode, 0, 3, 2) X(look_tag, look_tag_style, 0, 1, 1) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2) X(smooth_ecwheel, sg_ec_wheel, 0, 2, 0)
+#define G80_EXTRA_ITEMS(X) X(og_area, og_area, 0, 2, 0) X(og_tag, og_tag_mode, 0, 3, 2) X(og_tags, og_tag_off, 0, 1, 0) X(look_tag, look_tag_style, 0, 1, 1) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2) X(smooth_ecwheel, sg_ec_wheel, 0, 2, 0)
 #else
 #define G80_EXTRA_ITEMS(X)
 #endif

@@ -205,8 +205,8 @@ static const char *const GATE[] = {"Off", "4:3", "3:2"};   /* 19 Dec: rate from 
 extern const char *og_area_name[3];                       /* Image Area: Auto / Crop 1.11x (3:2 1.21x) / Full Sensor 2.3K (opengate.c) */
 extern int og_area;
 #ifdef NOVA_G80
-extern int og_tag_mode;
-static const char *const OGTAG[] = { "Full", "Compact", "Auto", "Off" };
+extern int og_tag_off;
+static const char *const OGTAG[] = { "On", "Off" };
 static const char *const LTAG[] = { "Nova", "Native-like" }; extern int look_tag_style;   /* 21 Dec: live-view film / LUT tag (feat.c) */
 #endif
 #else
@@ -286,7 +286,7 @@ static item it_video[] = {
 #ifdef NOVA_G80
  {"Open Gate", IT_CHOICE, FL_EXP, IC_ASPECT_RATIO, &cfg.open_gate, GATE, N(GATE), 0,0,0,0, video_changed, 0, "Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera", 0},
  {"Image Area", IT_CHOICE, FL_EXP, IC_ASPECT_RATIO, &og_area, og_area_name, 3, 0,0,0,0, video_changed, 0, "Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off", 0},
- {"Open gate tag", IT_CHOICE, 0, IC_ASPECT_RATIO, &og_tag_mode, OGTAG, N(OGTAG), 0,0,0,0, 0, 0, "Live-view tag. Full: mode and pixels. Compact: one short line, top left. Auto: full for 3 s after a change, then compact. A paused open gate always shows in full, in amber", 0},
+ {"Open gate tag", IT_CHOICE, 0, IC_ASPECT_RATIO, &og_tag_off, OGTAG, N(OGTAG), 0,0,0,0, 0, 0, "Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle", 0},
 #else
  {"Open gate", IT_CHOICE, FL_EXP, IC_ASPECT_RATIO, &cfg.open_gate, GATE, N(GATE), 0,0,0,0, video_changed, 0, "Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo", 0},
 #endif
