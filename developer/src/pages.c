@@ -409,7 +409,7 @@ static item it_tools[] = {
  {"Reset NOVA settings", IT_ACTION, FL_DANGER, IC_RESTART_ALT, 0, 0,0, 0,0,0,0, act_reset, 0, "Every NOVA setting back to its default and switched off; deletes NOVA.CFG", 0},
 #ifdef NOVA_G80
  {"NOVA on this card", IT_ACTION, FL_NEW | FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_kcard, 0, "Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched", inf_kcard},
- {"Keep NOVA for swap/format", IT_ACTION, FL_NEW | FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_prep, 0, "Does not format. Keeps NOVA's films, languages and themes in memory; after a swap or format they come back", inf_prep},
+ {"Keep NOVA for swap/format", IT_ACTION, FL_NEW | FL_DANGER, IC_SD_CARD, 0, 0,0, 0,0,0,0, act_prep, 0, "Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back", inf_prep},
 #endif
  {"USB webcam", IT_TOGGLE, FL_EXP, IC_USB, &ucam_ui_on, 0,0, 0,0,0,0, act_webcam, 0, "Streams the camera picture over USB to the GX80 Webcam app on the PC", 0},
  {"Webcam: camera HUD (experimental)", IT_TOGGLE, FL_EXP, IC_USB, &ucam_hud_on, 0,0, 0,0,0,0, 0, 0, "Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode", 0},

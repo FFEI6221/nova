@@ -938,11 +938,18 @@ int feat_lut_hw_table(int idx, u8 *dst)
     resample_lift(raw, dst); return 1;
 }
 static int lut_loaded_base = -1;
+#ifdef NOVA_G80
+static void keeper_live_note(int idx, int vb);
+#endif
 static int lut_load(int idx)
 {
     int vb = feat_lut_base(idx);
     if (idx == lut_loaded && vb == lut_loaded_base) return 1;
-    int ok = feat_lut_hw_table(idx, lut_tab); lut_loaded = ok ? idx : -1; lut_loaded_base = vb; return ok;
+    int ok = feat_lut_hw_table(idx, lut_tab); lut_loaded = ok ? idx : -1; lut_loaded_base = vb;
+#ifdef NOVA_G80
+    if (ok) keeper_live_note(idx, vb);           /* card keeper: the Live LUT's own table, for a card without its file */
+#endif
+    return ok;
 }
 /* Live LUT opacity (ui_lut_strength, 0..100, menu.h): blend the table towards "base only" before packing. With the flags
  * byte 0x07 the hardware outputs node values absolutely, so "camera style" is the absolute identity: node (iy, icb, icr)
@@ -1490,7 +1497,8 @@ static void luts_rescan_all(void)
  * tables need no record; a Live LUT on base V-Log L (its table is composed with the lift) is not copied. */
 int p_keeper_nova(void); int p_keeper_loader(void); int p_keeper_write(const char *path, const void *src, u32 len);
 int p_card_has(const char *path); void p_keeper_init(void); int p_keeper_cleanup(void);
-int p_keeper_prepare(void); int p_keeper_prepared(void); int p_keeper_prepared_ok(void); int p_keeper_write_prepared(void);
+int p_keeper_prep_begin(void); int p_keeper_prep_add(const char *path, int user); int p_keeper_prep_end(void);
+int p_keeper_prepared(void); int p_keeper_prepared_ok(void); int p_keeper_write_prepared(int *lost);
 static int kk_prep_req, kk_lost;
 void feat_keeper_prepare_request(void) { kk_prep_req = 1; }   /* Tools > Keep NOVA for swap/format (pages.c): done once the menu is closed */
 const char *feat_keeper_state(void) { return p_keeper_prepared() ? "Ready" : kk_lost ? "Lost" : "Start"; }   /* Lost: the last copy found the prepared files overwritten */
@@ -1509,11 +1517,78 @@ static int keeper_pack(void)
         const look *L = &looks[cfg.look - 1]; film = L->lutname;
         keeper_rec(w + 8, film, L->lut < n_pack_luts ? lut_group[L->lut] : 0, film_tab); n++; }
     int li = cfg.lut - 1;
-    if (cfg.lut > 0 && li == lut_loaded && lut_loaded_base == 0 && (li < n_pack_luts || li >= first_gx3) && !(film && name19(lut_name[li], film))) {
-        keeper_rec(w + 8 + (u32)n * LUT_REC, lut_name[li], li < n_pack_luts ? lut_group[li] : LUT_GROUP_CARD, lut_tab); n++; }
+    if (cfg.lut > 0 && li == lut_loaded && lut_loaded_base == 0 && li < n_pack_luts && !(film && name19(lut_name[li], film))) {
+        keeper_rec(w + 8 + (u32)n * LUT_REC, lut_name[li], lut_group[li], lut_tab); n++; }   /* a card LUT goes as its own file (keeper_live_gx3) */
     if (!n) return 0;
     w[0] = 'N'; w[1] = 'L'; w[2] = 'U'; w[3] = 'T'; w[4] = (u8)n; w[5] = 0; w[6] = (u8)(LUT_REC & 255); w[7] = (u8)(LUT_REC >> 8);
     return p_keeper_write(LUT_PATH, w, 8u + (u32)n * LUT_REC);
+}
+/* ---- the user's own files (21 Dec 2026, owner): Keep NOVA for swap/format also keeps a:\LUTnn.GX3, a:\LOOKnn.GXL,
+ * a:\NOVACSnn.BIN and a:\LUTS\*.CUB (fw.c p_keeper_prep_*, 16 MiB: NOVA's files, then the small ones, then the Live LUT's
+ * .cube, then the other .cube files in list order; what does not fit is left out and counted). A plain copy (nothing kept)
+ * has no old card to read: only the Live LUT goes along, if it is a card LUT, as a:\LUTnn.GX3 made from its own 9x9x9 table
+ * kept since it was loaded (raw: before the V-Log lift; a .GX3 keeps its number and is then the same file, a .cube becomes
+ * the first free LUTnn.GX3 under its list name, its base stored for the new file name). The table lives outside NOVA's image
+ * (g80_payload.ld .g80keep 0x91f800, NOLOAD: kk_live_ok says whether it holds anything). */
+static int kk_left; static char kk_msg[24];     /* files left out by the last Keep NOVA (did not fit); a counted message */
+static void kk_mkpath(char *d, const char *pre, int nn, const char *ext)
+{
+    while (*pre) *d++ = *pre++;
+    if (nn >= 0) { *d++ = (char)('0' + nn / 10); *d++ = (char)('0' + nn % 10); }
+    while (*ext) *d++ = *ext++; *d = 0;
+}
+static void kk_add(const char *path, int user) { if (p_keeper_prep_add(path, user) < 0) kk_left++; }
+static int keeper_prepare_all(void)              /* files kept (>0), 0 none, -1 not now */
+{
+    static const char *const NF[] = { "a:\\NOVALUTS.BIN", "a:\\NOVALANG.BIN", "a:\\THEME2UI.BIN", "a:\\THEMEDCW.BIN", "a:\\README.TXT" };
+    char path[24]; kk_left = 0;
+    if (p_keeper_prep_begin()) return -1;
+    for (int i = 0; i < 5; i++) kk_add(NF[i], 0);   /* NOVA's own: the new card's copy is replaced */
+    for (int i = 1; i <= 16; i++) { kk_mkpath(path, "a:\\LUT", i, ".GX3"); kk_add(path, 1); }
+    for (int i = 1; i <= MAX_USER_LOOKS; i++) { kk_mkpath(path, "a:\\LOOK", i, ".GXL"); kk_add(path, 1); }
+    for (int i = 1; i <= 10; i++) { kk_mkpath(path, "a:\\NOVACS", i, ".BIN"); kk_add(path, 1); }
+    int act = cfg.lut - 1 - first_cube; if (act < 0 || act >= n_cubes) act = -1;
+    if (act >= 0) { cube_path(path, cube_names[act]); kk_add(path, 1); }
+    for (int c = 0; c < n_cubes; c++) if (c != act) { cube_path(path, cube_names[c]); kk_add(path, 1); }
+    return p_keeper_prep_end();
+}
+static struct { int idx; u8 base; char name[20]; char file[CUBE_NAME_LEN]; u8 pk[1641]; } kk_live __attribute__((section(".g80keep")));
+static int kk_live_ok;
+static void keeper_live_note(int idx, int vb)
+{
+    kk_live_ok = 0;
+    if (!feat_lut_is_card(idx)) return;
+    if (!vb) pk6(kk_live.pk, lut_tab);           /* camera style: the loaded table is the LUT itself */
+    else {                                       /* V-Log: the table before the lift */
+        u32 wl; u8 *w = (u8 *)p_scratch(&wl), *tab = w + (wl - 2560u); int c = idx - first_cube;
+        if (wl < 2560u + 4096u) return;
+        if (c >= 0 && c < n_cubes) {             /* .cube: the background converter's copy, else converted here (table in the tail) */
+            if (c < CUBE_CACHE && cube_cache_ok[c] == 1) up6(tab, cube_cache[c]);
+            else { char path[24]; cube_path(path, cube_names[c]); if (cube_convert(path, tab, 0, w, wl - 2560u, 0) != CUBE_OK) return; } }
+        else if (!feat_lut_table(idx, tab)) return;   /* .GX3: read from the file */
+        pk6(kk_live.pk, tab); } kk_live.idx = idx; kk_live.base = (u8)vb;
+    for (int k = 0; k < 20; k++) kk_live.name[k] = lut_name[idx][k];
+    card_name(idx, kk_live.file); kk_live_ok = 1;
+}
+static int keeper_live_gx3(void)                 /* 1 written, 0 nothing to do, -1 failed */
+{
+    if (!kk_live_ok || cfg.lut - 1 != kk_live.idx || !name19(lut_name[kk_live.idx], kk_live.name)) return 0;
+    const char *f = kk_live.file; char src[24], dst[24];
+    int gx3 = f[0] == 'L' && f[1] == 'U' && f[2] == 'T' && f[5] == '.' && f[6] == 'G';
+    if (gx3) kk_mkpath(src, "a:\\", -1, f); else cube_path(src, f);
+    if (p_card_has(src)) return 0;               /* kept by Keep NOVA, or the card has it anyway */
+    int nn = gx3 ? (f[3] - '0') * 10 + (f[4] - '0') : 0;
+    if (nn >= 1 && nn <= 16) kk_mkpath(dst, "a:\\LUT", nn, ".GX3");
+    if (nn < 1 || nn > 16 || p_card_has(dst)) { nn = 0;
+        for (int i = 1; i <= 16 && !nn; i++) { kk_mkpath(dst, "a:\\LUT", i, ".GX3"); if (!p_card_has(dst)) nn = i; } }
+    if (!nn) return -1;
+    u32 wl; u8 *w = (u8 *)p_scratch(&wl); if (wl < 2203) return -1;
+    p_memset(w, 0, 16); w[0] = 'G'; w[1] = 'X'; w[2] = '3'; w[3] = 'L'; w[4] = 1;
+    for (int k = 0; k < 10 && kk_live.name[k]; k++) w[6 + k] = (u8)kk_live.name[k];
+    up6(w + 16, kk_live.pk);
+    if (p_keeper_write(dst, w, 2203)) return -1;
+    base_store(dst + 3, kk_live.base);           /* the base goes with the new file name (NOVA.CFG lutbase.LUTnn.GX3) */
+    return 1;
 }
 /* Asked, not automatic (owner, 20 Dec 2026): a card without NOVA or with an older NOVA gets a Yes / Cancel question at once
  * (menu_ask), and Tools > "NOVA on this card" (confirm) does the same later. Automatic only after Keep NOVA for swap/format (that confirm already said yes). A format
@@ -1538,9 +1613,10 @@ static void keeper_tick(int open)
     { int app = p_peek32(0x01d6dbd4) == 1; if (app && !kk_app_was && !kk_due) kk_due = 2; kk_app_was = app; }   /* 2: back on the shooting screen (after a format) */
     { int c = p_keeper_cleanup(); if (c < 0) return; if (c > 0) kk_go = 1; }   /* a copy / update stopped by a recording: finished as a copy */
     if (kk_prep_req && !kk_due && nova_fs_ok() && cfg_write_safe_now(open)) {      /* option 2: this card's films, languages, themes */
-        kk_prep_req = 0; int n = p_keeper_prepare();
+        kk_prep_req = 0; int n = keeper_prepare_all();
         kk_lost = 0;                             /* messages: the HUD chip (menu closed) fits about 20 characters */
-        set_status(n > 0 ? "Ready: swap/format" : n == 0 ? "No films to keep" : "Live view needed");
+        if (n > 0 && kk_left) { char *q = kk_msg; kk_msg[0] = 0; q = s_cat(q, "Ready, "); q += fmt_int(q, kk_left); s_cat(q, kk_left == 1 ? " file left" : " files left"); }
+        set_status(n > 0 && kk_left ? kk_msg : n > 0 ? "Ready: swap/format" : n == 0 ? "No files to keep" : "Live view needed");
         menu_toast(feat_status(), 4000); return; }
     if (kk_req && !kk_due && nova_fs_ok() && cfg_write_safe_now(open)) {          /* Tools > NOVA on this card (confirmed) */
         kk_req = 0;
@@ -1563,18 +1639,21 @@ static void keeper_tick(int open)
         if (ev == 1 || kk_card != KC_MISSING) pages_keeper_ask(0);                     /* "Copy NOVA to this card?" */
         kk_card = KC_MISSING; return; }
     kk_go = 0; kk_card = KC_MISSING;
-    int full = 0, r = p_keeper_nova();
+    int full = 0, lost = 0, r = p_keeper_nova();
     if (r == 0) {
-        full = prep && p_keeper_prepared_ok();   /* option 2: all prepared files still intact in memory? */
-        int rp = full ? p_keeper_write_prepared() : -1;
+        int rp = prep && p_keeper_prepared_ok() ? p_keeper_write_prepared(&lost) : -1;   /* option 2: what is still intact in memory */
         if (rp == -3) return;                    /* stopped by a recording / shutter press: p_keeper_cleanup, then again */
-        if (rp) { full = 0; if (!pack_count()) keeper_pack(); }   /* option 1: only the film and Live LUT that are on; a pack
-                                                                     already on the card (an interrupted update) is kept */
+        full = rp == 0 && !lost;
+        if (!pack_count()) keeper_pack();        /* option 1: only the film and Live LUT that are on; a pack already on the card
+                                                    (kept, or an interrupted update) stays */
+        keeper_live_gx3();                       /* the Live LUT, a card LUT whose file is not on the card: as LUTnn.GX3 */
         cfg_write_now(); r = p_keeper_loader(); }  /* pack and settings: NOVA starts without them too */
     if (r == -3) return;
     if (r == 0) { kk_card = KC_CURRENT; kk_rescan = 1; }   /* the list follows the card's new pack (greyed films) */
     if (r == 0 && prep && !full) kk_lost = 1;    /* Tools row shows "Lost"; missing films are greyed with the reason */
-    set_status(r ? "NOVA copy failed" : full ? "NOVA + films copied" : "NOVA copied");
+    { char *q = kk_msg; kk_msg[0] = 0;
+      if (!r && prep && lost > 0) { q = s_cat(q, "NOVA copied, "); q += fmt_int(q, lost); s_cat(q, " lost"); }
+      set_status(r ? "NOVA copy failed" : prep && lost > 0 ? kk_msg : full ? "NOVA + files copied" : "NOVA copied"); }
     menu_toast(feat_status(), 3000);
 }
 #if MK_PROBE

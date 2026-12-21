@@ -17,6 +17,10 @@ SECTIONS { . = 0x822000;
   ASSERT(__data_load + (__data_end - __data_start) - 0x822000 <= 0xfd000, "G80: payload file > stage 1 read limit 0xfd000")
   .g80scratch 0x91d700 (NOLOAD) : { __g80scratch_start = .; *(.g80scratch) . = ALIGN(4); __g80scratch_end = .; }
   ASSERT(__g80scratch_end <= 0x91f000, "G80: .g80scratch overlaps the breadcrumbs at 0x91f000")
-  .far 0x91f800 (NOLOAD) : { __far_start = .; *(.far) . = ALIGN(4); __far_end = .; }
+  /* card keeper (21 Dec 2026): the Live LUT's own table (feat.c kk_live), in the free page above the breadcrumbs, below
+   * postboot1 at 0x920000 (stage 1 only reads 0x822000..0x920000) */
+  .g80keep 0x91f800 (NOLOAD) : { __g80keep_start = .; *(.g80keep) . = ALIGN(4); __g80keep_end = .; }
+  ASSERT(__g80keep_end <= 0x920000, "G80: .g80keep overlaps postboot1 at 0x920000")
+  .far __g80keep_end (NOLOAD) : { __far_start = .; *(.far) . = ALIGN(4); __far_end = .; }
   ASSERT(__far_end == __far_start, "G80: no FAR region (GX80's 0x7dd300.. is G80 program data)")
   /DISCARD/ : { *(.ARM.exidx*) *(.ARM.attributes) *(.comment) *(.note*) } }

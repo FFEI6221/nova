@@ -455,46 +455,73 @@ int p_mkdir_rc(const char *path) { if (!nova_fs_ok()) return -1; return ((int (*
 /* option 2, Tools > "Keep NOVA for swap/format" (was "Prepare card swap"): the card's other NOVA files go into the R1 arena (0x0c000000, the webcam's work area, free in
  * memory mode 0x18 = shooting live view: p_arena_free) with a hash each. Probe 20 Dec: 16 MiB untouched while the card was out
  * in live view, written in playback and at some menu changes, so every file is hashed again before it is written to the new
- * card; a changed one means the copy falls back to option 1. The arena is never left with dirty cache lines of NOVA's (a later
- * clean would overwrite what the camera put there). Custom LUTs in a:\LUTS are not carried (no folder creation yet). */
+ * card; a changed one is not written (NOVALUTS.BIN lost: the caller falls back to option 1's mini pack). The arena is never
+ * left with dirty cache lines of NOVA's (a later clean would overwrite what the camera put there).
+ * 21 Dec 2026 (owner): also the user's own files: LUTnn.GX3, LOOKnn.GXL, NOVACSnn.BIN and a:\LUTS\*.CUB, 16 MiB in all, the
+ * caller adds them in priority order and what no longer fits is left out (counted). The file table lives in the arena too
+ * (no RAM of NOVA's image: the G80 build has ~0.6 KB left below its journal), hashed like the files. a:\LUTS is made on the
+ * new card (fs_mkdir) before its first .cube. A user file the new card already has is never overwritten. */
 #define KK_ARENA     0x0c000000u
-#define KK_ARENA_MAX 0x00800000u                  /* 8 MiB of the 16 MiB probed */
-static const char *const KK_FILES[] = { "a:\\NOVALUTS.BIN", "a:\\NOVALANG.BIN", "a:\\THEME2UI.BIN", "a:\\THEMEDCW.BIN", "a:\\README.TXT" };
-#define KK_NF ((int)(sizeof KK_FILES / sizeof KK_FILES[0]))
-static struct { u32 off, len, hash; } kk_pf[KK_NF]; static int kk_prep;
+#define KK_ARENA_MAX 0x01000000u                  /* the 16 MiB probed (owner 21 Dec: all of it) */
+#define KK_MAXF      80                           /* 5 NOVA files + 16 .GX3 + 12 .GXL + 10 NOVACS + 32 .cube (MAXCUBE) */
+typedef struct { char path[23]; u8 user; u32 off, len, hash; } kk_ent;   /* user: never written over a file the card has */
+typedef struct { u32 n, used; kk_ent e[KK_MAXF]; } kk_tab_t;
+#define KK_TAB   ((kk_tab_t *)KK_ARENA)
+#define KK_DATA  ((sizeof(kk_tab_t) + 63u) & ~63u)
+static u32 kk_tab_h; static int kk_prep, kk_prep_open;
 static void kk_cci(u32 a, u32 len) { for (u32 p = a & ~63u; p < a + len; p += 64) __asm__ volatile("mcr p15, 0, %0, c7, c14, 1" :: "r"(p) : "memory"); __asm__ volatile("dsb" ::: "memory"); }
 static u32 kk_hash_mem(u32 a, u32 len) { kk_cci(a, len); return kk_fnv(0x811c9dc5u, (const u8 *)a, len); }
-int p_keeper_prepare(void)                        /* files loaded (>0), 0 none on this card, -1 not now (camera not in live view / busy) */
+static int kk_tab_ok(void) { return kk_prep && kk_hash_mem(KK_ARENA, sizeof(kk_tab_t)) == kk_tab_h && KK_TAB->n <= KK_MAXF; }
+int p_keeper_prep_begin(void)                     /* 0 = ready to add files, -1 not now (camera not in live view / busy) */
 {
     if (!p_arena_free() || !nova_fs_ok()) return -1;
-    kk_prep = 0; u32 off = 0; int n = 0;
-    for (int i = 0; i < KK_NF; i++) {
-        kk_pf[i].len = 0;
-        if (p_fopen(KK_FILES[i])) continue;
-        int sz = p_fsize(); u32 a = KK_ARENA + off, got = 0;
-        if (sz > 0 && off + (u32)sz <= KK_ARENA_MAX) {
-            kk_cci(a, (u32)sz);                   /* no stale lines of ours over the destination */
-            while (got < (u32)sz) { u32 want = (u32)sz - got; if (want > KK_CHUNK) want = KK_CHUNK;   /* never past the end (cube.c b25) */
-                int r = p_fread((void *)(a + got), want); if (r <= 0) break; got += (u32)r; }
-        }
-        p_fclose();
-        if (sz <= 0 || got != (u32)sz) continue;
-        kk_pf[i].off = off; kk_pf[i].len = got; kk_pf[i].hash = kk_hash_mem(a, got);   /* also cleans: nothing of ours stays dirty */
-        off += (got + 63u) & ~63u; n++;
-    }
-    kk_prep = n > 0; return n;
+    kk_prep = 0; kk_prep_open = 1; kk_tab_t *t = KK_TAB; kk_cci(KK_ARENA, sizeof(kk_tab_t)); t->n = 0; t->used = KK_DATA; return 0;
+}
+int p_keeper_prep_add(const char *path, int user) /* 1 loaded, 0 not on this card, -2 does not fit (left out), -1 read error / not now */
+{
+    kk_tab_t *t = KK_TAB;
+    if (!kk_prep_open || t->n >= KK_MAXF) return -2;
+    if (!p_arena_free()) return -1;
+    if (p_fopen(path)) return 0;
+    int sz = p_fsize(); u32 a = KK_ARENA + t->used, got = 0;
+    if (sz <= 0) { p_fclose(); return 0; }
+    if (t->used + (u32)sz > KK_ARENA_MAX) { p_fclose(); return -2; }
+    kk_cci(a, (u32)sz);                           /* no stale lines of ours over the destination */
+    while (got < (u32)sz) { u32 want = (u32)sz - got; if (want > KK_CHUNK) want = KK_CHUNK;   /* never past the end (cube.c b25) */
+        S.heartbeat = 0; disp_alive();            /* a 16 MiB prepare takes seconds */
+        int r = p_fread((void *)(a + got), want); if (r <= 0) break; got += (u32)r; }
+    p_fclose();
+    if (got != (u32)sz) return -1;
+    kk_ent *e = &t->e[t->n]; int k = 0;
+    for (; path[k] && k < (int)sizeof e->path - 1; k++) e->path[k] = path[k]; e->path[k] = 0;
+    e->user = (u8)user; e->off = t->used; e->len = got; e->hash = kk_hash_mem(a, got);   /* also cleans: nothing of ours stays dirty */
+    t->used += (got + 63u) & ~63u; t->n++; return 1;
+}
+int p_keeper_prep_end(void)                       /* files loaded; the table hashed */
+{
+    kk_prep_open = 0; int n = (int)KK_TAB->n;
+    kk_tab_h = kk_hash_mem(KK_ARENA, sizeof(kk_tab_t)); kk_prep = n > 0; return n;
 }
 int p_keeper_prepared(void) { return kk_prep; }
-int p_keeper_prepared_ok(void)                    /* 1 = every prepared file still as loaded */
+int p_keeper_prepared_ok(void) { if (kk_tab_ok()) return 1; kk_prep = 0; return 0; }   /* the table intact (each file is checked when written) */
+volatile int kk_wr_stat[4];                       /* USB: written, lost (changed in memory), skipped (already on the card), folder failed */
+int p_keeper_write_prepared(int *lost)            /* 0 done (*lost = files not written: changed in memory / no folder), -1 failed
+                                                     (nothing or not all written), -3 stopped by a busy camera */
 {
-    if (!kk_prep) return 0;
-    for (int i = 0; i < KK_NF; i++) if (kk_pf[i].len && kk_hash_mem(KK_ARENA + kk_pf[i].off, kk_pf[i].len) != kk_pf[i].hash) { kk_prep = 0; return 0; }
-    return 1;
-}
-int p_keeper_write_prepared(void)                 /* 0 ok, -1 failed, -3 stopped by a busy camera */
-{
-    for (int i = 0; i < KK_NF; i++) if (kk_pf[i].len) { int r = p_keeper_write(KK_FILES[i], (const void *)(KK_ARENA + kk_pf[i].off), kk_pf[i].len); if (r) return r; }
-    return 0;
+    int nl = 0, dir = 0; *lost = 0; for (int i = 0; i < 4; i++) kk_wr_stat[i] = 0;
+    if (!kk_tab_ok()) { kk_prep = 0; return -1; }  /* the table itself changed: nothing written, option 1 instead */
+    kk_tab_t *t = KK_TAB;
+    for (u32 i = 0; i < t->n; i++) {
+        kk_ent *e = &t->e[i]; const char *p = e->path;
+        if (kk_hash_mem(KK_ARENA + e->off, e->len) != e->hash) { nl++; kk_wr_stat[1]++; continue; }
+        if (e->user && p_card_has(p)) { kk_wr_stat[2]++; continue; }
+        if (p[3] == 'L' && p[4] == 'U' && p[5] == 'T' && p[6] == 'S' && p[7] == '\\') {
+            if (!dir) dir = p_is_dir("\\LUTS") ? 1 : p_mkdir_rc("A:\\LUTS") == 0 && p_is_dir("\\LUTS") ? 1 : -1;
+            if (dir < 0) { nl++; kk_wr_stat[3]++; continue; } }
+        int r = p_keeper_write(p, (const void *)(KK_ARENA + e->off), e->len); if (r) return r;
+        kk_wr_stat[0]++;
+    }
+    *lost = nl; return 0;
 }
 #endif
 /* 20 Dec 2026 card keeper probe (KP_PROBE 1 = test build only, read-only). Two questions for "put NOVA back on a fresh
