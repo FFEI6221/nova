@@ -920,12 +920,12 @@
    },
    "runtime_key_reverts": true,
    "blocks": {
-    "_comment": "SHA-256 of 1 KiB RAM blocks (service addr = 0x80000000 + linked). G80 differs from GX80: the pubkey RAM patch is transient (applied at the update prompt), so at runtime key is ALWAYS official. State is read from the HOOK block: official=stock, loader=NOVA installed (runtime_key_reverts). Captured 14 Dec 2026 from the developer's camera (NOVA installed): hook.loader/ldr.loader/key.official/version.official read live; hook.official reverse-derived from the known 4-byte loader branch (0x2c9c4c fff781fc<->75f5d8f9), exact because the install touches only those 4 bytes in this block; key.custom computed by splicing the NOVA pubkey. ldr.official (stock) not yet captured (needs a stock camera) and not required: classify keys on hook.",
+    "_comment": "SHA-256 of 1 KiB RAM blocks (service addr = 0x80000000 + linked). G80 differs from GX80: the pubkey RAM patch is transient (applied at the update prompt), so at runtime key is ALWAYS official. State is read from the HOOK block: official=stock, loader=NOVA installed (runtime_key_reverts). Captured 14 Dec 2026 from the developer's camera (NOVA installed): hook.loader/ldr.loader/version.official read live; hook.official reverse-derived from the known 4-byte loader branch (0x2c9c4c fff781fc<->75f5d8f9), exact because the install touches only those 4 bytes in this block; key.official / key.custom (corrected 21 Dec 2026): the file-aligned official block (program image at RAM 0x69e000, key at 0x2ce) and the same block with the NOVA pubkey spliced in; the earlier 'official' value was in fact the spliced one. Whole-block key hashes are for the simulator only: the bytes around the key are volatile at run time, so the real G80 install locates and verifies the 64 key bytes (ram_key.official_key_sha256, key_offsets). ldr.official (stock) not yet captured (needs a stock camera) and not required: classify keys on hook.",
     "key": {
      "addr": "0x69e000",
      "len": 1024,
-     "official": "d149f52c2febee9bcc2c9025dcd2de2db5c7c560c0985d2c2245dfd94436e430",
-     "custom": "71f40dbdd471e1fd9105ccb9339ddb1b4dec4d469de558c1264e8fd97a11bc21"
+     "official": "04cb0ce92fce9dfc8bd18af21b809c6206b2333314b60800154d1b236315fce6",
+     "custom": "d149f52c2febee9bcc2c9025dcd2de2db5c7c560c0985d2c2245dfd94436e430"
     },
     "hook": {
      "addr": "0x2c9c00",
