@@ -254,7 +254,12 @@ void ui_iris(int open, int angle)
 
 /* ==== touch pass (night 4): touch targets and touch-sized widgets ==== */
 #define UI_HITS 112
-static uihit hits[UI_HITS]; static int nhits, hit_rec;
+#if defined(NOVA_G80) && !KP_PROBE                /* 21 Dec 2026: outside NOVA's image (g80_payload.ld .g80bc, NOLOAD): only entries */
+static uihit hits[UI_HITS] __attribute__((section(".g80bc")));   /* below nhits are read, so it needs no zeroing */
+#else
+static uihit hits[UI_HITS];
+#endif
+static int nhits, hit_rec;
 void ui_hits_begin(int rec) { hit_rec = rec; if (rec) nhits = 0; }
 void ui_hit(int x, int y, int w, int h, int id, int kind)
 {

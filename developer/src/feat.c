@@ -51,6 +51,10 @@ static void rec_blend(const u8 *a, const u8 *b, int pct, u8 *out)      /* out = 
 }
 /* looks from the card: a:\LOOK01.GXL .. LOOK12.GXL made with tools/mklook.py ('GXL1', name[16], record[42], s16 saturation %) */
 int n_user_looks; static look user_looks[MAX_USER_LOOKS]; static char user_names[MAX_USER_LOOKS][17]; static short user_sat[MAX_USER_LOOKS];
+#ifdef NOVA_G80
+static u8 user_look_no[MAX_USER_LOOKS];          /* the file number nn of LOOKnn.GXL (card keeper: written back under it) */
+int look_tag_style;                              /* 21 Dec (owner): live-view film / LUT tag, 0 Classic pill, 1 Label tags (NOVA.CFG look_tag) */
+#endif
 const look *look_get(int i) { return i <= n_looks ? &looks[i - 1] : &user_looks[i - 1 - n_looks]; }
 int look_count(void) { return n_looks + n_user_looks; }
 static void user_looks_scan(void)
@@ -62,7 +66,11 @@ static void user_looks_scan(void)
         look *L = &user_looks[n_user_looks]; char *nm = user_names[n_user_looks];
         for (int k = 0; k < 16; k++) nm[k] = (char)b[4 + k]; nm[16] = 0; if (!nm[0]) { nm[0] = 'L'; nm[1] = 'o'; nm[2] = 'o'; nm[3] = 'k'; nm[4] = 0; }
         L->name = nm; L->desc = "Look file from the card"; for (int k = 0; k < 42; k++) L->rec[k] = b[20 + k];
-        L->has_fam = 0; L->family_src = -1; L->group = 255; L->mono = 0; user_sat[n_user_looks] = (short)(b[62] | b[63] << 8); n_user_looks++;
+        L->has_fam = 0; L->family_src = -1; L->group = 255; L->mono = 0; user_sat[n_user_looks] = (short)(b[62] | b[63] << 8);
+#ifdef NOVA_G80
+        user_look_no[n_user_looks] = (u8)i;
+#endif
+        n_user_looks++;
     }
 }
 int mixer_active(void) { const int *p = &cfg.cm_s0; for (int i = 0; i < 16; i++) if (p[i]) return 1; return 0; }
@@ -1205,6 +1213,13 @@ int feat_chip_text(char *b)
 #else
     if (cfg.hud && cfg.sscan) { feat_sscan_text(b); if (cfg.look) { s_cat(b, "  ·  "); s_cat(b, look_get(cfg.look)->name); } return 1; }   /* Synchro Scan first: the camera shows the standard Tv */
 #endif
+#ifdef NOVA_G80
+    if (look_tag_style == 1 && cfg.hud && (cfg.look || (cfg.lut > 0 && cfg.lut <= n_luts) || tone_active())) {   /* 21 Dec: Label style */
+        char *p = s_cat(b, cfg.look ? look_get(cfg.look)->name : (tone_active() ? "Tone" : "")); if (cfg.look && tone_active()) p = s_cat(p, tr(" +tone"));
+        *p++ = '\x01'; *p = 0; if (cfg.lut > 0 && cfg.lut <= n_luts) s_cat(p, lut_name[cfg.lut - 1]);
+        return 10;
+    }
+#endif
     if (cfg.hud && (cfg.look || (cfg.lut > 0 && cfg.lut <= n_luts) || tone_active())) {   /* owner 19 Dec: no "no limit" pill, all models */
         s_cat(b, cfg.look ? look_get(cfg.look)->name : (tone_active() ? "Tone" : "")); if (cfg.look && tone_active()) s_cat(b, tr(" +tone"));
         if (cfg.lut > 0 && cfg.lut <= n_luts) { if (b[0]) s_cat(b, "  ·  "); s_cat(b, tr("LUT ")); s_cat(b, lut_name[cfg.lut - 1]); }
@@ -1255,6 +1270,16 @@ void feat_draw_chip(int w, int h, const char *b, int kind)
     }
     if (k == 9) {                                          /* 19 Dec: clean view, ISO out of reach: the ISO alone, blinking */
         if (!((kind >> 8) & 1)) { int iw = ev_digits(&F_EVS, 0, 0, 27, b, 0); ev_digits(&F_EVS, (w - iw) / 2, 2, 27, b, 1); }
+        g_noclip(); return;
+    }
+    if (k == 10) {                                         /* 21 Dec (owner, mock-up B): Film/LUT tag style "Label": white label tag
+                                                              + outlined white name like the camera's ISO tag; film row, LUT row */
+        char f[48]; int n = 0; const char *l = b; while (*l && *l != '\x01' && n < 47) f[n++] = *l++; f[n] = 0; if (*l) l++;
+        int rows = (f[0] != 0) + (l[0] != 0), y0 = rows == 2 ? 2 : (h - 17) / 2;
+        for (int r = 0; r < 2; r++) { const char *nm = r ? l : f, *tg = r ? "LUT" : "LOOK"; if (!nm[0]) continue;
+            int tw = g_text_w(&F_SM, tg) + 12; feat_draw_tag(0, y0, tw, 17, tg, 0);
+            for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) if (dx || dy) g_textb_fit(&F_SMALL, tw + 6 + dx, y0 + 14 + dy, nm, RGB(8, 8, 8), 0, w - tw - 8);
+            g_textb_fit(&F_SMALL, tw + 6, y0 + 14, nm, RGB(245, 245, 245), 0, w - tw - 8); y0 += 22; }
         g_noclip(); return;
     }
     if (k == 8) {                                          /* EV numerals + tag, then the exact ISO + AUTO / MAN tag (mock-up F) */
@@ -1378,7 +1403,7 @@ extern int og_uv; void og_uv_changed(void);
 /* settings that are not fields of cfg: {key, variable, min, max, default} */
 #ifdef NOVA_G80
 extern int sg_menu_on, sg_glide, sg_ec_rev, sg_ecrange, sg_ec_wheel, og_area;
-#define G80_EXTRA_ITEMS(X) X(og_area, og_area, 0, 2, 0) X(og_tag, og_tag_mode, 0, 3, 2) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2) X(smooth_ecwheel, sg_ec_wheel, 0, 2, 0)
+#define G80_EXTRA_ITEMS(X) X(og_area, og_area, 0, 2, 0) X(og_tag, og_tag_mode, 0, 3, 2) X(look_tag, look_tag_style, 0, 1, 0) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2) X(smooth_ecwheel, sg_ec_wheel, 0, 2, 0)
 #else
 #define G80_EXTRA_ITEMS(X)
 #endif
@@ -1590,6 +1615,18 @@ static int keeper_live_gx3(void)                 /* 1 written, 0 nothing to do, 
     base_store(dst + 3, kk_live.base);           /* the base goes with the new file name (NOVA.CFG lutbase.LUTnn.GX3) */
     return 1;
 }
+static void keeper_looks(void)                   /* the looks from the card (all in memory) back as a:\LOOKnn.GXL, the same files */
+{
+    char path[24]; u8 b[64];
+    for (int j = 0; j < n_user_looks; j++) {
+        kk_mkpath(path, "a:\\LOOK", user_look_no[j], ".GXL"); if (p_card_has(path)) continue;   /* kept by Keep NOVA, or the card's own */
+        p_memset(b, 0, 64); b[0] = 'G'; b[1] = 'X'; b[2] = 'L'; b[3] = '1';
+        for (int k = 0; k < 16 && user_names[j][k]; k++) b[4 + k] = (u8)user_names[j][k];
+        for (int k = 0; k < 42; k++) b[20 + k] = user_looks[j].rec[k];
+        b[62] = (u8)user_sat[j]; b[63] = (u8)((u16)user_sat[j] >> 8);
+        if (p_keeper_write(path, b, 64)) return;
+    }
+}
 /* Asked, not automatic (owner, 20 Dec 2026): a card without NOVA or with an older NOVA gets a Yes / Cancel question at once
  * (menu_ask), and Tools > "NOVA on this card" (confirm) does the same later. Automatic only after Keep NOVA for swap/format (that confirm already said yes). A format
  * fires no card event: the card is checked again whenever the camera comes back to the shooting screen. */
@@ -1653,6 +1690,7 @@ static void keeper_tick(int open)
         if (!pack_count()) keeper_pack();        /* option 1: only the film and Live LUT that are on; a pack already on the card
                                                     (kept, or an interrupted update) stays */
         keeper_live_gx3();                       /* the Live LUT, a card LUT whose file is not on the card: as LUTnn.GX3 */
+        keeper_looks();                          /* 21 Dec (owner): the looks, all in memory anyway */
         cfg_write_now(); r = p_keeper_loader(); }  /* pack and settings: NOVA starts without them too */
     if (r == -3) return;
     if (r == 0) { kk_card = KC_CURRENT; kk_rescan = 1; }   /* the list follows the card's new pack (greyed films) */

@@ -17,6 +17,10 @@ SECTIONS { . = 0x822000;
   ASSERT(__data_load + (__data_end - __data_start) - 0x822000 <= 0xfd000, "G80: payload file > stage 1 read limit 0xfd000")
   .g80scratch 0x91d700 (NOLOAD) : { __g80scratch_start = .; *(.g80scratch) . = ALIGN(4); __g80scratch_end = .; }
   ASSERT(__g80scratch_end <= 0x91f000, "G80: .g80scratch overlaps the breadcrumbs at 0x91f000")
+  /* 21 Dec 2026: the breadcrumb page 0x91f000.. holds 16 words (fw.c BC); the rest takes NOLOAD objects that need no zeroing
+   * (ui.c hits). KP_PROBE builds put their log at 0x91f100 and keep these objects in BSS instead */
+  .g80bc 0x91f080 (NOLOAD) : { __g80bc_start = .; *(.g80bc) . = ALIGN(4); __g80bc_end = .; }
+  ASSERT(__g80bc_end <= 0x91f800, "G80: .g80bc overlaps .g80keep at 0x91f800")
   /* card keeper (21 Dec 2026): the Live LUT's own table (feat.c kk_live), in the free page above the breadcrumbs, below
    * postboot1 at 0x920000 (stage 1 only reads 0x822000..0x920000) */
   .g80keep 0x91f800 (NOLOAD) : { __g80keep_start = .; *(.g80keep) . = ALIGN(4); __g80keep_end = .; }
