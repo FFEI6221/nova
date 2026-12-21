@@ -448,8 +448,10 @@ int p_keeper_update(void)                         /* an older NOVA on this card 
 int p_card_has(const char *path) { if (p_fopen(path)) return 0; p_fclose(); return 1; }
 /* folders (21 Dec 2026): fs_mkdir = GX80 v1.2 0x2da8ce / G80 0x1eb15a, the wrapper after fs_remove (same path resolver
  * 0x2da7c0, then 0x2ba808 (volume, path, 0)); the firmware's own caller makes A:\LCD_PIC1 .. A:\TV_PIC2 with it and then
- * writes A:\TV_PIC2\%08d.DYC into them (G80 0x1f77fc: four calls, results ORed, 0 = all made). fs_is_dir 0x2da914:
- * nonzero = a folder (cube.c). */
+ * writes A:\TV_PIC2\%08d.DYC into them (G80 0x1f77fc: four calls, results ORed). fs_is_dir 0x2da914 (cube.c).
+ * Probe 21 Dec (MKPRB.TXT, 32 GB FAT32 card formatted in the camera): A:\NOVAMK1, a:\NOVAMK2 and A:\LUTS WERE made (files
+ * written into them and read back, chkdsk clean) but fs_mkdir returned 0x80000010 every time, also again on an existing
+ * folder (no harm), and fs_is_dir("\NOVAMK1") / ("\LUTS") returned 0 for existing folders: trust neither result. */
 int p_is_dir(const char *path) { if (!nova_fs_ok()) return 0; return ((int (*)(const char *))(0x2da914u | 1))(path) != 0; }
 int p_mkdir_rc(const char *path) { if (!nova_fs_ok()) return -1; return ((int (*)(const char *))(0x2da8ceu | 1))(path); }
 /* option 2, Tools > "Keep NOVA for swap/format" (was "Prepare card swap"): the card's other NOVA files go into the R1 arena (0x0c000000, the webcam's work area, free in
@@ -515,10 +517,11 @@ int p_keeper_write_prepared(int *lost)            /* 0 done (*lost = files not w
         kk_ent *e = &t->e[i]; const char *p = e->path;
         if (kk_hash_mem(KK_ARENA + e->off, e->len) != e->hash) { nl++; kk_wr_stat[1]++; continue; }
         if (e->user && p_card_has(p)) { kk_wr_stat[2]++; continue; }
-        if (p[3] == 'L' && p[4] == 'U' && p[5] == 'T' && p[6] == 'S' && p[7] == '\\') {
-            if (!dir) dir = p_is_dir("\\LUTS") ? 1 : p_mkdir_rc("A:\\LUTS") == 0 && p_is_dir("\\LUTS") ? 1 : -1;
-            if (dir < 0) { nl++; kk_wr_stat[3]++; continue; } }
-        int r = p_keeper_write(p, (const void *)(KK_ARENA + e->off), e->len); if (r) return r;
+        int cub = p[3] == 'L' && p[4] == 'U' && p[5] == 'T' && p[6] == 'S' && p[7] == '\\';
+        if (cub && !dir) { p_mkdir_rc("A:\\LUTS"); dir = 1; }   /* result not trusted (probe 21 Dec): the write tells */
+        int r = p_keeper_write(p, (const void *)(KK_ARENA + e->off), e->len);
+        if (r == -1 && cub) { nl++; kk_wr_stat[3]++; continue; }   /* no folder: this .cube lost, the rest goes on */
+        if (r) return r;
         kk_wr_stat[0]++;
     }
     *lost = nl; return 0;
