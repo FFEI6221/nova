@@ -197,7 +197,7 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 |---|---|---|
 | Card keeper edge tests | Card pulled during a copy (must retry); write-locked card (fails cleanly); Keep NOVA then swap to a blank card; a target card that already has LUT01.GX3 keeps it; exFAT card (> 32 GB) folder create | 20 min test |
 | Untested rows | None left (Live LUT long-list scrolling: owner 22 Dec, works). Auto level control off: hidden on the G80 (owner 22 Dec: F3 tone test, NOVA's byte changed nothing; the camera has its own Mic Level Adj. / Limiter) | camera test |
-| Clean-view guide lag | Going into clean view, the frame guide / darkening take ~1 s to catch up. Owner 22 Dec: acceptable for now | later |
+| Clean-view guide lag | Going into clean view, the frame guide / darkening took ~1 s to catch up. Owner 22 Dec (later builds): works | done |
 
 **Done since 1.0.11, 22 Dec (not released)**
 
