@@ -49,6 +49,7 @@ typedef struct { u32 key; glyph g; } nf_ent;
 #define NF_DATA  ((const u8 *)(NF_C_LO + 16 + 16 * NF_NENT + 8 * NF_MAXE))
 #define NF_DCAP  (NF_C_END - (NF_C_LO + 16 + 16 * NF_NENT + 8 * NF_MAXE))
 
+int nf_heavy = 0;                       /* 22 Dec: HUD tags (feat.c) draw heavier, as the camera's own ISO label: key bit 9 of size/bold */
 int nf_on = 0;                          /* Home AF/AE toggles (test phase; starts off: 22 Dec first cache build left NOVA's UI blank) */
 static int nf_state;                    /* 0 not checked, 1 ready, <0 refused (region in use) */
 static volatile int nf_busy;            /* a job is queued or running */
@@ -292,10 +293,10 @@ static u32 nf_job(u32 a0, u32 a1, u32 a2, u32 a3)
         u32 key = nf_q[nf_qt % NF_QN];
         nf_ent *e = nf_find(key, 0);
         if (e && e->g.off == NF_PEND) {
-            u32 cp = key & NF_CPMASK, sb = key >> 21, size = sb >> 1, bold = sb & 1; glyph g;
+            u32 cp = key & NF_CPMASK, sb = key >> 21, size = (sb >> 1) & 255, bold = sb & 1; glyph g;
             if (!nf_has(cp)) { e->g.w = 0; e->g.adv16 = 0; e->g.off = NF_MISS; }
             else {
-                int bold256 = bold ? (int)size * 256 / 28 : 0;
+                int bold256 = sb >> 9 ? (int)size * 256 / 14 : bold ? (int)size * 256 / 28 : 0;
                 int adv = nf_outline(h, (u16)cp, (int)size);
                 if (adv < 0 || adv > 0xfff0) { e->g.w = 0; e->g.adv16 = 0; e->g.off = NF_MISS; nf_qt++; continue; }
                 if (nf_raster(&g, bold256) < 0) { NF_H->full = 1; break; }
@@ -347,6 +348,7 @@ static int nf_text16(const font *f, int x, int ytop, const char *s, u32 c, int t
     if (NF_H->full && !nf_busy) nf_reset();
     int sb = nf_slot(f); if (sb < 0) return -1;
     if (sb == 0) { nf_kick(); return -1; }                   /* baseline not measured yet */
+    if (nf_heavy) sb |= 512;
     const char *p = s; int ok = 1;
     while (*p) {
         unsigned cp = next_cp(&p); u32 key = (cp & NF_CPMASK) | (u32)sb << 21;

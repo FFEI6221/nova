@@ -1309,10 +1309,20 @@ void feat_draw_tags(int w, const char *b, int hol)
 }
 void feat_draw_tag(int x, int y, int w, int h, const char *t, int hollow)   /* hollow: on but not acting (greyed, like Lumix) */
 {
+#if defined(NOVA_G80) && NATFONT_TEST
+    extern int nf_heavy; nf_heavy = 1;                                      /* camera font: heavy, like the camera's own ISO label */
+#endif
     if (hollow) { g_fill(x, y, w, h, RGB(150, 150, 150)); g_fill(x + 1, y + 1, w - 2, h - 2, RGBA(16, 16, 16, 200));
-                  g_textb_c(&F_SM, x + w / 2, y + h - 4, t, RGB(165, 165, 165), 0); return; }
+                  g_textb_c(&F_SM, x + w / 2, y + h - 4, t, RGB(165, 165, 165), 0);
+#if defined(NOVA_G80) && NATFONT_TEST
+                  nf_heavy = 0;
+#endif
+                  return; }
     g_fill(x, y, w, h, RGB(10, 10, 10)); g_fill(x + 1, y + 1, w - 2, h - 2, RGB(242, 242, 242));
     g_textb_c(&F_SM, x + w / 2, y + h - 4, t, RGB(15, 15, 15), 0);
+#if defined(NOVA_G80) && NATFONT_TEST
+    nf_heavy = 0;
+#endif
 }
 static int ev_digits(const font *f, int x, int ctop, int cap, const char *s, int draw)   /* left x, cap top ctop; returns width */
 {
