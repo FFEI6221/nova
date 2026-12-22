@@ -110,7 +110,6 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 |---|---|---|
 | Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | **No visible effect** (14 Dec). Suspect: the G80 Photo Style tables hold more styles (Cinelike built in) |
 | Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
-| Auto level control off | Record a clip with loud then quiet sound; on = the quiet part stays quiet (no pumping) | not yet |
 | Live LUT long-list scrolling | Taken from upstream PR #33, model-independent. Put more LUTs on the card than fit on one screen; scroll to the last one | not yet |
 | Screenshot | Test builds only; not in the normal build | — |
 
@@ -198,7 +197,7 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | Item | What | Estimate |
 |---|---|---|
 | Card keeper edge tests | Card pulled during a copy (must retry); write-locked card (fails cleanly); Keep NOVA then swap to a blank card; a target card that already has LUT01.GX3 keeps it; exFAT card (> 32 GB) folder create | 20 min test |
-| Untested rows | Auto level control off (test: 1 kHz tone file ALCTEST.WAV through the mic input, Zoom F3 line out), Live LUT scrolling (30 LUTs on the card) | camera tests |
+| Untested rows | Live LUT scrolling (30 LUTs on the card). Auto level control off: hidden on the G80 (owner 22 Dec: F3 tone test, NOVA's byte changed nothing; the camera has its own Mic Level Adj. / Limiter) | camera test |
 | Clean-view guide lag | Going into clean view, the frame guide / darkening take ~1 s to catch up. Owner 22 Dec: acceptable for now | later |
 
 **Done since 1.0.11, 22 Dec (not released)**
