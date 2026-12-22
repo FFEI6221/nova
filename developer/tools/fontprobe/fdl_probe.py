@@ -4,7 +4,7 @@
 usage: python fdl_probe.py [DECRYPTED_DIR]   (default firmware/preserved/g80_decrypted)
 
 Header (offsets from the "FDL Font" magic), as far as decoded on 22 Dec 2026:
-  +0x22 u32 A, +0x26 u32 B (range count, may overshoot: the table ends where ranges stop ascending),
+  +0x22 u32 A, +0x26 u32 B (NOT the range count: it over- and undercounts; the table ends where ranges stop ascending),
   +0x2a u32 C, +0x2e u32 D: character map at +D+0x16 = B x {u16 first, u16 last, u16 first glyph index}.
 Small fonts (Thai/Arabic/Devanagari) use a header variant (A == C == E) whose map still sits at +D+0x16.
 Glyph data is NOT decoded: Thai glyphs ~0x100-0x180 bytes (24-bit offset table), CJK ~50 bytes (compressed)."""
@@ -23,10 +23,12 @@ def fonts(blob):
     while (o := blob.find(b'FDL Font', i)) >= 0:
         i = o + 8
         A, B, C, D, E = struct.unpack_from('<5I', blob, o + 0x22)
-        if B > 5000 or o + D + 0x16 + 6 * B > len(blob):
+        if B > 5000 or o + D + 0x16 > len(blob):
             continue
         ranges = []
-        for k in range(B):
+        for k in range(0x10000):                 # B is not the length: read until the ranges stop ascending
+            if o + D + 0x16 + 6 * k + 6 > len(blob):
+                break
             lo, hi, g = struct.unpack_from('<3H', blob, o + D + 0x16 + 6 * k)
             if lo > hi or (ranges and ranges[-1][1] >= lo):
                 break

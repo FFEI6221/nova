@@ -11,9 +11,9 @@ Nine fonts in DynaComware's "FDL Font" format (the engine NOVA's S9 theme alread
 | Where | Codes | Contents |
 |---|---|---|
 | postboot1 @0x17a600 | 2245 | Main UI font: Latin + Latin Extended, Vietnamese, Greek, Cyrillic, all hiragana (89) and katakana (90), fullwidth forms, symbols. Resident in RAM (found in `g80_postboot_ram.bin`). |
-| osdover @0x12b4ec (1 MB) | 21107 | CJK ideographs, 20910 = the whole CJK Unified block. Covers all 3059 JIS level-1 kanji and every camera term tested (設定 撮影 露出 感度 絞り 焦点距離 …). |
-| osdover @0x19ac0 | 2817 | 2813 ideographs, 819/3059 JIS level 1 (a regional variant subset, presumably Chinese shapes). |
-| osdover @0x228fd0 | 1508 | 1389 ideographs + punctuation (another variant subset). |
+| osdover @0x228fd0 (0x7d13e B) | 6713 | **Japanese** (loaded for camera language 0): all JIS level-1 and level-2 kanji, no kana (kana come from the main UI font). Every camera term tested is present (設定 撮影 露出 感度 絞り 焦点距離 …). |
+| osdover @0x12b4ec (1 MB) | 21107 | Simplified Chinese: 20910 ideographs = the whole CJK Unified block. |
+| osdover @0x19ac0 | 13170 | Traditional Chinese. |
 | osdover @0x2a6110 | 11267 | Korean: all 11172 Hangul syllables. |
 | osdover @0x000000 / @0xdce10 / @0x123b74 | 699 / 726 / 183 | Arabic, Devanagari, Thai. |
 
@@ -21,19 +21,32 @@ So character coverage is not a blocker: every script the camera's menus use is t
 
 ## Format, as far as decoded
 
-- Header (offsets from the magic): `+0x26` u32 range count (can overshoot; the table ends where ranges stop
-  ascending), `+0x2e` u32 D: character map at `+D+0x16` = {u16 first, u16 last, u16 first glyph index} per range.
+- Header (offsets from the magic): `+0x26` u32 is NOT the range count (it over- and undercounts; corrected 22 Dec:
+  read until the ranges stop ascending), `+0x2e` u32 D: character map at `+D+0x16` = {u16 first, u16 last, u16 first glyph index} per range.
 - Thai font: 24-bit glyph offsets, 0x100–0x180 bytes per glyph (plain outlines).
 - CJK fonts: ~50 bytes per glyph on average: compressed (likely stroke/component based). **Not decoded.**
+
+## How the camera loads them (static trace, 22 Dec; high confidence unless noted)
+
+- `font_load(idx)`: G80 postboot1 0x94118e (GX80 0x93d272) copies the font for the current UI language with the flash
+  copy routine `copy(src, dst, len)` G80 program 0x1d1296 (GX80 0x2c0696), source window 0x41020000 + osdover offset
+  (GX80 0x41000000), into ONE fixed 1 MB buffer: G80 0x520ed00..0x530ecff (GX80 0x520cd00). The buffer's last byte
+  caches the resident font index. String tables load just before it from 0x51dcd00 with the same routine.
+- Chosen by UI language at boot / GUI init / language change, never per glyph; one font resident at a time; Latin,
+  Cyrillic and Greek languages load nothing. Language -> font table: G80 postboot1 0x9afee2.
+- So with a Latin camera language the buffer is idle: NOVA could copy the Japanese font into it (src 0x41248fd0,
+  len 0x7d13e) for zero extra RAM. The copy routine blocks on a lock, callable from task context (medium confidence).
+  Unproven: that the engine reads it in place, how the engine learns the buffer address.
+- Earlier live dumps (0x1d00000-0x2100000, 0x2100000-0x3400000, 0x3a00000-0x3e00000) never covered 0x520ed00: that is
+  why they showed no fonts. Live check, camera set to Japanese: `g80_ram_dump.py --probe 0x520ed00 8` (control:
+  0x51dcd00): expect "FDL Font", 0x530ecff == font index, bytes equal to osdover[0x228fd0:].
 
 ## Open before option 2 ("native font rendering") is real
 
 1. **Glyph decoding**: reverse the FDL glyph format from the firmware's own path builder (`orig_path`, GX80 1.2
    0x95d144; G80 address not mapped yet), or run that function in an emulator and capture the outlines it hands to
    `vgAppendPathData` (`FW_VG_APPEND`). Either is several days of work.
-2. **Where osdover lives at run time**: none of the osdover fonts appear in the live RAM dumps we have
-   (0x1d00000–0x2100000, 0x2100000–0x3400000, 0x3a00000–0x3e00000). It may load only the current language's font, or sit
-   outside those ranges. Needs a live search on the camera.
+2. **Run-time location**: traced (see above); confirm once with the live probe on a camera set to Japanese.
 3. **Sharpness at HUD sizes** and **first-draw cost** (Smooth ISO stutter lesson): measure once glyphs decode.
 4. **Look**: replacing Barlow is a design decision (owner's call), possibly only for non-Latin languages.
 
