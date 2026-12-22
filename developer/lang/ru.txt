@@ -955,3 +955,338 @@ Auto (camera)
 
 Webcam: camera HUD (experimental)
 = Веб-камера: HUD (эксперимент.)
+
+# 22 Dec 2026: strings added by the G80 port (1.0.x-g80). Machine translation, marked "=?": review by a native speaker welcome.
+
+Copy NOVA to this card
+=? Копировать NOVA на карту
+
+From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format
+=? Из памяти: NOVA, ваши настройки и включённые плёнка и LUT. Для других плёнок нужен Хранить NOVA для смены/формат.
+
+Update NOVA on this card
+=? Обновить NOVA на карте
+
+This card has an older NOVA. Replaces it with this one; the card keeps its settings and films
+=? На карте старая NOVA. Заменяет её этой; карта сохраняет свои настройки и плёнки
+
+Not on card
+=? Нет на карте
+
+Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN
+=? Нет на этой карте: Инструменты > Хранить NOVA для смены/формат. или скопируйте NOVALUTS.BIN
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage, in colour. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Только JPEG (RAW не трогается), через этап зерна Грубый монохром камеры, в цвете. Сначала пробуйте одиночные кадры: длинные серии могут его пропустить; в Exif может быть Грубый монохром
+
+Native-like
+=? Как в камере
+
+50 Hz mains
+=? Сеть 50 Hz
+
+60 Hz mains
+=? Сеть 60 Hz
+
+Camera
+=? Камера
+
+Angle
+=? Угол
+
+Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. 
+=? Творч. видео S / M: выдержка 1/частота, поэтому свет и экраны не дают полос; камера по-прежнему показывает свою Tv. 
+
+50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there
+=? Сеть 50 Hz (EU): 100 или 50 Hz. Сеть 60 Hz (US): 120 или 60 Hz. 1080 30p / 60p экспонирует не дольше 1/60: там используйте 100 или 120 Hz
+
+25p / 50p: not offered for this camera's region
+=? 25p / 50p: недоступно для региона камеры
+
+Switch the camera off and on to apply
+=? Выключите и включите камеру для применения
+
+Open Gate
+=? Open Gate
+
+Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
+=? Более высокое 4K-видео. 4:3 3328x2496 при 24p (Кроп или Весь сенсор) и 25/30p (Весь сенсор). 3:2 3504x2336 при 30p (Кроп). Частота кадров из Кач-во зап. 4K (MP4); Формат кадра камеры игнорируется. Новые клипы также воспроизводятся в камере
+
+Image Area
+=? Область кадра
+
+Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
+=? Кроп: с передискретизацией, детализация 4K (4:3 1.11x при 24p, 3:2 1.21x при 30p). Весь сенсор 2.3K: весь сенсор, каждый 2-й пиксель, чуть детальнее FHD, апскейл до 4K. Авто: Кроп где возможно, иначе Весь сенсор 2.3K. Не действует, если Open Gate Выкл
+
+Open gate tag
+=? Метка open gate
+
+Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle
+=? Метка GATE в live view, слева вверху: формат и 2.3K или кроп-фактор. Пауза: контурная метка и причина на 3 с в центре
+
+4K 24p full width
+=? 4K 24p полная ширина
+
+Frame rates
+=? Частоты кадров
+
++ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p
+=? + 25p / 50p добавляет режимы PAL в Кач-во зап. после перезапуска. Тогда NOVA Installer требует запуск DISPLAY + AF/AE LOCK + RIGHT (диск на P), а NOVA Webcam требует 30p / 60p
+
+Shutter
+=? Затвор
+
+Shutter mode
+=? Режим затвора
+
+Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180° = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed
+=? Камера: собственный затвор камеры. Угол: NOVA держит угол затвора при любой частоте кадров (180° = открыт полкадра, киношный вид; только MP4). Synchro Scan: точная частота затвора для экранов и LED-стен. Творч. видео S / M; камера показывает ближайшую стандартную выдержку
+
+Shutter angle
+=? Угол затвора
+
+Angle mode. 180°: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8°: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)
+=? Режим угла. 180°: затвор открыт полкадра (1/50 при 25p, 1/100 при 50p). 172.8°: 1/50 при 24p. Задний диск переключает углы (заблокирован при записи). С включённым Без мерцания берётся ближайший угол без мерцания (в скобках)
+
+Preset
+=? Пресет
+
+One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure
+=? Один шаг к обычным частотам. Сеть 50 Hz (EU): 100 Hz или 50 Hz в 4K 24p / 25p. Сеть 60 Hz (US): 120 Hz или 60 Hz. Со Smooth ISO выдержка на экране остаётся 1/частота, а диск EC задаёт экспозицию
+
+Flicker-safe
+=? Без мерцания
+
+Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel
+=? Ваша сеть: свет мерцает с двойной частотой. Угол: ближайший угол без мерцания. Synchro Scan: Выкл = задний диск остаётся на 1/частота; сеть 50 / 60 Hz = задний диск перебирает выдержки без мерцания: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Европа, большая часть Азии, Африка, Австралия, большая часть Юж. Америки, восток Японии. 60 Hz: Сев. Америка, Бразилия, Корея, Тайвань, Филиппины, запад Японии. Диск EC, заданный как Задний, переходит на передний
+
+White
+=? Белый
+
+Red
+=? Красный
+
+Green
+=? Зелёный
+
+Blue
+=? Синий
+
+Grey
+=? Серый
+
+Guide colour
+=? Цвет рамки
+
+Colour of the frame guide and safe-area lines
+=? Цвет рамки кадрирования и линий безопасной зоны
+
+Darkens the area the frame guide crops away, under the camera's icons
+=? Затемняет область, отсекаемую рамкой кадрирования, под значками камеры
+
+Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker
+=? Рамка безопасной зоны вещания. С включённой рамкой кадрирования лежит внутри неё (16:9 + 9:16: внутри 16:9). Трети и метка центра: используйте Контр. линии / Маркер центра камеры
+
+Auto
+=? Авто
+
+Manual
+=? Ручной
+
+Slow
+=? Медленно
+
+Normal
+=? Обычно
+
+Fast
+=? Быстро
+
+Very fast
+=? Оч. быстро
+
+Reversed
+=? Обратное
+
+Rear
+=? Задний
+
+Front
+=? Передний
+
+Smooth ISO (Creative Video M)
+=? Smooth ISO (Творч. видео M)
+
+Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400); the NOVA readout shows the real ISO, the camera's ISO stays your setting. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. EC wheel sets the EC (1/3 EV a click); with Synchro Scan on the shutter display stays at 1/hz
+=? Авто: NOVA меняет усиление мелкими шагами, держа экспозицию (ISO 200 до Авто-ISO макс. (видео), не выше 6400); показания NOVA дают реальное ISO, ISO камеры остаётся вашим. Ручной: ваше ISO плюс экспокоррекция, каждый щелчок — плавный переход вместо скачка. Компенсация экспоз. в M задаёт EC. Диск EC задаёт EC (1/3 EV за щелчок); с Synchro Scan выдержка на экране остаётся 1/hz
+
+EC wheel
+=? Диск EC
+
+Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal
+=? Какой диск — экспокоррекция (1/3 EV за щелчок) при работе Smooth ISO. Задний: выдержка не меняется. Передний: диафрагма не меняется (кольцо объектива или Выкл для её смены). Также с Synchro Scan. Без Smooth ISO диски работают как обычно
+
+EC wheel direction
+=? Направление диска EC
+
+Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens
+=? Обычное: поворот вправо затемняет, как короче выдержка или меньше диафрагма. Обратное: поворот вправо осветляет
+
+EC wheel range
+=? Диапазон диска EC
+
+How far the EC wheel goes either way
+=? Насколько далеко диск EC идёт в каждую сторону
+
+Auto transition speed
+=? Скорость Авто-перехода
+
+Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more
+=? Smooth ISO Авто: как быстро ISO следует за сменой света. Медленно — мягче всего; Оч. быстро — около 2 EV в секунду (30p), переход может быть заметнее
+
+Manual transition time
+=? Время ручн. перехода
+
+Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve
+=? Smooth ISO Ручной: сколько длится одно изменение экспозиции (мягкий старт и стоп, как скорость AE-перехода у кинокамер). Щелчки во время перехода вливаются в ту же кривую
+
+HUD style
+=? Стиль HUD
+
+Nova: NOVA's pills and tags. Native-like: one column of white LOOK / LUT / GATE / SYNC tags at the left, like the camera's ISO tag
+=? Nova: плашки и метки NOVA. Как в камере: один столбец белых меток LOOK / LUT / GATE / SYNC слева, как метка ISO камеры
+
+NOVA on this card
+=? NOVA на этой карте
+
+Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched
+=? Нет: копирует на карту NOVA, её загрузчик, настройки и включённые плёнку и LUT. Старая: заменяет её этой NOVA, карта сохраняет настройки и плёнки. Более новая NOVA на карте не трогается
+
+Keep NOVA for swap/format
+=? Хранить NOVA для смены/формат.
+
+Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back
+=? Не форматирует. Держит в памяти плёнки, языки и темы NOVA, ваши LUT, образы и файлы настроек камеры; после смены или форматирования они вернутся
+
+False colour
+=? Ложные цвета
+
+Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)
+=? Лимиты Авто-ISO заданы (оставьте верхний лимит ISO камеры на AUTO)
+
+Sensor 
+=? Сенсор 
+
+, every 2nd pixel
+=? , каждый 2-й пиксель
+
+Detail 
+=? Детали 
+
+File 
+=? Файл 
+
+ upscaled
+=?  апскейл
+
+NOT ON CARD
+=? НЕТ НА КАРТЕ
+
+every 2nd pixel
+=? каждый 2-й пиксель
+
+Shutter angle: MP4 only
+=? Угол затвора: только MP4
+
+Synchro Scan: too low for this mode, use 
+=? Synchro Scan: мало для режима, нужно 
+
+ Hz or more
+=?  Hz или больше
+
+No False colour LUT
+=? Нет LUT ложных цветов
+
+False colour off
+=? Ложные цвета выкл.
+
+False colour on
+=? Ложные цвета вкл.
+
+Synchro Scan: 
+=? Synchro Scan: 
+
+Synchro Scan: CV S / M only
+=? Synchro Scan: только CV S / M
+
+Ready
+=? Готово
+
+Lost
+=? Потеряно
+
+Start
+=? Старт
+
+Missing
+=? Нет
+
+Older
+=? Старая
+
+Current
+=? Текущая
+
+Newer
+=? Новее
+
+Other
+=? Другая
+
+Ready, 
+=? Готово, 
+
+ file left
+=?  файл остался
+
+ files left
+=?  файлов осталось
+
+Ready: swap/format
+=? Готово: смена/формат.
+
+No files to keep
+=? Нет файлов для хранения
+
+Live view needed
+=? Нужен live view
+
+NOVA update failed
+=? Ошибка обновления NOVA
+
+NOVA updated
+=? NOVA обновлена
+
+NOVA is up to date
+=? NOVA актуальна
+
+Newer NOVA: kept
+=? Новая NOVA: оставлена
+
+No NOVA card
+=? Нет карты NOVA
+
+NOVA copied, 
+=? NOVA скопирована, 
+
+ lost
+=?  потеряно
+
+NOVA copy failed
+=? Ошибка копирования NOVA
+
+NOVA + files copied
+=? NOVA + файлы скопированы
+
+NOVA copied
+=? NOVA скопирована

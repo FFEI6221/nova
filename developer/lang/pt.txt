@@ -955,3 +955,338 @@ Auto (camera)
 
 Webcam: camera HUD (experimental)
 = Webcam: HUD da câmara (experimental)
+
+# 22 Dec 2026: strings added by the G80 port (1.0.x-g80). Machine translation, marked "=?": review by a native speaker welcome.
+
+Copy NOVA to this card
+=? Copiar NOVA para este cartão
+
+From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format
+=? Da memória: NOVA, as suas definições e o filme e a LUT ativos. Outros filmes precisam de Manter NOVA (troca/formatar)
+
+Update NOVA on this card
+=? Atualizar NOVA neste cartão
+
+This card has an older NOVA. Replaces it with this one; the card keeps its settings and films
+=? Este cartão tem um NOVA mais antigo. É substituído por este; o cartão mantém as suas definições e filmes
+
+Not on card
+=? Não está no cartão
+
+Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN
+=? Não está neste cartão: use Ferramentas > Manter NOVA (troca/formatar), ou copie NOVALUTS.BIN
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage, in colour. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Só fotos JPEG (RAW intactas), através da etapa de grão Monocromático áspero da câmara, a cores. Experimente primeiro fotos simples: rajadas longas podem perdê-lo; o Exif pode indicar Monocromático áspero
+
+Native-like
+=? Como a câmara
+
+50 Hz mains
+=? Rede de 50 Hz
+
+60 Hz mains
+=? Rede de 60 Hz
+
+Camera
+=? Câmara
+
+Angle
+=? Ângulo
+
+Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. 
+=? Vídeo criativo S / M: obturador 1/frequência, sem bandas de luzes e ecrãs; a câmara continua a mostrar a sua própria Tv. 
+
+50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there
+=? Rede de 50 Hz (UE): 100 ou 50 Hz. Rede de 60 Hz (EUA): 120 ou 60 Hz. 1080 30p / 60p expõem 1/60 no máximo: use aí 100 ou 120 Hz
+
+25p / 50p: not offered for this camera's region
+=? 25p / 50p: não disponível para a região desta câmara
+
+Switch the camera off and on to apply
+=? Desligue e ligue a câmara para aplicar
+
+Open Gate
+=? Open Gate
+
+Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
+=? Vídeo 4K mais alto. 4:3 3328x2496 a 24p (Recorte ou Sensor completo) e 25/30p (Sensor completo). 3:2 3504x2336 a 30p (Recorte). Fotogramas conforme a Qualidade de gravação 4K (MP4); o Aspeto da câmara é ignorado. Os clips novos também são reproduzidos na câmara
+
+Image Area
+=? Área de imagem
+
+Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
+=? Recorte: sobreamostrado, detalhe 4K (4:3 1,11x a 24p, 3:2 1,21x a 30p). Sensor completo 2.3K: todo o sensor, um píxel em cada 2, um pouco mais de detalhe que FHD, ampliado para 4K. Auto: Recorte quando possível, senão Sensor completo 2.3K. Sem efeito com Open Gate desligado
+
+Open gate tag
+=? Etiqueta open gate
+
+Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle
+=? Etiqueta GATE na imagem ao vivo, em cima à esquerda: aspeto e 2.3K ou fator de recorte. Em pausa: etiqueta em contorno e o motivo durante 3 s ao centro
+
+4K 24p full width
+=? 4K 24p largura total
+
+Frame rates
+=? Fotogramas por segundo
+
++ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p
+=? + 25p / 50p acrescenta os modos PAL à Qualidade de gravação após reiniciar. Depois o NOVA Installer precisa do arranque DISPLAY + AF/AE LOCK + DIREITA (seletor em P), e o NOVA Webcam precisa de 30p / 60p
+
+Shutter
+=? Obturador
+
+Shutter mode
+=? Modo do obturador
+
+Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180° = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed
+=? Câmara: o obturador da própria câmara. Ângulo: o NOVA mantém um ângulo de obturador em qualquer cadência (180° = aberto metade do fotograma, o visual de cinema; só MP4). Synchro Scan: uma frequência de obturador exata, para ecrãs e paredes LED. Vídeo criativo S / M; a câmara continua a mostrar a velocidade padrão mais próxima
+
+Shutter angle
+=? Ângulo do obturador
+
+Angle mode. 180°: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8°: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)
+=? Modo ângulo. 180°: obturador aberto metade do fotograma (1/50 a 25p, 1/100 a 50p). 172.8°: 1/50 a 24p. O seletor traseiro percorre os ângulos (bloqueado durante a gravação). Com Sem cintilação ligado usa-se o ângulo sem cintilação mais próximo (entre parênteses)
+
+Preset
+=? Predefinição
+
+One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure
+=? Um passo para as frequências habituais. Rede de 50 Hz (UE): 100 Hz, ou 50 Hz em 4K 24p / 25p. Rede de 60 Hz (EUA): 120 Hz, ou 60 Hz. Com ISO suave a velocidade mostrada fica em 1/frequência e o seletor EC define a exposição
+
+Flicker-safe
+=? Sem cintilação
+
+Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel
+=? A sua rede elétrica: as luzes cintilam ao dobro. Ângulo: o ângulo sem cintilação mais próximo. Synchro Scan: Desl. = o seletor traseiro fica em 1/frequência; Rede de 50 / 60 Hz = o seletor traseiro percorre velocidades que nunca cintilam: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europa, maior parte da Ásia, África, Austrália, maior parte da América do Sul, leste do Japão. 60 Hz: América do Norte, Brasil, Coreia, Taiwan, Filipinas, oeste do Japão. Um seletor EC em Traseiro passa para o seletor frontal
+
+White
+=? Branco
+
+Red
+=? Vermelho
+
+Green
+=? Verde
+
+Blue
+=? Azul
+
+Grey
+=? Cinzento
+
+Guide colour
+=? Cor da guia
+
+Colour of the frame guide and safe-area lines
+=? Cor da moldura de enquadramento e das linhas da área segura
+
+Darkens the area the frame guide crops away, under the camera's icons
+=? Escurece a zona que a moldura de enquadramento corta, por baixo dos ícones da câmara
+
+Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker
+=? Moldura de área segura de difusão. Com uma moldura de enquadramento ligada, fica dentro dessa moldura (16:9 + 9:16: dentro da 16:9). Terços e marca central: use Linha guia / Marcador central da câmara
+
+Auto
+=? Auto
+
+Manual
+=? Manual
+
+Slow
+=? Lenta
+
+Normal
+=? Normal
+
+Fast
+=? Rápida
+
+Very fast
+=? Muito rápida
+
+Reversed
+=? Invertido
+
+Rear
+=? Traseiro
+
+Front
+=? Frontal
+
+Smooth ISO (Creative Video M)
+=? ISO suave (Vídeo criativo M)
+
+Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400); the NOVA readout shows the real ISO, the camera's ISO stays your setting. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. EC wheel sets the EC (1/3 EV a click); with Synchro Scan on the shutter display stays at 1/hz
+=? Auto: o NOVA move o ganho em passos mínimos para manter a exposição (ISO 200 até ISO auto máx. (vídeo), no máximo 6400); a leitura do NOVA mostra a ISO real, a ISO da câmara fica na sua definição. Manual: a sua ISO mais a compensação de exposição, cada clique uma transição suave em vez de um salto. Comp. exposição em M define a EC. O seletor EC define a EC (1/3 EV por clique); com Synchro Scan ligado a velocidade mostrada fica em 1/hz
+
+EC wheel
+=? Seletor EC
+
+Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal
+=? Que seletor faz a compensação de exposição (1/3 EV por clique) enquanto o ISO suave funciona. Traseiro: o obturador fica onde está. Frontal: a abertura fica fixa (use o anel da objetiva, ou Desl. para a mudar). Também com Synchro Scan ligado. Sem ISO suave os seletores funcionam normalmente
+
+EC wheel direction
+=? Sentido do seletor EC
+
+Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens
+=? Normal: rodar para a direita escurece, como um obturador mais rápido ou uma abertura menor. Invertido: rodar para a direita clareia
+
+EC wheel range
+=? Alcance do seletor EC
+
+How far the EC wheel goes either way
+=? Até onde vai o seletor EC para cada lado
+
+Auto transition speed
+=? Velocidade transição Auto
+
+Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more
+=? ISO suave Auto: a rapidez com que a ISO segue uma mudança de luz. Lenta é a mais suave; Muito rápida segue cerca de 2 EV por segundo (30p) e a mudança pode notar-se mais
+
+Manual transition time
+=? Tempo transição Manual
+
+Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve
+=? ISO suave Manual: quanto dura uma mudança de exposição (início e fim suaves, como a velocidade de transição AE nas câmaras de cinema). Cliques durante uma transição juntam-se à mesma curva
+
+HUD style
+=? Estilo do HUD
+
+Nova: NOVA's pills and tags. Native-like: one column of white LOOK / LUT / GATE / SYNC tags at the left, like the camera's ISO tag
+=? Nova: as pílulas e etiquetas do NOVA. Como a câmara: uma coluna de etiquetas brancas LOOK / LUT / GATE / SYNC à esquerda, como a etiqueta ISO da câmara
+
+NOVA on this card
+=? NOVA neste cartão
+
+Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched
+=? Em falta: copia para este cartão o NOVA, o seu carregador, as definições e o filme e a LUT ativos. Antigo: substitui-o por este NOVA, o cartão mantém as definições e filmes. Um NOVA mais recente no cartão nunca é tocado
+
+Keep NOVA for swap/format
+=? Manter NOVA (troca/formatar)
+
+Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back
+=? Não formata. Guarda em memória os filmes, línguas e temas do NOVA e os seus ficheiros de LUT, looks e definições da câmara; após uma troca ou formatação voltam
+
+False colour
+=? Falsa cor
+
+Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)
+=? Limites de ISO auto definidos (mantenha em AUTO o limite superior ISO da câmara)
+
+Sensor 
+=? Sensor 
+
+, every 2nd pixel
+=? , um píxel em cada 2
+
+Detail 
+=? Detalhe 
+
+File 
+=? Ficheiro 
+
+ upscaled
+=?  ampliado
+
+NOT ON CARD
+=? NÃO ESTÁ NO CARTÃO
+
+every 2nd pixel
+=? um píxel em cada 2
+
+Shutter angle: MP4 only
+=? Ângulo do obturador: só MP4
+
+Synchro Scan: too low for this mode, use 
+=? Synchro Scan: baixo demais para este modo, use 
+
+ Hz or more
+=?  Hz ou mais
+
+No False colour LUT
+=? Sem LUT de falsa cor
+
+False colour off
+=? Falsa cor desl.
+
+False colour on
+=? Falsa cor lig.
+
+Synchro Scan: 
+=? Synchro Scan: 
+
+Synchro Scan: CV S / M only
+=? Synchro Scan: só VC S / M
+
+Ready
+=? Pronto
+
+Lost
+=? Perdido
+
+Start
+=? Início
+
+Missing
+=? Em falta
+
+Older
+=? Antigo
+
+Current
+=? Atual
+
+Newer
+=? Mais recente
+
+Other
+=? Outro
+
+Ready, 
+=? Pronto, 
+
+ file left
+=?  ficheiro restante
+
+ files left
+=?  ficheiros restantes
+
+Ready: swap/format
+=? Pronto: troca/formatar
+
+No files to keep
+=? Sem ficheiros a guardar
+
+Live view needed
+=? Precisa da imagem ao vivo
+
+NOVA update failed
+=? Falha ao atualizar NOVA
+
+NOVA updated
+=? NOVA atualizado
+
+NOVA is up to date
+=? NOVA está atualizado
+
+Newer NOVA: kept
+=? NOVA mais recente: mantido
+
+No NOVA card
+=? Cartão sem NOVA
+
+NOVA copied, 
+=? NOVA copiado, 
+
+ lost
+=?  perdidos
+
+NOVA copy failed
+=? Falha ao copiar NOVA
+
+NOVA + files copied
+=? NOVA + ficheiros copiados
+
+NOVA copied
+=? NOVA copiado

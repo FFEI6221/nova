@@ -955,3 +955,338 @@ Auto (camera)
 
 Webcam: camera HUD (experimental)
 = Webcam: kameran HUD (kokeellinen)
+
+# 22 Dec 2026: strings added by the G80 port (1.0.x-g80). Machine translation, marked "=?": review by a native speaker welcome.
+
+Copy NOVA to this card
+=? Kopioi NOVA tälle kortille
+
+From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format
+=? Muistista: NOVA, asetuksesi sekä käytössä oleva filmi ja LUT. Muut filmit vaativat Säilytä NOVA vaihtoon/alustukseen
+
+Update NOVA on this card
+=? Päivitä NOVA tällä kortilla
+
+This card has an older NOVA. Replaces it with this one; the card keeps its settings and films
+=? Kortilla on vanhempi NOVA. Korvaa sen tällä; kortti säilyttää asetuksensa ja filminsä
+
+Not on card
+=? Ei kortilla
+
+Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN
+=? Ei tällä kortilla: käytä Työkalut > Säilytä NOVA vaihtoon/alustukseen, tai kopioi NOVALUTS.BIN
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage, in colour. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Vain JPEG-kuvat (RAW koskematon), kameran Karkea mustavalko -raevaiheen kautta, värillisenä. Kokeile ensin yksittäiskuvia: pitkät sarjat voivat ohittaa sen; Exif voi näyttää Karkea mustavalko
+
+Native-like
+=? Kameran tyylinen
+
+50 Hz mains
+=? 50 Hz verkko
+
+60 Hz mains
+=? 60 Hz verkko
+
+Camera
+=? Kamera
+
+Angle
+=? Kulma
+
+Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. 
+=? Luova video S / M: suljin 1/taajuus, joten valot ja näytöt eivät raidoita; kamera näyttää yhä oman Tv-arvonsa. 
+
+50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there
+=? 50 Hz verkko (EU): 100 tai 50 Hz. 60 Hz verkko (US): 120 tai 60 Hz. 1080 30p / 60p valottaa enintään 1/60: käytä siinä 100 tai 120 Hz
+
+25p / 50p: not offered for this camera's region
+=? 25p / 50p: ei tarjolla tämän kameran alueella
+
+Switch the camera off and on to apply
+=? Käynnistä kamera uudelleen ottaaksesi käyttöön
+
+Open Gate
+=? Open Gate
+
+Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
+=? Korkeampi 4K-video. 4:3 3328x2496 24p:llä (Rajaus tai Koko kenno) ja 25/30p:llä (Koko kenno). 3:2 3504x2336 30p:llä (Rajaus). Kuvataajuus Tallennuslaadun 4K (MP4) mukaan; kameran Kuvasuhde-asetus ohitetaan. Uudet leikkeet toistuvat myös kamerassa
+
+Image Area
+=? Kuva-ala
+
+Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
+=? Rajaus: ylinäytteistetty, 4K-tarkkuus (4:3 1.11x 24p:llä, 3:2 1.21x 30p:llä). Koko kenno 2.3K: koko kenno, joka 2. pikseli, hieman tarkempi kuin FHD, skaalattu 4K:ksi. Auto: Rajaus kun mahdollista, muuten Koko kenno 2.3K. Ei vaikutusta, kun Open Gate on Pois
+
+Open gate tag
+=? Open gate -tagi
+
+Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle
+=? Live view'n GATE-tagi ylävasemmalla: kuvasuhde ja 2.3K tai rajauskerroin. Tauolla: ääriviivatagi ja syy 3 s ajan keskellä
+
+4K 24p full width
+=? 4K 24p koko leveys
+
+Frame rates
+=? Kuvataajuudet
+
++ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p
+=? + 25p / 50p lisää PAL-tilat Tallennuslaatuun uudelleenkäynnistyksen jälkeen. Sitten NOVA Installer vaatii DISPLAY + AF/AE LOCK + RIGHT -käynnistyksen (valitsin P:ssä) ja NOVA Webcam vaatii 30p / 60p
+
+Shutter
+=? Suljin
+
+Shutter mode
+=? Suljintila
+
+Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180° = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed
+=? Kamera: kameran oma suljin. Kulma: NOVA pitää suljinkulman joka kuvataajuudella (180° = auki puolet ruudusta, filmimäinen ilme; vain MP4). Synchro Scan: tarkka suljintaajuus näytöille ja LED-seinille. Luova video S / M; kamera näyttää lähimmän vakionopeuden
+
+Shutter angle
+=? Suljinkulma
+
+Angle mode. 180°: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8°: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)
+=? Kulmatila. 180°: suljin auki puolet ruudusta (1/50 25p:llä, 1/100 50p:llä). 172.8°: 1/50 24p:llä. Takavalitsin selaa kulmia (lukittu tallennuksessa). Kun Välkyntäsuoja on päällä, käytetään lähintä välkkymätöntä kulmaa (suluissa)
+
+Preset
+=? Esiasetus
+
+One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure
+=? Yksi askel tavallisiin taajuuksiin. 50 Hz verkko (EU): 100 Hz, tai 50 Hz 4K 24p / 25p:llä. 60 Hz verkko (US): 120 Hz, tai 60 Hz. Smooth ISO:lla suljinnäyttö pysyy 1/taajuus ja EC-valitsin asettaa valotuksen
+
+Flicker-safe
+=? Välkyntäsuoja
+
+Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel
+=? Sähköverkkosi: valot välkkyvät kaksinkertaisella taajuudella. Kulma: lähin välkkymätön kulma. Synchro Scan: Pois = takavalitsin pysyy 1/taajuus; 50 / 60 Hz verkko = takavalitsin selaa nopeuksia, jotka eivät välky: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Eurooppa, suurin osa Aasiaa, Afrikka, Australia, suurin osa Etelä-Amerikkaa, Itä-Japani. 60 Hz: Pohjois-Amerikka, Brasilia, Korea, Taiwan, Filippiinit, Länsi-Japani. Taka-asetettu EC-valitsin siirtyy etuvalitsimeen
+
+White
+=? Valkoinen
+
+Red
+=? Punainen
+
+Green
+=? Vihreä
+
+Blue
+=? Sininen
+
+Grey
+=? Harmaa
+
+Guide colour
+=? Kehyksen väri
+
+Colour of the frame guide and safe-area lines
+=? Kuvasuhdekehyksen ja turva-alueen viivojen väri
+
+Darkens the area the frame guide crops away, under the camera's icons
+=? Tummentaa kuvasuhdekehyksen rajaaman alueen kameran kuvakkeiden alla
+
+Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker
+=? Lähetyksen turva-aluekehys. Kun kuvasuhdekehys on päällä, se on sen sisällä (16:9 + 9:16: 16:9:n sisällä). Kolmannekset ja keskimerkki: käytä kameran Apuviivoja / Keskimerkkiä
+
+Auto
+=? Auto
+
+Manual
+=? Manuaali
+
+Slow
+=? Hidas
+
+Normal
+=? Normaali
+
+Fast
+=? Nopea
+
+Very fast
+=? Erittäin nopea
+
+Reversed
+=? Käänteinen
+
+Rear
+=? Taka
+
+Front
+=? Etu
+
+Smooth ISO (Creative Video M)
+=? Smooth ISO (Luova video M)
+
+Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400); the NOVA readout shows the real ISO, the camera's ISO stays your setting. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. EC wheel sets the EC (1/3 EV a click); with Synchro Scan on the shutter display stays at 1/hz
+=? Auto: NOVA muuttaa vahvistusta pienin askelin pitääkseen valotuksen (ISO 200:sta Auto-ISO maks. (video) -arvoon, enintään 6400); NOVA-lukema näyttää todellisen ISO:n, kameran ISO pysyy asetuksessasi. Manuaali: ISO plus valotuksen korjaus, jokainen naksahdus pehmeä siirtymä hypyn sijaan. Valotuksen korjaus M:ssä asettaa EC:n. EC-valitsin asettaa EC:n (1/3 EV per naksahdus); Synchro Scanin ollessa päällä suljinnäyttö pysyy 1/hz
+
+EC wheel
+=? EC-valitsin
+
+Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal
+=? Mikä valitsin on valotuksen korjaus (1/3 EV per naksahdus) Smooth ISO:n aikana. Taka: suljin pysyy paikallaan. Etu: aukko pysyy (käytä objektiivin rengasta tai aseta Pois muuttaaksesi). Myös Synchro Scanin kanssa. Ilman Smooth ISO:a valitsimet toimivat normaalisti
+
+EC wheel direction
+=? EC-valitsimen suunta
+
+Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens
+=? Normaali: oikealle kääntö tummentaa, kuin nopeampi suljin tai pienempi aukko. Käänteinen: oikealle kääntö kirkastaa
+
+EC wheel range
+=? EC-valitsimen alue
+
+How far the EC wheel goes either way
+=? Kuinka pitkälle EC-valitsin menee kumpaankin suuntaan
+
+Auto transition speed
+=? Auto-siirtymän nopeus
+
+Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more
+=? Smooth ISO Auto: kuinka nopeasti ISO seuraa valon muutosta. Hidas on pehmein; Erittäin nopea seuraa noin 2 EV sekunnissa (30p) ja muutos voi näkyä enemmän
+
+Manual transition time
+=? Manuaalisiirtymän aika
+
+Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve
+=? Smooth ISO Manuaali: kuinka kauan yksi valotusmuutos kestää (pehmeä alku ja loppu, kuten AE-siirtymänopeus elokuvakameroissa). Siirtymän aikana tulevat naksahdukset liittyvät samaan käyrään
+
+HUD style
+=? HUD-tyyli
+
+Nova: NOVA's pills and tags. Native-like: one column of white LOOK / LUT / GATE / SYNC tags at the left, like the camera's ISO tag
+=? Nova: NOVAn pillerit ja tagit. Kameran tyylinen: yksi sarake valkoisia LOOK / LUT / GATE / SYNC -tageja vasemmalla, kuten kameran ISO-tagi
+
+NOVA on this card
+=? NOVA tällä kortilla
+
+Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched
+=? Puuttuu: kopioi NOVAn, sen latausohjelman, asetukset sekä käytössä olevan filmin ja LUTin tälle kortille. Vanhempi: korvaa sen tällä NOVAlla, kortti säilyttää asetuksensa ja filminsä. Uudempaan NOVAan kortilla ei kosketa
+
+Keep NOVA for swap/format
+=? Säilytä NOVA vaihtoon/alustukseen
+
+Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back
+=? Ei alusta. Pitää NOVAn filmit, kielet ja teemat sekä LUTisi, lookisi ja kameran asetustiedostot muistissa; vaihdon tai alustuksen jälkeen ne palaavat
+
+False colour
+=? Väärät värit
+
+Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)
+=? Auto-ISO-rajat asetettu (pidä kameran oma ISO-yläraja AUTO:lla)
+
+Sensor 
+=? Kenno 
+
+, every 2nd pixel
+=? , joka 2. pikseli
+
+Detail 
+=? Tarkkuus 
+
+File 
+=? Tiedosto 
+
+ upscaled
+=?  skaalattu
+
+NOT ON CARD
+=? EI KORTILLA
+
+every 2nd pixel
+=? joka 2. pikseli
+
+Shutter angle: MP4 only
+=? Suljinkulma: vain MP4
+
+Synchro Scan: too low for this mode, use 
+=? Synchro Scan: liian matala tälle tilalle, käytä 
+
+ Hz or more
+=?  Hz tai enemmän
+
+No False colour LUT
+=? Ei väärät värit -LUTia
+
+False colour off
+=? Väärät värit pois
+
+False colour on
+=? Väärät värit päällä
+
+Synchro Scan: 
+=? Synchro Scan: 
+
+Synchro Scan: CV S / M only
+=? Synchro Scan: vain CV S / M
+
+Ready
+=? Valmis
+
+Lost
+=? Kadonnut
+
+Start
+=? Aloita
+
+Missing
+=? Puuttuu
+
+Older
+=? Vanhempi
+
+Current
+=? Nykyinen
+
+Newer
+=? Uudempi
+
+Other
+=? Muu
+
+Ready, 
+=? Valmis, 
+
+ file left
+=?  tiedosto jäljellä
+
+ files left
+=?  tiedostoa jäljellä
+
+Ready: swap/format
+=? Valmis: vaihto/alustus
+
+No files to keep
+=? Ei säilytettäviä tiedostoja
+
+Live view needed
+=? Live view tarvitaan
+
+NOVA update failed
+=? NOVAn päivitys epäonnistui
+
+NOVA updated
+=? NOVA päivitetty
+
+NOVA is up to date
+=? NOVA on ajan tasalla
+
+Newer NOVA: kept
+=? Uudempi NOVA: säilytetty
+
+No NOVA card
+=? Ei NOVA-korttia
+
+NOVA copied, 
+=? NOVA kopioitu, 
+
+ lost
+=?  menetetty
+
+NOVA copy failed
+=? NOVAn kopiointi epäonnistui
+
+NOVA + files copied
+=? NOVA + tiedostot kopioitu
+
+NOVA copied
+=? NOVA kopioitu
