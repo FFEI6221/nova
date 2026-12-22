@@ -35,6 +35,7 @@
 #define NF_MAXE    640              /* edge scratch for one letter (8 B each)                              */
 #define NF_QN      64               /* request ring                                                        */
 #define NF_PER_JOB 40               /* letters per UI-task job                                             */
+#define NF_SCALE   92               /* % of the cap-height match: the camera's letters are ~9 % wider than Barlow's (22 Dec, BT.709 chip cut) */
 #define NF_PEND    0xfffffffeu      /* glyph.off states */
 #define NF_MISS    0xfffffffdu
 #define NF_CPMASK  ((1u << 21) - 1)   /* code point bits of a key (a shift: mkg80 would take 0x1fffff for an address) */
@@ -323,7 +324,7 @@ static int nf_slot(const font *f)                          /* -1 = not a text fo
     for (int i = 0; i < NF_NF; i++) if (NF_FONTS[i] == f) {
         if (!nf_sb[i] && nf_cap16) {                           /* camera size whose cap height matches the built-in font's 'H' */
             int gi = find(f, 'H'); if (gi < 0) return -1;
-            int cap = f->g[gi].h, size = (cap * 16000 + nf_cap16 / 2) / nf_cap16;
+            int cap = f->g[gi].h, size = (cap * 16000 * NF_SCALE + nf_cap16 * 50) / (nf_cap16 * 100);
             if (size < 6) size = 6; if (size > 120) size = 120;
             nf_sb[i] = (u8)(size * 2 + (f == &F_MDB || f == &F_BOLD));
         }
