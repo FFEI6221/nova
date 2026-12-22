@@ -1922,7 +1922,9 @@ void feat_boot_apply(void)
     feat_apply_look(); feat_apply_rec_limit();
     if (cfg.touch) p_touch_enable(1);
     if (cfg.cinelike) feat_apply_native();
+#ifndef NOVA_G80
     if (cfg.alc_off) feat_apply_assist();
+#endif                                   /* G80: row hidden (22 Dec), an old NOVA.CFG value is not applied */
     if (cfg.ecm) feat_apply_ecm();
     if (cfg.cam_accent) feat_apply_camui();
     cfg.br4k = 0;                                                      /* 1.0: 4K bitrate (experimental) is never re-applied at start: Camera */

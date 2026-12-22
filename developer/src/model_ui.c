@@ -8,6 +8,7 @@ static const char *const HIDE[] = {                                        /* co
     "Cinelike D / V in Photo Style",
     "4K bitrate (experimental)",                                              /* owner 19 Dec: hidden; encoder tables risky (a GX80 stayed broken), little gain */
     "4K 24p full width",                                                      /* 19 Dec: not needed; native G80 4K 24p already has the 30p field of view (measured, G80-STATUS) */
+    "Auto level control off",                                                 /* owner 22 Dec: the G80 has its own Mic Level Adj. / Limiter (F3 tone test: NOVA's byte changed nothing) */
     "Ultraviolet",                                                            /* owner 18 Dec: novelty look, hidden on the G80 */                                          /* the G80 has Cinelike D / V built in; NOVA's pointer rewrite range covers G80 firmware data */
 };
 static const char *const SOON[] = {                                        /* portable, not ported yet: greyed, "Not available yet" */
@@ -17,7 +18,7 @@ static const char *const SOON[] = {                                        /* po
 };
 static const char *const UNTESTED[] = {                                    /* 14 Dec 2026 HW-verified and removed: Tone tuner, Colour mixer, WB warmth, WB tint, Red frame while recording, NOVA Fn, Lock rows (Operation lock), Night mode, AF point scope, Film WB, Apply instantly, L.Monochrome D, WB / style while recording, Exposure comp. in M; 15 Dec: USB webcam (1080p30), Webcam: camera HUD (rear-screen OSD) */
     "Min. shutter speed", "Exposure offset adjust",                       /* 22 Dec HW-verified and removed: ISO Auto max. (video), Hue per colour, Look colour, Texture (video / live) */
-    "Auto level control off",                                             /* 17 Dec: Synchro Scan verified (1/30..1/800, presets) */
+                                                                          /* 17 Dec: Synchro Scan verified (1/30..1/800, presets) */
     
     "Screenshot",                                                         /* 19 Dec: Frame guide + Safe area verified (camera GUI pass) */
 };

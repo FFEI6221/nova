@@ -126,6 +126,8 @@ static void d_ist(hud_elem *e, u32 *px, int w, int h, void *u)
 u32 nat_cont;                                                            /* read by the tramp: 0x9f8972 | 1 */
 static int nat_hooked;
 static int nat_redraw;                                                   /* 19 Dec: the camera must repaint to show a new shape */
+static int nat_own;                      /* 22 Dec: 1 = the camera's slimmed recording screen draws no guides: NOVA's own pieces */
+static volatile u32 nat_calls;           /* GUI passes that drew the guides (nat_guides_draw) */
 /* guide rectangles in GUI units (360x240: one unit = 2 LCD px): {a0, a1, b0, b1} = {y0, y1, x0, x1}, end exclusive.
  * Built by NOVA's task (nat_build), read by the GUI task while it draws: a new list is published by its count. */
 #define NAT_MAX 64
@@ -152,7 +154,7 @@ static void nat_one(const volatile short *r, int ev, int ca0, int ca1, int cb0, 
 }
 void nat_guides_draw(void)
 {
-    int n = nat_n, ev = nat_evf(); u32 c = nat_col; nat_pal();
+    int n = nat_n, ev = nat_evf(); u32 c = nat_col; nat_pal(); nat_calls++;
     for (int i = 0, m = nat_dn; i < m; i++) nat_one(nat_d[i], ev, 0, 0, 0, 0, NAT_DSLOT, 0);
     for (int i = 0; i < n; i++) nat_one(nat_r[i], ev, 0, 0, 0, 0, c, 0);
     for (int i = 0, m = nat_sn; i < m; i++) nat_one(nat_s[i], ev, 0, 0, 0, 0, c, 0);
@@ -314,7 +316,7 @@ static int tiles(hud_elem **pool, int *n, int max, int xs, int ys, int xe, int y
  * the map is being rebuilt or for a pixel outside it. */
 #define NM_W 360
 #define NM_H 240
-static u8 nat_map[NM_H][NM_W / 4];
+static u8 nat_map[NM_H][NM_W / 4] __attribute__((section(".g80hi")));   /* 22 Dec: 21.6 KB out of the image (NOLOAD; cleared by each rebuild, unused until then) */
 static volatile int nat_map_ok, nat_map_dirty;
 static void nat_map_stale(void) { nat_map_ok = 0; nat_map_dirty = 1; __asm volatile("dmb ish" ::: "memory"); }
 static void nat_map_fill(volatile short (*r)[4], int n, u32 v)
@@ -365,7 +367,7 @@ static void dim_update(void)
     u32 irq; hud_lock(&irq); int n = 0; u32 col = A[cfg.guide_dim > 5 ? 5 : cfg.guide_dim < 0 ? 0 : cfg.guide_dim];
     for (int i = 0; i < NDIM; i++) if (e_dim[i]) e_dim[i]->want = 0;
 #ifdef NOVA_G80
-    if (nat_hooked == 1) {                                               /* 19 Dec: drawn by the camera's GUI pass, under its icons */
+    if (nat_hooked == 1 && !nat_own) {                                               /* 19 Dec: drawn by the camera's GUI pass, under its icons */
         nat_map_stale(); nat_dn = 0; __asm volatile("dmb ish" ::: "memory");
         u32 m = col >= 255u ? 0x000100ffu : col;                         /* the camera drops the marker green on a see-through */
         nat_drgba = m; hud_set_dim_mark(m);                              /* colour (19 Dec: wrote 00000066 for 00010066) */
@@ -398,7 +400,7 @@ static void safe_update(void)
     u32 irq; hud_lock(&irq); int n = 0; u32 c = osd(feat_guide_colour());
     for (int i = 0; i < NSAFE; i++) if (e_safe[i]) e_safe[i]->want = 0;
 #ifdef NOVA_G80
-    if (nat_hooked == 1) {                                               /* 19 Dec: drawn by the camera's GUI pass, like the guides */
+    if (nat_hooked == 1 && !nat_own) {                                               /* 19 Dec: drawn by the camera's GUI pass, like the guides */
         nat_map_stale(); nat_sn = 0; __asm volatile("dmb ish" ::: "memory");
         int k = 0;
         if (cfg.safe == 1 || cfg.safe == 2) {
@@ -451,7 +453,7 @@ static void guides_update(void)
     int key = kind | cfg.guides << 2 | cfg.guide_color << 6 | x0 << 9 | y0 << 19;
     if (key == g_key) return;
 #ifdef NOVA_G80
-    if (nat_hooked == 1) {                                               /* 19 Dec: drawn by the camera's own GUI pass */
+    if (nat_hooked == 1 && !nat_own) {                                               /* 19 Dec: drawn by the camera's own GUI pass */
         nat_map_stale(); nat_n = 0; __asm volatile("dmb ish" ::: "memory");
         { u32 m = (osd(feat_guide_colour()) & 0xfefefe00u) | 0x000100ffu; nat_rgba = m; hud_set_under_mark(m); }   /* readouts draw over these */
         int n = nat_build(kind, x0, y0, x1, y1, a, b, ca, cb); __asm volatile("dmb ish" ::: "memory"); nat_n = n; nat_redraw = 1;
@@ -504,18 +506,19 @@ void ovl_tick(u32 now)
 #ifdef NOVA_G80
     iso_tick(now);
 #endif
-    {   /* 22 Dec (owner photo): after about a minute of recording the camera slims its screen and the guides / darkening it
-         * drew for NOVA are gone (they are drawn only on a full repaint). Every 0.5 s: 3 points on the first guide line; all
-         * 3 without the guide colour = lost -> ask for a repaint, at most every 3 s and 3 times until one is seen again */
-        static u32 wd_t, wd_rep; static int wd_try; u32 hud_peek(int x, int y);
+    {   /* 22 Dec (owner photos): after about a minute of recording the camera slims its screen; its GUI pass then draws no
+         * guides / darkening for NOVA. Every 0.5 s: 3 points on the first guide line; none in the guide colour -> ask for a
+         * repaint (at most every 3 s, 3 times); if that repaint did not run the guide pass within 1 s, NOVA draws its own
+         * pieces (nat_own) until the camera runs the pass again (it does when the full screen comes back) */
+        static u32 wd_t, wd_rep, wd_chk, wd_calls; static int wd_try; u32 hud_peek(int x, int y);
         int n = nat_n;
-        if (nat_hooked == 1 && n > 0 && nat_rgba && !menu_is_open() && !hud_hidden_reason() && now - wd_t >= 500u) { wd_t = now;
-            int y = nat_r[0][0] * 2, x0 = nat_r[0][2] * 2, w = (nat_r[0][3] - nat_r[0][2]) * 2, seen = 0;
-            if (nat_r[0][1] - nat_r[0][0] > nat_r[0][3] - nat_r[0][2]) { y = nat_r[0][2] * 2; x0 = nat_r[0][0] * 2; w = (nat_r[0][1] - nat_r[0][0]) * 2; }   /* vertical line */
-            for (int k = 1; k <= 3; k++) { int p = x0 + w * k / 4;
-                if (nat_r[0][1] - nat_r[0][0] > nat_r[0][3] - nat_r[0][2] ? hud_peek(y, p) == nat_rgba : hud_peek(p, y) == nat_rgba) seen = 1; }
+        if (nat_own) { if (nat_calls != wd_calls) { nat_own = 0; wd_try = 0; g_key = d_key = s_key = -2; } }
+        else if (wd_chk && now - wd_chk < 0x80000000u) { wd_chk = 0; if (nat_calls == wd_calls) { nat_own = 1; g_key = d_key = s_key = -2; } }
+        else if (nat_hooked == 1 && n > 0 && nat_rgba && !menu_is_open() && !hud_hidden_reason() && now - wd_t >= 500u) { wd_t = now;
+            int vt = nat_r[0][1] - nat_r[0][0] > nat_r[0][3] - nat_r[0][2], a = nat_r[0][vt ? 2 : 0] * 2, b0 = nat_r[0][vt ? 0 : 2] * 2, w = (nat_r[0][vt ? 1 : 3] - nat_r[0][vt ? 0 : 2]) * 2, seen = 0;
+            for (int k = 1; k <= 3; k++) { int p = b0 + w * k / 4; if ((vt ? hud_peek(a, p) : hud_peek(p, a)) == nat_rgba) seen = 1; }
             if (seen) wd_try = 0;
-            else if (wd_try < 3 && now - wd_rep >= 3000u) { wd_try++; wd_rep = now; nat_redraw = 1; } }
+            else if (wd_try < 3 && now - wd_rep >= 3000u) { wd_try++; wd_rep = now; wd_calls = nat_calls; wd_chk = now + 1000u; if (!wd_chk) wd_chk = 1; nat_redraw = 1; } }
     }
     if (nat_redraw && !menu_is_open()) { nat_redraw = 0;                 /* the GUI pass draws guides only on a full repaint: ask for one */
         p_ui_call(0x001f67fcu | 1u, 0, 0, 0, 0); }   /* FW_REDRAW (G80), queued on the UI task */
