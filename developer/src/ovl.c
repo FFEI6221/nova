@@ -379,8 +379,17 @@ static void dim_update(void)
         __asm volatile("dmb ish" ::: "memory"); nat_dn = col ? k : 0; kind = 0; nat_redraw = 1;
     }
 #endif
+#ifdef NOVA_G80
+    /* 22 Dec (owner photo, slimmed recording screen, NOVA's own pieces): a tile that touches a readout or the tag column
+     * gives way as a whole; small tiles keep the gap small (64 px wide, at most 2 rows a band / 8 in a side band: <= 40 / 48 of NDIM) */
+    #define TH(h, r, m) ((h) > (m) * (r) ? ((h) + (r) - 1) / (r) : (m))     /* at most r rows */
+    if (kind == 1) { tiles(e_dim, &n, NDIM, x0, y0, x1, a, 64, TH(a - y0, 2, 32), col); tiles(e_dim, &n, NDIM, x0, b + 2, x1, y1, 64, TH(y1 - b - 2, 2, 32), col); }
+    else if (kind == 2) { tiles(e_dim, &n, NDIM, x0, y0, a, y1, 64, TH(y1 - y0, 8, 60), col); tiles(e_dim, &n, NDIM, b + 2, y0, x1, y1, 64, TH(y1 - y0, 8, 60), col); }
+    #undef TH
+#else
     if (kind == 1) { tiles(e_dim, &n, NDIM, x0, y0, x1, a, 160, 64, col); tiles(e_dim, &n, NDIM, x0, b + 2, x1, y1, 160, 64, col); }
     else if (kind == 2) { tiles(e_dim, &n, NDIM, x0, y0, a, y1, 120, 64, col); tiles(e_dim, &n, NDIM, b + 2, y0, x1, y1, 120, 64, col); }
+#endif
     hud_unlock(irq);
 }
 /* build 2: safe area (90 % action / 80 % title) of the picture rect, as solid line segments that yield individually */
