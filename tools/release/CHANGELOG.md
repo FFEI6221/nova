@@ -13,7 +13,8 @@ Archive: `NOVA-1.0.12-g80-beta.zip`, SHA-256 `680b43dab311db0056f674eaaf5ca44f0e
 
 ### Added
 - **Camera font for all NOVA text.** Menus, live-view tags and the EV/ISO readout use the camera's own font instead of
-  Barlow. The build is about 88 KB smaller.
+  Barlow. NOVA no longer carries its own font data, so the build is about 88 KB smaller; that memory is free for new
+  features (NOVA has to fit in the camera's limited RAM).
 - **Japanese, Chinese (Simplified, Traditional), Korean, Vietnamese.** Need Language = Auto (camera), with the camera
   set to that language. Machine-assisted drafts using the camera's own menu terms; need review by native speakers.
 - **Svenska, Dansk, Norsk, Čeština, Magyar, Română, Türkçe, Українська, Ελληνικά.** Machine-assisted, need review.
