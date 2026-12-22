@@ -235,7 +235,7 @@ static int nf_raster(glyph *g, int bold256)
         for (int i = 0; i < w; i++) {
             u32 a = nf_acc[i]; a = a >= 2048 ? 255 : a >> 3;
             int v = (int)((a * 15 + 127) / 255);
-            if (v != rv || (v == 0 && rn == 128) || (v && rn == 16)) { NF_EMIT(); rv = v; }
+            if (v != rv || (v == 0 && rn == 128) || (v && rn == 8)) { NF_EMIT(); rv = v; }   /* gfx.c: bit 7 = blank run, so a coloured run is at most 8 */
             rn++;
         }
     }
