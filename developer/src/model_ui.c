@@ -16,9 +16,8 @@ static const char *const SOON[] = {                                        /* po
     "Check file", "Delete file",                                              /* act on the saved settings file: need Save / restore first */
 };
 static const char *const UNTESTED[] = {                                    /* 14 Dec 2026 HW-verified and removed: Tone tuner, Colour mixer, WB warmth, WB tint, Red frame while recording, NOVA Fn, Lock rows (Operation lock), Night mode, AF point scope, Film WB, Apply instantly, L.Monochrome D, WB / style while recording, Exposure comp. in M; 15 Dec: USB webcam (1080p30), Webcam: camera HUD (rear-screen OSD) */
-    "Min. shutter speed", "ISO Auto max. (video)", "Exposure offset adjust",
-    "Hue per colour", "Look colour",
-    "Texture (video / live)", "Auto level control off",                   /* 17 Dec: Synchro Scan verified (1/30..1/800, presets) */
+    "Min. shutter speed", "Exposure offset adjust",                       /* 22 Dec HW-verified and removed: ISO Auto max. (video), Hue per colour, Look colour, Texture (video / live) */
+    "Auto level control off",                                             /* 17 Dec: Synchro Scan verified (1/30..1/800, presets) */
     
     "Screenshot",                                                         /* 19 Dec: Frame guide + Safe area verified (camera GUI pass) */
 };

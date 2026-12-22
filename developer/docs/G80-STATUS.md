@@ -108,7 +108,6 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 
 | Row | How to test | Result (14 Dec) |
 |---|---|---|
-| Hue per colour | Colour mixer page: set Red hue to the maximum, shoot something red; it should turn orange or magenta | not clear |
 | Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | **No visible effect** (14 Dec). Suspect: the G80 Photo Style tables hold more styles (Cinelike built in) |
 | Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
 | Auto level control off | Record a clip with loud then quiet sound; on = the quiet part stays quiet (no pumping) | not yet |
@@ -181,6 +180,7 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | Camera ISO icon shows the real ISO (22 Dec, 4318b56 + this) | While Smooth ISO runs, the bottom-bar ISO icon (AUTO or your setting) shows the ISO NOVA runs at, rounded to the camera's nearest step. Hook: BL at the icon getter's exit pb1 0x9e98a0 (strh.w ip,[r5]) -> iso_tramp swaps the icon id (table pb1 0xb4bd1e), screen 0x1001 only; repaint through the AE dirty bits 0x1f67e6(0xff), at most every 150 ms. Q.MENU and the ISO setting screen keep your setting. The SET dim stays only as the fallback when the hook is refused. Camera-tested 22 Dec (iso1 constant 20000, iso2 real ISO) |
 | EVF: frame guide, darkening, safe area full size (22 Dec, 4318b56) | The camera's GUI pass draws in 512x384 units in the EVF; NOVA's guide rects are now scaled x 64/45, y 8/5 there. Camera-tested 22 Dec |
 | 9 more languages (22 Dec, f5b2160) | Svenska, Dansk, Norsk, Čeština, Magyar, Română, Türkçe, Українська, Ελληνικά: machine-translated (needs-review) + camera names from firmware, 80-83%. NOVALANG.BIN 782,212 B, 18 languages, largest block ru 94.6 KB (G80 arena 146 KB). Camera-tested 22 Dec: all switch |
+| Camera test round 22 Dec | Works: GATE short text + pause message, SYNC row, Shutter held in clean view, Greek labels, Colour mixer (hue per colour), Tone tuner, Look colour, Texture (4 open gate clips high -> off: detail/noise 11.7 -> 6.4, 1.8x, measured on the PC), ISO Auto max. (video), card keeper: NOVA + files copied message, write-locked card, blank card, card pulled mid-copy. ISO Auto max. (video) list now ends at 6400 on the G80 (owner: more choices than the camera supports). Min. shutter speed: still not working |
 | Language arena probe: PASS (22 Dec) | KP_PROBE build db616bf1 (test only, CUBE_CACHE 7 to fit): 848 samples, 146 s with recording, playback (memory mode 0 / 2) and a card out / in: pb1tail (0xcec400..0xd1fff8) never changed; RAM image = card file except the loadmark. Wi-Fi not covered |
 | RAM: 43.6 KB free (22 Dec) | .cube cache 9 -> 7 on the G80 (7a7e45b, 3.3 KB); message / EV sprite to .g80hi 0xd10000, the top of the postboot1 tail (d1f228c, 38.7 KB; language arena now 142 KiB). Payload end 0x90d5b4. Camera-tested 22 Dec (f06a07e0): EV readout, messages, Russian, 10 .cube LUTs incl. 8th-10th: all fine; emulator 35/39 (baseline) |
 
@@ -200,7 +200,8 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | Item | What | Estimate |
 |---|---|---|
 | Card keeper edge tests | Card pulled during a copy (must retry); write-locked card (fails cleanly); Keep NOVA then swap to a blank card; a target card that already has LUT01.GX3 keeps it; exFAT card (> 32 GB) folder create | 20 min test |
-| Untested rows | Hue per colour, Look colour, Texture, Auto level control off, Live LUT scrolling (False colour Fn camera-tested 21 Dec) (table below) | camera tests |
+| Untested rows | Auto level control off (test: 1 kHz tone file ALCTEST.WAV through the mic input, Zoom F3 line out), Exposure offset adjust, Live LUT scrolling (30 LUTs on the card) | camera tests |
+| Min. shutter speed (broken) | Patches written, camera ignores them (14 Dec, again 22 Dec). Next: find which G80 code reads the Auto ISO shutter table | 2-4 h |
 
 The "Soon" table below lists the larger ports (camera menu theme, settings save / restore, native ISO display).
 
