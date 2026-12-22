@@ -64,7 +64,7 @@ static int nf_f16(u32 b)
     return (b >> 31) ? -v : v;
 }
 static int nf_px(int fu16) { return c_ox + fu16 * c_size / 1000; }                  /* font units*16 -> 1/16 px */
-static int nf_py(int fu16) { return c_oy + (16000 - fu16) * c_size / 1000; }
+static int nf_py(int fu16) { return c_oy + fu16 * c_size / 1000; }                  /* live engine: y down (the emulator run was y up) */
 static void nf_line(int x0, int y0, int x1, int y1)
 {
     if (y0 == y1) return;
@@ -185,6 +185,7 @@ static u32 nf_job(u32 a0, u32 a1, u32 a2, u32 a3)
 
 /* ---------------------------------------------------------------- NOVA task: raster */
 static u16 nf_acc[SCR_W];
+static u16 nf_act[512];
 typedef struct { int x; int d; } nf_x;
 static void nf_draw(const nf_out *o, u32 col)
 {
@@ -195,10 +196,14 @@ static void nf_draw(const nf_out *o, u32 col)
     int w = xb - xa; nf_x xs[96];
     for (int y = ya; y < yb; y++) {
         for (int i = 0; i < w; i++) nf_acc[i] = 0;
-        int any = 0;
+        int any = 0, na = 0, ry0 = y * 16, ry1 = ry0 + 16;
+        for (int j = o->e0; j < o->e0 + o->ne && na < 512; j++) { const nf_edge *e = &nf_e[j];   /* edges that touch this row */
+            int lo = e->y0 < e->y1 ? e->y0 : e->y1, hi = e->y0 < e->y1 ? e->y1 : e->y0;
+            if (hi > ry0 && lo < ry1) nf_act[na++] = (u16)j; }
+        if (!na) continue;
         for (int k = 0; k < 8; k++) {
             int ys = y * 16 + 2 * k + 1, n = 0;
-            for (int j = o->e0; j < o->e0 + o->ne; j++) { const nf_edge *e = &nf_e[j]; int d;
+            for (int q = 0; q < na; q++) { const nf_edge *e = &nf_e[nf_act[q]]; int d;
                 if (e->y0 <= ys && ys < e->y1) d = 1; else if (e->y1 <= ys && ys < e->y0) d = -1; else continue;
                 if (n >= 96) break;
                 int x = e->x0 * 16 + (ys - e->y0) * (e->x1 - e->x0) * 16 / (e->y1 - e->y0);
