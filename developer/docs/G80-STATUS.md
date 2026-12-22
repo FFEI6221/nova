@@ -111,8 +111,7 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | **No visible effect** (14 Dec). Suspect: the G80 Photo Style tables hold more styles (Cinelike built in) |
 | Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
 | Auto level control off | Record a clip with loud then quiet sound; on = the quiet part stays quiet (no pumping) | not yet |
-| Min. shutter speed, ISO Auto max. (video), Exposure offset adjust | Set a value and check the camera follows it | **Not working** (14 Dec): the patches are written (read live) but the camera does not follow them. Also said "v1.2 only" once (worked after a power cycle). Next: find which G80 code reads the Auto ISO table |
-| False colour (NOVA Fn action) | Put False colour on a Fn button, press it: the Live LUT switches to false colour; press again: the LUT from before comes back | not yet |
+| Exposure offset adjust (Min. shutter speed hidden 22 Dec; ISO Auto max. works) | Set a value and check the camera follows it | Fix built 22 Dec, see Roadmap. Was **not working** (14 Dec): the patches are written (read live) but the camera does not follow them. Also said "v1.2 only" once (worked after a power cycle). Next: find which G80 code reads the Auto ISO table |
 | Live LUT long-list scrolling | Taken from upstream PR #33, model-independent. Put more LUTs on the card than fit on one screen; scroll to the last one | not yet |
 | Screenshot | Test builds only; not in the normal build | — |
 
@@ -200,8 +199,18 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | Item | What | Estimate |
 |---|---|---|
 | Card keeper edge tests | Card pulled during a copy (must retry); write-locked card (fails cleanly); Keep NOVA then swap to a blank card; a target card that already has LUT01.GX3 keeps it; exFAT card (> 32 GB) folder create | 20 min test |
-| Untested rows | Auto level control off (test: 1 kHz tone file ALCTEST.WAV through the mic input, Zoom F3 line out), Exposure offset adjust, Live LUT scrolling (30 LUTs on the card) | camera tests |
-| Min. shutter speed (broken) | Patches written, camera ignores them (14 Dec, again 22 Dec). Next: find which G80 code reads the Auto ISO shutter table | 2-4 h |
+| Untested rows | Auto level control off (test: 1 kHz tone file ALCTEST.WAV through the mic input, Zoom F3 line out), Live LUT scrolling (30 LUTs on the card) | camera tests |
+| Exposure offset adjust (fix built, d0617ef) | 22 Dec: no effect in P / Multi. Diagnostic build: the EC hook gets metering code 5 there, not 0-2, so no bias was applied. Fix: codes >= 3 map from the camera's Metering Mode (cfg+0x1e: 0 spot, 1 multi, 2 centre). Test build de847779 (out/eo2) awaits a photo test (tripod, Multi 0 vs +6, compare EXIF). Three temporary "Check:" rows on the page come out after the test | photo test, then 15 min |
+| Clean-view guide lag | Going into clean view, the frame guide / darkening take ~1 s to catch up. Owner 22 Dec: acceptable for now | later |
+
+**Done since 1.0.11, 22 Dec (not released)**
+
+| Item | State |
+|---|---|
+| Boot / standby flashing (6ed849a, 70a2312) | Tag column shows once its text, size and band claims are quiet for 800 ms (once per power-on); the chip mirrors into the standby buffer like the column; own-mode darkening fills from the swap hook. Guide-line gaps beside the EV/ISO readout fixed (`behind()` no longer hides under-pieces). Camera-tested 22 Dec: readout steady, darkening complete in the slimmed record screen, column steady at boot and during "NOVA + files copied", bottom guide line complete |
+| Own LUT kept through Keep NOVA + Format | Camera-tested 22 Dec: LUT01.GX3 (COOL) byte-identical after the format, 10 cubes kept |
+| False colour (NOVA Fn action) | Camera-tested 22 Dec: works |
+| Min. shutter speed hidden on the G80 (d0617ef) | Owner 22 Dec: the camera has its own Min. Shtr Speed; NOVA's row is hidden and its value forced to 0 on the G80 |
 
 The "Soon" table below lists the larger ports (camera menu theme, settings save / restore, native ISO display).
 
@@ -662,7 +671,7 @@ NOVA's frame guides and the darkening outside them are now drawn by the camera's
 
 - **HDMI standby crop view in Full Sensor**: see "Picture shape on LCD / HDMI / EVF".
 
-- **EV/ISO readout flashes yellow/red while the back wheel turns** (seen 19 Dec; also on build 7577696, so older than
+- **EV/ISO readout flashes yellow/red while the back wheel turns** (FIXED 21 Dec, 3ac307f: torn sprite read, see Roadmap; kept for history) (seen 19 Dec; also on build 7577696, so older than
   the frame guide work; more often with frame guides on). Yellow/red are the camera's own exposure-popup colours
   (value changing / out of range). Tried without effect: the readout on top of native UI pixels (`force`), and kept
   visible during the firmware's message state. Likely the camera draws that popup on an overlay plane above the UI
