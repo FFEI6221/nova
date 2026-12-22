@@ -143,7 +143,12 @@ static void change(item *it, int d)
 static const char *film_name(int f) { if (f <= 0) return "Camera style"; const filmspec *s = can_spec(f); return s->stock[0] ? s->stock : look_get(f)->name; }
 static const char *film_brand(int f) { const filmspec *s = can_spec(f); return f > n_looks ? "MY LOOKS" : s->brand; }
 void menu_toast(const char *m, u32 ms) { if (g_open) ui_toast_show(m, ms, now); else if (s9_is_open()) s9_toast(m, ms); else feat_note(m, ms); }   /* S9: */    /* closed: the HUD chip shows it */
+#ifdef NOVA_G80
+static void go_transition(void) { }                  /* 22 Dec (owner): no page fade on the G80; its full-screen redraw is too slow for
+                                                        220 ms, so it showed as one dark frame. Hard cut, as the camera's own menus */
+#else
 static void go_transition(void) { tr_on = 1; tr_t0 = now; }
+#endif
 static int is_wide_int(const item *it) { int st = it->step ? it->step : 1; return (it->max - it->min) / st > 40; }
 /* ---------------------------------------------------------------- the list engine */
 static void list_layout(int n, int x, int w, int top, int vis)
