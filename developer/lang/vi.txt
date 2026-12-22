@@ -1,0 +1,2500 @@
+# NOVA translation: Tiếng Việt
+# Vietnamese: DRAFT written by the NOVA developers (machine-assisted); camera terms follow the G80's own Vietnamese menu. NEEDS REVIEW by a native speaker before any release.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain). Untranslated lines fall
+# back to English. Build: python3 gen/mklang.py (writes out/NOVALANG.BIN).
+@code vi
+@name Tiếng Việt
+@status needs-review
+
+NOVA settings reset
+= Đã cài đặt lại NOVA
+
+Copy NOVA to this card
+= Chép NOVA vào thẻ này
+
+From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format
+=? Từ bộ nhớ: NOVA, cài đặt của bạn, film và LUT đang bật. Film khác cần Giữ NOVA khi đổi/định dạng
+
+Update NOVA on this card
+= Cập nhật NOVA trên thẻ
+
+This card has an older NOVA. Replaces it with this one; the card keeps its settings and films
+=? Thẻ này có NOVA cũ hơn. Thay bằng bản này; thẻ giữ nguyên cài đặt và film
+
+Custom tone
+= Tông tùy chỉnh
+
+Camera default
+= Mặc định máy
+
+shadows
+= vùng tối
+
+highlights
+= vùng sáng
+
+My looks
+= Look của tôi
+
+Mix 
+=? Trộn
+
+The camera's own curve for the selected Photo Style.
+= Đường cong của chính máy cho Phong cách ảnh đã chọn.
+
+Active
+= Đang dùng
+
+Not on card
+= Không có trên thẻ
+
+Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN
+=? Không có trên thẻ: dùng Công cụ > Giữ NOVA khi đổi/định dạng, hoặc chép NOVALUTS.BIN
+
+Look off
+= Tắt look
+
+Could not load LUT
+= Không tải được LUT
+
+LUT off
+= Tắt LUT
+
+Off
+= Tắt
+
+No NOVALUTS.BIN
+= Không có NOVALUTS.BIN
+
+Live LUT library
+= Thư viện Live LUT
+
+No look
+= Không có look
+
+Camera curves and colour
+= Đường cong và màu của máy
+
+Tone curve and colour response, set SET to switch on or off
+=? Đường cong tông và phản hồi màu, nhấn SET để bật hoặc tắt
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+= Tệp LOOKnn.GXL từ thẻ (tools/mklook.py)
+
+Look library
+= Thư viện look
+
+No LUT
+= Không có LUT
+
+Switch the 3D LUT stage off
+= Tắt tầng 3D LUT
+
+SET loads it into the camera's 9x9x9 colour table
+= SET nạp vào bảng màu 9x9x9 của máy
+
+Custom
+= Tự chọn
+
+Applied live to the viewfinder, photos and video
+= Áp dụng trực tiếp cho kính ngắm, ảnh và video
+
+Contrast
+= Độ tương phản
+
+S-curve around middle grey
+= Đường cong S quanh xám trung tính
+
+Shadows
+= Vùng tối
+
+Open or deepen the dark tones
+= Mở hoặc làm sâu tông tối
+
+Highlights
+= Vùng sáng
+
+Brighten or hold back the bright tones
+= Làm sáng hoặc giữ lại tông sáng
+
+Midtones
+= Tông trung
+
+Overall brightness without moving black or white
+= Độ sáng chung, không dịch điểm đen hay trắng
+
+Black level
+= Mức đen
+
+Raise the darkest output (matte look, video pedestal)
+=? Nâng mức tối nhất (look mờ, pedestal video)
+
+White level
+= Mức trắng
+
+Lower the brightest output
+= Hạ mức sáng nhất
+
+Tone tuner
+= Chỉnh tông
+
+Colour mixer
+= Trộn màu
+
+bar = saturation, number = hue
+= thanh = độ bão hòa, số = màu sắc
+
+Rotates this colour band (units to be calibrated)
+=? Xoay dải màu này (đơn vị chưa hiệu chuẩn)
+
+Reds
+= Đỏ
+
+Oranges / skin
+= Cam / da
+
+Yellows
+= Vàng
+
+Greens
+= Xanh lá
+
+Cyans
+= Lục lam
+
+Blues
+= Xanh dương
+
+Violets
+= Tím
+
+Magentas
+= Đỏ tím
+
+Hue per colour
+= Màu sắc theo màu
+
+Saturation of this colour band only
+= Chỉ độ bão hòa của dải màu này
+
+Skin tones live here
+= Tông da nằm ở đây
+
+Foliage
+= Lá cây
+
+Skies
+= Bầu trời
+
+Shift each band towards its neighbours
+= Dịch mỗi dải về phía dải lân cận
+
+No film variants
+= Không có biến thể film
+
+Only one scan
+= Chỉ có một bản quét
+
+Canonical
+=? Chuẩn
+
+Film default
+= Mặc định film
+
+Low
+= Thấp
+
+Standard
+= Tiêu chuẩn
+
+High
+= Cao
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage, in colour. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Chỉ ảnh JPEG (RAW không đổi), qua tầng hạt Đơn sắc thô của máy, có màu. Thử chụp đơn trước: chụp liên tục dài có thể mất hiệu ứng; Exif có thể ghi Đơn sắc thô
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Chỉ ảnh JPEG (RAW không đổi), qua tầng hạt Đơn sắc thô của máy; kiểu Lumix thay đầu ra bằng hạt Lumix của NOVA. Thử chụp đơn trước: chụp liên tục dài có thể mất hiệu ứng; Exif có thể ghi Đơn sắc thô
+
+Rough
+= Thô
+
+Photo Styles
+= Phong cách ảnh
+
+Cinelike D / V in Photo Style
+= Cinelike D / V trong Phong cách ảnh
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+=? Kiểu ẩn 8 và 9 của firmware trong menu của máy
+
+L.Monochrome D in Photo Style
+= L.Monochrome D trong Phong cách ảnh
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+=? L.Monochrome của máy dùng đường cong L.Monochrome D của Panasonic; tên vẫn là L.Monochrome
+
+Looks
+= Look
+
+Look
+= Look
+
+Film stocks (3D LUT films), cinema and camera looks
+= Film (film 3D LUT), look điện ảnh và máy
+
+Live LUT
+= Live LUT
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+= 3D LUT trong tầng màu của máy: film, màu giả
+
+Strength
+= Cường độ
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+=? Film: trộn 3D LUT về trung tính (0) / film đầy đủ (100). Look khác: đường cong máy đến look
+
+Film variant
+= Biến thể film
+
+Other scans of the same stock in the film LUT collection
+= Bản quét khác của cùng loại film trong bộ LUT film
+
+Film WB
+= WB film
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+=? Áp dụng độ lệch WB đặc trưng của từng film (ấm / tint) trước LUT để WB tự động không triệt tiêu nó
+
+WB warmth
+= Độ ấm WB
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+=? Lệch WB hổ phách (+) hoặc xanh dương (-) trước LUT film. Xem nhanh (DISP.) để chỉnh trực tiếp
+
+WB tint
+= Tint WB
+
+Green (+) or magenta (-) white balance shift before the film LUT
+= Lệch WB xanh lá (+) hoặc đỏ tím (-) trước LUT film
+
+Contrast, shadows, highlights and levels on any style
+= Tương phản, vùng tối, vùng sáng và mức cho mọi kiểu
+
+Saturation and hue for eight colour bands
+= Độ bão hòa và màu sắc cho tám dải màu
+
+Grain and texture
+= Hạt và kết cấu
+
+Grain (photos)
+= Hạt (ảnh)
+
+Grain type
+= Kiểu hạt
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix: Hiệu ứng hạt của Panasonic do NOVA tính (hạt mịn, tông trung, chỉ độ sáng), thêm ~0.7-1.1 s mỗi JPEG (ước tính). Chụp liên tục và ảnh cách nhau dưới 1.5 s dùng Thô. Chưa thử trên máy
+
+Texture (video / live)
+= Kết cấu (video / live)
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? Không phải hạt film: giảm nhiễu ít hơn, chi tiết hơn, nên nhiễu của cảm biến hiện ra (rõ hơn ở ISO cao). Khó thấy trên LCD: hãy xem trên tệp
+
+Options
+= Tùy chọn
+
+Look colour
+= Màu của look
+
+Also apply the look's colour response, not only its tone
+= Áp dụng cả phản hồi màu của look, không chỉ tông
+
+Apply instantly
+= Áp dụng ngay
+
+Write tone and saturation into every frame (image-engine hook)
+=? Ghi tông và độ bão hòa vào mọi khung hình (hook bộ xử lý ảnh)
+
+Camera (100)
+= Máy ảnh (100)
+
+On
+= Bật
+
+Native-like
+= Giống máy
+
+Camera menu
+= Menu máy
+
+24.00p (crop)
+= 24.00p (crop)
+
+23.98p full width
+= 23.98p toàn chiều rộng
+
+24.00p full width
+= 24.00p toàn chiều rộng
+
+50 Hz mains
+= Điện lưới 50 Hz
+
+60 Hz mains
+= Điện lưới 60 Hz
+
+Camera
+= Máy ảnh
+
+Angle
+= Góc
+
+Synchro Scan
+= Quét Đồng Bộ
+
+Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. 
+=? Creative Video S / M: màn trập 1/tần số, để đèn và màn hình không bị sọc; máy vẫn hiển thị Tv của nó.
+
+50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there
+=? Điện lưới 50 Hz (EU): 100 hoặc 50 Hz. Điện lưới 60 Hz (Mỹ): 120 hoặc 60 Hz. 1080 30p / 60p phơi tối đa 1/60: dùng 100 hoặc 120 Hz
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? Chế độ Creative Video: màn trập 1/tần số để khử sọc từ màn hình và đèn; máy vẫn hiển thị Tv
+
+25p / 50p: not offered for this camera's region
+= 25p / 50p: không có cho khu vực của máy này
+
+Switch the camera off and on to apply
+= Tắt và bật máy để áp dụng
+
+Remove 29:59 limit
+= Bỏ giới hạn 29:59
+
+Patches the limit check in RAM; reverts at power cycle
+= Vá kiểm tra giới hạn trong RAM; mất khi tắt máy
+
+Hidden quality
+= Chất lượng ẩn
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? Chế độ mã hóa ẩn (MP4). Ghi tốt; clip phát trên máy tính, không phát trên máy ảnh. Đặt lại Menu máy trước khi tắt
+
+4K bitrate (experimental)
+= Bitrate 4K (thử nghiệm)
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? Chế độ 4K gồm 4K 24p và open gate: tăng bitrate mục tiêu; cần thẻ V60+. Thử nghiệm: có thể dừng hoặc chặn ghi (khi đó đặt Máy ảnh, hoặc tháo pin). Máy ảnh mỗi lần khởi động
+
+Open Gate
+= Open Gate
+
+Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
+=? Video 4K cao hơn. 4:3 3328x2496 ở 24p (Crop hoặc Toàn cảm biến) và 25/30p (Toàn cảm biến). 3:2 3504x2336 ở 30p (Crop). Tốc độ k.hình theo Chất lượng Ghi 4K (MP4); Tỉ lệ khung hình của máy bị bỏ qua. Clip mới cũng phát được trên máy
+
+Image Area
+= Vùng ảnh
+
+Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
+=? Crop: lấy mẫu dư, chi tiết 4K (4:3 1.11x ở 24p, 3:2 1.21x ở 30p). Toàn cảm biến 2.3K: cả cảm biến, cách 1 điểm ảnh, chi tiết hơn FHD một chút, phóng lên 4K. Tự động: Crop khi có thể, nếu không Toàn cảm biến 2.3K. Không tác dụng khi Open Gate Tắt
+
+Open gate tag
+= Nhãn open gate
+
+Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle
+=? Nhãn GATE trên live view, góc trên trái: tỉ lệ và 2.3K hoặc hệ số crop. Tạm dừng: nhãn viền, và lý do trong 3 s ở giữa
+
+Open gate
+= Open gate
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+=? Chất lượng Ghi 4K 24p + Tỉ lệ khung hình 4:3: 3328x2496 24p từ toàn chiều cao cảm biến (crop 1.11). Không dùng với Ảnh 4K
+
+4K 24p full width
+= 4K 24p toàn chiều rộng
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+=? Đặt Chất lượng Ghi 4K 24p trước. 24.00p crop, hoặc 23.98/24.00p toàn chiều rộng (Tỉ lệ khung hình 16:9). Không dùng với Open gate / Chất lượng ẩn
+
+Frame rates
+= Tốc độ khung hình
+
++ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p
+=? + 25p / 50p thêm chế độ PAL vào Chất lượng Ghi sau khi khởi động lại. Khi đó NOVA Installer cần khởi động DISPLAY + AF/AE LOCK + RIGHT (dial ở P), và NOVA Webcam cần 30p / 60p
+
+Ultraviolet
+= Cực tím
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? Chỉ open gate toàn cảm biến: đổi pha màu của cảm biến cho look mơ màng tím
+
+Shutter
+= Màn trập
+
+Shutter mode
+= Chế độ màn trập
+
+Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180° = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed
+=? Máy ảnh: màn trập của máy. Góc: NOVA giữ góc màn trập ở mọi tốc độ k.hình (180° = mở nửa khung hình, look điện ảnh; chỉ MP4). Quét Đồng Bộ: tần số màn trập chính xác, cho màn hình và tường LED. Creative Video S / M; máy vẫn hiển thị tốc độ chuẩn gần nhất
+
+Shutter angle
+= Góc màn trập
+
+Angle mode. 180°: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8°: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)
+=? Chế độ Góc. 180°: màn trập mở nửa khung hình (1/50 ở 25p, 1/100 ở 50p). 172.8°: 1/50 ở 24p. Vòng xoay sau chuyển qua các góc (khóa khi đang ghi). Khi bật Chống nhấp nháy, dùng góc không nhấp nháy gần nhất (trong ngoặc)
+
+Preset
+= Cài sẵn
+
+One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure
+=? Một bước tới các tần số thường dùng. Điện lưới 50 Hz (EU): 100 Hz, hoặc 50 Hz ở 4K 24p / 25p. Điện lưới 60 Hz (Mỹ): 120 Hz, hoặc 60 Hz. Với ISO mượt, hiển thị màn trập giữ 1/tần số và vòng EC đặt độ phơi sáng
+
+Frequency
+= Tần số
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+=? Bước 0.1 Hz. Xem nhanh (DISP.) và xoay dial để chỉnh khi nhìn hình
+
+Flicker-safe
+= Chống nhấp nháy
+
+Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel
+=? Điện lưới của bạn: đèn nhấp nháy gấp đôi tần số đó. Góc: góc không nhấp nháy gần nhất. Quét Đồng Bộ: Tắt = vòng sau giữ 1/tần số; điện lưới 50 / 60 Hz = vòng sau chuyển qua tốc độ không nhấp nháy: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: châu Âu, phần lớn châu Á, châu Phi, Úc, phần lớn Nam Mỹ, đông Nhật Bản. 60 Hz: Bắc Mỹ, Brazil, Hàn Quốc, Đài Loan, Philippines, tây Nhật Bản. Vòng EC đặt Sau sẽ chuyển sang vòng trước
+
+Audio
+= Âm thanh
+
+Auto level control off
+= Tắt tự động chỉnh mức
+
+Fixed microphone gain: no pumping, but watch for clipping
+= Độ lợi mic cố định: không dao động, nhưng coi chừng bị vỡ tiếng
+
+Black
+= Đen
+
+White
+= Trắng
+
+Amber
+= Hổ phách
+
+Red
+= Đỏ
+
+Green
+= Xanh lá cây
+
+Blue
+= Xanh dương
+
+Grey
+= Xám
+
+90% (action)
+= 90% (hành động)
+
+80% (title)
+= 80% (tiêu đề)
+
+Frame guide
+= Khung dẫn
+
+Cinema and social-format frame lines over live view
+= Đường khung điện ảnh và mạng xã hội trên live view
+
+Guide colour
+= Màu khung dẫn
+
+Colour of the frame guide and safe-area lines
+= Màu của khung dẫn và đường vùng an toàn
+
+Outside the frame
+= Ngoài khung
+
+Darkens the area the frame guide crops away, under the camera's icons
+= Làm tối vùng khung dẫn cắt bỏ, dưới biểu tượng của máy
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+=? Làm tối vùng khung dẫn cắt bỏ. Ô che thông tin máy để trống ở đó
+
+Safe area
+= Vùng an toàn
+
+Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker
+=? Khung vùng an toàn phát sóng. Khi bật khung dẫn, nó nằm trong khung đó (16:9 + 9:16: trong khung 16:9). Phần ba và dấu tâm: dùng Đường dẫn bố cục / Đánh Dấu Trung Tâm của máy
+
+Auto
+= Tự động
+
+Manual
+= Bằng tay
+
+Slow
+= Chậm
+
+Normal
+= Bình thường
+
+Fast
+= Nhanh
+
+Very fast
+= Rất nhanh
+
+Reversed
+= Đảo ngược
+
+Rear
+= Sau
+
+Front
+= Trước
+
+Exposure comp. in M
+= Bù độ phơi sáng ở M
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+= Cho phép bù độ phơi sáng của máy hoạt động ở M (hữu ích với ISO tự động)
+
+Smooth ISO (Creative Video M)
+= ISO mượt (Creative Video M)
+
+Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400); the NOVA readout shows the real ISO, the camera's ISO stays your setting. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. EC wheel sets the EC (1/3 EV a click); with Synchro Scan on the shutter display stays at 1/hz
+=? Tự động: NOVA chỉnh gain từng bước nhỏ để giữ độ phơi sáng (ISO 200 đến ISO Auto tối đa (video), tối đa 6400); NOVA hiển thị ISO thực, ISO của máy giữ cài đặt của bạn. Bằng tay: ISO của bạn cộng bù phơi sáng, mỗi nấc chuyển mượt thay vì nhảy. Bù độ phơi sáng ở M đặt EC. Vòng EC đặt EC (1/3 EV mỗi nấc); khi bật Quét Đồng Bộ, hiển thị màn trập giữ 1/hz
+
+EC wheel
+= Vòng EC
+
+Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal
+=? Vòng nào là bù phơi sáng (1/3 EV mỗi nấc) khi ISO mượt chạy. Sau: màn trập giữ nguyên. Trước: khẩu độ giữ nguyên (dùng vòng ống kính, hoặc đặt Tắt để đổi). Cả khi bật Quét Đồng Bộ. Không có ISO mượt thì các vòng hoạt động bình thường
+
+EC wheel direction
+= Hướng vòng EC
+
+Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens
+=? Bình thường: xoay phải làm tối, như màn trập nhanh hơn hoặc khẩu nhỏ hơn. Đảo ngược: xoay phải làm sáng
+
+EC wheel range
+= Phạm vi vòng EC
+
+How far the EC wheel goes either way
+= Vòng EC đi xa bao nhiêu mỗi phía
+
+Auto transition speed
+= Tốc độ chuyển tự động
+
+Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more
+=? ISO mượt Tự động: ISO theo thay đổi ánh sáng nhanh đến đâu. Chậm là nhẹ nhất; Rất nhanh theo khoảng 2 EV mỗi giây (30p) và có thể thấy rõ thay đổi hơn
+
+Manual transition time
+= Thời gian chuyển bằng tay
+
+Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve
+=? ISO mượt Bằng tay: mỗi thay đổi phơi sáng kéo dài bao lâu (bắt đầu và dừng êm, như tốc độ chuyển AE trên máy quay điện ảnh). Các nấc trong lúc chuyển nối vào cùng đường cong
+
+Stock
+= Gốc
+
+S9 colours
+= Màu S9
+
++ flat images
+= + ảnh phẳng
+
++ black background
+= + nền đen
+
++ typeface
+= + kiểu chữ
+
+Full S9 (rows)
+= S9 đầy đủ (hàng)
+
+Lumix yellow
+= Vàng Lumix
+
+Leica red
+= Đỏ Leica
+
+Teal
+= Xanh mòng két
+
+Mono
+= Đơn sắc
+
+Hold MENU
+= Giữ MENU
+
+Hold DISP.
+= Giữ DISP.
+
+Hold Fn1
+= Giữ Fn1
+
+Screen
+= Màn hình
+
+LED + Screen
+= LED + Màn hình
+
+Yellow (S9)
+= Vàng (S9)
+
+Language
+= Ngôn ngữ
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? Tự động theo ngôn ngữ của máy. Bản dịch lấy từ NOVALANG.BIN trên thẻ; không có tệp này NOVA dùng tiếng Anh
+
+Menu style
+= Kiểu menu
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+=? Lumix S9: nhấn nhanh MENU mở một menu kiểu S9 cho cài đặt máy và NOVA; giữ MENU vẫn mở menu NOVA này
+
+S9 menu guide line
+= Đường dẫn menu S9
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+=? Phím mềm ở cuối menu S9 (tắt = khoảng cách hàng đúng S9)
+
+S9 selection colour
+= Màu chọn S9
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+=? Vàng như hình trong sách hướng dẫn S9 (mặc định) hoặc hổ phách của màn hình S9 thật
+
+Accent colour
+= Màu nhấn
+
+Open NOVA with
+= Mở NOVA bằng
+
+A short press keeps its normal camera function
+= Nhấn nhanh giữ chức năng thường của máy
+
+Status chip in live view
+= Chip trạng thái trên live view
+
+Shows the active look while shooting
+= Hiển thị look đang dùng khi chụp
+
+HUD style
+= Kiểu HUD
+
+Nova: NOVA's pills and tags. Native-like: one column of white LOOK / LUT / GATE / SYNC tags at the left, like the camera's ISO tag
+=? Nova: pill và nhãn của NOVA. Giống máy: một cột nhãn trắng LOOK / LUT / GATE / SYNC bên trái, như nhãn ISO của máy
+
+Start-up indicator
+= Báo khởi động
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? Cho thấy NOVA đang khởi động và khi đã sẵn sàng, rồi tự biến mất: chip trên màn hình và / hoặc đèn của máy
+
+Touch control
+= Điều khiển chạm
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+=? Mặc định bật: chạm vào hàng, kéo để cuộn, vuốt từ mép trái để quay lại. Tắt: menu NOVA bỏ qua thao tác chạm (bảng chạm vẫn không tới máy khi menu đang mở)
+
+Camera UI
+= Giao diện máy
+
+Camera menu theme
+= Giao diện menu máy
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+=? Đổi kiểu menu của máy giống các thân Lumix mới; mỗi mức thêm một phần
+
+Red frame while recording
+= Khung đỏ khi đang ghi
+
+As on recent Lumix bodies
+= Như trên các thân Lumix mới
+
+Screenshot
+= Chụp màn hình
+
+Save the screen overlay to the card as a BMP
+= Lưu lớp phủ màn hình vào thẻ dạng BMP
+
+NOVA settings
+= Cài đặt NOVA
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+=? Tự lưu vào NOVA.CFG trên thẻ (ngay sau khi thay đổi, khi menu đã đóng) và đọc khi khởi động
+
+Reset NOVA settings
+= Cài đặt lại NOVA
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+= Mọi cài đặt NOVA về mặc định và tắt; xóa NOVA.CFG
+
+NOVA on this card
+= NOVA trên thẻ này
+
+Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched
+=? Thiếu: chép NOVA, loader, cài đặt, film và LUT đang bật vào thẻ. Cũ hơn: thay bằng NOVA này, thẻ giữ cài đặt và film. NOVA mới hơn trên thẻ không bao giờ bị động đến
+
+Keep NOVA for swap/format
+= Giữ NOVA khi đổi/định dạng
+
+Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back
+=? Không định dạng thẻ. Giữ film, ngôn ngữ, giao diện của NOVA và LUT, look, tệp cài đặt máy của bạn trong bộ nhớ; sau khi đổi thẻ hoặc định dạng chúng trở lại
+
+USB webcam
+= Webcam USB
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+= Truyền hình ảnh qua USB đến ứng dụng GX80 Webcam trên PC
+
+Webcam: camera HUD (experimental)
+= Webcam: HUD máy (thử nghiệm)
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+=? Thêm thông tin trên màn hình HDMI của máy vào hình webcam. Thử nghiệm: có thể dừng luồng sau vài giây. Không HUD là chế độ ổn định
+
+G80 port + loader v6
+= G80 port + loader v6
+
+1.2 + loader v6
+= 1.2 + loader v6
+
+Runs from the SD card, in RAM only. Battery out = gone.
+= Chạy từ thẻ SD, chỉ trong RAM. Tháo pin = mất.
+
+Firmware
+= Firmware
+
+Shutter count
+= Số lần chụp
+
+Releases counted by the camera since it was made
+= Số lần nhả màn trập máy đã đếm từ khi sản xuất
+
+Video
+= Quay phim
+
+Exposure
+= Độ phơi sáng
+
+Focus
+= Lấy nét
+
+Overlays
+= Lớp phủ
+
+Interface
+= Giao diện
+
+Tools
+= Công cụ
+
+About
+= Thông tin
+
+Touch Fn6
+= Chạm Fn6
+
+Touch Fn7
+= Chạm Fn7
+
+Touch Fn8
+= Chạm Fn8
+
+Touch Fn9
+= Chạm Fn9
+
+Touch Fn10
+= Chạm Fn10
+
+Touch Fn5
+= Chạm Fn5
+
+None
+= Không
+
+AF point scope
+= Kính lúp điểm AF
+
+Night mode
+= Chế độ đêm
+
+WB: Daylight
+= WB: Trời quang đãng
+
+WB: Cloudy
+= WB: Trời nhiều mây
+
+WB: Shade
+= WB: Trong bóng râm
+
+WB: Incandescent
+= WB: Sáng vàng
+
+WB: Flash
+= WB: Đèn flash
+
+WB: White set 1
+= WB: Thiết lập Trắng 1
+
+WB: White set 2
+= WB: Thiết lập Trắng 2
+
+WB: White set 3
+= WB: Thiết lập Trắng 3
+
+WB: White set 4
+= WB: Thiết lập Trắng 4
+
+WB: Colour temp.
+= WB: Nhiệt độ màu
+
+Style: Standard
+= Kiểu: Tiêu chuẩn
+
+Style: Vivid
+= Kiểu: Rực rỡ
+
+Style: Natural
+= Kiểu: Tự nhiên
+
+Style: Monochrome
+= Kiểu: Đơn sắc
+
+Style: L.Monochrome
+= Kiểu: L.Monochrome
+
+Style: Scenery
+= Kiểu: Phong cảnh
+
+Style: Portrait
+= Kiểu: Chân dung
+
+Style: Custom
+= Kiểu: Tùy biến
+
+Style: Cinelike D
+= Kiểu: Cinelike D
+
+Style: Cinelike V
+= Kiểu: Cinelike V
+
+Video record
+= Quay video
+
+Rec / playback switch
+= Chuyển ghi / xem lại
+
+Operation lock
+= Khóa thao tác
+
+Open NOVA
+= Mở NOVA
+
+False colour
+= Màu giả
+
+firmware bytes differ (v1.2 only)
+= byte firmware khác (chỉ v1.2)
+
+not possible now
+= hiện không thể
+
+invalid combination
+= kết hợp không hợp lệ
+
+card error
+= lỗi thẻ
+
+no valid file
+= không có tệp hợp lệ
+
+file from another camera / firmware
+= tệp từ máy / firmware khác
+
+file length wrong
+= độ dài tệp sai
+
+file damaged (CRC)
+= tệp hỏng (CRC)
+
+a value out of range
+= một giá trị ngoài phạm vi
+
+leave the C mode first
+= hãy thoát chế độ C trước
+
+check failed, rolled back
+= kiểm tra lỗi, đã hoàn tác
+
+Auto ISO: camera defaults (all bytes restored)
+= ISO tự động: mặc định máy (đã khôi phục mọi byte)
+
+Auto ISO: 
+= ISO tự động:
+
+Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)
+=? Đã đặt giới hạn ISO tự động (giữ giới hạn ISO trên của máy ở AUTO)
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+=? Đã đặt giới hạn ISO tự động (Thiết lập ISO tối đa của máy phải TẮT)
+
+Night mode off
+= Tắt chế độ đêm
+
+Night mode: 
+= Chế độ đêm:
+
+Night mode: monitor + LVF
+= Chế độ đêm: màn hình + LVF
+
+Night mode: monitor
+= Chế độ đêm: màn hình
+
+Night mode: LVF
+= Chế độ đêm: LVF
+
+Set
+= Thiết lập
+
+NOVA Fn: Fn hook site differs
+=? NOVA Fn: vị trí hook Fn khác
+
+NOVA Fn: that button is already used by NOVA
+= NOVA Fn: nút đó đã được NOVA dùng
+
+NOVA Fn: that button holds no camera function
+= NOVA Fn: nút đó không có chức năng máy
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+=? NOVA Fn bật (đến khi tắt máy; cài đặt Fn của máy không đổi)
+
+NOVA Fn: no button assigned
+= NOVA Fn: chưa gán nút
+
+Not applied
+= Chưa áp dụng
+
+Saved, not applied: change a row
+= Đã lưu, chưa áp dụng: đổi một hàng
+
+No button assigned
+= Chưa gán nút
+
+, operation lock ON
+= , khóa thao tác BẬT
+
+Button map
+= Bản đồ nút
+
+no button
+= không có nút
+
+Camera Fn settings stay as
+= Cài đặt Fn của máy giữ
+
+they are; the button is back
+= nguyên; nút trở lại
+
+at power-off or when Off.
+= khi tắt máy hoặc khi Tắt.
+
+Multi metering
+= Đo sáng đa mức
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+=? Cộng vào độ phơi sáng đo được khi đo sáng đa mức (+ = sáng hơn); bù phơi sáng vẫn cộng thêm
+
+Centre weighted
+= Ưu tiên vùng trung tâm
+
+Offset for centre-weighted metering
+= Độ lệch cho đo sáng ưu tiên trung tâm
+
+Spot
+= Điểm
+
+Offset for spot metering
+= Độ lệch cho đo sáng điểm
+
+Exposure offset adjust
+= Chỉnh lệch phơi sáng
+
+Per metering mode, like newer Lumix cameras
+= Theo từng chế độ đo sáng, như Lumix mới
+
+Monitor in red
+= Màn hình màu đỏ
+
+Rear monitor: live view and camera info shown in red
+= Màn hình sau: live view và thông tin máy hiển thị màu đỏ
+
+Monitor level
+= Mức màn hình
+
+Red brightness 1 (dim) .. 5 (full)
+= Độ sáng đỏ 1 (tối) .. 5 (đầy đủ)
+
+LVF in red
+= LVF màu đỏ
+
+Viewfinder in red (switches with the eye sensor by itself)
+= Kính ngắm màu đỏ (tự chuyển theo cảm biến mắt)
+
+LVF level
+= Mức LVF
+
+Brightness to red
+= Độ sáng thành đỏ
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+=? Bật: cả hình thành độ sáng đỏ (xanh dương và xanh lá vẫn thấy). Tắt: chỉ kênh đỏ
+
+Also as an Fn function (NOVA Fn)
+= Cũng là chức năng Fn (NOVA Fn)
+
+Camera (MF assist)
+= Máy ảnh (Hỗ trợ MF)
+
+Toggle
+= Bật/tắt
+
+Hold (Fn1 / Fn2)
+= Giữ (Fn1 / Fn2)
+
+Camera setting
+= Cài đặt máy
+
+Full
+= Toàn màn hình
+
+Magnification
+= Độ phóng đại
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+=? Độ phóng khi kính lúp mở; giá trị Hỗ trợ MF của máy trở lại khi đóng
+
+Button behaviour
+= Cách hoạt động nút
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+=? Bật/tắt: nhấn mở, nhấn lần nữa đóng. Giữ: mở khi giữ nút (chỉ Fn1 / Fn2)
+
+Display
+= Hiển thị
+
+Full screen or picture-in-picture
+= Toàn màn hình hoặc ảnh trong ảnh
+
+Also in AFS without AF lock
+= Cả AFS không khóa AF
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? Chưa thử: mở kính lúp ở AFS không cần nhấn nửa. Để tắt cho các lần thử đầu
+
+Works in MF, or AFS with AF+MF on while AF is locked
+= Hoạt động ở MF, hoặc AFS có AF+MF khi AF đã khóa
+
+NOVA Fn A: button
+= NOVA Fn A: nút
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+= Nút Fn của máy chạy chức năng A (không phải nút mở NOVA)
+
+NOVA Fn A: function
+= NOVA Fn A: chức năng
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+=? Nút đó làm gì. Mở NOVA = menu NOVA (kiểu S9: thẻ NOVA)
+
+NOVA Fn B: button
+= NOVA Fn B: nút
+
+A second button with its own function
+= Nút thứ hai với chức năng riêng
+
+NOVA Fn B: function
+= NOVA Fn B: chức năng
+
+State
+= Trạng thái
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+= Việc gán được lưu trong NOVA.CFG; không ghi gì vào cài đặt máy
+
+Apply at start-up
+= Áp dụng khi khởi động
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+=? Tắt (mặc định): chức năng trang này chỉ cài khi bạn đổi một hàng của nó. Bật: mỗi lần khởi động
+
+Lock cursor keys
+= Khóa phím con trỏ
+
+What the Operation lock function blocks; press the same Fn again to unlock
+=? Chức năng Khóa thao tác chặn gì; nhấn lại cùng Fn để mở khóa
+
+Lock dials
+= Khóa dial
+
+Both dials and the dial press
+= Cả hai dial và nhấn dial
+
+Lock DISP.
+= Khóa DISP.
+
+WB / style while recording
+= WB / kiểu khi đang ghi
+
+Allow the one-press WB and Photo Style functions during video recording
+=? Cho phép chức năng WB và Phong cách ảnh một nút khi quay video
+
+Which camera Fn button runs which NOVA function
+= Nút Fn nào của máy chạy chức năng NOVA nào
+
+Saved 
+= Đã lưu
+
+Save failed: 
+= Lưu lỗi:
+
+File OK
+= Tệp OK
+
+File: 
+= Tệp:
+
+File cleared
+= Đã xóa tệp
+
+Delete failed: 
+= Xóa lỗi:
+
+Include C1-C3 slots
+= Gồm khe C1-C3
+
+Also save the custom-mode slots
+= Lưu cả khe chế độ tự chọn
+
+Auto save + reload
+= Tự lưu + tải lại
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Lưu cài đặt máy vào tệp này khi thay đổi (không bao giờ khi đang ghi) và tải khi NOVA khởi động
+
+Save to card
+= Lưu vào thẻ
+
+Reads the camera's settings (no change to the camera) and writes the file
+= Đọc cài đặt máy (không đổi gì trên máy) và ghi tệp
+
+Check file
+= Kiểm tra tệp
+
+Validates CRC, camera model, firmware and every value, without changing anything
+=? Kiểm tra CRC, kiểu máy, firmware và mọi giá trị, không thay đổi gì
+
+Delete file
+= Xóa tệp
+
+Overwrites the file with an invalid header
+= Ghi đè tệp bằng header không hợp lệ
+
+Last result
+= Kết quả gần nhất
+
+Result of the last action
+= Kết quả của thao tác gần nhất
+
+Camera settings
+= Cài đặt máy
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+=? Cài đặt chụp + hàng Phong cách ảnh; không bao giờ hiệu chuẩn, khu vực hay bộ đếm
+
+Fn: not possible in this mode
+= Fn: không thể ở chế độ này
+
+Fn: refused
+= Fn: bị từ chối
+
+Auto ISO
+= ISO tự động
+
+Min. shutter speed
+= Tốc độ m.trập tối thiểu
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+=? Ảnh P / A với ISO tự động: màn trập chậm nhất trước khi tăng ISO (AUTO = máy: 1/60, 1/f trên 60 mm). Thiết lập ISO tối đa của máy phải TẮT
+
+ISO Auto min. (photo)
+= ISO Auto tối thiểu (ảnh)
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+=? Giới hạn dưới ISO Auto: ISO thấp nhất ISO tự động dùng cho ảnh (máy: 200; 100/125/160 = ISO mở rộng thấp)
+
+ISO Auto max. (photo)
+= ISO Auto tối đa (ảnh)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+=? Giới hạn trên ISO Auto: ISO cao nhất cho ảnh (máy: 3200). Thiết lập ISO tối đa của máy phải TẮT, nếu không nó ghi đè
+
+ISO Auto max. (video)
+= ISO Auto tối đa (video)
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+=? Giới hạn trên ISO Auto cho video (Creative Video) (cũng dời trần i.ISO). Không có giới hạn dưới cho video: không chuyển được an toàn
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+=? Theo từng chế độ đo sáng, bước 1/6 EV đến +-1 EV, cộng thêm vào bù phơi sáng
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+=? Phóng to vùng AF khi nhấn Fn (MF, hoặc AFS + AF+MF khi AF đã khóa). Gán trong Giao diện > NOVA Fn
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+=? Màn hình và kính ngắm màu đỏ để mắt giữ thích nghi bóng tối; riêng cho màn hình và LVF
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+=? Đặt chức năng NOVA (WB / kiểu một nút, kính lúp AF, chế độ đêm, mở NOVA ...) lên nút Fn của máy
+
+Save / restore camera settings
+= Lưu / khôi phục cài đặt máy
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+= Cài đặt máy vào tệp trên thẻ (NOVACSnn.BIN) và kiểm tra
+
+Camera style
+= Kiểu của máy
+
+MY LOOKS
+= LOOK CỦA TÔI
+
+Film Simulation
+= Giả lập film
+
+Recording limits, hidden bitrates, audio
+= Giới hạn ghi, bitrate ẩn, âm thanh
+
+Exposure & Focus
+= Phơi sáng & Lấy nét
+
+Exposure in M, Auto ISO, AF point scope
+= Phơi sáng ở M, ISO tự động, kính lúp AF
+
+Frame guides and safe area
+= Khung dẫn và vùng an toàn
+
+How NOVA looks, opens and behaves
+= NOVA trông, mở và hoạt động thế nào
+
+Settings file, USB webcam, camera settings
+= Tệp cài đặt, webcam USB, cài đặt máy
+
+Version, firmware and this camera
+= Phiên bản, firmware và máy này
+
+Fine-tune
+= Tinh chỉnh
+
+Strength, tone and colour on top of the film
+= Cường độ, tông và màu trên film
+
+Formula
+= Công thức
+
+Opacity
+= Độ phủ
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+=? 0% = chỉ nền (kiểu của máy, hoặc V-Log L thuần), 100% = LUT đầy đủ
+
+Not available yet: still being researched
+= Chưa có: đang được nghiên cứu
+
+restore default
+= khôi phục mặc định
+
+Live LUT off
+= Tắt Live LUT
+
+Base V-Log L: the LUT gets V-Log input
+= Nền V-Log L: LUT nhận đầu vào V-Log
+
+Base camera style: on top of the Photo Style
+= Nền kiểu máy: trên Phong cách ảnh
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+= LUT tích hợp là LUT Rec.709: nền kiểu máy
+
+Film unloaded: camera style
+= Đã gỡ film: kiểu máy
+
+Films: only those this card can load
+= Film: chỉ loại thẻ này tải được
+
+Films: all, also those not on this card
+= Film: tất cả, cả loại không có trên thẻ
+
+Loaded
+= Đã tải
+
+Last section
+= Mục cuối
+
+First section
+= Mục đầu
+
+Open
+= Mở
+
+Step
+= Bước
+
+Change
+= Thay đổi
+
+Choose
+= Chọn
+
+Run…
+= Chạy…
+
+Run
+= Chạy
+
+UNTESTED
+= CHƯA THỬ
+
+EXPERIMENTAL
+= THỬ NGHIỆM
+
+COMING LATER
+= SẼ CÓ SAU
+
+Sensor 
+= Cảm biến
+
+, every 2nd pixel
+= , cách 1 điểm ảnh
+
+Detail 
+= Chi tiết
+
+File 
+= Tệp
+
+ upscaled
+=  phóng to
+
+ to 
+=  lên
+
+Select
+= Chọn
+
+Back
+= Quay lại
+
+Peek
+= Xem nhanh
+
+ loaded
+=  đã tải
+
+ films on the shelf
+=  film trên kệ
+
+Off  ·  
+= Tắt  ·
+
+ LUTs
+=  LUT
+
+No film
+= Không film
+
+Camera colour
+= Màu của máy
+
+Tap to load a film
+= Chạm để tải film
+
+IN CAMERA
+= TRONG MÁY
+
+Move
+= Di chuyển
+
+Close
+= Đóng
+
+Card
+= Thẻ
+
+Built-in
+= Tích hợp
+
+On the card
+= Trên thẻ
+
+Input base
+= Nền đầu vào
+
+OF THE ACTIVE CARD LUT
+= CỦA LUT TRÊN THẺ ĐANG DÙNG
+
+BUILT-IN: CAMERA STYLE
+= TÍCH HỢP: KIỂU MÁY
+
+CAMERA COLOUR
+= MÀU CỦA MÁY
+
+Switch the 3D LUT stage off: the camera's own colour
+= Tắt tầng 3D LUT: màu của chính máy
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+=? V-Log L: NOVA đặt đường cong V-Log L và cấp V-Log cho LUT, như Real Time LUT của Lumix
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+=? Chạm để nạp vào bảng màu 9x9x9 của máy, chạm lần nữa để tắt
+
+READING THE CARD…
+= ĐANG ĐỌC THẺ…
+
+OPACITY 
+= ĐỘ PHỦ
+
+LUT PREVIEW
+= XEM TRƯỚC LUT
+
+Pack
+= Gói
+
+Apply
+= Áp dụng
+
+No film: the camera's own Photo Style
+= Không film: Phong cách ảnh của máy
+
+AVAILABLE
+= CÓ SẴN
+
+NOT ON CARD
+= KHÔNG CÓ TRÊN THẺ
+
+FILM LOADED
+= ĐÃ TẢI FILM
+
+Film
+= Film
+
+Shelf
+= Kệ
+
+Unload
+= Gỡ
+
+Load
+= Tải
+
+Details
+= Chi tiết
+
+Try live
+= Thử trực tiếp
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+=? VUỐT: FILM  ·  LÊN / XUỐNG: KỆ
+
+ON THE SHELF
+= TRÊN KỆ
+
+VS CAMERA
+= SO VỚI MÁY
+
+CHARACTER
+= ĐẶC TÍNH
+
+Grain
+= Hạt
+
+Punch
+= Độ đậm
+
+Colour
+= Màu
+
+Warmth
+= Độ ấm
+
+none: black and white
+= không: đen trắng
+
+CHART  ·  FROM ITS LUT
+= BIỂU ĐỒ  ·  TỪ LUT CỦA NÓ
+
+CHART
+= BIỂU ĐỒ
+
+Load film
+= Tải film
+
+Use camera
+= Dùng máy
+
+3D LUT "
+= 3D LUT "
+
+ variants in Fine-tune
+=  biến thể trong Tinh chỉnh
+
+NOVA look "
+= Look NOVA "
+
+"  ·  ‹ › previous / next film
+= "  ·  ‹ › film trước / sau
+
+No film: whatever Photo Style the camera is set to
+= Không film: Phong cách ảnh nào đang đặt trên máy
+
+Button
+= Nút
+
+LIVE LUT
+= LIVE LUT
+
+LOADS LIVE
+= TẢI TRỰC TIẾP
+
+Cancel
+= Hủy
+
+Done
+= Xong
+
+This cannot be undone.
+= Không thể hoàn tác.
+
+Yes, go ahead
+= Có, tiếp tục
+
+<  >  STEP   ·   SET  DONE
+= <  >  BƯỚC   ·   SET  XONG
+
+Real Time LUT
+= Real Time LUT
+
+Add
+= Thêm
+
+Sorting
+= Sắp xếp
+
+Delete
+= Xóa
+
+Display from My Menu
+=? Hiển thị từ Menu của tôi
+
+Image Quality
+= Chất lượng ảnh
+
+Flash
+= Đèn flash
+
+Others (Photo)
+= Khác (Ảnh)
+
+Image Format
+= Định dạng ảnh
+
+Others (Video)
+= Khác (Video)
+
+Focus/Shutter
+= Lấy nét/Màn trập
+
+Operation
+= Thao tác
+
+(Photo)
+= (Ảnh)
+
+(Video)
+= (Video)
+
+Lens
+= Ô.kính
+
+Monitor
+= Màn hình
+
+IN/OUT
+= IN/OUT
+
+Setting
+= Thiết lập
+
+Playback Mode
+= Chế độ Xem lại hình
+
+Process Image
+= Xử lý ảnh
+
+Delete Info
+= Xóa thông tin
+
+Edit Image
+= Chỉnh sửa ảnh
+
+Others
+= Khác
+
+Playback
+= Xem lại hình
+
+Page 1
+= Trang 1
+
+Page 2
+= Trang 2
+
+Page 3
+= Trang 3
+
+Edit My Menu
+=? Sửa Menu của tôi
+
+Photo
+= Ảnh
+
+Foto
+= Ảnh
+
+Personal.
+= Cá nhân
+
+Setup
+= Cài đặt
+
+My Menu
+=? Menu của tôi
+
+Mio menu
+=? Menu của tôi
+
+Play
+= Xem
+
+Not available while recording
+= Không dùng được khi đang ghi
+
+This item cannot be set in the current mode
+= Không thể đặt mục này ở chế độ hiện tại
+
+This function is not available
+= Chức năng này không khả dụng
+
+Not available yet
+= Chưa có
+
+This item cannot be registered
+= Không thể đăng ký mục này
+
+Registered in My Menu
+=? Đã đăng ký vào Menu của tôi
+
+Already registered
+= Đã đăng ký
+
+My Menu is full (23 items)
+=? Menu của tôi đã đầy (23 mục)
+
+Nothing to sort
+= Không có gì để sắp xếp
+
+My Menu is empty
+=? Menu của tôi trống
+
+Order changed
+= Đã đổi thứ tự
+
+Delete this menu item?
+= Xóa mục menu này?
+
+Delete Item
+= Xóa mục
+
+Delete all My Menu items?
+=? Xóa tất cả mục Menu của tôi?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+= Film và look trên kệ:\ntải một cái, rồi tinh chỉnh
+
+Apply a 3D LUT in the camera's\nown colour stage
+= Áp dụng 3D LUT trong\ntầng màu của máy
+
+Add to My Menu
+=? Thêm vào Menu của tôi
+
+No menu registered
+= Chưa đăng ký menu
+
+No items
+= Không có mục
+
+Help
+= Trợ giúp
+
+Register
+= Đăng ký
+
+Enter
+= Vào
+
+every 2nd pixel
+= cách 1 điểm ảnh
+
+Yes
+= Có
+
+No
+= Không
+
+Delete All
+= Xóa toàn bộ
+
+Drop here
+= Thả vào đây
+
+Select item
+= Chọn mục
+
+Look file from the card
+= Tệp look từ thẻ
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+=? Không tìm thấy LUT film: chép NOVALUTS.BIN build-2 vào thẻ
+
+V-Log L base for the Live LUT
+= Nền V-Log L cho Live LUT
+
+Film loaded
+= Đã tải film
+
+Tone tuner applied
+= Đã áp dụng chỉnh tông
+
+Camera style restored
+= Đã khôi phục kiểu máy
+
+Grain: firmware bytes differ, left off
+= Hạt: byte firmware khác, để tắt
+
+Lumix grain: firmware bytes differ, Rough grain used
+= Hạt Lumix: byte firmware khác, dùng hạt Thô
+
+Limit check not as expected: left alone
+=? Kiểm tra giới hạn không như mong đợi: không động đến
+
+29:59 limit removed (takes effect at next recording)
+= Đã bỏ giới hạn 29:59 (có hiệu lực lần ghi sau)
+
+29:59 limit restored
+= Đã khôi phục giới hạn 29:59
+
+Open gate off
+= Tắt open gate
+
+firmware bytes differ: not applied
+= byte firmware khác: chưa áp dụng
+
+not while recording
+= không khi đang ghi
+
+needs Rec Format MP4
+= cần Định Dạng Ghi MP4
+
+leave 4K Photo drive mode first
+= hãy thoát chế độ chụp Ảnh 4K trước
+
+set the camera's Aspect Ratio to 4:3 first
+= hãy đặt Tỉ lệ khung hình của máy 4:3 trước
+
+set Rec Quality 4K 24p first
+= hãy đặt Chất lượng Ghi 4K 24p trước
+
+switch 4K 24p off first
+= hãy tắt 4K 24p trước
+
+disabled (og24_allow)
+= đã vô hiệu (og24_allow)
+
+window values invalid (og_fh_* / og_win_*)
+= giá trị cửa sổ không hợp lệ (og_fh_* / og_win_*)
+
+Open gate: 
+= Open gate:
+
+Open gate 4:3 24.00p on: re-enter movie mode
+= Open gate 4:3 24.00p bật: vào lại chế độ quay phim
+
+Open gate 4:3 23.98p on: re-enter movie mode
+= Open gate 4:3 23.98p bật: vào lại chế độ quay phim
+
+4K 24p off: camera quality back to 4K 23.98p
+= 4K 24p tắt: chất lượng máy về 4K 23.98p
+
+4K 24.00p set: re-enter movie mode
+= Đã đặt 4K 24.00p: vào lại chế độ quay phim
+
+4K 23.98p full width set: re-enter movie mode
+=? Đã đặt 4K 23.98p toàn chiều rộng: vào lại chế độ quay phim
+
+4K 24.00p full width set: re-enter movie mode
+=? Đã đặt 4K 24.00p toàn chiều rộng: vào lại chế độ quay phim
+
+4K 24p: switch Open gate off first
+= 4K 24p: hãy tắt Open gate trước
+
+4K 24p: set Hidden quality back to Camera menu first
+= 4K 24p: hãy đặt Chất lượng ẩn về Menu máy trước
+
+4K 24p needs Rec Format MP4
+= 4K 24p cần Định Dạng Ghi MP4
+
+4K 24p: not while recording
+= 4K 24p: không khi đang ghi
+
+4K 24p: engine key row 0x1037af4 (key 0x79) not stock: not applied
+= 4K 24p: hàng khóa engine 0x1037af4 (key 0x79) không gốc: chưa áp dụng
+
+4K 24p: mode-8 timing record not stock (0x6ba41e..): not applied
+= 4K 24p: bản ghi timing mode-8 không gốc (0x6ba41e..): chưa áp dụng
+
+4K 24p full width: readout tables not stock (0x280a00 / 0x6b5a28 / LVM 35 / 0x6ba8d0): not applied
+= 4K 24p toàn chiều rộng: bảng đọc không gốc (0x280a00 / 0x6b5a28 / LVM 35 / 0x6ba8d0): chưa áp dụng
+
+4K 24p: timing table end (0x6ba8dc) not stock: not applied
+= 4K 24p: cuối bảng timing (0x6ba8dc) không gốc: chưa áp dụng
+
+4K 24p: camera UI task not reachable, quality not set: nothing applied
+=? 4K 24p: không tới được tác vụ UI của máy, chưa đặt chất lượng: không áp dụng gì
+
+4K 24p full width: set the camera's Aspect Ratio to 16:9 first
+= 4K 24p toàn chiều rộng: hãy đặt Tỉ lệ khung hình của máy 16:9 trước
+
+4K 24p: set Rec Quality to 4K 24p in the camera menu first
+= 4K 24p: hãy đặt Chất lượng Ghi 4K 24p trong menu máy trước
+
+Hidden quality: switch 4K 24p off first
+= Chất lượng ẩn: hãy tắt 4K 24p trước
+
+Quality override needs Rec Format = MP4
+= Ghi đè chất lượng cần Định Dạng Ghi = MP4
+
+Hidden quality: camera quality checks not as expected, not applied
+=? Chất lượng ẩn: kiểm tra chất lượng của máy không như mong đợi, chưa áp dụng
+
+Hidden quality selected (camera setter)
+=? Đã chọn chất lượng ẩn (bộ đặt của máy)
+
+Hidden quality: camera UI task not reachable
+=? Chất lượng ẩn: không tới được tác vụ UI của máy
+
+Camera quality restored
+= Đã khôi phục chất lượng máy
+
+Exposure compensation in M: on (dial click as in P/A/S)
+= Bù độ phơi sáng ở M: bật (nấc dial như ở P/A/S)
+
+Exposure compensation in M: off
+= Bù độ phơi sáng ở M: tắt
+
+Synchro Scan off
+= Tắt Quét Đồng Bộ
+
+Shutter angle: MP4 only
+= Góc màn trập: chỉ MP4
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+=? Quét Đồng Bộ hoạt động ở chế độ Creative Video (M hoặc S): xoay dial chế độ trước
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+=? Quét Đồng Bộ: đặt chế độ phơi sáng Creative Video là S hoặc M
+
+Synchro Scan: frequency out of range
+= Quét Đồng Bộ: tần số ngoài phạm vi
+
+Synchro Scan on (Creative Video)
+= Quét Đồng Bộ bật (Creative Video)
+
+Synchro Scan: too low for this mode, use 
+= Quét Đồng Bộ: quá thấp cho chế độ này, dùng
+
+ Hz or more
+=  Hz trở lên
+
+USB webcam stopping
+= Đang dừng webcam USB
+
+USB webcam is stopping
+= Webcam USB đang dừng
+
+USB webcam: busy state
+= Webcam USB: trạng thái bận
+
+USB webcam: Wi-Fi live view is running
+= Webcam USB: live view Wi-Fi đang chạy
+
+USB webcam: firmware callbacks differ, not started
+=? Webcam USB: callback firmware khác, chưa khởi động
+
+USB webcam: no live-view capture (recording mode needed)
+=? Webcam USB: không có hình live view (cần chế độ ghi)
+
+USB webcam: only in plain live view, not recording
+= Webcam USB: chỉ ở live view thường, không khi ghi
+
+USB webcam: configuration refused
+= Webcam USB: cấu hình bị từ chối
+
+USB webcam on
+= Webcam USB bật
+
+Running  
+= Đang chạy
+
+ frames
+=  khung hình
+
+Stopping
+= Đang dừng
+
+Off  (error 
+= Tắt  (lỗi
+
+Auto level control on
+= Bật tự động chỉnh mức
+
+No False colour LUT
+= Không có LUT màu giả
+
+False colour off
+= Tắt màu giả
+
+False colour on
+= Bật màu giả
+
+Could not read that LUT (file missing or not a 3D .cube)
+=? Không đọc được LUT đó (thiếu tệp hoặc không phải .cube 3D)
+
+Image-engine hook site not as expected: live features off
+=? Vị trí hook bộ xử lý ảnh không như mong đợi: tắt tính năng trực tiếp
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+=? Chưa áp dụng giao diện (thiếu THEME2UI.BIN / THEMEDCW.BIN hoặc firmware khác)
+
+Camera theme on: open a camera menu to see it
+= Bật giao diện máy: mở một menu máy để xem
+
+Camera theme off
+= Tắt giao diện máy
+
+Could not add Cinelike to the camera menu (code -0)
+=? Không thêm được Cinelike vào menu máy (mã -0)
+
+Cinelike D / V added to Photo Style (names not available)
+=? Đã thêm Cinelike D / V vào Phong cách ảnh (không có tên)
+
+Cinelike D / V added to Photo Style
+= Đã thêm Cinelike D / V vào Phong cách ảnh
+
+Photo Style menu back to stock
+= Menu Phong cách ảnh về gốc
+
+Touch hook site not as expected
+=? Vị trí hook chạm không như mong đợi
+
+Tone
+= Tông
+
+ +tone
+=  +tông
+
+NOVA ready
+= NOVA sẵn sàng
+
+Synchro Scan: 
+= Quét Đồng Bộ:
+
+Synchro Scan: CV S / M only
+= Quét Đồng Bộ: chỉ CV S / M
+
+starting
+= đang khởi động
+
+Saved NOVA
+= Đã lưu NOVA
+
+Screenshot failed
+= Chụp màn hình lỗi
+
+Ready
+= Sẵn sàng
+
+Lost
+= Mất
+
+Start
+= Bắt đầu
+
+Missing
+= Thiếu
+
+Older
+= Cũ hơn
+
+Current
+= Hiện tại
+
+Newer
+= Mới hơn
+
+Other
+= Khác
+
+Ready, 
+= Sẵn sàng,
+
+ file left
+=  tệp còn lại
+
+ files left
+=  tệp còn lại
+
+Ready: swap/format
+= Sẵn sàng: đổi/định dạng
+
+No files to keep
+= Không có tệp để giữ
+
+Live view needed
+= Cần live view
+
+NOVA update failed
+= Cập nhật NOVA lỗi
+
+NOVA updated
+= Đã cập nhật NOVA
+
+NOVA is up to date
+= NOVA đã mới nhất
+
+Newer NOVA: kept
+= NOVA mới hơn: giữ nguyên
+
+No NOVA card
+= Không có thẻ NOVA
+
+NOVA copied, 
+= Đã chép NOVA,
+
+ lost
+=  bị mất
+
+NOVA copy failed
+= Chép NOVA lỗi
+
+NOVA + files copied
+= Đã chép NOVA + tệp
+
+NOVA copied
+= Đã chép NOVA
+
+Settings will be saved when the menu closes
+= Cài đặt sẽ được lưu khi đóng menu
+
+Not loaded yet
+= Chưa tải
+
+Saving after the menu closes
+= Lưu sau khi đóng menu
+
+Saved
+= Đã lưu
+
+Up to date
+= Mới nhất
+
+NOVA settings reset; NOVA.CFG removed
+= Đã cài đặt lại NOVA; đã xóa NOVA.CFG
+
+: not restored (camera not set for it)
+=? : chưa khôi phục (máy chưa đặt cho nó)
+
+NOVA.CFG damaged: defaults used
+= NOVA.CFG hỏng: dùng mặc định
+
+4K 24p off: Rec Quality was changed
+= 4K 24p tắt: Chất lượng Ghi đã thay đổi
+
+4K 24p off: the camera did not keep Rec Quality 4K 24p (qid 0x28)
+=? 4K 24p tắt: máy không giữ Chất lượng Ghi 4K 24p (qid 0x28)
+
+4K 24p off: the camera UI did not run the quality change (close the menu and retry)
+=? 4K 24p tắt: UI máy không chạy thay đổi chất lượng (đóng menu và thử lại)
+
+4K 24p off
+= 4K 24p tắt
+
+Open gate off: Rec Quality was changed
+= Open gate tắt: Chất lượng Ghi đã thay đổi
+
+4K bitrate: the recording failed, back to Camera
+= Bitrate 4K: ghi lỗi, về Máy ảnh
+
+Open gate clip playable in camera: 
+= Clip open gate phát được trên máy:
+
+Open gate playback mark FAILED: 
+=? Đánh dấu phát lại open gate LỖI:
+
+24.00p file marked playable: 
+= Tệp 24.00p đã đánh dấu phát được:
+
+24.00p playback mark FAILED: 
+=? Đánh dấu phát lại 24.00p LỖI:
+
+Clip audio repaired: 
+= Đã sửa âm thanh clip:
+
+Clip audio repair FAILED: 
+= Sửa âm thanh clip LỖI:
+
+Open gate off: 4K Photo selected (shares the sensor window)
+=? Open gate tắt: đã chọn Ảnh 4K (dùng chung cửa sổ cảm biến)
+
+NOVA skipped one start (safety)
+=? NOVA bỏ qua một lần khởi động (an toàn)
+
+Exposure aids
+= Hỗ trợ phơi sáng
+
+Negative colour
+= Âm bản màu
+
+Negative new
+= Âm bản mới
+
+Negative old
+= Âm bản cũ
+
+Colour slide
+= Phim dương bản màu
+
+Print film
+= Film in
+
+Instant
+= Chụp lấy liền
+
+Black & white
+= Đen trắng
+
+NOVA recipes
+= Công thức NOVA
+
+My LUTs
+= LUT của tôi
+
+Auto (camera)
+= Tự động (máy)
+
+AF Assist Light
+= Đèn hỗ trợ AF
+
+AF/AE Lock Hold
+= Giữ khóa AF/AE
+
+Add/Delete Info.
+=? Thêm/Xóa thông tin
+
+Aspect Ratio
+= Tỉ lệ khung hình
+
+Auto Review
+= Xem lại tự động
+
+Beep
+= Âm báo bíp
+
+Blinking Highlights
+=? Nhấp nháy vùng cháy sáng
+
+Burst Shot Setting
+=? Thiết lập chụp liên tục
+
+Card Format
+=? Định dạng thẻ
+
+Card/File
+=? Thẻ/Tệp
+
+Clock Set
+= Cài đặt giờ
+
+Color Space
+= Không gian Màu
+
+Constant Preview
+= Luôn xem trước
+
+Continuous AF
+= AF Liên tục
+
+Delete Confirmation
+= Xác Nhận Xóa
+
+Dial Set.
+= Cài đặt Dial
+
+Diffraction Compensation
+= Bù trừ tán xạ
+
+Expo.Meter
+= Đo độ phơi sáng
+
+Exposure Comp. Reset
+= C.đặt lại bù độ p.sáng
+
+Exposure Mode
+= Chế độ Phơi sáng
+
+Extended ISO
+= ISO mở rộng
+
+Eye Sensor
+= Cảm biến Mắt
+
+File Number Reset
+=? Cài đặt lại số tệp
+
+Filter Settings
+= Cài đặt bộ lọc
+
+Firmware Version
+=? Phiên bản firmware
+
+Flash Setting
+=? Cài đặt đèn flash
+
+Flicker Decrease (Video)
+=? Giảm nhấp nháy (Video)
+
+Fn Button Set
+= Thiết lập nút Fn
+
+Focus Mode
+= Chế độ Lấy nét
+
+Focus Peaking
+= Đánh dấu viền lấy nét
+
+Focus/Shutter Priority
+= Ưu tiên Focus/Release
+
+HDMI Connection
+=? Kết nối HDMI
+
+Half-Press Shutter
+=? Nhấn nửa nút chụp
+
+Histogram
+= Biểu đồ phân bố sáng
+
+ISO Increments
+= Mức tăng ISO
+
+ISO Sensitivity (photo)
+=? Độ nhạy sáng (ảnh)
+
+Image Stabilizer
+= Ổn định ảnh
+
+Lens / Others
+=? Ống kính / Khác
+
+Level Gauge Adjust.
+= Đ.chỉnh thước canh.
+
+Live Cropping
+=? Crop sống động
+
+MF Assist
+= Hỗ trợ MF
+
+MF Guide
+= Hướng dẫn MF
+
+Menu Background
+= Màu Nền
+
+Menu Information
+= Thông tin Menu
+
+Menu Resume
+= Khôi phục lại Menu
+
+Metering Mode
+= Chế độ đo sáng
+
+Monitor / Display
+= Màn hình / Hiển thị
+
+Monitor / Display (Photo)
+= Màn hình / Hiển thị (Ảnh)
+
+Monitor / Display (Video)
+= Màn hình / Hiển thị (Video)
+
+Monitor Backlight
+=? Đèn nền màn hình
+
+Monitor Frame Rate
+=? Tốc độ k.hình màn hình
+
+Monitor Settings
+= Thiết lập Màn hình
+
+Monochrome Live View
+= Chế độ xem đơn sắc
+
+Photo Grid Line
+=? Đường lưới ảnh
+
+Photo Style
+= Phong cách ảnh
+
+Picture Mode in Rec.
+=? Chế độ Ảnh khi quay
+
+Picture Quality
+=? Chất lượng ảnh
+
+Picture Size
+= Kích cỡ Ảnh
+
+Picture Sort
+= Phân Loại Ảnh
+
+Pinpoint AF Setting
+=? Thiết lập AF Pinpoint
+
+Pixel Refresh
+= Refresh pixel
+
+Power Save Mode
+=? Chế độ tiết kiệm pin
+
+Power Zoom Lens
+= Power zoom
+
+Protect
+= Bảo vệ
+
+Q.MENU Settings
+=? Thiết lập Q.MENU
+
+Quick AF
+= AF Nhanh
+
+RAW Processing
+= Xử lý RAW
+
+Rating
+=? Xếp hạng
+
+Rec Quality
+= Chất lượng Ghi
+
+Rec. File Format
+= Định Dạng Ghi
+
+Red-Eye Removal
+= Khử mắt đỏ
+
+Reset
+= Cài đặt lại
+
+Resize
+= T.đổi cỡ ảnh
+
+Rotate
+= Xoay ảnh
+
+Rotate Disp.
+= Hiển thị xoay ảnh
+
+Save to Custom Mode
+=? Lưu vào Chế độ Tự chọn
+
+Self Timer
+= Chụp hẹn giờ
+
+Sensor Cleaning
+= Lau Cảm biến
+
+Shutter AF
+= Chụp AF
+
+Shutter Delay
+= Trì hoãn Màn trập
+
+Silent Mode
+= Chế độ im lặng
+
+Slide Show
+= Trình chiếu
+
+Sound Rec Level Adj.
+= Chỉnh mức Mic
+
+Sound Rec Level Disp.
+= Chỉ thị mức Mic
+
+Stop Motion Video
+= Video h.ứng hoạt hình
+
+Time Lapse Video
+= Video Time Lapse
+
+Time Lapse/Animation
+= Time Lapse/Hoạt hình
+
+Time Zone
+=? Múi giờ
+
+Touch Settings
+= Thiết lập chạm
+
+Video Divide
+= Phân chia Video
+
+Viewfinder Settings
+= Thiết lập kính ngắm
+
+Vignetting Comp.
+=? Bù tối góc
+
+Wind Cut
+= Giảm ù gió
+
+Wind Noise Canceller
+= Bộ giảm tiếng ồn gió
+
+i.Dynamic Range
+= Động i.

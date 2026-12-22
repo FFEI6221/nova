@@ -147,7 +147,12 @@ static int load(int li)                                 /* 0 = ok; English needs
     if (p_fread(hd, 8) == 8 && hd[0] == 'N' && hd[1] == 'L' && hd[2] == 'N' && hd[3] == 'G') {
         u32 n = hd[6] | hd[7] << 8, off = 0, size = 0; u8 d[I18N_DIRENT];
         for (u32 i = 0; i < n && i < 64; i++) { if (p_fread(d, I18N_DIRENT) != I18N_DIRENT) break;
+#ifdef NOVA_G80
+            const char *c = LANGS[li].code; int k = 0; while (k < 4 && c[k] && d[k] == (u8)c[k]) k++;      /* 22 Dec: 3-letter codes (zhs, zht) */
+            if (k >= 2 && (k == 4 || (!c[k] && d[k] == 0))) { off = rd32(d + 4); size = rd32(d + 8); } }
+#else
             const char *c = LANGS[li].code; if (d[0] == (u8)c[0] && d[1] == (u8)c[1] && d[2] == 0) { off = rd32(d + 4); size = rd32(d + 8); } }
+#endif
         if (!off) r = -3;
         else if (size > al || size < 16) r = -4;            /* does not fit the free RAM (NOVA.BIN builds have less than the payload) */
         else if (p_fseek(off) == 0 && p_fread(A, size) == (int)size && A[0] == 'L' && A[1] == 'B' && A[2] == 'L' && A[3] == 'K') {

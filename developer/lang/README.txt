@@ -33,5 +33,8 @@ Build
 Scripts: Latin-1, Latin Extended-A and Romanian are drawn by the built-in fonts (accented letters are composed from a base
 letter and a mark). Cyrillic and Greek letters come with the language from NOVALANG.BIN (only the letters that language
 uses, for each menu font) and need free RAM: they fit in the SD-boot build (GX80LDR.BIN), not always in the PC-loaded
-development build (NOVA.BIN), which then stays in English for that language. Chinese, Japanese, Korean, Thai, Arabic,
-Persian, Hindi and Vietnamese are out of scope (no glyphs; Arabic would need shaping and right-to-left layout).
+development build (NOVA.BIN), which then stays in English for that language.
+G80 only (22 Dec 2026): ja, zhs (Simplified Chinese), zht (Traditional Chinese), ko and vi are drawn with the camera's own
+fonts (src/natfont.c) and built only by `gen/mklang.py --g80`; they are chosen through Auto (camera), ja/zhs/zht/ko only
+while the camera itself is set to that language. Thai, Arabic, Persian and Hindi stay out of scope (mark placement,
+shaping, right-to-left layout).

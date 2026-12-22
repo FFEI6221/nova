@@ -1,0 +1,2500 @@
+# NOVA translation: 简体中文
+# Simplified Chinese: DRAFT written by the NOVA developers (machine-assisted); camera terms follow the G80's own Simplified Chinese menu. NEEDS REVIEW by a native speaker before any release.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain). Untranslated lines fall
+# back to English. Build: python3 gen/mklang.py (writes out/NOVALANG.BIN).
+@code zhs
+@name 简体中文
+@status needs-review
+
+NOVA settings reset
+= NOVA设置已重设
+
+Copy NOVA to this card
+= 将NOVA复制到此卡
+
+From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format
+=? 从内存复制NOVA、您的设置以及当前使用的胶片和LUT。其他胶片需要“为换卡/格式化保留NOVA”
+
+Update NOVA on this card
+= 更新此卡上的NOVA
+
+This card has an older NOVA. Replaces it with this one; the card keeps its settings and films
+=? 此卡上的NOVA版本较旧。将其替换为当前版本；卡上的设置和胶片保持不变
+
+Custom tone
+= 自定义色调
+
+Camera default
+= 相机默认
+
+shadows
+= 阴影
+
+highlights
+= 高光
+
+My looks
+= 我的风格
+
+Mix 
+=? 混合 
+
+The camera's own curve for the selected Photo Style.
+= 所选照片格调的相机内置曲线。
+
+Active
+= 启用
+
+Not on card
+= 不在卡上
+
+Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN
+= 不在此卡上：使用 工具 > 为换卡/格式化保留NOVA，或复制NOVALUTS.BIN
+
+Look off
+= 风格关
+
+Could not load LUT
+= 无法载入LUT
+
+LUT off
+= LUT关
+
+Off
+= 关
+
+No NOVALUTS.BIN
+= 无NOVALUTS.BIN
+
+Live LUT library
+= 实时LUT库
+
+No look
+= 无风格
+
+Camera curves and colour
+= 相机曲线和色彩
+
+Tone curve and colour response, set SET to switch on or off
+= 色调曲线和色彩响应，按SET开启或关闭
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+= 卡上的LOOKnn.GXL文件(tools/mklook.py)
+
+Look library
+= 风格库
+
+No LUT
+= 无LUT
+
+Switch the 3D LUT stage off
+= 关闭3D LUT处理
+
+SET loads it into the camera's 9x9x9 colour table
+= 按SET载入相机的9x9x9色彩表
+
+Custom
+= 自定义
+
+Applied live to the viewfinder, photos and video
+= 实时应用于取景器、照片和视频
+
+Contrast
+= 对比度
+
+S-curve around middle grey
+= 围绕中间灰的S形曲线
+
+Shadows
+= 阴影
+
+Open or deepen the dark tones
+= 提亮或加深暗部
+
+Highlights
+= 高光
+
+Brighten or hold back the bright tones
+= 提亮或压低亮部
+
+Midtones
+= 中间调
+
+Overall brightness without moving black or white
+= 调整整体亮度，不移动黑点和白点
+
+Black level
+= 黑电平
+
+Raise the darkest output (matte look, video pedestal)
+= 提高最暗输出(哑光效果、视频黑台阶)
+
+White level
+= 白电平
+
+Lower the brightest output
+= 降低最亮输出
+
+Tone tuner
+= 色调调整
+
+Colour mixer
+= 色彩混合器
+
+bar = saturation, number = hue
+= 条 = 饱和度，数字 = 色彩
+
+Rotates this colour band (units to be calibrated)
+=? 旋转此色带的色相(单位待校准)
+
+Reds
+= 红色
+
+Oranges / skin
+= 橙色/肤色
+
+Yellows
+= 黄色
+
+Greens
+= 绿色
+
+Cyans
+= 青色
+
+Blues
+= 蓝色
+
+Violets
+= 紫色
+
+Magentas
+= 品红
+
+Hue per colour
+= 各颜色的色相
+
+Saturation of this colour band only
+= 仅此色带的饱和度
+
+Skin tones live here
+= 肤色在这里
+
+Foliage
+= 植物
+
+Skies
+= 天空
+
+Shift each band towards its neighbours
+= 将各色带移向相邻颜色
+
+No film variants
+= 无胶片变体
+
+Only one scan
+= 只有一种扫描
+
+Canonical
+=? 标准版
+
+Film default
+= 胶片默认
+
+Low
+= 弱
+
+Standard
+= 标准
+
+High
+= 强
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage, in colour. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? 仅JPEG照片(RAW不变)，通过相机的颗粒单色颗粒处理，保留彩色。请先单张拍摄试用：长时间连拍可能失效；Exif可能显示颗粒单色
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? 仅JPEG照片(RAW不变)，通过相机的颗粒单色颗粒处理；Lumix类型用NOVA的Lumix颗粒替换其输出。请先单张拍摄试用：长时间连拍可能失效；Exif可能显示颗粒单色
+
+Rough
+= 粗颗粒
+
+Photo Styles
+= 照片格调
+
+Cinelike D / V in Photo Style
+=? 照片格调中的Cinelike D / V
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+= 相机自身菜单中固件隐藏的格调8和9
+
+L.Monochrome D in Photo Style
+=? 照片格调中的L.单色 D
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+=? 相机的L.单色使用Panasonic的L.单色 D曲线；名称仍为L.单色
+
+Looks
+= 风格
+
+Look
+= 风格
+
+Film stocks (3D LUT films), cinema and camera looks
+= 胶片(3D LUT胶片)、电影和相机风格
+
+Live LUT
+= 实时LUT
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+= 相机自身色彩处理中的3D LUT：胶片、伪色
+
+Strength
+= 强度
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+= 胶片：在中性(0)和完整胶片(100)之间混合其3D LUT。其他风格：从相机曲线到风格
+
+Film variant
+= 胶片变体
+
+Other scans of the same stock in the film LUT collection
+= 胶片LUT集合中同一胶片的其他扫描
+
+Film WB
+= 胶片白平衡
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+= 在LUT之前应用各胶片特有的白平衡偏移(冷暖/色调)，以免自动白平衡将其抵消
+
+WB warmth
+= 白平衡冷暖
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+= 在胶片LUT之前向琥珀(+)或蓝(-)偏移白平衡。按DISP.预览并实时调整
+
+WB tint
+= 白平衡色调
+
+Green (+) or magenta (-) white balance shift before the film LUT
+= 在胶片LUT之前向绿(+)或品红(-)偏移白平衡
+
+Contrast, shadows, highlights and levels on any style
+= 任何格调均可调整对比度、阴影、高光和电平
+
+Saturation and hue for eight colour bands
+= 八个色带的饱和度和色相
+
+Grain and texture
+= 颗粒和质感
+
+Grain (photos)
+= 颗粒(照片)
+
+Grain type
+= 颗粒类型
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix：由NOVA计算的Panasonic颗粒效果(细腻的中间调颗粒，仅亮度)，每张JPEG约增加0.7-1.1秒(估计)。连拍及间隔小于1.5秒的拍摄改用粗颗粒。尚未在相机上试过
+
+Texture (video / live)
+=? 质感(视频/实时)
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? 不是胶片颗粒：降低降噪、增加细节，从而显出传感器自身的噪点(高ISO时更强)。在液晶屏上不明显：请查看文件判断
+
+Options
+= 选项
+
+Look colour
+= 风格色彩
+
+Also apply the look's colour response, not only its tone
+= 不仅应用风格的色调，也应用其色彩响应
+
+Apply instantly
+= 立即应用
+
+Write tone and saturation into every frame (image-engine hook)
+= 将色调和饱和度写入每一帧(图像引擎挂钩)
+
+Camera (100)
+= 相机(100)
+
+On
+= 开
+
+Native-like
+= 类原生
+
+Camera menu
+= 相机菜单
+
+24.00p (crop)
+= 24.00p(裁剪)
+
+23.98p full width
+= 23.98p 全宽
+
+24.00p full width
+= 24.00p 全宽
+
+50 Hz mains
+= 50 Hz电源
+
+60 Hz mains
+= 60 Hz电源
+
+Camera
+= 相机
+
+Angle
+=? 角度
+
+Synchro Scan
+= 同步扫描
+
+Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. 
+=? 创意视频 S / M：快门为1/频率，使灯光和屏幕不出现条纹；相机仍显示自身的快门速度。 
+
+50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there
+= 50 Hz电源(欧洲)：100或50 Hz。60 Hz电源(美国)：120或60 Hz。1080 30p / 60p最多曝光1/60：此时请用100或120 Hz
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? 创意视频模式：快门为1/频率，消除屏幕和灯光的条纹；相机仍显示其快门速度
+
+25p / 50p: not offered for this camera's region
+= 25p / 50p：此相机的地区不提供
+
+Switch the camera off and on to apply
+= 关闭相机再打开以应用
+
+Remove 29:59 limit
+= 解除29:59限制
+
+Patches the limit check in RAM; reverts at power cycle
+= 在RAM中修改限制检查；关机后恢复
+
+Hidden quality
+=? 隐藏画质
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? 隐藏的编码模式(MP4)。可以正常录制；剪辑可在电脑上播放，相机上不能。关机前请改回相机菜单
+
+4K bitrate (experimental)
+= 4K码率(实验性)
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? 包括4K 24p和开闸在内的4K模式：提高编码器目标码率；需要V60以上的卡。实验性：可能停止或卡住录制(此时设为相机，或取出电池)。每次开机恢复为相机
+
+Open Gate
+=? 开闸
+
+Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
+=? 更高的4K视频。4:3 3328x2496，24p(裁剪或全传感器)和25/30p(全传感器)。3:2 3504x2336，30p(裁剪)。帧率取自录制质量4K(MP4)；忽略相机的高宽比设置。新剪辑也可在相机中回放
+
+Image Area
+=? 成像区域
+
+Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
+=? 裁剪：超采样，4K细节(4:3在24p为1.11x，3:2在30p为1.21x)。全传感器2.3K：整个传感器，隔一个像素读取，细节略多于FHD，放大到4K。自动：尽量裁剪，否则全传感器2.3K。开闸为关时无效
+
+Open gate tag
+=? 开闸标签
+
+Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle
+=? 实时取景左上角的GATE标签：高宽比及2.3K或裁剪系数。暂停时：空心标签，并在中央显示原因3秒
+
+Open gate
+=? 开闸
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+= 录制质量4K 24p + 高宽比4:3：使用传感器全高的3328x2496 24p(裁剪1.11)。不能与4K照片同用
+
+4K 24p full width
+= 4K 24p 全宽
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+= 请先将录制质量设为4K 24p。24.00p裁剪，或23.98/24.00p全宽(高宽比16:9)。不能与开闸/隐藏画质同用
+
+Frame rates
+= 帧率
+
++ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p
+=? + 25p / 50p 重新启动后在录制质量中加入PAL模式。之后NOVA安装程序需要用DISPLAY + AF/AE LOCK + 右 启动(转盘在P)，NOVA Webcam需要30p / 60p
+
+Ultraviolet
+= 紫外
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? 仅全传感器开闸：交换传感器的色彩相位，呈现梦幻紫色效果
+
+Shutter
+= 快门
+
+Shutter mode
+= 快门模式
+
+Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180° = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed
+=? 相机：相机自身的快门。角度：NOVA在每种帧率下保持快门角度(180° = 开启半帧，电影感；仅MP4)。同步扫描：精确的快门频率，用于屏幕和LED墙。创意视频 S / M；相机仍显示最接近的标准速度
+
+Shutter angle
+= 快门角度
+
+Angle mode. 180°: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8°: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)
+=? 角度模式。180°：快门开启半帧(25p时1/50，50p时1/100)。172.8°：24p时1/50。后转盘逐级切换角度(录制时锁定)。开启防闪烁时，使用最接近的无闪烁角度(显示在括号中)
+
+Preset
+= 预设
+
+One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure
+= 一步设为常用频率。50 Hz电源(欧洲)：100 Hz，4K 24p / 25p时为50 Hz。60 Hz电源(美国)：120 Hz或60 Hz。使用平滑ISO时，快门显示保持1/频率，由EC转盘设定曝光
+
+Frequency
+= 频率
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+= 0.1 Hz步进。按DISP.预览，边看画面边转动转盘调整
+
+Flicker-safe
+= 防闪烁
+
+Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel
+=? 您的电源频率：灯光以其两倍频率闪烁。角度：最接近的无闪烁角度。同步扫描：关 = 后转盘保持1/频率；50 / 60 Hz电源 = 后转盘在不闪烁的快门速度间切换：50 Hz 1/100、1/50、1/33、1/25；60 Hz 1/120、1/60、1/40、1/30。50 Hz：欧洲、亚洲大部分、非洲、澳大利亚、南美大部分、日本东部。60 Hz：北美、巴西、韩国、台湾、菲律宾、日本西部。设为后的EC转盘移到前转盘
+
+Audio
+= 声音
+
+Auto level control off
+= 关闭自动电平控制
+
+Fixed microphone gain: no pumping, but watch for clipping
+= 固定麦克风增益：无忽大忽小，但注意削波
+
+Black
+= 黑
+
+White
+= 白
+
+Amber
+= 琥珀
+
+Red
+= 红
+
+Green
+= 绿
+
+Blue
+= 蓝
+
+Grey
+= 灰
+
+90% (action)
+= 90%(动作)
+
+80% (title)
+= 80%(字幕)
+
+Frame guide
+= 画框参考线
+
+Cinema and social-format frame lines over live view
+= 在实时取景上叠加电影和社交媒体画幅框线
+
+Guide colour
+= 参考线颜色
+
+Colour of the frame guide and safe-area lines
+= 画框参考线和安全区线的颜色
+
+Outside the frame
+= 画框外
+
+Darkens the area the frame guide crops away, under the camera's icons
+= 调暗画框参考线裁掉的区域，位于相机图标下方
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+= 调暗画框参考线裁掉的区域。会遮挡相机信息的区块在该处留空
+
+Safe area
+= 安全区
+
+Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker
+= 广播安全区框。画框参考线开启时，安全区位于该框内(16:9 + 9:16：在16:9内)。三分线和中心标记：请使用相机的坐标线/中心标记
+
+Auto
+= 自动
+
+Manual
+= 手动
+
+Slow
+= 慢
+
+Normal
+= 标准
+
+Fast
+= 快
+
+Very fast
+= 很快
+
+Reversed
+=? 反向
+
+Rear
+=? 后
+
+Front
+=? 前
+
+Exposure comp. in M
+= M模式下曝光补偿
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+= 让相机自身的曝光补偿在M模式下生效(配合自动ISO很有用)
+
+Smooth ISO (Creative Video M)
+=? 平滑ISO(创意视频 M)
+
+Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400); the NOVA readout shows the real ISO, the camera's ISO stays your setting. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. EC wheel sets the EC (1/3 EV a click); with Synchro Scan on the shutter display stays at 1/hz
+=? 自动：NOVA以微小步进调整增益以保持曝光(ISO 200至ISO自动上限(视频)，最高6400)；NOVA读数显示实际ISO，相机的ISO保持您的设置。手动：您的ISO加曝光补偿，每次转动都平滑过渡而不跳变。M模式下曝光补偿设定EC。EC转盘设定EC(每格1/3 EV)；同步扫描开启时快门显示保持1/hz
+
+EC wheel
+= EC转盘
+
+Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal
+=? 平滑ISO运行时哪个转盘用作曝光补偿(每格1/3 EV)。后：快门保持不变。前：光圈保持不变(使用镜头光圈环，或设为关来更改)。同步扫描开启时也适用。不使用平滑ISO时转盘照常工作
+
+EC wheel direction
+= EC转盘方向
+
+Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens
+= 标准：向右转变暗，如同更快的快门或更小的光圈。反向：向右转变亮
+
+EC wheel range
+= EC转盘范围
+
+How far the EC wheel goes either way
+= EC转盘向两侧可调多远
+
+Auto transition speed
+= 自动过渡速度
+
+Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more
+=? 平滑ISO自动：ISO跟随光线变化的速度。慢最柔和；很快约每秒2 EV(30p)，变化可能更明显
+
+Manual transition time
+= 手动过渡时间
+
+Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve
+=? 平滑ISO手动：一次曝光变化所需时间(平缓开始和结束，如电影机的AE过渡速度)。过渡期间的转动并入同一曲线
+
+Stock
+=? 原版
+
+S9 colours
+= S9配色
+
++ flat images
+=? + 扁平图像
+
++ black background
+=? + 黑色背景
+
++ typeface
+=? + 字体
+
+Full S9 (rows)
+=? 完整S9(各行)
+
+Lumix yellow
+= Lumix黄
+
+Leica red
+=? Leica红
+
+Teal
+=? 青绿
+
+Mono
+=? 单色
+
+Hold MENU
+= 按住MENU
+
+Hold DISP.
+= 按住DISP.
+
+Hold Fn1
+= 按住Fn1
+
+Screen
+= 屏幕
+
+LED + Screen
+= LED + 屏幕
+
+Yellow (S9)
+= 黄色(S9)
+
+Language
+= 语言
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? 自动跟随相机的语言。翻译来自卡上的NOVALANG.BIN；没有该文件时NOVA保持英文
+
+Menu style
+= 菜单样式
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+= Lumix S9：短按MENU打开一个S9样式菜单，包含相机设置和NOVA；按住MENU仍打开此NOVA菜单
+
+S9 menu guide line
+=? S9菜单指引行
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+= S9菜单底部的软键(关 = 与S9完全相同的行距)
+
+S9 selection colour
+= S9选择颜色
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+= S9说明书插图中的黄色(默认)，或实机S9屏幕的琥珀色
+
+Accent colour
+= 强调色
+
+Open NOVA with
+= 打开NOVA的方式
+
+A short press keeps its normal camera function
+= 短按保持相机原有功能
+
+Status chip in live view
+= 实时取景中的状态标签
+
+Shows the active look while shooting
+= 拍摄时显示当前启用的风格
+
+HUD style
+= HUD样式
+
+Nova: NOVA's pills and tags. Native-like: one column of white LOOK / LUT / GATE / SYNC tags at the left, like the camera's ISO tag
+=? Nova：NOVA的胶囊和标签。类原生：在左侧显示一列白色LOOK / LUT / GATE / SYNC标签，如同相机的ISO标签
+
+Start-up indicator
+= 启动指示
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? 显示NOVA正在启动及何时就绪，然后自动消失：屏幕上的标签和/或相机的指示灯
+
+Touch control
+= 触摸操作
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+= 默认开启：点击任意行，拖动滚动，从左边缘滑动返回。关：NOVA菜单忽略点击(菜单打开时触摸操作也绝不会传到相机)
+
+Camera UI
+= 相机界面
+
+Camera menu theme
+= 相机菜单主题
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+= 将相机自身菜单改为近期Lumix机型的样式；每一级增加一部分
+
+Red frame while recording
+= 录制时红框
+
+As on recent Lumix bodies
+= 与近期Lumix机型相同
+
+Screenshot
+= 截屏
+
+Save the screen overlay to the card as a BMP
+= 将屏幕叠加层以BMP保存到卡上
+
+NOVA settings
+= NOVA设置
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+= 自动保存到卡上的NOVA.CFG(更改后不久，菜单关闭后)，开机时读取
+
+Reset NOVA settings
+= 重设NOVA设置
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+= 所有NOVA设置恢复默认并关闭；删除NOVA.CFG
+
+NOVA on this card
+= 此卡上的NOVA
+
+Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched
+= 缺少：将NOVA、其加载程序、设置以及当前使用的胶片和LUT复制到此卡。较旧：替换为当前NOVA，卡上的设置和胶片保持不变。卡上较新的NOVA不会被改动
+
+Keep NOVA for swap/format
+= 为换卡/格式化保留NOVA
+
+Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back
+=? 不进行格式化。将NOVA的胶片、语言和主题以及您的LUT、风格和相机设置文件保存在内存中；换卡或格式化后自动恢复
+
+USB webcam
+= USB网络摄像头
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+= 通过USB将相机画面传输到电脑上的GX80 Webcam应用
+
+Webcam: camera HUD (experimental)
+= 网络摄像头：相机HUD(实验性)
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+= 在网络摄像头画面中加入相机的HDMI屏幕信息。实验性：数秒后可能中断传输。无HUD为稳定模式
+
+G80 port + loader v6
+=? G80移植 + 加载程序v6
+
+1.2 + loader v6
+=? 1.2 + 加载程序v6
+
+Runs from the SD card, in RAM only. Battery out = gone.
+= 从SD卡运行，仅在RAM中。取出电池即消失。
+
+Firmware
+= 固件
+
+Shutter count
+= 快门次数
+
+Releases counted by the camera since it was made
+= 相机出厂以来计数的快门释放次数
+
+Video
+= 视频
+
+Exposure
+= 曝光
+
+Focus
+= 对焦
+
+Overlays
+= 叠加显示
+
+Interface
+= 界面
+
+Tools
+= 工具
+
+About
+= 关于
+
+Touch Fn6
+= 触摸Fn6
+
+Touch Fn7
+= 触摸Fn7
+
+Touch Fn8
+= 触摸Fn8
+
+Touch Fn9
+= 触摸Fn9
+
+Touch Fn10
+= 触摸Fn10
+
+Touch Fn5
+= 触摸Fn5
+
+None
+= 无
+
+AF point scope
+= AF点放大镜
+
+Night mode
+= 夜间模式
+
+WB: Daylight
+= 白平衡：晴天
+
+WB: Cloudy
+= 白平衡：阴天
+
+WB: Shade
+= 白平衡：阴影
+
+WB: Incandescent
+= 白平衡：白炽灯
+
+WB: Flash
+= 白平衡：闪光
+
+WB: White set 1
+= 白平衡：白色设置 1
+
+WB: White set 2
+= 白平衡：白色设置 2
+
+WB: White set 3
+= 白平衡：白色设置 3
+
+WB: White set 4
+= 白平衡：白色设置 4
+
+WB: Colour temp.
+= 白平衡：色温
+
+Style: Standard
+= 格调：标准
+
+Style: Vivid
+= 格调：生动
+
+Style: Natural
+= 格调：自然
+
+Style: Monochrome
+= 格调：单色
+
+Style: L.Monochrome
+= 格调：L.单色
+
+Style: Scenery
+= 格调：风景
+
+Style: Portrait
+= 格调：肖像
+
+Style: Custom
+= 格调：自定义
+
+Style: Cinelike D
+= 格调：电影模式动态范围
+
+Style: Cinelike V
+= 格调：电影模式视频
+
+Video record
+= 视频录制
+
+Rec / playback switch
+= 拍摄/回放切换
+
+Operation lock
+= 操作锁定
+
+Open NOVA
+= 打开NOVA
+
+False colour
+= 伪色
+
+firmware bytes differ (v1.2 only)
+= 固件字节不同(仅限v1.2)
+
+not possible now
+= 现在无法设置
+
+invalid combination
+= 组合无效
+
+card error
+= 卡错误
+
+no valid file
+= 无有效文件
+
+file from another camera / firmware
+= 来自其他相机/固件的文件
+
+file length wrong
+= 文件长度错误
+
+file damaged (CRC)
+= 文件已损坏(CRC)
+
+a value out of range
+= 有数值超出范围
+
+leave the C mode first
+= 请先退出C模式
+
+check failed, rolled back
+= 检查失败，已回滚
+
+Auto ISO: camera defaults (all bytes restored)
+= 自动ISO：相机默认(已恢复所有字节)
+
+Auto ISO: 
+=? 自动ISO：
+
+Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)
+= 已设置自动ISO限制(请将相机自身的ISO上限保持为AUTO)
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+= 已设置自动ISO限制(相机的ISO上限设置必须为关)
+
+Night mode off
+= 夜间模式关
+
+Night mode: 
+=? 夜间模式：
+
+Night mode: monitor + LVF
+= 夜间模式：监视器 + LVF
+
+Night mode: monitor
+= 夜间模式：监视器
+
+Night mode: LVF
+= 夜间模式：LVF
+
+Set
+= 设置
+
+NOVA Fn: Fn hook site differs
+= NOVA Fn：Fn挂钩位置不同
+
+NOVA Fn: that button is already used by NOVA
+= NOVA Fn：该按钮已被NOVA使用
+
+NOVA Fn: that button holds no camera function
+= NOVA Fn：该按钮未分配相机功能
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+= NOVA Fn已启用(直到关机；相机Fn设置不变)
+
+NOVA Fn: no button assigned
+= NOVA Fn：未分配按钮
+
+Not applied
+= 未应用
+
+Saved, not applied: change a row
+= 已保存，未应用：请更改一行
+
+No button assigned
+= 未分配按钮
+
+, operation lock ON
+= ，操作锁定开
+
+Button map
+= 按钮分配
+
+no button
+= 无按钮
+
+Camera Fn settings stay as
+=? 相机Fn设置保持
+
+they are; the button is back
+=? 不变；关机或设为关时
+
+at power-off or when Off.
+=? 按钮恢复原样。
+
+Multi metering
+= 多点测光
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+= 在多点测光的测光曝光上增加(+ = 更亮)；曝光补偿仍叠加在其上
+
+Centre weighted
+= 中央重点
+
+Offset for centre-weighted metering
+= 中央重点测光的偏移
+
+Spot
+= 定点
+
+Offset for spot metering
+= 定点测光的偏移
+
+Exposure offset adjust
+= 曝光偏移调整
+
+Per metering mode, like newer Lumix cameras
+= 按测光模式设定，如同较新的Lumix相机
+
+Monitor in red
+= 监视器红色显示
+
+Rear monitor: live view and camera info shown in red
+= 背面监视器：实时取景和相机信息以红色显示
+
+Monitor level
+= 监视器亮度级别
+
+Red brightness 1 (dim) .. 5 (full)
+= 红色亮度 1(暗) .. 5(最亮)
+
+LVF in red
+= LVF红色显示
+
+Viewfinder in red (switches with the eye sensor by itself)
+= 取景器以红色显示(随眼启动传感器自动切换)
+
+LVF level
+= LVF亮度级别
+
+Brightness to red
+= 亮度转为红色
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+= 开：整个画面以红色亮度显示(蓝色和绿色仍可见)。关：仅红色通道
+
+Also as an Fn function (NOVA Fn)
+= 也作为Fn功能(NOVA Fn)
+
+Camera (MF assist)
+= 相机(MF辅助)
+
+Toggle
+= 切换
+
+Hold (Fn1 / Fn2)
+= 按住(Fn1 / Fn2)
+
+Camera setting
+= 相机设置
+
+Full
+= 全屏
+
+Magnification
+= 放大倍率
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+= 放大镜打开时的放大倍率；关闭后恢复相机的MF辅助值
+
+Button behaviour
+= 按钮动作
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+= 切换：按一下打开，再按一下关闭。按住：按住时打开(仅Fn1 / Fn2)
+
+Display
+= 显示
+
+Full screen or picture-in-picture
+= 全屏或画中画
+
+Also in AFS without AF lock
+= AFS下无AF锁定也可用
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? 未测试：在AFS下无需半按即打开放大镜。首次测试时请保持关闭
+
+Works in MF, or AFS with AF+MF on while AF is locked
+= 在MF下可用，或在AFS下开启AF+MF且AF已锁定时可用
+
+NOVA Fn A: button
+= NOVA Fn A：按钮
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+= 执行功能A的相机Fn按钮(不是打开NOVA的那个)
+
+NOVA Fn A: function
+= NOVA Fn A：功能
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+= 该按钮的作用。打开NOVA = NOVA菜单(S9样式：其NOVA标签页)
+
+NOVA Fn B: button
+= NOVA Fn B：按钮
+
+A second button with its own function
+= 具有自己功能的第二个按钮
+
+NOVA Fn B: function
+= NOVA Fn B：功能
+
+State
+= 状态
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+= 分配保存在NOVA.CFG中；不会写入相机设置
+
+Apply at start-up
+= 开机时应用
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+= 关(默认)：仅当您更改本页某一行时才安装这些功能。开：每次开机时安装
+
+Lock cursor keys
+= 锁定光标按钮
+
+What the Operation lock function blocks; press the same Fn again to unlock
+= 操作锁定功能所锁定的内容；再按同一Fn即可解锁
+
+Lock dials
+= 锁定转盘
+
+Both dials and the dial press
+= 两个转盘及转盘按压
+
+Lock DISP.
+= 锁定DISP.
+
+WB / style while recording
+= 录制时白平衡/格调
+
+Allow the one-press WB and Photo Style functions during video recording
+= 允许在视频录制时使用一键白平衡和照片格调功能
+
+Which camera Fn button runs which NOVA function
+= 哪个相机Fn按钮执行哪个NOVA功能
+
+Saved 
+= 已保存 
+
+Save failed: 
+= 保存失败：
+
+File OK
+= 文件正常
+
+File: 
+= 文件：
+
+File cleared
+= 文件已清除
+
+Delete failed: 
+= 删除失败：
+
+Include C1-C3 slots
+=? 包括C1-C3
+
+Also save the custom-mode slots
+= 同时保存自定义模式槽位
+
+Auto save + reload
+= 自动保存 + 重新载入
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+= 相机设置变化时保存到此文件(录制时除外)，NOVA启动时载入
+
+Save to card
+= 保存到卡
+
+Reads the camera's settings (no change to the camera) and writes the file
+= 读取相机的设置(不更改相机)并写入文件
+
+Check file
+= 检查文件
+
+Validates CRC, camera model, firmware and every value, without changing anything
+= 验证CRC、相机型号、固件和每个数值，不做任何更改
+
+Delete file
+= 删除文件
+
+Overwrites the file with an invalid header
+= 用无效文件头覆盖该文件
+
+Last result
+= 上次结果
+
+Result of the last action
+= 上次操作的结果
+
+Camera settings
+= 相机设置
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+= 拍摄设置 + 照片格调各行；不含校准、地区或计数器
+
+Fn: not possible in this mode
+= Fn：此模式下不可用
+
+Fn: refused
+= Fn：被拒绝
+
+Auto ISO
+= 自动ISO
+
+Min. shutter speed
+= 最低快门速度
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+= P / A照片自动ISO：ISO提高前的最慢快门(AUTO = 相机：1/60，60 mm以上为1/f)。相机的ISO上限设置必须为关
+
+ISO Auto min. (photo)
+= ISO自动下限(照片)
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+= ISO自动下限：照片中ISO自动使用的最低ISO(相机：200；100/125/160 = 扩展低ISO)
+
+ISO Auto max. (photo)
+= ISO自动上限(照片)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+= ISO自动上限：照片的最高ISO(相机：3200)。相机的ISO上限设置必须为关，否则以其为准
+
+ISO Auto max. (video)
+= ISO自动上限(视频)
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+= 视频(创意视频)的ISO自动上限(同时移动智能ISO的上限)。无视频下限：无法安全移植
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+= 按测光模式，以1/6 EV步进，最多+-1 EV，叠加在曝光补偿之上
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+= 按Fn时放大AF区域(MF，或AFS + AF+MF且AF已锁定)。在 界面 > NOVA Fn 中分配
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+= 监视器和取景器以红色显示，保持眼睛的暗适应；监视器和LVF分别设置
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+= 将NOVA功能(一键白平衡/格调、AF放大镜、夜间模式、打开NOVA...)分配到相机Fn按钮
+
+Save / restore camera settings
+= 保存/恢复相机设置
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+= 将相机设置保存到卡上的文件(NOVACSnn.BIN)并检查
+
+Camera style
+= 相机格调
+
+MY LOOKS
+= 我的风格
+
+Film Simulation
+= 胶片模拟
+
+Recording limits, hidden bitrates, audio
+= 录制限制、隐藏码率、声音
+
+Exposure & Focus
+= 曝光和对焦
+
+Exposure in M, Auto ISO, AF point scope
+= M模式曝光、自动ISO、AF点放大镜
+
+Frame guides and safe area
+= 画框参考线和安全区
+
+How NOVA looks, opens and behaves
+= NOVA的外观、打开方式和行为
+
+Settings file, USB webcam, camera settings
+= 设置文件、USB网络摄像头、相机设置
+
+Version, firmware and this camera
+= 版本、固件和本相机
+
+Fine-tune
+= 微调
+
+Strength, tone and colour on top of the film
+= 在胶片之上调整强度、色调和色彩
+
+Formula
+=? 配方
+
+Opacity
+= 不透明度
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+= 0% = 仅基础(相机格调或纯V-Log L)，100% = 完整LUT
+
+Not available yet: still being researched
+= 尚不可用：仍在研究中
+
+restore default
+= 恢复默认
+
+Live LUT off
+= 实时LUT关
+
+Base V-Log L: the LUT gets V-Log input
+= 基础V-Log L：LUT获得V-Log输入
+
+Base camera style: on top of the Photo Style
+= 基础相机格调：叠加在照片格调之上
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+= 内置LUT为Rec.709 LUT：基础为相机格调
+
+Film unloaded: camera style
+= 已卸下胶片：相机格调
+
+Films: only those this card can load
+= 胶片：仅此卡可载入的
+
+Films: all, also those not on this card
+= 胶片：全部，包括不在此卡上的
+
+Loaded
+= 已载入
+
+Last section
+=? 最后一节
+
+First section
+=? 第一节
+
+Open
+= 打开
+
+Step
+= 步进
+
+Change
+= 更改
+
+Choose
+= 选择
+
+Run…
+= 执行…
+
+Run
+= 执行
+
+UNTESTED
+= 未测试
+
+EXPERIMENTAL
+= 实验性
+
+COMING LATER
+= 即将推出
+
+Sensor 
+=? 传感器 
+
+, every 2nd pixel
+=? ，隔像素读取
+
+Detail 
+=? 细节 
+
+File 
+=? 文件 
+
+ upscaled
+=?  放大
+
+ to 
+=?  → 
+
+Select
+= 选择
+
+Back
+= 返回
+
+Peek
+= 预览
+
+ loaded
+=  已载入
+
+ films on the shelf
+=?  卷胶片在架上
+
+Off  ·  
+= 关  ·  
+
+ LUTs
+=  个LUT
+
+No film
+= 无胶片
+
+Camera colour
+= 相机色彩
+
+Tap to load a film
+= 点击载入胶片
+
+IN CAMERA
+= 相机内
+
+Move
+= 移动
+
+Close
+= 关闭
+
+Card
+= 卡
+
+Built-in
+= 内置
+
+On the card
+= 卡上
+
+Input base
+= 输入基础
+
+OF THE ACTIVE CARD LUT
+=? 当前卡上LUT的
+
+BUILT-IN: CAMERA STYLE
+= 内置：相机格调
+
+CAMERA COLOUR
+= 相机色彩
+
+Switch the 3D LUT stage off: the camera's own colour
+= 关闭3D LUT处理：相机自身的色彩
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+= V-Log L：NOVA设置V-Log L曲线并向LUT输入V-Log，与Lumix实时LUT相同
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+= 点击载入相机的9x9x9色彩表，再点击关闭
+
+READING THE CARD…
+= 正在读取卡…
+
+OPACITY 
+= 不透明度 
+
+LUT PREVIEW
+= LUT预览
+
+Pack
+= 包
+
+Apply
+= 应用
+
+No film: the camera's own Photo Style
+= 无胶片：相机自身的照片格调
+
+AVAILABLE
+= 可用
+
+NOT ON CARD
+= 不在卡上
+
+FILM LOADED
+=? 胶片已载入
+
+Film
+= 胶片
+
+Shelf
+= 胶片架
+
+Unload
+= 卸下
+
+Load
+= 载入
+
+Details
+= 详细信息
+
+Try live
+= 实时试用
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+= 滑动：胶片  ·  上/下：胶片架
+
+ON THE SHELF
+= 在胶片架上
+
+VS CAMERA
+= 与相机对比
+
+CHARACTER
+=? 特性
+
+Grain
+= 颗粒
+
+Punch
+=? 冲击力
+
+Colour
+=? 色彩
+
+Warmth
+=? 暖度
+
+none: black and white
+= 无：黑白
+
+CHART  ·  FROM ITS LUT
+=? 图表  ·  来自其LUT
+
+CHART
+= 图表
+
+Load film
+= 载入胶片
+
+Use camera
+= 使用相机
+
+3D LUT "
+= 3D LUT“
+
+ variants in Fine-tune
+=?  个变体在微调中
+
+NOVA look "
+=? NOVA风格“
+
+"  ·  ‹ › previous / next film
+=? ”  ·  ‹ › 上一个/下一个胶片
+
+No film: whatever Photo Style the camera is set to
+= 无胶片：保持相机当前设定的照片格调
+
+Button
+= 按钮
+
+LIVE LUT
+= 实时LUT
+
+LOADS LIVE
+= 实时载入
+
+Cancel
+= 取消
+
+Done
+= 完成
+
+This cannot be undone.
+= 此操作无法撤消。
+
+Yes, go ahead
+= 是，继续
+
+<  >  STEP   ·   SET  DONE
+=? <  >  步进   ·   SET  完成
+
+Real Time LUT
+= 实时LUT
+
+Add
+= 添加
+
+Sorting
+= 排序
+
+Delete
+= 删除
+
+Display from My Menu
+= 从我的菜单显示
+
+Image Quality
+= 画质
+
+Flash
+= 闪光
+
+Others (Photo)
+= 其他(照片)
+
+Image Format
+= 图像格式
+
+Others (Video)
+= 其他(视频)
+
+Focus/Shutter
+= 对焦/快门
+
+Operation
+= 操作
+
+(Photo)
+= (照片)
+
+(Video)
+= (视频)
+
+Lens
+= 镜头
+
+Monitor
+= 监视器
+
+IN/OUT
+= 输入/输出
+
+Setting
+= 设置
+
+Playback Mode
+= 回放模式
+
+Process Image
+= 处理图像
+
+Delete Info
+= 删除信息
+
+Edit Image
+= 编辑图像
+
+Others
+= 其他
+
+Playback
+= 回放
+
+Page 1
+= 第1页
+
+Page 2
+= 第2页
+
+Page 3
+= 第3页
+
+Edit My Menu
+= 编辑我的菜单
+
+Photo
+= 照片
+
+Foto
+= 照片
+
+Personal.
+= 个性化
+
+Setup
+= 设置
+
+My Menu
+= 我的菜单
+
+Mio menu
+= 我的菜单
+
+Play
+= 回放
+
+Not available while recording
+= 录制时不可用
+
+This item cannot be set in the current mode
+= 此项目在当前模式下无法设置
+
+This function is not available
+= 此功能不可用
+
+Not available yet
+= 尚不可用
+
+This item cannot be registered
+= 此项目无法登记
+
+Registered in My Menu
+= 已登记到我的菜单
+
+Already registered
+= 已经登记
+
+My Menu is full (23 items)
+= 我的菜单已满(23项)
+
+Nothing to sort
+= 没有可排序的项目
+
+My Menu is empty
+= 我的菜单为空
+
+Order changed
+= 顺序已更改
+
+Delete this menu item?
+= 删除此菜单项目吗?
+
+Delete Item
+= 删除项目
+
+Delete all My Menu items?
+= 删除所有我的菜单项目吗?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+=? 胶片和风格在胶片架上：\n载入一个，然后微调
+
+Apply a 3D LUT in the camera's\nown colour stage
+= 在相机自身的色彩处理中\n应用3D LUT
+
+Add to My Menu
+= 添加到我的菜单
+
+No menu registered
+= 未登记菜单
+
+No items
+= 无项目
+
+Help
+= 帮助
+
+Register
+= 登记
+
+Enter
+= 确定
+
+every 2nd pixel
+= 隔像素读取
+
+Yes
+= 是
+
+No
+= 否
+
+Delete All
+= 全部删除
+
+Drop here
+= 拖放到这里
+
+Select item
+= 选择项目
+
+Look file from the card
+= 卡上的风格文件
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+= 未找到胶片LUT：请将build-2的NOVALUTS.BIN复制到卡上
+
+V-Log L base for the Live LUT
+= 实时LUT的V-Log L基础
+
+Film loaded
+= 胶片已载入
+
+Tone tuner applied
+= 已应用色调调整
+
+Camera style restored
+= 已恢复相机格调
+
+Grain: firmware bytes differ, left off
+= 颗粒：固件字节不同，保持关闭
+
+Lumix grain: firmware bytes differ, Rough grain used
+= Lumix颗粒：固件字节不同，改用粗颗粒
+
+Limit check not as expected: left alone
+= 限制检查与预期不符：未作更改
+
+29:59 limit removed (takes effect at next recording)
+= 已解除29:59限制(下次录制时生效)
+
+29:59 limit restored
+= 已恢复29:59限制
+
+Open gate off
+= 开闸关
+
+firmware bytes differ: not applied
+= 固件字节不同：未应用
+
+not while recording
+= 录制时不可用
+
+needs Rec Format MP4
+= 需要录像格式MP4
+
+leave 4K Photo drive mode first
+= 请先退出4K照片驱动模式
+
+set the camera's Aspect Ratio to 4:3 first
+= 请先将相机的高宽比设为4:3
+
+set Rec Quality 4K 24p first
+= 请先设置录制质量4K 24p
+
+switch 4K 24p off first
+= 请先关闭4K 24p
+
+disabled (og24_allow)
+= 已禁用(og24_allow)
+
+window values invalid (og_fh_* / og_win_*)
+= 窗口值无效(og_fh_* / og_win_*)
+
+Open gate: 
+= 开闸：
+
+Open gate 4:3 24.00p on: re-enter movie mode
+= 开闸 4:3 24.00p 开：请重新进入视频模式
+
+Open gate 4:3 23.98p on: re-enter movie mode
+= 开闸 4:3 23.98p 开：请重新进入视频模式
+
+4K 24p off: camera quality back to 4K 23.98p
+= 4K 24p关：相机画质恢复为4K 23.98p
+
+4K 24.00p set: re-enter movie mode
+= 已设置4K 24.00p：请重新进入视频模式
+
+4K 23.98p full width set: re-enter movie mode
+= 已设置4K 23.98p全宽：请重新进入视频模式
+
+4K 24.00p full width set: re-enter movie mode
+= 已设置4K 24.00p全宽：请重新进入视频模式
+
+4K 24p: switch Open gate off first
+= 4K 24p：请先关闭开闸
+
+4K 24p: set Hidden quality back to Camera menu first
+= 4K 24p：请先将隐藏画质改回相机菜单
+
+4K 24p needs Rec Format MP4
+= 4K 24p需要录像格式MP4
+
+4K 24p: not while recording
+= 4K 24p：录制时不可用
+
+4K 24p: engine key row 0x1037af4 (key 0x79) not stock: not applied
+= 4K 24p：引擎键行0x1037af4(键0x79)非原厂：未应用
+
+4K 24p: mode-8 timing record not stock (0x6ba41e..): not applied
+= 4K 24p：模式8时序记录非原厂(0x6ba41e..)：未应用
+
+4K 24p full width: readout tables not stock (0x280a00 / 0x6b5a28 / LVM 35 / 0x6ba8d0): not applied
+= 4K 24p全宽：读出表非原厂(0x280a00 / 0x6b5a28 / LVM 35 / 0x6ba8d0)：未应用
+
+4K 24p: timing table end (0x6ba8dc) not stock: not applied
+= 4K 24p：时序表末尾(0x6ba8dc)非原厂：未应用
+
+4K 24p: camera UI task not reachable, quality not set: nothing applied
+= 4K 24p：无法访问相机界面任务，未设置画质：未应用任何内容
+
+4K 24p full width: set the camera's Aspect Ratio to 16:9 first
+= 4K 24p全宽：请先将相机的高宽比设为16:9
+
+4K 24p: set Rec Quality to 4K 24p in the camera menu first
+= 4K 24p：请先在相机菜单中将录制质量设为4K 24p
+
+Hidden quality: switch 4K 24p off first
+=? 隐藏画质：请先关闭4K 24p
+
+Quality override needs Rec Format = MP4
+= 覆盖画质需要录像格式 = MP4
+
+Hidden quality: camera quality checks not as expected, not applied
+= 隐藏画质：相机画质检查与预期不符，未应用
+
+Hidden quality selected (camera setter)
+= 已选择隐藏画质(相机设置函数)
+
+Hidden quality: camera UI task not reachable
+= 隐藏画质：无法访问相机界面任务
+
+Camera quality restored
+= 已恢复相机画质
+
+Exposure compensation in M: on (dial click as in P/A/S)
+= M模式下曝光补偿：开(转盘操作与P/A/S相同)
+
+Exposure compensation in M: off
+= M模式下曝光补偿：关
+
+Synchro Scan off
+= 同步扫描关
+
+Shutter angle: MP4 only
+= 快门角度：仅MP4
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+= 同步扫描在创意视频模式(M或S)下可用：请先切换模式转盘
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+= 同步扫描：请将创意视频的曝光模式设为S或M
+
+Synchro Scan: frequency out of range
+= 同步扫描：频率超出范围
+
+Synchro Scan on (Creative Video)
+= 同步扫描开(创意视频)
+
+Synchro Scan: too low for this mode, use 
+= 同步扫描：对此模式过低，请使用
+
+ Hz or more
+=  Hz或更高
+
+USB webcam stopping
+= USB网络摄像头正在停止
+
+USB webcam is stopping
+= USB网络摄像头正在停止
+
+USB webcam: busy state
+= USB网络摄像头：忙碌状态
+
+USB webcam: Wi-Fi live view is running
+= USB网络摄像头：Wi-Fi实时取景正在运行
+
+USB webcam: firmware callbacks differ, not started
+= USB网络摄像头：固件回调不同，未启动
+
+USB webcam: no live-view capture (recording mode needed)
+= USB网络摄像头：无实时取景采集(需要拍摄模式)
+
+USB webcam: only in plain live view, not recording
+= USB网络摄像头：仅限普通实时取景，录制时不可用
+
+USB webcam: configuration refused
+= USB网络摄像头：配置被拒绝
+
+USB webcam on
+= USB网络摄像头开
+
+Running  
+=? 运行中  
+
+ frames
+=  帧
+
+Stopping
+= 正在停止
+
+Off  (error 
+=? 关  (错误 
+
+Auto level control on
+= 开启自动电平控制
+
+No False colour LUT
+= 无伪色LUT
+
+False colour off
+= 伪色关
+
+False colour on
+= 伪色开
+
+Could not read that LUT (file missing or not a 3D .cube)
+= 无法读取该LUT(文件缺失或不是3D .cube)
+
+Image-engine hook site not as expected: live features off
+= 图像引擎挂钩位置与预期不符：实时功能关闭
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+= 主题未应用(缺少THEME2UI.BIN / THEMEDCW.BIN或固件不同)
+
+Camera theme on: open a camera menu to see it
+= 相机主题开：打开相机菜单即可看到
+
+Camera theme off
+= 相机主题关
+
+Could not add Cinelike to the camera menu (code -0)
+= 无法将Cinelike添加到相机菜单(代码 -0)
+
+Cinelike D / V added to Photo Style (names not available)
+= 已将Cinelike D / V添加到照片格调(名称不可用)
+
+Cinelike D / V added to Photo Style
+= 已将Cinelike D / V添加到照片格调
+
+Photo Style menu back to stock
+= 照片格调菜单已恢复原厂
+
+Touch hook site not as expected
+= 触摸挂钩位置与预期不符
+
+Tone
+= 色调
+
+ +tone
+=?  +色调
+
+NOVA ready
+= NOVA就绪
+
+Synchro Scan: 
+= 同步扫描：
+
+Synchro Scan: CV S / M only
+= 同步扫描：仅CV S / M
+
+starting
+= 正在启动
+
+Saved NOVA
+= NOVA已保存
+
+Screenshot failed
+= 截屏失败
+
+Ready
+= 就绪
+
+Lost
+=? 丢失
+
+Start
+= 开始
+
+Missing
+= 缺少
+
+Older
+=? 较旧
+
+Current
+=? 当前
+
+Newer
+=? 较新
+
+Other
+=? 其他
+
+Ready, 
+=? 就绪，
+
+ file left
+=?  个文件剩余
+
+ files left
+=?  个文件剩余
+
+Ready: swap/format
+=? 就绪：换卡/格式化
+
+No files to keep
+= 没有要保留的文件
+
+Live view needed
+= 需要实时取景
+
+NOVA update failed
+= NOVA更新失败
+
+NOVA updated
+= NOVA已更新
+
+NOVA is up to date
+= NOVA已是最新
+
+Newer NOVA: kept
+= 卡上NOVA较新：保持不变
+
+No NOVA card
+= 无NOVA卡
+
+NOVA copied, 
+=? NOVA已复制，
+
+ lost
+=?  个丢失
+
+NOVA copy failed
+= NOVA复制失败
+
+NOVA + files copied
+= NOVA和文件已复制
+
+NOVA copied
+= NOVA已复制
+
+Settings will be saved when the menu closes
+= 菜单关闭时将保存设置
+
+Not loaded yet
+= 尚未载入
+
+Saving after the menu closes
+= 菜单关闭后保存
+
+Saved
+= 已保存
+
+Up to date
+= 已是最新
+
+NOVA settings reset; NOVA.CFG removed
+= NOVA设置已重设；已删除NOVA.CFG
+
+: not restored (camera not set for it)
+=? ：未恢复(相机未设为该设置)
+
+NOVA.CFG damaged: defaults used
+= NOVA.CFG已损坏：使用默认值
+
+4K 24p off: Rec Quality was changed
+= 4K 24p关：录制质量已被更改
+
+4K 24p off: the camera did not keep Rec Quality 4K 24p (qid 0x28)
+= 4K 24p关：相机未保持录制质量4K 24p(qid 0x28)
+
+4K 24p off: the camera UI did not run the quality change (close the menu and retry)
+= 4K 24p关：相机界面未执行画质更改(请关闭菜单后重试)
+
+4K 24p off
+= 4K 24p关
+
+Open gate off: Rec Quality was changed
+= 开闸关：录制质量已被更改
+
+4K bitrate: the recording failed, back to Camera
+= 4K码率：录制失败，已恢复为相机
+
+Open gate clip playable in camera: 
+= 开闸剪辑可在相机中回放：
+
+Open gate playback mark FAILED: 
+= 开闸回放标记失败：
+
+24.00p file marked playable: 
+= 24.00p文件已标记为可回放：
+
+24.00p playback mark FAILED: 
+= 24.00p回放标记失败：
+
+Clip audio repaired: 
+= 剪辑声音已修复：
+
+Clip audio repair FAILED: 
+= 剪辑声音修复失败：
+
+Open gate off: 4K Photo selected (shares the sensor window)
+= 开闸关：已选择4K照片(共用传感器窗口)
+
+NOVA skipped one start (safety)
+= NOVA跳过了一次启动(安全起见)
+
+Exposure aids
+= 曝光辅助
+
+Negative colour
+=? 彩色负片
+
+Negative new
+=? 新彩色负片
+
+Negative old
+=? 旧彩色负片
+
+Colour slide
+=? 彩色反转片
+
+Print film
+=? 电影拷贝片
+
+Instant
+=? 即显胶片
+
+Black & white
+=? 黑白
+
+NOVA recipes
+=? NOVA配方
+
+My LUTs
+= 我的LUT
+
+Auto (camera)
+= 自动(相机)
+
+AF Assist Light
+= AF辅助灯
+
+AF/AE Lock Hold
+= AF/AE锁定维持
+
+Add/Delete Info.
+=? 追加/删除信息
+
+Aspect Ratio
+= 高宽比
+
+Auto Review
+= 自动回放
+
+Beep
+= 操作音
+
+Blinking Highlights
+=? 高光闪烁
+
+Burst Shot Setting
+=? 连拍设置
+
+Card Format
+= 卡格式化
+
+Card/File
+= 卡/文件
+
+Clock Set
+= 时钟设置
+
+Color Space
+= 色彩空间
+
+Constant Preview
+= 始终显示预览
+
+Continuous AF
+= 连续AF
+
+Delete Confirmation
+= 删除确认
+
+Dial Set.
+= 拨盘设置
+
+Diffraction Compensation
+= 衍射补偿
+
+Expo.Meter
+= 曝光计
+
+Exposure Comp. Reset
+= 曝光补偿重设
+
+Exposure Mode
+= 曝光模式
+
+Extended ISO
+= 扩展ISO
+
+Eye Sensor
+= 眼启动传感器
+
+File Number Reset
+= 文件号码重设
+
+Filter Settings
+= 滤镜设置
+
+Firmware Version
+= 固件版本
+
+Flash Setting
+= 闪光设置
+
+Flicker Decrease (Video)
+= 降低闪烁(视频)
+
+Fn Button Set
+= Fn按钮设置
+
+Focus Mode
+= 聚焦模式
+
+Focus Peaking
+= 峰值
+
+Focus/Shutter Priority
+= 对焦/释放优先
+
+HDMI Connection
+= HDMI连接
+
+Half-Press Shutter
+=? 半按快门
+
+Histogram
+= 直方图
+
+ISO Increments
+= ISO增量
+
+ISO Sensitivity (photo)
+= ISO感光度(照片)
+
+Image Stabilizer
+= 稳定器
+
+Lens / Others
+= 镜头/其他
+
+Level Gauge Adjust.
+= 水准仪调整
+
+Live Cropping
+=? 实时裁剪
+
+MF Assist
+= MF辅助
+
+MF Guide
+= 手动对焦坐标线
+
+Menu Background
+= 菜单背景
+
+Menu Information
+= 菜单信息
+
+Menu Resume
+= 菜单恢复
+
+Metering Mode
+= 测光模式
+
+Monitor / Display
+= 监视器/显示
+
+Monitor / Display (Photo)
+= 监视器/显示(照片)
+
+Monitor / Display (Video)
+= 监视器/显示(视频)
+
+Monitor Backlight
+= 监视器背光
+
+Monitor Frame Rate
+= 监视器帧率
+
+Monitor Settings
+= 监视器设置
+
+Monochrome Live View
+= 单色Live View模式
+
+Photo Grid Line
+=? 照片坐标线
+
+Photo Style
+= 照片格调
+
+Picture Mode in Rec.
+=? 拍摄时照片模式
+
+Picture Quality
+= 画质
+
+Picture Size
+= 图片尺寸
+
+Picture Sort
+= 图像排序
+
+Pinpoint AF Setting
+=? 精确定点AF设置
+
+Pixel Refresh
+= 像素更新
+
+Power Save Mode
+= 节能模式
+
+Power Zoom Lens
+= 电动变焦镜头
+
+Protect
+= 保护
+
+Q.MENU Settings
+= Q.MENU设置
+
+Quick AF
+= 快速AF
+
+RAW Processing
+= RAW处理
+
+Rating
+= 评级
+
+Rec Quality
+= 录制质量
+
+Rec. File Format
+=? 录制文件格式
+
+Red-Eye Removal
+= 数码红眼纠正
+
+Reset
+= 重设
+
+Resize
+= 调整大小
+
+Rotate
+= 旋转
+
+Rotate Disp.
+= 旋转显示
+
+Save to Custom Mode
+= 保存到自定义模式
+
+Self Timer
+= 自拍定时器
+
+Sensor Cleaning
+= 传感器清洁
+
+Shutter AF
+= 快门AF
+
+Shutter Delay
+= 快门延迟
+
+Silent Mode
+= 静音模式
+
+Slide Show
+= 幻灯片放映
+
+Sound Rec Level Adj.
+=? 麦克风音量调整
+
+Sound Rec Level Disp.
+=? 麦克风音量显示
+
+Stop Motion Video
+= 定格视频
+
+Time Lapse Video
+= 定时视频
+
+Time Lapse/Animation
+= 定时拍摄/动画
+
+Time Zone
+= 时区
+
+Touch Settings
+= 触摸设置
+
+Video Divide
+= 视频分割
+
+Viewfinder Settings
+=? 取景器设置
+
+Vignetting Comp.
+=? 暗角补偿
+
+Wind Cut
+= 风声消除
+
+Wind Noise Canceller
+= 风噪消减
+
+i.Dynamic Range
+= 智能动态范围

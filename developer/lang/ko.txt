@@ -1,0 +1,2500 @@
+# NOVA translation: 한국어
+# Korean: DRAFT written by the NOVA developers (machine-assisted); camera terms follow the G80's own Korean menu. NEEDS REVIEW by a native speaker before any release.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain). Untranslated lines fall
+# back to English. Build: python3 gen/mklang.py (writes out/NOVALANG.BIN).
+@code ko
+@name 한국어
+@status needs-review
+
+NOVA settings reset
+= NOVA 설정 리셋됨
+
+Copy NOVA to this card
+= 이 카드에 NOVA 복사
+
+From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format
+=? 메모리에서 NOVA, 설정, 사용 중인 필름과 LUT를 복사합니다. 다른 필름은 'NOVA 유지(교체/포맷)'가 필요합니다
+
+Update NOVA on this card
+= 이 카드의 NOVA 갱신
+
+This card has an older NOVA. Replaces it with this one; the card keeps its settings and films
+=? 이 카드의 NOVA는 구버전입니다. 이 NOVA로 교체하며, 카드의 설정과 필름은 유지됩니다
+
+Custom tone
+= 사용자 톤
+
+Camera default
+= 카메라 기본값
+
+shadows
+= 쉐도우
+
+highlights
+= 하이라이트
+
+My looks
+= 내 룩
+
+Mix 
+=? 믹스 
+
+The camera's own curve for the selected Photo Style.
+= 선택한 사진 스타일의 카메라 자체 커브.
+
+Active
+= 사용 중
+
+Not on card
+= 카드에 없음
+
+Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN
+=? 이 카드에 없음: 도구 > NOVA 유지(교체/포맷)를 사용하거나 NOVALUTS.BIN을 복사하십시오
+
+Look off
+= 룩 꺼짐
+
+Could not load LUT
+= LUT를 불러올 수 없음
+
+LUT off
+= LUT 꺼짐
+
+Off
+= 꺼짐
+
+No NOVALUTS.BIN
+= NOVALUTS.BIN 없음
+
+Live LUT library
+= 라이브 LUT 라이브러리
+
+No look
+= 룩 없음
+
+Camera curves and colour
+= 카메라 커브와 색상
+
+Tone curve and colour response, set SET to switch on or off
+=? 톤 커브와 색 반응. SET으로 켜기/끄기
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+= 카드의 LOOKnn.GXL 파일 (tools/mklook.py)
+
+Look library
+= 룩 라이브러리
+
+No LUT
+= LUT 없음
+
+Switch the 3D LUT stage off
+= 3D LUT 단계 끄기
+
+SET loads it into the camera's 9x9x9 colour table
+= SET으로 카메라의 9x9x9 색상 테이블에 로드
+
+Custom
+= 사용자
+
+Applied live to the viewfinder, photos and video
+= 뷰파인더, 사진, 동영상에 실시간 적용
+
+Contrast
+= 콘트라스트
+
+S-curve around middle grey
+= 중간 회색 기준 S-커브
+
+Shadows
+= 쉐도우
+
+Open or deepen the dark tones
+= 어두운 톤을 밝히거나 깊게
+
+Highlights
+= 하이라이트
+
+Brighten or hold back the bright tones
+= 밝은 톤을 밝히거나 억제
+
+Midtones
+= 중간톤
+
+Overall brightness without moving black or white
+= 흑과 백은 그대로, 전체 밝기 조절
+
+Black level
+= 블랙 레벨
+
+Raise the darkest output (matte look, video pedestal)
+=? 가장 어두운 출력을 올림 (매트 룩, 비디오 페데스탈)
+
+White level
+= 화이트 레벨
+
+Lower the brightest output
+= 가장 밝은 출력을 낮춤
+
+Tone tuner
+= 톤 튜너
+
+Colour mixer
+= 컬러 믹서
+
+bar = saturation, number = hue
+= 막대 = 채도, 숫자 = 색상
+
+Rotates this colour band (units to be calibrated)
+=? 이 색 대역을 회전 (단위는 보정 예정)
+
+Reds
+= 빨강
+
+Oranges / skin
+= 주황 / 피부
+
+Yellows
+= 노랑
+
+Greens
+= 초록
+
+Cyans
+= 청록
+
+Blues
+= 파랑
+
+Violets
+= 보라
+
+Magentas
+= 마젠타
+
+Hue per colour
+= 색별 색상
+
+Saturation of this colour band only
+= 이 색 대역의 채도만
+
+Skin tones live here
+= 피부톤은 이 대역
+
+Foliage
+= 나뭇잎
+
+Skies
+= 하늘
+
+Shift each band towards its neighbours
+= 각 대역을 인접 색 쪽으로 이동
+
+No film variants
+= 필름 변형 없음
+
+Only one scan
+= 스캔 1개뿐
+
+Canonical
+=? 기준판
+
+Film default
+= 필름 기본값
+
+Low
+= 낮음
+
+Standard
+= 표준
+
+High
+= 높음
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage, in colour. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? JPEG 사진만 (RAW는 그대로), 카메라의 거친 흑백 그레인 단계를 컬러로 사용. 먼저 단일 촬영으로 시험하십시오: 긴 연사에서는 빠질 수 있음. Exif에 거친 흑백으로 표시될 수 있음
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? JPEG 사진만 (RAW는 그대로), 카메라의 거친 흑백 그레인 단계 사용. 유형 Lumix는 그 출력을 NOVA의 Lumix 그레인으로 대체. 먼저 단일 촬영으로 시험하십시오: 긴 연사에서는 빠질 수 있음. Exif에 거친 흑백으로 표시될 수 있음
+
+Rough
+= 거친
+
+Photo Styles
+= 사진 스타일
+
+Cinelike D / V in Photo Style
+= 사진 스타일에 Cinelike D / V
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+= 펌웨어의 숨겨진 스타일 8, 9를 카메라 메뉴에 표시
+
+L.Monochrome D in Photo Style
+= 사진 스타일에 L.Monochrome D
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+=? 카메라의 L.모노크롬에 Panasonic의 L.Monochrome D 커브 적용. 이름은 L.모노크롬 그대로
+
+Looks
+= 룩
+
+Look
+= 룩
+
+Film stocks (3D LUT films), cinema and camera looks
+= 필름 (3D LUT 필름), 시네마 및 카메라 룩
+
+Live LUT
+= 라이브 LUT
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+= 카메라 자체 색 단계의 3D LUT: 필름, 폴스 컬러
+
+Strength
+= 강도
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+=? 필름: 3D LUT를 중립(0) / 완전한 필름(100) 쪽으로 혼합. 다른 룩: 카메라 커브에서 룩으로
+
+Film variant
+= 필름 변형
+
+Other scans of the same stock in the film LUT collection
+= 필름 LUT 모음의 같은 필름 다른 스캔
+
+Film WB
+= 필름 WB
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+=? LUT 전에 각 필름 고유의 화이트 밸런스 시프트(따뜻함 / 틴트)를 적용해 오토 WB가 상쇄하지 않게 합니다
+
+WB warmth
+= WB 따뜻함
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+=? 필름 LUT 전 앰버(+) 또는 블루(-) WB 시프트. 미리보기(DISP.)로 실시간 조정
+
+WB tint
+= WB 틴트
+
+Green (+) or magenta (-) white balance shift before the film LUT
+= 필름 LUT 전 그린(+) 또는 마젠타(-) WB 시프트
+
+Contrast, shadows, highlights and levels on any style
+= 모든 스타일에 콘트라스트, 쉐도우, 하이라이트, 레벨
+
+Saturation and hue for eight colour bands
+= 8개 색 대역의 채도와 색상
+
+Grain and texture
+= 그레인과 질감
+
+Grain (photos)
+= 그레인 (사진)
+
+Grain type
+= 그레인 유형
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix: NOVA가 계산하는 Panasonic 그레인 효과 (미세, 중간톤 그레인, 휘도만). JPEG당 약 0.7-1.1초 추가 (추정). 연사 및 1.5초 미만 간격 촬영은 거친 그레인 사용. 카메라에서 아직 미검증
+
+Texture (video / live)
+= 질감 (동영상 / 라이브)
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? 필름 그레인이 아님: 노이즈 제거를 줄이고 디테일을 늘려 센서 자체 노이즈가 보임 (고감도에서 강함). LCD에서는 미미함: 파일로 판단하십시오
+
+Options
+= 옵션
+
+Look colour
+= 룩 색상
+
+Also apply the look's colour response, not only its tone
+= 톤뿐 아니라 룩의 색 반응도 적용
+
+Apply instantly
+= 즉시 적용
+
+Write tone and saturation into every frame (image-engine hook)
+=? 모든 프레임에 톤과 채도 기록 (이미지 엔진 후크)
+
+Camera (100)
+= 카메라 (100)
+
+On
+= 켜짐
+
+Native-like
+=? 네이티브풍
+
+Camera menu
+= 카메라 메뉴
+
+24.00p (crop)
+= 24.00p (크롭)
+
+23.98p full width
+= 23.98p 전체 폭
+
+24.00p full width
+= 24.00p 전체 폭
+
+50 Hz mains
+= 50Hz 전원
+
+60 Hz mains
+= 60Hz 전원
+
+Camera
+= 카메라
+
+Angle
+= 각도
+
+Synchro Scan
+= 싱크로 스캔
+
+Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. 
+=? 크리에이티브 동영상 S / M: 셔터 1/주파수로 조명과 화면의 줄무늬를 방지. 카메라는 자체 Tv를 계속 표시합니다. 
+
+50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there
+=? 50Hz 전원 (EU): 100 또는 50Hz. 60Hz 전원 (US): 120 또는 60Hz. 1080 30p / 60p는 최대 1/60 노출: 100 또는 120Hz 사용
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? 크리에이티브 동영상 모드: 셔터 1/주파수로 화면과 조명의 줄무늬 제거. 카메라는 Tv를 계속 표시
+
+25p / 50p: not offered for this camera's region
+= 25p / 50p: 이 카메라 지역에서는 제공 안 됨
+
+Switch the camera off and on to apply
+= 적용하려면 카메라를 껐다 켜십시오
+
+Remove 29:59 limit
+= 29:59 제한 해제
+
+Patches the limit check in RAM; reverts at power cycle
+= RAM에서 제한 검사를 패치. 전원을 끄면 원래대로
+
+Hidden quality
+= 숨겨진 화질
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? 숨겨진 인코더 모드 (MP4). 정상 녹화되며 클립은 컴퓨터에서 재생, 카메라에서는 불가. 전원을 끄기 전에 카메라 메뉴로 되돌리십시오
+
+4K bitrate (experimental)
+= 4K 비트레이트 (실험적)
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? 4K 24p 및 오픈 게이트 포함 4K 모드: 인코더 목표 상향, V60+ 카드 필요. 실험적: 녹화가 멈추거나 막힐 수 있음 (그때는 카메라로 설정하거나 배터리 분리). 시작 시마다 카메라
+
+Open Gate
+= 오픈 게이트
+
+Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
+=? 더 높은 4K 동영상. 4:3 3328x2496 24p (크롭 또는 풀 센서), 25/30p (풀 센서). 3:2 3504x2336 30p (크롭). 프레임 레이트는 화질 4K (MP4)를 따름. 카메라의 화면비율 설정은 무시됨. 새 클립은 카메라에서도 재생
+
+Image Area
+= 이미지 영역
+
+Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
+=? 크롭: 오버샘플링, 4K 디테일 (4:3 24p 1.11x, 3:2 30p 1.21x). 풀 센서 2.3K: 센서 전체, 2픽셀마다 1개, FHD보다 조금 더 높은 디테일, 4K로 업스케일. 자동: 가능하면 크롭, 아니면 풀 센서 2.3K. 오픈 게이트가 꺼짐이면 효과 없음
+
+Open gate tag
+= 오픈 게이트 태그
+
+Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle
+=? 라이브 뷰 좌상단 GATE 태그: 비율과 2.3K 또는 크롭 배율. 일시정지: 외곽선 태그, 중앙에 이유를 3초 표시
+
+Open gate
+= 오픈 게이트
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+=? 화질 4K 24p + 화면비율 4:3: 센서 전체 높이로 3328x2496 24p (크롭 1.11). 4K 포토와 함께 사용 불가
+
+4K 24p full width
+= 4K 24p 전체 폭
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+=? 먼저 화질 4K 24p로 설정. 24.00p 크롭, 또는 23.98/24.00p 전체 폭 (화면비율 16:9). 오픈 게이트 / 숨겨진 화질과 함께 사용 불가
+
+Frame rates
+= 프레임 레이트
+
++ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p
+=? + 25p / 50p는 재시작 후 화질에 PAL 모드를 추가. 이후 NOVA 설치 프로그램은 DISPLAY + AF/AE LOCK + RIGHT 시작 (다이얼 P), NOVA Webcam은 30p / 60p 필요
+
+Ultraviolet
+= 자외선
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? 풀 센서 오픈 게이트 전용: 센서의 색 위상을 바꿔 보라빛 몽환 룩
+
+Shutter
+= 셔터
+
+Shutter mode
+= 셔터 모드
+
+Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180° = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed
+=? 카메라: 카메라 자체 셔터. 각도: 모든 프레임 레이트에서 NOVA가 셔터 각도 유지 (180° = 프레임의 절반 동안 열림, 필름 룩. MP4 전용). 싱크로 스캔: 화면과 LED 월용 정확한 셔터 주파수. 크리에이티브 동영상 S / M. 카메라는 가장 가까운 표준 속도를 계속 표시
+
+Shutter angle
+= 셔터 각도
+
+Angle mode. 180°: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8°: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)
+=? 각도 모드. 180°: 프레임의 절반 동안 셔터 열림 (25p에서 1/50, 50p에서 1/100). 172.8°: 24p에서 1/50. 후면 다이얼로 각도 전환 (녹화 중 잠김). 플리커 방지가 켜지면 가장 가까운 플리커 없는 각도 사용 (괄호 안 표시)
+
+Preset
+= 프리셋
+
+One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure
+=? 일반 주파수로 바로 이동. 50Hz 전원 (EU): 100Hz, 4K 24p / 25p는 50Hz. 60Hz 전원 (US): 120Hz 또는 60Hz. 스무스 ISO 사용 시 셔터 표시는 1/주파수로 유지되고 EC 다이얼이 노출 설정
+
+Frequency
+= 주파수
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+=? 0.1Hz 단위. 미리보기(DISP.) 후 다이얼을 돌려 화면을 보며 조정
+
+Flicker-safe
+= 플리커 방지
+
+Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel
+=? 사용 지역 전원: 조명은 그 2배로 깜빡임. 각도: 가장 가까운 플리커 없는 각도. 싱크로 스캔: 꺼짐 = 후면 다이얼은 1/주파수 유지. 50 / 60Hz 전원 = 후면 다이얼이 플리커 없는 셔터 속도로 전환: 50Hz 1/100, 1/50, 1/33, 1/25. 60Hz 1/120, 1/60, 1/40, 1/30. 50Hz: 유럽, 아시아 대부분, 아프리카, 호주, 남미 대부분, 일본 동부. 60Hz: 북미, 브라질, 한국, 대만, 필리핀, 일본 서부. 후면으로 설정된 EC 다이얼은 프런트 다이얼로 이동
+
+Audio
+= 오디오
+
+Auto level control off
+= 자동 레벨 제어 끄기
+
+Fixed microphone gain: no pumping, but watch for clipping
+= 마이크 게인 고정: 펌핑 없음, 클리핑 주의
+
+Black
+= 검정
+
+White
+= 흰색
+
+Amber
+= 앰버
+
+Red
+= 빨강
+
+Green
+= 초록
+
+Blue
+= 파랑
+
+Grey
+= 회색
+
+90% (action)
+= 90% (액션)
+
+80% (title)
+= 80% (타이틀)
+
+Frame guide
+= 프레임 가이드
+
+Cinema and social-format frame lines over live view
+= 라이브 뷰 위 시네마 및 SNS 비율 프레임 선
+
+Guide colour
+= 가이드 색상
+
+Colour of the frame guide and safe-area lines
+= 프레임 가이드와 세이프 영역 선의 색상
+
+Outside the frame
+= 프레임 바깥
+
+Darkens the area the frame guide crops away, under the camera's icons
+=? 프레임 가이드가 잘라내는 영역을 어둡게 (카메라 아이콘 아래)
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+=? 프레임 가이드가 잘라내는 영역을 어둡게. 카메라 정보를 가리는 부분은 비워 둠
+
+Safe area
+= 세이프 영역
+
+Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker
+=? 방송용 세이프 영역 프레임. 프레임 가이드가 켜지면 그 안에 표시 (16:9 + 9:16: 16:9 안). 3분할과 중앙 표시: 카메라의 안내선 / 센터 마커 사용
+
+Auto
+= 자동
+
+Manual
+= 수동
+
+Slow
+= 느리게
+
+Normal
+= 일반
+
+Fast
+= 빠르게
+
+Very fast
+= 매우 빠르게
+
+Reversed
+= 반전
+
+Rear
+= 후면
+
+Front
+= 프런트
+
+Exposure comp. in M
+= M에서 노출보정
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+= M에서 카메라 자체 노출보정 사용 (Auto ISO와 함께 유용)
+
+Smooth ISO (Creative Video M)
+= 스무스 ISO (크리에이티브 동영상 M)
+
+Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400); the NOVA readout shows the real ISO, the camera's ISO stays your setting. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. EC wheel sets the EC (1/3 EV a click); with Synchro Scan on the shutter display stays at 1/hz
+=? 자동: NOVA가 게인을 미세하게 움직여 노출 유지 (ISO 200부터 ISO 자동 최대(동영상)까지, 최대 6400). NOVA 표시는 실제 ISO, 카메라 ISO는 설정값 그대로. 수동: 설정 ISO + 노출보정, 한 클릭마다 점프 대신 부드러운 전환. M에서 노출보정이 EC 설정. EC 다이얼이 EC 설정 (1클릭 1/3 EV). 싱크로 스캔 켜짐 시 셔터 표시는 1/Hz 유지
+
+EC wheel
+= EC 다이얼
+
+Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal
+=? 스무스 ISO 동작 중 노출보정(1클릭 1/3 EV)을 담당할 다이얼. 후면: 셔터 유지. 프런트: 조리개 유지 (렌즈 링 사용, 또는 꺼짐으로 변경). 싱크로 스캔 켜짐에서도 동작. 스무스 ISO가 아니면 다이얼은 평소대로 동작
+
+EC wheel direction
+= EC 다이얼 방향
+
+Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens
+=? 일반: 오른쪽으로 돌리면 어두워짐 (빠른 셔터, 작은 조리개처럼). 반전: 오른쪽으로 돌리면 밝아짐
+
+EC wheel range
+= EC 다이얼 범위
+
+How far the EC wheel goes either way
+= EC 다이얼의 양방향 조절 폭
+
+Auto transition speed
+= 자동 전환 속도
+
+Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more
+=? 스무스 ISO 자동: 빛 변화에 ISO가 따라가는 속도. 느리게가 가장 부드러움. 매우 빠르게는 초당 약 2 EV (30p)로 변화가 더 보일 수 있음
+
+Manual transition time
+= 수동 전환 시간
+
+Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve
+=? 스무스 ISO 수동: 노출 변경 1회에 걸리는 시간 (시네마 카메라의 AE 전환 속도처럼 부드러운 시작과 정지). 전환 중 클릭은 같은 커브에 합류
+
+Stock
+= 기본
+
+S9 colours
+= S9 색상
+
++ flat images
+= + 플랫 이미지
+
++ black background
+= + 검은 배경
+
++ typeface
+= + 서체
+
+Full S9 (rows)
+=? S9 전체 (행)
+
+Lumix yellow
+= Lumix 노랑
+
+Leica red
+= Leica 빨강
+
+Teal
+= 틸
+
+Mono
+= 모노
+
+Hold MENU
+= MENU 길게
+
+Hold DISP.
+= DISP. 길게
+
+Hold Fn1
+= Fn1 길게
+
+Screen
+= 화면
+
+LED + Screen
+= LED + 화면
+
+Yellow (S9)
+= 노랑 (S9)
+
+Language
+= 언어
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? 자동은 카메라 언어를 따름. 번역은 카드의 NOVALANG.BIN에서 로드. 없으면 NOVA는 영어
+
+Menu style
+= 메뉴 스타일
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+=? Lumix S9: MENU를 짧게 누르면 카메라 설정과 NOVA를 위한 S9 스타일 메뉴 하나가 열림. MENU를 길게 누르면 이 NOVA 메뉴
+
+S9 menu guide line
+= S9 메뉴 가이드 라인
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+=? S9 메뉴 하단 소프트 키 (꺼짐 = S9와 같은 행 간격)
+
+S9 selection colour
+= S9 선택 색상
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+=? S9 설명서 그림의 노랑 (기본) 또는 실제 S9 화면의 앰버
+
+Accent colour
+= 강조 색상
+
+Open NOVA with
+= NOVA 열기
+
+A short press keeps its normal camera function
+= 짧게 누르면 원래 카메라 기능
+
+Status chip in live view
+= 라이브 뷰 상태 칩
+
+Shows the active look while shooting
+= 촬영 중 사용 중인 룩 표시
+
+HUD style
+= HUD 스타일
+
+Nova: NOVA's pills and tags. Native-like: one column of white LOOK / LUT / GATE / SYNC tags at the left, like the camera's ISO tag
+=? Nova: NOVA의 알약과 태그. 네이티브풍: 카메라의 ISO 태그처럼 왼쪽에 흰색 LOOK / LUT / GATE / SYNC 태그 한 줄
+
+Start-up indicator
+= 시작 표시
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? NOVA 시작 중과 준비 완료를 표시한 후 자동으로 사라짐: 화면의 칩 및/또는 카메라 램프
+
+Touch control
+= 터치 조작
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+=? 기본값 켜짐: 행을 탭, 드래그로 스크롤, 왼쪽 가장자리에서 스와이프하면 뒤로. 꺼짐: NOVA 메뉴가 탭을 무시 (메뉴가 열려 있는 동안 터치는 카메라에 전달되지 않음)
+
+Camera UI
+= 카메라 UI
+
+Camera menu theme
+= 카메라 메뉴 테마
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+=? 카메라 자체 메뉴를 최신 Lumix처럼 꾸밈. 단계마다 한 부분씩 추가
+
+Red frame while recording
+= 녹화 중 빨간 테두리
+
+As on recent Lumix bodies
+= 최신 Lumix 바디처럼
+
+Screenshot
+= 스크린샷
+
+Save the screen overlay to the card as a BMP
+= 화면 오버레이를 카드에 BMP로 저장
+
+NOVA settings
+= NOVA 설정
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+=? 카드의 NOVA.CFG에 자동 저장 (변경 직후, 메뉴를 닫은 뒤), 시작 시 읽음
+
+Reset NOVA settings
+= NOVA 설정 리셋
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+= 모든 NOVA 설정을 기본값으로 되돌리고 끔. NOVA.CFG 삭제
+
+NOVA on this card
+= 이 카드의 NOVA
+
+Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched
+=? 없음: NOVA, 로더, 설정, 사용 중인 필름과 LUT를 이 카드에 복사. 구버전: 이 NOVA로 교체, 카드의 설정과 필름은 유지. 카드의 최신 NOVA는 건드리지 않음
+
+Keep NOVA for swap/format
+= NOVA 유지(교체/포맷)
+
+Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back
+=? 포맷하지 않습니다. NOVA의 필름, 언어, 테마와 LUT, 룩, 카메라 설정 파일을 메모리에 보관. 카드 교체나 포맷 후 복원
+
+USB webcam
+= USB 웹캠
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+= USB로 카메라 영상을 PC의 GX80 Webcam 앱에 스트리밍
+
+Webcam: camera HUD (experimental)
+= 웹캠: 카메라 HUD (실험적)
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+=? 카메라의 HDMI 화면 정보를 웹캠 영상에 추가. 실험적: 몇 초 후 스트림이 멈출 수 있음. HUD 없음이 안정 모드
+
+G80 port + loader v6
+= G80 포트 + 로더 v6
+
+1.2 + loader v6
+= 1.2 + 로더 v6
+
+Runs from the SD card, in RAM only. Battery out = gone.
+= SD 카드에서 RAM으로만 실행. 배터리 분리 시 사라짐.
+
+Firmware
+= 펌웨어
+
+Shutter count
+= 셔터 횟수
+
+Releases counted by the camera since it was made
+= 제조 이후 카메라가 센 셔터 횟수
+
+Video
+= 동영상
+
+Exposure
+= 노출
+
+Focus
+= 초점
+
+Overlays
+= 오버레이
+
+Interface
+= 인터페이스
+
+Tools
+= 도구
+
+About
+= 정보
+
+Touch Fn6
+= 터치 Fn6
+
+Touch Fn7
+= 터치 Fn7
+
+Touch Fn8
+= 터치 Fn8
+
+Touch Fn9
+= 터치 Fn9
+
+Touch Fn10
+= 터치 Fn10
+
+Touch Fn5
+= 터치 Fn5
+
+None
+= 없음
+
+AF point scope
+=? AF 포인트 스코프
+
+Night mode
+= 야간 모드
+
+WB: Daylight
+= WB: 맑음
+
+WB: Cloudy
+= WB: 흐림
+
+WB: Shade
+= WB: 그늘
+
+WB: Incandescent
+= WB: 백열등
+
+WB: Flash
+= WB: 플래시
+
+WB: White set 1
+= WB: 화이트 설정 1
+
+WB: White set 2
+= WB: 화이트 설정 2
+
+WB: White set 3
+= WB: 화이트 설정 3
+
+WB: White set 4
+= WB: 화이트 설정 4
+
+WB: Colour temp.
+= WB: 색온도
+
+Style: Standard
+= 스타일: 표준
+
+Style: Vivid
+= 스타일: 선명
+
+Style: Natural
+= 스타일: 내추럴
+
+Style: Monochrome
+= 스타일: 모노크롬
+
+Style: L.Monochrome
+= 스타일: L.모노크롬
+
+Style: Scenery
+= 스타일: 풍경
+
+Style: Portrait
+= 스타일: 인물
+
+Style: Custom
+= 스타일: 사용자
+
+Style: Cinelike D
+= 스타일: Cinelike D
+
+Style: Cinelike V
+= 스타일: Cinelike V
+
+Video record
+= 동영상 촬영
+
+Rec / playback switch
+= 촬영 / 재생 전환
+
+Operation lock
+= 조작 잠금
+
+Open NOVA
+= NOVA 열기
+
+False colour
+= 폴스 컬러
+
+firmware bytes differ (v1.2 only)
+= 펌웨어 바이트 불일치 (v1.2 전용)
+
+not possible now
+= 지금은 불가
+
+invalid combination
+= 잘못된 조합
+
+card error
+= 카드 오류
+
+no valid file
+= 유효한 파일 없음
+
+file from another camera / firmware
+= 다른 카메라 / 펌웨어의 파일
+
+file length wrong
+= 파일 길이 오류
+
+file damaged (CRC)
+= 파일 손상 (CRC)
+
+a value out of range
+= 범위를 벗어난 값
+
+leave the C mode first
+= 먼저 C 모드를 해제하십시오
+
+check failed, rolled back
+= 검사 실패, 원래대로 복원
+
+Auto ISO: camera defaults (all bytes restored)
+= Auto ISO: 카메라 기본값 (모든 바이트 복원)
+
+Auto ISO: 
+=? Auto ISO: 
+
+Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)
+=? Auto ISO 한도 설정됨 (카메라의 ISO 상한은 AUTO로 유지)
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+=? Auto ISO 한도 설정됨 (카메라 최대ISO 설정은 OFF여야 함)
+
+Night mode off
+= 야간 모드 꺼짐
+
+Night mode: 
+= 야간 모드: 
+
+Night mode: monitor + LVF
+= 야간 모드: 모니터 + LVF
+
+Night mode: monitor
+= 야간 모드: 모니터
+
+Night mode: LVF
+= 야간 모드: LVF
+
+Set
+= 적용
+
+NOVA Fn: Fn hook site differs
+= NOVA Fn: Fn 후크 위치 불일치
+
+NOVA Fn: that button is already used by NOVA
+= NOVA Fn: 이미 NOVA가 사용 중인 버튼
+
+NOVA Fn: that button holds no camera function
+= NOVA Fn: 카메라 기능이 없는 버튼
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+=? NOVA Fn 사용 중 (전원을 끌 때까지, 카메라 Fn 설정은 그대로)
+
+NOVA Fn: no button assigned
+= NOVA Fn: 할당된 버튼 없음
+
+Not applied
+= 적용 안 됨
+
+Saved, not applied: change a row
+= 저장됨, 적용 안 됨: 행을 변경하십시오
+
+No button assigned
+= 할당된 버튼 없음
+
+, operation lock ON
+= , 조작 잠금 ON
+
+Button map
+= 버튼 맵
+
+no button
+= 버튼 없음
+
+Camera Fn settings stay as
+=? 카메라 Fn 설정은 그대로
+
+they are; the button is back
+=? 유지됩니다. 버튼은 전원을 끄거나
+
+at power-off or when Off.
+=? 꺼짐으로 하면 원래대로.
+
+Multi metering
+= 멀티 측광
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+=? 멀티 측광의 측정 노출에 더함 (+ = 밝게). 노출보정은 그 위에 추가
+
+Centre weighted
+= 중앙 중점 측광
+
+Offset for centre-weighted metering
+= 중앙 중점 측광 오프셋
+
+Spot
+= 스폿
+
+Offset for spot metering
+= 스폿 측광 오프셋
+
+Exposure offset adjust
+= 노출 오프셋 조정
+
+Per metering mode, like newer Lumix cameras
+= 측광 모드별, 최신 Lumix처럼
+
+Monitor in red
+= 모니터를 빨강으로
+
+Rear monitor: live view and camera info shown in red
+= 후면 모니터: 라이브 뷰와 카메라 정보를 빨강으로 표시
+
+Monitor level
+= 모니터 레벨
+
+Red brightness 1 (dim) .. 5 (full)
+= 빨강 밝기 1 (어둡게) .. 5 (최대)
+
+LVF in red
+= LVF를 빨강으로
+
+Viewfinder in red (switches with the eye sensor by itself)
+= 뷰파인더를 빨강으로 (아이 센서로 자동 전환)
+
+LVF level
+= LVF 레벨
+
+Brightness to red
+= 밝기를 빨강으로
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+=? 켜짐: 화면 전체를 빨강 밝기로 (파랑, 초록도 보임). 꺼짐: 빨강 채널만
+
+Also as an Fn function (NOVA Fn)
+= Fn 기능으로도 사용 (NOVA Fn)
+
+Camera (MF assist)
+= 카메라 (MF 보조)
+
+Toggle
+= 토글
+
+Hold (Fn1 / Fn2)
+= 누르는 동안 (Fn1 / Fn2)
+
+Camera setting
+= 카메라 설정
+
+Full
+= 전체
+
+Magnification
+= 배율
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+=? 스코프가 열린 동안 확대. 닫으면 카메라의 MF 보조 값으로 복귀
+
+Button behaviour
+= 버튼 동작
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+=? 토글: 누르면 열고, 다시 누르면 닫음. 누르는 동안: 누르는 동안만 열림 (Fn1 / Fn2 전용)
+
+Display
+= 표시
+
+Full screen or picture-in-picture
+= 전체 화면 또는 PIP
+
+Also in AFS without AF lock
+= AF 잠금 없이 AFS에서도
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? 미검증: 반셔터 없이 AFS에서 스코프를 엶. 첫 시험에서는 꺼 두십시오
+
+Works in MF, or AFS with AF+MF on while AF is locked
+=? MF, 또는 AF 잠금 상태의 AFS + AF+MF 켜짐에서 동작
+
+NOVA Fn A: button
+= NOVA Fn A: 버튼
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+=? 기능 A를 실행할 카메라 Fn 버튼 (NOVA를 여는 버튼 제외)
+
+NOVA Fn A: function
+= NOVA Fn A: 기능
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+=? 그 버튼의 동작. NOVA 열기 = NOVA 메뉴 (S9 스타일: NOVA 탭)
+
+NOVA Fn B: button
+= NOVA Fn B: 버튼
+
+A second button with its own function
+= 자체 기능을 가진 두 번째 버튼
+
+NOVA Fn B: function
+= NOVA Fn B: 기능
+
+State
+= 상태
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+= 할당은 NOVA.CFG에 보관, 카메라 설정에는 기록 안 함
+
+Apply at start-up
+= 시작 시 적용
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+=? 꺼짐 (기본): 이 페이지의 기능은 해당 행을 변경할 때만 설치. 켜짐: 시작할 때마다
+
+Lock cursor keys
+= 커서 버튼 잠금
+
+What the Operation lock function blocks; press the same Fn again to unlock
+=? 조작 잠금 기능이 막는 대상. 같은 Fn을 다시 누르면 해제
+
+Lock dials
+= 다이얼 잠금
+
+Both dials and the dial press
+= 양쪽 다이얼과 다이얼 누름
+
+Lock DISP.
+= DISP. 잠금
+
+WB / style while recording
+= 녹화 중 WB / 스타일
+
+Allow the one-press WB and Photo Style functions during video recording
+= 동영상 녹화 중 원터치 WB와 사진 스타일 기능 허용
+
+Which camera Fn button runs which NOVA function
+= 어떤 카메라 Fn 버튼이 어떤 NOVA 기능을 실행할지
+
+Saved 
+= 저장됨 
+
+Save failed: 
+= 저장 실패: 
+
+File OK
+= 파일 정상
+
+File: 
+= 파일: 
+
+File cleared
+= 파일 삭제됨
+
+Delete failed: 
+= 삭제 실패: 
+
+Include C1-C3 slots
+= C1-C3 슬롯 포함
+
+Also save the custom-mode slots
+= 사용자 모드 슬롯도 저장
+
+Auto save + reload
+= 자동 저장 + 다시 로드
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? 카메라 설정이 바뀌면 이 파일에 저장 (녹화 중 제외), NOVA 시작 시 로드
+
+Save to card
+= 카드에 저장
+
+Reads the camera's settings (no change to the camera) and writes the file
+= 카메라 설정을 읽어 (카메라는 변경 안 함) 파일에 기록
+
+Check file
+= 파일 확인
+
+Validates CRC, camera model, firmware and every value, without changing anything
+= CRC, 카메라 모델, 펌웨어, 모든 값을 검증 (변경 없음)
+
+Delete file
+= 파일 삭제
+
+Overwrites the file with an invalid header
+= 잘못된 헤더로 파일을 덮어씀
+
+Last result
+= 마지막 결과
+
+Result of the last action
+= 마지막 작업의 결과
+
+Camera settings
+= 카메라 설정
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+=? 촬영 설정 + 사진 스타일 행. 보정, 지역, 카운터는 제외
+
+Fn: not possible in this mode
+= Fn: 이 모드에서는 불가
+
+Fn: refused
+= Fn: 거부됨
+
+Auto ISO
+= Auto ISO
+
+Min. shutter speed
+= 최소셔터스피드
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+=? P / A 사진 Auto ISO: ISO가 오르기 전 가장 느린 셔터 (AUTO = 카메라: 1/60, 60mm 초과 시 1/f). 카메라 최대ISO 설정은 OFF여야 함
+
+ISO Auto min. (photo)
+= ISO 자동 최소 (사진)
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+=? ISO 자동 하한: 사진 Auto ISO의 최저 ISO (카메라: 200, 100/125/160 = 확장 저감도)
+
+ISO Auto max. (photo)
+= ISO 자동 최대 (사진)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+=? ISO 자동 상한: 사진의 최고 ISO (카메라: 3200). 카메라 최대ISO 설정이 OFF가 아니면 그쪽이 우선
+
+ISO Auto max. (video)
+= ISO 자동 최대 (동영상)
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+=? 동영상 (크리에이티브 동영상)의 ISO 자동 상한 (i.ISO 상한도 이동). 동영상 하한 없음: 안전하게 이식 불가
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+= 측광 모드별, 1/6 EV 단위 최대 +-1 EV, 노출보정에 추가
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+=? Fn을 누르면 AF 영역 확대 (MF, 또는 AF 잠금 상태 AFS + AF+MF). 인터페이스 > NOVA Fn에서 할당
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+=? 모니터와 뷰파인더를 빨강으로 하여 암순응 유지. 모니터와 LVF 별도
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+=? NOVA 기능 (원터치 WB / 스타일, AF 스코프, 야간 모드, NOVA 열기 ...)을 카메라 Fn 버튼에 할당
+
+Save / restore camera settings
+= 카메라 설정 저장 / 복원
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+= 카메라 설정을 카드 파일 (NOVACSnn.BIN)로 저장하고 확인
+
+Camera style
+= 카메라 스타일
+
+MY LOOKS
+= 내 룩
+
+Film Simulation
+= 필름 시뮬레이션
+
+Recording limits, hidden bitrates, audio
+= 녹화 제한, 숨겨진 비트레이트, 오디오
+
+Exposure & Focus
+= 노출 & 초점
+
+Exposure in M, Auto ISO, AF point scope
+= M에서 노출, Auto ISO, AF 포인트 스코프
+
+Frame guides and safe area
+= 프레임 가이드와 세이프 영역
+
+How NOVA looks, opens and behaves
+= NOVA의 모양, 열기, 동작
+
+Settings file, USB webcam, camera settings
+= 설정 파일, USB 웹캠, 카메라 설정
+
+Version, firmware and this camera
+= 버전, 펌웨어, 이 카메라
+
+Fine-tune
+= 미세 조정
+
+Strength, tone and colour on top of the film
+= 필름 위에 강도, 톤, 색상
+
+Formula
+= 공식
+
+Opacity
+= 불투명도
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+=? 0% = 베이스만 (카메라 스타일 또는 일반 V-Log L), 100% = LUT 전체
+
+Not available yet: still being researched
+= 아직 사용 불가: 연구 중
+
+restore default
+= 기본값 복원
+
+Live LUT off
+= 라이브 LUT 꺼짐
+
+Base V-Log L: the LUT gets V-Log input
+= 베이스 V-Log L: LUT에 V-Log 입력
+
+Base camera style: on top of the Photo Style
+= 베이스 카메라 스타일: 사진 스타일 위에
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+= 내장 LUT는 Rec.709 LUT: 베이스 카메라 스타일
+
+Film unloaded: camera style
+= 필름 해제: 카메라 스타일
+
+Films: only those this card can load
+= 필름: 이 카드에서 로드 가능한 것만
+
+Films: all, also those not on this card
+= 필름: 전체, 이 카드에 없는 것도
+
+Loaded
+= 로드됨
+
+Last section
+= 마지막 섹션
+
+First section
+= 첫 섹션
+
+Open
+= 열기
+
+Step
+= 단계
+
+Change
+= 변경
+
+Choose
+= 선택
+
+Run…
+= 실행…
+
+Run
+= 실행
+
+UNTESTED
+= 미검증
+
+EXPERIMENTAL
+= 실험적
+
+COMING LATER
+= 추후 제공
+
+Sensor 
+= 센서 
+
+, every 2nd pixel
+= , 2픽셀마다 1개
+
+Detail 
+= 디테일 
+
+File 
+= 파일 
+
+ upscaled
+=  업스케일
+
+ to 
+=  → 
+
+Select
+= 선택
+
+Back
+= 뒤로
+
+Peek
+= 미리보기
+
+ loaded
+=  로드됨
+
+ films on the shelf
+=  필름 보관 중
+
+Off  ·  
+= 꺼짐  ·  
+
+ LUTs
+=  LUT
+
+No film
+= 필름 없음
+
+Camera colour
+= 카메라 색상
+
+Tap to load a film
+= 탭하여 필름 로드
+
+IN CAMERA
+= 카메라 내
+
+Move
+= 이동
+
+Close
+= 닫기
+
+Card
+= 카드
+
+Built-in
+= 내장
+
+On the card
+= 카드에 있음
+
+Input base
+= 입력 베이스
+
+OF THE ACTIVE CARD LUT
+= 사용 중인 카드 LUT의
+
+BUILT-IN: CAMERA STYLE
+= 내장: 카메라 스타일
+
+CAMERA COLOUR
+= 카메라 색상
+
+Switch the 3D LUT stage off: the camera's own colour
+= 3D LUT 단계 끄기: 카메라 자체 색상
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+=? V-Log L: NOVA가 V-Log L 커브를 설정하고 LUT에 V-Log 입력 (Lumix 실시간 LUT처럼)
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+= 탭하면 카메라의 9x9x9 색상 테이블에 로드, 다시 탭하면 끔
+
+READING THE CARD…
+= 카드 읽는 중…
+
+OPACITY 
+= 불투명도 
+
+LUT PREVIEW
+= LUT 미리보기
+
+Pack
+= 팩
+
+Apply
+= 적용
+
+No film: the camera's own Photo Style
+= 필름 없음: 카메라 자체 사진 스타일
+
+AVAILABLE
+= 사용 가능
+
+NOT ON CARD
+= 카드에 없음
+
+FILM LOADED
+= 필름 로드됨
+
+Film
+= 필름
+
+Shelf
+= 선반
+
+Unload
+= 해제
+
+Load
+= 로드
+
+Details
+= 상세
+
+Try live
+= 실시간 시험
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+= 스와이프: 필름  ·  위 / 아래: 선반
+
+ON THE SHELF
+= 선반 위
+
+VS CAMERA
+= 카메라 대비
+
+CHARACTER
+= 특성
+
+Grain
+= 그레인
+
+Punch
+= 펀치
+
+Colour
+= 색상
+
+Warmth
+= 따뜻함
+
+none: black and white
+= 없음: 흑백
+
+CHART  ·  FROM ITS LUT
+= 차트  ·  LUT 기준
+
+CHART
+= 차트
+
+Load film
+= 필름 로드
+
+Use camera
+= 카메라 사용
+
+3D LUT "
+= 3D LUT "
+
+ variants in Fine-tune
+=  변형은 미세 조정에서
+
+NOVA look "
+= NOVA 룩 "
+
+"  ·  ‹ › previous / next film
+= "  ·  ‹ › 이전 / 다음 필름
+
+No film: whatever Photo Style the camera is set to
+= 필름 없음: 카메라에 설정된 사진 스타일
+
+Button
+= 버튼
+
+LIVE LUT
+= 라이브 LUT
+
+LOADS LIVE
+= 실시간 로드
+
+Cancel
+= 취소
+
+Done
+= 완료
+
+This cannot be undone.
+= 되돌릴 수 없습니다.
+
+Yes, go ahead
+= 예, 진행
+
+<  >  STEP   ·   SET  DONE
+=? <  >  단계   ·   SET  완료
+
+Real Time LUT
+= 실시간 LUT
+
+Add
+= 추가
+
+Sorting
+= 정렬
+
+Delete
+= 삭제
+
+Display from My Menu
+= 마이 메뉴에서 표시
+
+Image Quality
+= 화질
+
+Flash
+= 플래시
+
+Others (Photo)
+= 기타 (사진)
+
+Image Format
+= 이미지 포맷
+
+Others (Video)
+= 기타 (동영상)
+
+Focus/Shutter
+= 초점/셔터
+
+Operation
+= 조작
+
+(Photo)
+= (사진)
+
+(Video)
+= (동영상)
+
+Lens
+= 렌즈
+
+Monitor
+= 모니터
+
+IN/OUT
+= 입력/출력
+
+Setting
+= 설정
+
+Playback Mode
+= 재생모드
+
+Process Image
+= 이미지 처리
+
+Delete Info
+= 정보 삭제
+
+Edit Image
+= 이미지 편집
+
+Others
+= 기타
+
+Playback
+= 재생
+
+Page 1
+= 페이지 1
+
+Page 2
+= 페이지 2
+
+Page 3
+= 페이지 3
+
+Edit My Menu
+= 마이 메뉴 편집
+
+Photo
+= 사진
+
+Foto
+= 사진
+
+Personal.
+= 사용자
+
+Setup
+= 설정
+
+My Menu
+= 마이 메뉴
+
+Mio menu
+= 마이 메뉴
+
+Play
+= 재생
+
+Not available while recording
+= 녹화 중에는 사용 불가
+
+This item cannot be set in the current mode
+= 현재 모드에서는 설정할 수 없는 항목
+
+This function is not available
+= 이 기능은 사용할 수 없습니다
+
+Not available yet
+= 아직 사용 불가
+
+This item cannot be registered
+= 등록할 수 없는 항목
+
+Registered in My Menu
+= 마이 메뉴에 등록됨
+
+Already registered
+= 이미 등록됨
+
+My Menu is full (23 items)
+= 마이 메뉴가 가득 참 (23개)
+
+Nothing to sort
+= 정렬할 항목 없음
+
+My Menu is empty
+= 마이 메뉴가 비어 있음
+
+Order changed
+= 순서 변경됨
+
+Delete this menu item?
+= 이 메뉴 항목을 삭제합니까?
+
+Delete Item
+= 항목 삭제
+
+Delete all My Menu items?
+= 마이 메뉴 항목을 모두 삭제합니까?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+= 필름과 룩이 선반에:\n하나를 로드하고 미세 조정
+
+Apply a 3D LUT in the camera's\nown colour stage
+= 카메라 자체 색 단계에\n3D LUT 적용
+
+Add to My Menu
+= 마이 메뉴에 추가
+
+No menu registered
+= 등록된 메뉴 없음
+
+No items
+= 항목 없음
+
+Help
+= 도움말
+
+Register
+= 등록
+
+Enter
+= 확인
+
+every 2nd pixel
+= 2픽셀마다 1개
+
+Yes
+= 예
+
+No
+= 아니오
+
+Delete All
+= 전체 삭제
+
+Drop here
+= 여기에 놓기
+
+Select item
+= 항목 선택
+
+Look file from the card
+= 카드의 룩 파일
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+=? 필름 LUT 없음: build-2 NOVALUTS.BIN을 카드에 복사하십시오
+
+V-Log L base for the Live LUT
+= 라이브 LUT용 V-Log L 베이스
+
+Film loaded
+= 필름 로드됨
+
+Tone tuner applied
+= 톤 튜너 적용됨
+
+Camera style restored
+= 카메라 스타일 복원됨
+
+Grain: firmware bytes differ, left off
+= 그레인: 펌웨어 바이트 불일치, 꺼 둠
+
+Lumix grain: firmware bytes differ, Rough grain used
+= Lumix 그레인: 펌웨어 바이트 불일치, 거친 그레인 사용
+
+Limit check not as expected: left alone
+= 제한 검사가 예상과 다름: 변경 안 함
+
+29:59 limit removed (takes effect at next recording)
+= 29:59 제한 해제됨 (다음 녹화부터 적용)
+
+29:59 limit restored
+= 29:59 제한 복원됨
+
+Open gate off
+= 오픈 게이트 꺼짐
+
+firmware bytes differ: not applied
+= 펌웨어 바이트 불일치: 적용 안 됨
+
+not while recording
+= 녹화 중에는 불가
+
+needs Rec Format MP4
+= 촬영포맷 MP4 필요
+
+leave 4K Photo drive mode first
+= 먼저 4K 포토 드라이브 모드를 해제하십시오
+
+set the camera's Aspect Ratio to 4:3 first
+= 먼저 카메라 화면비율을 4:3으로 설정하십시오
+
+set Rec Quality 4K 24p first
+= 먼저 화질을 4K 24p로 설정하십시오
+
+switch 4K 24p off first
+= 먼저 4K 24p를 끄십시오
+
+disabled (og24_allow)
+= 비활성 (og24_allow)
+
+window values invalid (og_fh_* / og_win_*)
+= 윈도 값 오류 (og_fh_* / og_win_*)
+
+Open gate: 
+= 오픈 게이트: 
+
+Open gate 4:3 24.00p on: re-enter movie mode
+= 오픈 게이트 4:3 24.00p 켜짐: 동영상 모드에 다시 진입
+
+Open gate 4:3 23.98p on: re-enter movie mode
+= 오픈 게이트 4:3 23.98p 켜짐: 동영상 모드에 다시 진입
+
+4K 24p off: camera quality back to 4K 23.98p
+= 4K 24p 꺼짐: 카메라 화질을 4K 23.98p로 복귀
+
+4K 24.00p set: re-enter movie mode
+= 4K 24.00p 설정됨: 동영상 모드에 다시 진입
+
+4K 23.98p full width set: re-enter movie mode
+= 4K 23.98p 전체 폭 설정됨: 동영상 모드에 다시 진입
+
+4K 24.00p full width set: re-enter movie mode
+= 4K 24.00p 전체 폭 설정됨: 동영상 모드에 다시 진입
+
+4K 24p: switch Open gate off first
+= 4K 24p: 먼저 오픈 게이트를 끄십시오
+
+4K 24p: set Hidden quality back to Camera menu first
+= 4K 24p: 먼저 숨겨진 화질을 카메라 메뉴로 되돌리십시오
+
+4K 24p needs Rec Format MP4
+= 4K 24p는 촬영포맷 MP4 필요
+
+4K 24p: not while recording
+= 4K 24p: 녹화 중에는 불가
+
+4K 24p: engine key row 0x1037af4 (key 0x79) not stock: not applied
+= 4K 24p: 엔진 키 행 0x1037af4 (키 0x79) 원본 아님: 적용 안 됨
+
+4K 24p: mode-8 timing record not stock (0x6ba41e..): not applied
+= 4K 24p: 모드 8 타이밍 레코드 원본 아님 (0x6ba41e..): 적용 안 됨
+
+4K 24p full width: readout tables not stock (0x280a00 / 0x6b5a28 / LVM 35 / 0x6ba8d0): not applied
+= 4K 24p 전체 폭: 리드아웃 테이블 원본 아님 (0x280a00 / 0x6b5a28 / LVM 35 / 0x6ba8d0): 적용 안 됨
+
+4K 24p: timing table end (0x6ba8dc) not stock: not applied
+= 4K 24p: 타이밍 테이블 끝 (0x6ba8dc) 원본 아님: 적용 안 됨
+
+4K 24p: camera UI task not reachable, quality not set: nothing applied
+= 4K 24p: 카메라 UI 태스크에 접근 불가, 화질 미설정: 적용 안 됨
+
+4K 24p full width: set the camera's Aspect Ratio to 16:9 first
+= 4K 24p 전체 폭: 먼저 카메라 화면비율을 16:9로 설정하십시오
+
+4K 24p: set Rec Quality to 4K 24p in the camera menu first
+= 4K 24p: 먼저 카메라 메뉴에서 화질을 4K 24p로 설정하십시오
+
+Hidden quality: switch 4K 24p off first
+= 숨겨진 화질: 먼저 4K 24p를 끄십시오
+
+Quality override needs Rec Format = MP4
+= 화질 변경에는 촬영포맷 = MP4 필요
+
+Hidden quality: camera quality checks not as expected, not applied
+= 숨겨진 화질: 카메라 화질 검사가 예상과 다름, 적용 안 됨
+
+Hidden quality selected (camera setter)
+= 숨겨진 화질 선택됨 (카메라 설정 함수)
+
+Hidden quality: camera UI task not reachable
+= 숨겨진 화질: 카메라 UI 태스크에 접근 불가
+
+Camera quality restored
+= 카메라 화질 복원됨
+
+Exposure compensation in M: on (dial click as in P/A/S)
+= M에서 노출보정: 켜짐 (P/A/S처럼 다이얼 클릭)
+
+Exposure compensation in M: off
+= M에서 노출보정: 꺼짐
+
+Synchro Scan off
+= 싱크로 스캔 꺼짐
+
+Shutter angle: MP4 only
+= 셔터 각도: MP4 전용
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+=? 싱크로 스캔은 크리에이티브 동영상 모드 (M 또는 S)에서 동작: 먼저 모드 다이얼을 돌리십시오
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+= 싱크로 스캔: 크리에이티브 동영상 노출 모드를 S 또는 M으로
+
+Synchro Scan: frequency out of range
+= 싱크로 스캔: 주파수 범위 초과
+
+Synchro Scan on (Creative Video)
+= 싱크로 스캔 켜짐 (크리에이티브 동영상)
+
+Synchro Scan: too low for this mode, use 
+= 싱크로 스캔: 이 모드에는 너무 낮음, 사용: 
+
+ Hz or more
+=  Hz 이상
+
+USB webcam stopping
+= USB 웹캠 정지 중
+
+USB webcam is stopping
+= USB 웹캠이 정지 중입니다
+
+USB webcam: busy state
+= USB 웹캠: 사용 중 상태
+
+USB webcam: Wi-Fi live view is running
+= USB 웹캠: Wi-Fi 라이브 뷰 실행 중
+
+USB webcam: firmware callbacks differ, not started
+= USB 웹캠: 펌웨어 콜백 불일치, 시작 안 됨
+
+USB webcam: no live-view capture (recording mode needed)
+= USB 웹캠: 라이브 뷰 캡처 없음 (촬영 모드 필요)
+
+USB webcam: only in plain live view, not recording
+= USB 웹캠: 일반 라이브 뷰에서만, 녹화 중 불가
+
+USB webcam: configuration refused
+= USB 웹캠: 구성 거부됨
+
+USB webcam on
+= USB 웹캠 켜짐
+
+Running  
+= 실행 중  
+
+ frames
+=  프레임
+
+Stopping
+= 정지 중
+
+Off  (error 
+= 꺼짐  (오류 
+
+Auto level control on
+= 자동 레벨 제어 켜짐
+
+No False colour LUT
+= 폴스 컬러 LUT 없음
+
+False colour off
+= 폴스 컬러 꺼짐
+
+False colour on
+= 폴스 컬러 켜짐
+
+Could not read that LUT (file missing or not a 3D .cube)
+= LUT를 읽을 수 없음 (파일 없음 또는 3D .cube 아님)
+
+Image-engine hook site not as expected: live features off
+= 이미지 엔진 후크 위치가 예상과 다름: 라이브 기능 꺼짐
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+=? 테마 적용 안 됨 (THEME2UI.BIN / THEMEDCW.BIN 없음 또는 펌웨어 불일치)
+
+Camera theme on: open a camera menu to see it
+= 카메라 테마 켜짐: 카메라 메뉴를 열어 확인
+
+Camera theme off
+= 카메라 테마 꺼짐
+
+Could not add Cinelike to the camera menu (code -0)
+= Cinelike를 카메라 메뉴에 추가할 수 없음 (코드 -0)
+
+Cinelike D / V added to Photo Style (names not available)
+= 사진 스타일에 Cinelike D / V 추가됨 (이름 없음)
+
+Cinelike D / V added to Photo Style
+= 사진 스타일에 Cinelike D / V 추가됨
+
+Photo Style menu back to stock
+= 사진 스타일 메뉴 원래대로
+
+Touch hook site not as expected
+= 터치 후크 위치가 예상과 다름
+
+Tone
+= 톤
+
+ +tone
+=  +톤
+
+NOVA ready
+= NOVA 준비됨
+
+Synchro Scan: 
+= 싱크로 스캔: 
+
+Synchro Scan: CV S / M only
+= 싱크로 스캔: CV S / M 전용
+
+starting
+= 시작 중
+
+Saved NOVA
+= NOVA 저장됨
+
+Screenshot failed
+= 스크린샷 실패
+
+Ready
+= 준비됨
+
+Lost
+= 손실
+
+Start
+= 시작
+
+Missing
+= 없음
+
+Older
+= 구버전
+
+Current
+= 최신
+
+Newer
+= 신버전
+
+Other
+= 기타
+
+Ready, 
+= 준비됨, 
+
+ file left
+=  개 파일 남음
+
+ files left
+=  개 파일 남음
+
+Ready: swap/format
+= 준비됨: 교체/포맷
+
+No files to keep
+= 보관할 파일 없음
+
+Live view needed
+= 라이브 뷰 필요
+
+NOVA update failed
+= NOVA 갱신 실패
+
+NOVA updated
+= NOVA 갱신됨
+
+NOVA is up to date
+= NOVA가 최신입니다
+
+Newer NOVA: kept
+= 신버전 NOVA: 유지
+
+No NOVA card
+= NOVA 카드 없음
+
+NOVA copied, 
+= NOVA 복사됨, 
+
+ lost
+=  개 손실
+
+NOVA copy failed
+= NOVA 복사 실패
+
+NOVA + files copied
+= NOVA + 파일 복사됨
+
+NOVA copied
+= NOVA 복사됨
+
+Settings will be saved when the menu closes
+= 메뉴를 닫으면 설정이 저장됩니다
+
+Not loaded yet
+= 아직 로드 안 됨
+
+Saving after the menu closes
+= 메뉴를 닫은 후 저장
+
+Saved
+= 저장됨
+
+Up to date
+= 최신
+
+NOVA settings reset; NOVA.CFG removed
+= NOVA 설정 리셋됨. NOVA.CFG 삭제됨
+
+: not restored (camera not set for it)
+= : 복원 안 됨 (카메라 설정이 맞지 않음)
+
+NOVA.CFG damaged: defaults used
+= NOVA.CFG 손상: 기본값 사용
+
+4K 24p off: Rec Quality was changed
+= 4K 24p 꺼짐: 화질이 변경됨
+
+4K 24p off: the camera did not keep Rec Quality 4K 24p (qid 0x28)
+=? 4K 24p 꺼짐: 카메라가 화질 4K 24p를 유지하지 않음 (qid 0x28)
+
+4K 24p off: the camera UI did not run the quality change (close the menu and retry)
+=? 4K 24p 꺼짐: 카메라 UI가 화질 변경을 실행하지 않음 (메뉴를 닫고 재시도)
+
+4K 24p off
+= 4K 24p 꺼짐
+
+Open gate off: Rec Quality was changed
+= 오픈 게이트 꺼짐: 화질이 변경됨
+
+4K bitrate: the recording failed, back to Camera
+= 4K 비트레이트: 녹화 실패, 카메라로 복귀
+
+Open gate clip playable in camera: 
+= 오픈 게이트 클립 카메라 재생 가능: 
+
+Open gate playback mark FAILED: 
+= 오픈 게이트 재생 표시 실패: 
+
+24.00p file marked playable: 
+= 24.00p 파일 재생 가능 표시: 
+
+24.00p playback mark FAILED: 
+= 24.00p 재생 표시 실패: 
+
+Clip audio repaired: 
+= 클립 오디오 복구됨: 
+
+Clip audio repair FAILED: 
+= 클립 오디오 복구 실패: 
+
+Open gate off: 4K Photo selected (shares the sensor window)
+= 오픈 게이트 꺼짐: 4K 포토 선택됨 (센서 윈도 공유)
+
+NOVA skipped one start (safety)
+= NOVA가 시작을 한 번 건너뜀 (안전)
+
+Exposure aids
+= 노출 보조
+
+Negative colour
+= 컬러 네거티브
+
+Negative new
+= 네거티브 신형
+
+Negative old
+= 네거티브 구형
+
+Colour slide
+= 컬러 슬라이드
+
+Print film
+= 프린트 필름
+
+Instant
+= 인스턴트
+
+Black & white
+= 흑백
+
+NOVA recipes
+= NOVA 레시피
+
+My LUTs
+= 내 LUT
+
+Auto (camera)
+= 자동 (카메라)
+
+AF Assist Light
+= AF 보조 램프
+
+AF/AE Lock Hold
+= AF/AE 잠금 유지
+
+Add/Delete Info.
+= 정보 추가/삭제
+
+Aspect Ratio
+= 화면비율
+
+Auto Review
+= 오토 리뷰
+
+Beep
+= 전자음
+
+Blinking Highlights
+= 하이라이트 깜빡임
+
+Burst Shot Setting
+= 연사 설정
+
+Card Format
+= 카드 포맷
+
+Card/File
+= 카드/파일
+
+Clock Set
+= 시계 설정
+
+Color Space
+= 색공간
+
+Constant Preview
+= 콘스탄트 보기
+
+Continuous AF
+= 연속 AF
+
+Delete Confirmation
+= 삭제 확인
+
+Dial Set.
+= 다이얼 설정
+
+Diffraction Compensation
+= 회절보정
+
+Expo.Meter
+= 노출계
+
+Exposure Comp. Reset
+= 노출보정 리셋
+
+Exposure Mode
+= 노출 모드
+
+Extended ISO
+= 확장 ISO
+
+Eye Sensor
+= 아이 센서
+
+File Number Reset
+= 파일 번호 리셋
+
+Filter Settings
+= 필터 설정
+
+Firmware Version
+= 펌웨어 버전
+
+Flash Setting
+= 플래시 설정
+
+Flicker Decrease (Video)
+= 플리커 감소 (동영상)
+
+Fn Button Set
+= Fn 버튼설정
+
+Focus Mode
+= 초점 모드
+
+Focus Peaking
+= 포커스 피킹
+
+Focus/Shutter Priority
+= 초점/셔터 우선
+
+HDMI Connection
+= HDMI 연결
+
+Half-Press Shutter
+= 반셔터
+
+Histogram
+= 히스토그램
+
+ISO Increments
+= ISO감도증가스텝
+
+ISO Sensitivity (photo)
+= ISO감도 (사진)
+
+Image Stabilizer
+= 손떨림 보정
+
+Lens / Others
+= 렌즈 / 기타
+
+Level Gauge Adjust.
+= 레벨 게이지 조정
+
+Live Cropping
+= 라이브 크롭핑
+
+MF Assist
+= MF 보조
+
+MF Guide
+= MF가이드
+
+Menu Background
+= 배경색
+
+Menu Information
+= 메뉴 정보
+
+Menu Resume
+= 메뉴 위치 기억
+
+Metering Mode
+= 측광모드
+
+Monitor / Display
+= 모니터 / 표시
+
+Monitor / Display (Photo)
+= 모니터 / 표시 (사진)
+
+Monitor / Display (Video)
+= 모니터 / 표시 (동영상)
+
+Monitor Backlight
+= 모니터 백라이트
+
+Monitor Frame Rate
+= 모니터 프레임 레이트
+
+Monitor Settings
+= 모니터 설정
+
+Monochrome Live View
+= 흑백 라이브 뷰
+
+Photo Grid Line
+= 사진 안내선
+
+Photo Style
+= 사진 스타일
+
+Picture Mode in Rec.
+= 촬영 시 사진 모드
+
+Picture Quality
+= 화질
+
+Picture Size
+= 기록화소수
+
+Picture Sort
+= 사진 정렬
+
+Pinpoint AF Setting
+= 핀포인트 AF 설정
+
+Pixel Refresh
+= 픽셀 리프레시
+
+Power Save Mode
+= 절전 모드
+
+Power Zoom Lens
+= 파워 줌 렌즈
+
+Protect
+= 보호 설정
+
+Q.MENU Settings
+= Q.MENU 설정
+
+Quick AF
+= 퀵AF
+
+RAW Processing
+= RAW 처리
+
+Rating
+= 등급
+
+Rec Quality
+= 화질
+
+Rec. File Format
+= 촬영 파일 포맷
+
+Red-Eye Removal
+= 적목 제거
+
+Reset
+= 리셋
+
+Resize
+= 화상줄임
+
+Rotate
+= 회전
+
+Rotate Disp.
+= 회전 표시
+
+Save to Custom Mode
+= 사용자 모드에 저장
+
+Self Timer
+= 셀프타이머
+
+Sensor Cleaning
+= 센서 클리닝
+
+Shutter AF
+= 셔터 AF
+
+Shutter Delay
+= 셔터 지연
+
+Silent Mode
+= 무음 모드
+
+Slide Show
+= 슬라이드 쇼
+
+Sound Rec Level Adj.
+= 녹음 레벨 조정
+
+Sound Rec Level Disp.
+= 녹음 레벨 표시
+
+Stop Motion Video
+= 스톱 모션 비디오
+
+Time Lapse Video
+= 인터벌 비디오
+
+Time Lapse/Animation
+= 인터벌/애니메이션
+
+Time Zone
+= 시간대
+
+Touch Settings
+= 터치 설정
+
+Video Divide
+= 동영상 분할
+
+Viewfinder Settings
+= 뷰파인더 설정
+
+Vignetting Comp.
+= 비네팅 보정
+
+Wind Cut
+= 바람소리감소
+
+Wind Noise Canceller
+= 바람 소음 소거 기능
+
+i.Dynamic Range
+= i.다이내믹 레인지
