@@ -205,6 +205,46 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 
 The "Soon" table below lists the larger ports (camera menu theme, settings save / restore, native ISO display).
 
+## Firmware 1.61 (loader3 confirmed, loader1/2 unreachable, paused 22 Dec)
+
+1.61 is 1.60 recompiled (code moved +0..+144 B, +128 B net; only functional change is a per-camera Wi-Fi
+default password for 2025 EU/UK rules). Every NOVA firmware address (~700) remaps cleanly. The one open
+question was the boot loaders: if a 1.61 body's loaders differ from 1.60, anything built on 1.60 could fail
+to boot, and a bad flash can't be undone by pulling the card.
+
+A G85 tester (GK, Mar 2025, V1.61/0x0161) ran the read-only `HANDOFF-1.61-loader-capture.md` kit. Capture
+in `firmware/preserved/g85_v161_loaders/` (outer + inner SHA verified, 0 gaps, 0 recoveries, 0 PII hits);
+analysis in that folder's `FINDING.md`.
+
+- **Resident loader3 is byte-identical to 1.60** (RAM `0x0`, 40960 B, diff = 0 vs
+  `firmware/preserved/g80_decrypted/loader3.plaintext.bin`). The final-stage loader does not change in 1.61.
+- loader1 (4 KB) / loader2 (32 KB) are earlier-stage, not resident at RAM `0x0`. A second read-only capture
+  (22 Dec, `flash_probe_2/`) dumped `0x40c00000..0x40c30000`: it is **live working RAM, not flash** (content
+  changes within one session, low entropy, mostly 0x00-0x04) and holds no loader (no vector table, no
+  64-byte chunk of 1.60 loader1/2/3). The earlier guess that loader1/2 live there was wrong.
+  `0x40000000` = all zero. loader1/2 stay **unconfirmed**; the read-only service read may not reach the
+  loader flash copies at all. Only a hardware read of the flash chip would settle them.
+- Tester body is GK (China market), area code `0x107`. The per-camera Wi-Fi password path is gated on
+  `0x109` / `0x12d`, so on this body it most likely never runs (inferred, not traced).
+
+Verdict: loader3 identical removes the biggest unknown, but loader1/2 can't be confirmed with read-only
+tools. Any 1.61 flash carries that residual risk; it is the owner's decision, with the risk stated to the
+tester. Paused 22 Dec.
+
+Package path (22 Dec rethink): a Panasonic 1.61 `.UPD` is NOT required. The `key` + `loader6` packages are
+built from an official firmware `.bin` (we have 1.60 `G80__V16.bin`), re-signed with the project P-256 key;
+the 1.61 body accepts them via the RAM pubkey swap + project signature + MC361 AES-5 key + a version-word
+bump. Flashing a 1.60-built package onto a 1.61 body is a downgrade-by-flash: the body becomes 1.60 running
+NOVA (1.61 adds no photo/video features; it loses only the per-camera Wi-Fi default password and settings-
+copy format). Open for that path: bump the package version to accept on an 0x0161 body (0x0160->0x0161 is
+not > installed; needs 0x0162), and confirm the pubkey RAM-swap address on 1.61 (shift map: `.data`/`.bss`
+did not move, so likely unchanged). loader3 identical is the safety basis; loader1/2 remain unconfirmed.
+
+When a 1.61 profile is created (copy of g80-v1.6): it must carry the same JP DMC-G8 entries added to
+g80-v1.6 in dfcfb53 (identity.models "DMC-G8", card_names, also_named/search) — G8 1.61 file name likely
+`G8___V161.bin`-style, check the Panasonic JP page. No 1.61 body is flashed until the package path + owner
+approval are in hand.
+
 ## Soon (portable, not ported yet)
 
 | Feature | What is missing | Estimate | Notes |
