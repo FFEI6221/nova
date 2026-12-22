@@ -209,7 +209,7 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | Own LUT kept through Keep NOVA + Format | Camera-tested 22 Dec: LUT01.GX3 (COOL) byte-identical after the format, 10 cubes kept |
 | False colour (NOVA Fn action) | Camera-tested 22 Dec: works |
 | Min. shutter speed hidden on the G80 (d0617ef) | Owner 22 Dec: the camera has its own Min. Shtr Speed; NOVA's row is hidden and its value forced to 0 on the G80 |
-| Exposure offset adjust (d0617ef + this) | 22 Dec: the EC hook gets metering code 5 in P / Multi, not 0-2, so no offset was applied. Codes >= 3 now map from the camera's Metering Mode (cfg+0x1e: 0 spot, 1 multi, 2 centre). Camera-tested 22 Dec (de847779): Multi +6 took Bv 973 -> 717 (exactly 1 EV); photo 1/60 -> 1/40 at ISO 3200 (dim scene, at the Auto ISO ceiling, so 0.6 EV got through), JPEG mean 70 -> 96. Test rows removed; the page keeps Camera metering and Offset in use |
+| Exposure offset adjust (d0617ef + this) | 22 Dec: the EC hook gets metering code 5 in P / Multi, not 0-2, so no offset was applied. Codes >= 3 now map from the camera's Metering Mode (cfg+0x1e: 0 spot, 1 multi, 2 centre). Camera-tested 22 Dec (de847779): Multi +6 took Bv 973 -> 717 (exactly 1 EV); photo 1/60 -> 1/40 at ISO 3200 (dim scene, at the Auto ISO ceiling, so 0.6 EV got through), JPEG mean 70 -> 96. Owner 22 Dec: live view looks the same at -6 and +6 (dim room, ISO at its cap; live view gain may hide it): bright-light photo test -6 vs +6 pending, not yet proven. Test rows removed; the page keeps Camera metering and Offset in use |
 
 The "Soon" table below lists the larger ports (camera menu theme, settings save / restore, native ISO display).
 
