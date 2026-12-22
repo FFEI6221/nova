@@ -1326,11 +1326,21 @@ void feat_draw_tag(int x, int y, int w, int h, const char *t, int hollow)   /* h
 }
 static int ev_digits(const font *f, int x, int ctop, int cap, const char *s, int draw)   /* left x, cap top ctop; returns width */
 {
+#if defined(NOVA_G80) && NATFONT_TEST
+    extern int nf_heavy; nf_heavy = 1;                                      /* camera font: heavy, as the camera's own ISO numerals */
+#endif
     int tw = g_text_blob(f, evfont_blob, 0, 0, s, 0, 0), xr = x + tw, ytop = ctop - (f->ascent - cap), y0, y1;
+#if defined(NOVA_G80) && NATFONT_TEST
+    if (!draw) { nf_heavy = 0; return tw; }
+#else
     if (!draw) return tw;
+#endif
     for (int dy = -2; dy <= 2; dy++) for (int dx = -2; dx <= 2; dx++)
         if ((dx || dy) && dx * dx + dy * dy <= 5) g_text_blob(f, evfont_blob, x + dx, ytop + dy, s, RGB(8, 8, 8), 1);
     g_text_blob(f, evfont_blob, x, ytop, s, RGB(255, 255, 255), 1);
+#if defined(NOVA_G80) && NATFONT_TEST
+    nf_heavy = 0;
+#endif
     if (!g_rows(&y0, &y1)) return tw;
     int ct = ctop - 2, cb = ctop + cap;                                     /* cap band: shade 250 -> 205 */
     for (int y = y0; y < y1; y++) { if (y < ct) continue; u32 *r = g_row(y); int f = 250 - 45 * (y - ct) / (cb - ct > 0 ? cb - ct : 1); if (f < 205) f = 205;
