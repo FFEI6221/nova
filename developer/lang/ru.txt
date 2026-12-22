@@ -1290,3 +1290,218 @@ NOVA + files copied
 
 NOVA copied
 =? NOVA скопирована
+
+# 22 Dec 2026: camera menu names in the camera's own wording (G80 1.6 firmware string tables, osdover 0x2df340 + lang * 0x818c).
+
+OFF
+= Выкл
+
+ON
+= Вкл
+
+V-Log L
+= V-Log L
+
+AF/AE Lock Hold
+= Удер блок АФ/АЕ
+
+Aspect Ratio
+= Формат
+
+Auto Review
+= Авт. просм.
+
+Beep
+= Сигнал
+
+Clock Set
+= Уст. часов
+
+Color Space
+= Цвет. простр
+
+Constant Preview
+= Пост.предпросм
+
+Continuous AF
+= Непрер. АФ
+
+Delete Confirmation
+= Подтверж. удаления
+
+Dial Set.
+= Настройка лимба
+
+Expo.Meter
+= Экспонометр
+
+Exposure Comp. Reset
+= Сброс компен.экспоз.
+
+Exposure Mode
+= Реж. выдержки
+
+Extended ISO
+= Увел. чувств. ISO
+
+Eye Sensor
+= Сенсор глаза
+
+Filter Settings
+= Настройка фильтров
+
+Fn Button Set
+= Настр.кн. Fn
+
+Focus Mode
+= Режим фокус.
+
+Histogram
+= Гистограмма
+
+ISO Increments
+= Увеличение ISO
+
+Level Gauge Adjust.
+= Регулир. указ.уровня.
+
+MF Assist
+= Всп. РФ
+
+MF Guide
+= Спр по РФ
+
+Menu Background
+= Цвет фона
+
+Menu Information
+= Информация меню
+
+Menu Resume
+= Восстановить меню
+
+Metering Mode
+= Режим замера
+
+Monochrome Live View
+= Монохр. жив. просм.
+
+Photo Style
+= Фото стиль
+
+Picture Size
+= Разм. кадра
+
+Picture Sort
+= Сортировка кадров
+
+Pixel Refresh
+= Обновл. пикс.
+
+Power Zoom Lens
+= Моториз. зум
+
+Protect
+= Защитить
+
+Quick AF
+= Быстр. АФ
+
+RAW Processing
+= Обработка RAW
+
+Rec Quality
+= Кач-во зап.
+
+Red-Eye Removal
+= Корр.кр.гл.
+
+Reset
+= Сброс
+
+Resize
+= Изм.разм.
+
+Rotate
+= Поверн.
+
+Rotate Disp.
+= Поверн. ЖКД
+
+Self Timer
+= Авт. таймер
+
+Sensor Cleaning
+= Очистка сенсора
+
+Shutter AF
+= Затвор АФ
+
+Shutter Delay
+= Зад.спуска затвора
+
+Silent Mode
+= Бесшумный режим
+
+Slide Show
+= Слайд шоу
+
+Stop Motion Video
+= Покадровое видео
+
+Time Lapse Video
+= Видео интер. съемки
+
+Time Lapse/Animation
+= Интерв.съемка/аним.
+
+Touch Settings
+= Устан.касан.
+
+Video Divide
+= Редакт.видео
+
+Wind Cut
+= Шумоподавл.
+
+Wind Noise Canceller
+= Подав.шума ветра
+
+AF Assist Light
+= Всп. ламп. АФ
+
+Diffraction Compensation
+= Комп. преломл.
+
+Flicker Decrease (Video)
+= Умен. мерцан.
+
+Focus Peaking
+= Усиление контуров
+
+Focus/Shutter Priority
+= Приор. фок./спуска
+
+Half-Press Shutter
+= Спуск полунажатием
+
+Image Stabilizer
+= Стабилиз.
+
+Rec. File Format
+= Формат записи
+
+Sound Rec Level Adj.
+= Рег.уров.микр.
+
+Sound Rec Level Disp.
+= Пок.ур.микр.
+
+Vignetting Comp.
+= Компенсация теней
+
+i.Dynamic Range
+= Инт.динамич.
+
+Card Format
+= Форматир.

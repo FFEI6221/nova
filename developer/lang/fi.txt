@@ -1290,3 +1290,218 @@ NOVA + files copied
 
 NOVA copied
 =? NOVA kopioitu
+
+# 22 Dec 2026: camera menu names in the camera's own wording (G80 1.6 firmware string tables, osdover 0x2df340 + lang * 0x818c).
+
+OFF
+= Pois
+
+ON
+= Päällä
+
+V-Log L
+= V-Log L
+
+AF/AE Lock Hold
+= AF/AE lukitus
+
+Aspect Ratio
+= Kuvasuhde
+
+Auto Review
+= Esikatselu
+
+Beep
+= Ääni
+
+Clock Set
+= Kellon asetus
+
+Color Space
+= Väriavaruus
+
+Constant Preview
+= Jatk. esikatselu
+
+Continuous AF
+= Jatkuva tark.
+
+Delete Confirmation
+= Poistovahvistus
+
+Dial Set.
+= Rullan toiminto
+
+Expo.Meter
+= Valotusmitt.
+
+Exposure Comp. Reset
+= Valot. komp. nollaus
+
+Exposure Mode
+= Valotustila
+
+Extended ISO
+= Laajennettu ISO
+
+Eye Sensor
+= Silmäsensori
+
+Filter Settings
+= Suodattimen asetukset
+
+Fn Button Set
+= Fn-painikkeen asetus
+
+Focus Mode
+= Tarkennustapa
+
+Histogram
+= Histogram.
+
+ISO Increments
+= Herk. askel
+
+Level Gauge Adjust.
+= Vaakat. osoit. säätö.
+
+MF Assist
+= MF-tarkennusapu
+
+MF Guide
+= MF-säätöpalkki
+
+Menu Background
+= Taustaväri
+
+Menu Information
+= Valikkotiedot
+
+Menu Resume
+= Valikkomuisti
+
+Metering Mode
+= Valonmittaus
+
+Monochrome Live View
+= Mustavalk. etsinkuva
+
+Photo Style
+= Kuvatyyli
+
+Picture Size
+= Kuvakoko
+
+Picture Sort
+= Kuvajärjestys
+
+Pixel Refresh
+= Kennon tark.
+
+Power Zoom Lens
+= Moottorizoomi
+
+Protect
+= Suojaa
+
+Quick AF
+= Pikatark.
+
+RAW Processing
+= RAW-käsittely
+
+Rec Quality
+= Kuvan laatu
+
+Red-Eye Removal
+= Punas.poisto
+
+Reset
+= Asetusnollaus
+
+Resize
+= Pienennä
+
+Rotate
+= Käännä
+
+Rotate Disp.
+= Aut.kääntö
+
+Self Timer
+= Itselaukaisin
+
+Sensor Cleaning
+= Kennon puhd.
+
+Shutter AF
+= Sulkimen AF
+
+Shutter Delay
+= Suljinviive
+
+Silent Mode
+= Hiljainen tila
+
+Slide Show
+= Kuvaesitys
+
+Stop Motion Video
+= Pysäytysanimaatiovid.
+
+Time Lapse Video
+= Intervallivideo
+
+Time Lapse/Animation
+= Intervalli/Animaatio
+
+Touch Settings
+= Kosketusaset.
+
+Video Divide
+= Videon jako
+
+Wind Cut
+= Tuulivaim.
+
+Wind Noise Canceller
+= Tuulen kohinan väh.
+
+AF Assist Light
+= Tark. apuvalo
+
+Diffraction Compensation
+= Diffraktion kompens.
+
+Flicker Decrease (Video)
+= Välkkymi. väh.
+
+Focus Peaking
+= Tarkennuks. korostus
+
+Focus/Shutter Priority
+= Tark./Vap. esivalinta
+
+Half-Press Shutter
+= Puolipainallus
+
+Image Stabilizer
+= Kuvanvakain
+
+Rec. File Format
+= Tallennusformaatti
+
+Sound Rec Level Adj.
+= Mikrof. taso
+
+Sound Rec Level Disp.
+= M.tasonäyttö
+
+Vignetting Comp.
+= Varjokorjaus
+
+i.Dynamic Range
+= Äl. dynamiikka
+
+Card Format
+= Alusta

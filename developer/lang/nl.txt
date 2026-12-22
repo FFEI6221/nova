@@ -1290,3 +1290,218 @@ NOVA + files copied
 
 NOVA copied
 =? NOVA gekopieerd
+
+# 22 Dec 2026: camera menu names in the camera's own wording (G80 1.6 firmware string tables, osdover 0x2df340 + lang * 0x818c).
+
+OFF
+= Uit
+
+ON
+= Aan
+
+V-Log L
+= V-Log L
+
+AF/AE Lock Hold
+= AE-vergr.-vast
+
+Aspect Ratio
+= Aspectratio
+
+Auto Review
+= Auto review
+
+Beep
+= Toon
+
+Clock Set
+= Klokinst.
+
+Color Space
+= Kleurruimte
+
+Constant Preview
+= Constant preview
+
+Continuous AF
+= Continu AF
+
+Delete Confirmation
+= Wissen bevestigen
+
+Dial Set.
+= Instellingen wieltje
+
+Expo.Meter
+= Lichtmeter
+
+Exposure Comp. Reset
+= Belichtingscomp. reset
+
+Exposure Mode
+= Belicht.stand
+
+Extended ISO
+= Uitgebreide ISO
+
+Eye Sensor
+= Oogsensor
+
+Filter Settings
+= Filterinstellingen
+
+Fn Button Set
+= Fn knopinstelling
+
+Focus Mode
+= Focusfunctie
+
+Histogram
+= Histogram
+
+ISO Increments
+= ISO-verhoging
+
+Level Gauge Adjust.
+= Niveaumeting Aanp.
+
+MF Assist
+= MF assist
+
+MF Guide
+= MF-gids
+
+Menu Background
+= Achtergrondkleur
+
+Menu Information
+= Menu-informatie
+
+Menu Resume
+= Menu hervatten
+
+Metering Mode
+= Meetfunctie
+
+Monochrome Live View
+= Zwart-wit Live View
+
+Photo Style
+= Fotostijl
+
+Picture Size
+= Fotoresolutie
+
+Picture Sort
+= Foto's sorteren
+
+Pixel Refresh
+= Pixelverbeter.
+
+Power Zoom Lens
+= Powerzoomlens
+
+Protect
+= Beveiligen
+
+Quick AF
+= Quick AF
+
+RAW Processing
+= RAW-verwerking
+
+Rec Quality
+= Opn. kwaliteit
+
+Red-Eye Removal
+= Rode-ogencorr
+
+Reset
+= Resetten
+
+Resize
+= Nw. rs.
+
+Rotate
+= Roteren
+
+Rotate Disp.
+= Scherm roteren
+
+Self Timer
+= Zelf ontsp.
+
+Sensor Cleaning
+= Sensorreiniging
+
+Shutter AF
+= Sluiter-focus
+
+Shutter Delay
+= Sluitervertraging
+
+Silent Mode
+= Stille modus
+
+Slide Show
+= Diashow
+
+Stop Motion Video
+= Stop-motionvideo
+
+Time Lapse Video
+= Intervalvideo
+
+Time Lapse/Animation
+= Interval/animatie
+
+Touch Settings
+= Touch inst.
+
+Video Divide
+= Splits video
+
+Wind Cut
+= Windreductie
+
+Wind Noise Canceller
+= Uitsch. geluid vd wind
+
+AF Assist Light
+= AF ass. lamp
+
+Diffraction Compensation
+= Diffractiecompensatie
+
+Flicker Decrease (Video)
+= Antiflikkering
+
+Focus Peaking
+= Peaking
+
+Focus/Shutter Priority
+= Prio. focus/ontspan
+
+Half-Press Shutter
+= Ontsp. knop half indr.
+
+Image Stabilizer
+= Stabilisatie
+
+Rec. File Format
+= Opname-indeling
+
+Sound Rec Level Adj.
+= Micr. instellen
+
+Sound Rec Level Disp.
+= Micr. weerg.
+
+Vignetting Comp.
+= Schaduwcomp.
+
+i.Dynamic Range
+= Int.dynamiek
+
+Card Format
+= Formatteren

@@ -2179,3 +2179,209 @@ NOVA + files copied
 
 NOVA copied
 =? NOVA kopiert
+
+# 22 Dec 2026: camera menu names in the camera's own wording (G80 1.6 firmware string tables, osdover 0x2df340 + lang * 0x818c).
+
+AF/AE Lock Hold
+= AF/AE Sp.halten
+
+Aspect Ratio
+= Bildverhält.
+
+Auto Review
+= Autowiederg.
+
+Beep
+= Signalton
+
+Clock Set
+= Uhreinst.
+
+Color Space
+= Farbraum
+
+Constant Preview
+= Konst.Vorschau
+
+Continuous AF
+= Dauer-AF
+
+Delete Confirmation
+= Löschbestätigung
+
+Dial Set.
+= Rad-Einstellungen
+
+Expo.Meter
+= Bel.Messer
+
+Exposure Comp. Reset
+= Reset Belicht.ausgleich
+
+Exposure Mode
+= Bel.-Modus
+
+Extended ISO
+= Erweiterte ISO
+
+Eye Sensor
+= Augen-Sensor
+
+Filter Settings
+= Filter-Einstellungen
+
+Fn Button Set
+= Fn-Tasteneinstellung
+
+Focus Mode
+= Fokusmodus
+
+Histogram
+= Histogramm
+
+ISO Increments
+= ISO-Einst.Stufen
+
+Level Gauge Adjust.
+= Künstl.Horizont angl.
+
+MF Assist
+= MF-Lupe
+
+MF Guide
+= MF-Anzeige
+
+Menu Background
+= Hintergrundfarbe
+
+Menu Information
+= Menüinformationen
+
+Menu Resume
+= Menü fortsetzen
+
+Metering Mode
+= Messmethode
+
+Monochrome Live View
+= SchwarzWeiß-Live View
+
+Photo Style
+= Bildstil
+
+Picture Size
+= Bildgröße
+
+Picture Sort
+= Bildersortierung
+
+Pixel Refresh
+= Pixel-Refresh
+
+Power Zoom Lens
+= Pz-Objektiv
+
+Protect
+= Schutz
+
+Quick AF
+= Quick-AF
+
+RAW Processing
+= RAW-Verarbeitung
+
+Rec Quality
+= Aufn.-Qual.
+
+Red-Eye Removal
+= Rote-Aug.-Red.
+
+Reset
+= Reset
+
+Resize
+= Größe än.
+
+Rotate
+= Drehen
+
+Rotate Disp.
+= Anz. Drehen
+
+Self Timer
+= Selbstausl.
+
+Sensor Cleaning
+= Sensorreinig
+
+Shutter AF
+= Auslöser-AF
+
+Shutter Delay
+= Auslöseverzögerung
+
+Silent Mode
+= Stummschaltung
+
+Slide Show
+= Diashow
+
+Stop Motion Video
+= Stop-Motion-Video
+
+Time Lapse Video
+= Zeitraffervideo
+
+Time Lapse/Animation
+= Zeitraffer/Animation
+
+Touch Settings
+= Touch-Einst.
+
+Video Divide
+= Video teilen
+
+Wind Cut
+= Wind Redukt.
+
+Wind Noise Canceller
+= Windgeräuschunterdr.
+
+AF Assist Light
+= AF-Hilfslicht
+
+Diffraction Compensation
+= Beugungskorrektur
+
+Flicker Decrease (Video)
+= Flimmer-Red.
+
+Focus Peaking
+= Focus peaking
+
+Focus/Shutter Priority
+= Fokus/Auslöse-Prior.
+
+Half-Press Shutter
+= Auslöser halb drücken
+
+Image Stabilizer
+= Stabilisator
+
+Rec. File Format
+= Aufnahmeformat
+
+Sound Rec Level Adj.
+= Mik-Pegel änd
+
+Sound Rec Level Disp.
+= Mikr.Pegelanz.
+
+Vignetting Comp.
+= Schattenkorr.
+
+i.Dynamic Range
+= i.Dynamik
+
+Card Format
+= Format

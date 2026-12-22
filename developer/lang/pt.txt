@@ -1290,3 +1290,218 @@ NOVA + files copied
 
 NOVA copied
 =? NOVA copiado
+
+# 22 Dec 2026: camera menu names in the camera's own wording (G80 1.6 firmware string tables, osdover 0x2df340 + lang * 0x818c).
+
+OFF
+= Desligado
+
+ON
+= Ligado
+
+V-Log L
+= V-Log L
+
+AF/AE Lock Hold
+= Manter bloq AF/AE
+
+Aspect Ratio
+= Formato
+
+Auto Review
+= Rever autom.
+
+Beep
+= Som
+
+Clock Set
+= Aj. relógio
+
+Color Space
+= Espaço de cor
+
+Constant Preview
+= Previs.constante
+
+Continuous AF
+= AF contínuo
+
+Delete Confirmation
+= Confirmação Apagar
+
+Dial Set.
+= Definir disco
+
+Expo.Meter
+= Med.expos.
+
+Exposure Comp. Reset
+= Rein. Comp. exposição
+
+Exposure Mode
+= Modo expos.
+
+Extended ISO
+= ISO Alargado
+
+Eye Sensor
+= Sensor de Olho
+
+Filter Settings
+= Definições de filtro
+
+Fn Button Set
+= Def botão Fn
+
+Focus Mode
+= Modo focagem
+
+Histogram
+= Histograma
+
+ISO Increments
+= Incrementos ISO
+
+Level Gauge Adjust.
+= Ajuste no Med. nível.
+
+MF Assist
+= Assist. MF
+
+MF Guide
+= Guia MF
+
+Menu Background
+= Cor de Fundo
+
+Menu Information
+= Informação do menu
+
+Menu Resume
+= Retomar menu
+
+Metering Mode
+= Fotometria
+
+Monochrome Live View
+= Live View Monocrom.
+
+Photo Style
+= Estilo foto
+
+Picture Size
+= Tamanho foto
+
+Picture Sort
+= Ordenar foto
+
+Pixel Refresh
+= Refresca. pixel
+
+Power Zoom Lens
+= Auto zoom
+
+Protect
+= Proteger
+
+Quick AF
+= AF rápido
+
+RAW Processing
+= Processamento RAW
+
+Rec Quality
+= Qual. grav.
+
+Red-Eye Removal
+= Rem olh. ver
+
+Reset
+= Reiniciar
+
+Resize
+= Redimen.
+
+Rotate
+= Rodar
+
+Rotate Disp.
+= Rodar ecrã
+
+Self Timer
+= Temporizador
+
+Sensor Cleaning
+= Limp. sensor
+
+Shutter AF
+= AF obturador
+
+Shutter Delay
+= Atraso do obturador
+
+Silent Mode
+= Modo silencioso
+
+Slide Show
+= Slideshow
+
+Stop Motion Video
+= Vídeo Stop Motion
+
+Time Lapse Video
+= Vídeo intervalo tempo
+
+Time Lapse/Animation
+= Interv Tempo/Animaç.
+
+Touch Settings
+= Def. tácteis
+
+Video Divide
+= Divide vídeo
+
+Wind Cut
+= Red.ruid.vento
+
+Wind Noise Canceller
+= Cancel. ruído do vento
+
+AF Assist Light
+= Lamp aux AF
+
+Diffraction Compensation
+= Compensação difração
+
+Flicker Decrease (Video)
+= Red. cintil.
+
+Focus Peaking
+= Realçar contorno
+
+Focus/Shutter Priority
+= Prior. foc./disparo
+
+Half-Press Shutter
+= Disparo até meio
+
+Image Stabilizer
+= Estabilizador
+
+Rec. File Format
+= Formato de gravação
+
+Sound Rec Level Adj.
+= Aj. nível mic.
+
+Sound Rec Level Disp.
+= Vis. nível mic.
+
+Vignetting Comp.
+= Comp. sombr.
+
+i.Dynamic Range
+= i.dinâmico
+
+Card Format
+= Formatar

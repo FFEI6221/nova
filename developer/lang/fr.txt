@@ -2179,3 +2179,209 @@ NOVA + files copied
 
 NOVA copied
 =? NOVA copié
+
+# 22 Dec 2026: camera menu names in the camera's own wording (G80 1.6 firmware string tables, osdover 0x2df340 + lang * 0x818c).
+
+AF/AE Lock Hold
+= Verrou AF/AE
+
+Aspect Ratio
+= Format
+
+Auto Review
+= Prév.auto
+
+Beep
+= Bip
+
+Clock Set
+= Régl.horl.
+
+Color Space
+= Espace coul.
+
+Constant Preview
+= Aperçu constant
+
+Continuous AF
+= AF continu
+
+Delete Confirmation
+= Confirm. effacem.
+
+Dial Set.
+= Réglage molette
+
+Expo.Meter
+= Mesure d'expo.
+
+Exposure Comp. Reset
+= Restaurer comp. expo
+
+Exposure Mode
+= Mode exposit.
+
+Extended ISO
+= Sensibilité étendue
+
+Eye Sensor
+= Détecteur d'œil
+
+Filter Settings
+= Configuration de filtre
+
+Fn Button Set
+= Réglage touche Fn
+
+Focus Mode
+= Mode de Focus
+
+Histogram
+= Histogramme
+
+ISO Increments
+= Incréments ISO
+
+Level Gauge Adjust.
+= Réglage de la jauge de niveau
+
+MF Assist
+= Assistan.MF
+
+MF Guide
+= Guide MF
+
+Menu Background
+= Couleur arrière-plan
+
+Menu Information
+= Informations du menu
+
+Menu Resume
+= Reprise menu
+
+Metering Mode
+= Mode mesure
+
+Monochrome Live View
+= Affich. réel monochr.
+
+Photo Style
+= Style photo
+
+Picture Size
+= Format imag
+
+Picture Sort
+= Tri images
+
+Pixel Refresh
+= Rafraî. pixel
+
+Power Zoom Lens
+= Zoom electr.
+
+Protect
+= Protéger
+
+Quick AF
+= AF rapide
+
+RAW Processing
+= Traitement des RAW
+
+Rec Quality
+= Qualité enr.
+
+Red-Eye Removal
+= Sans yeux r.
+
+Reset
+= Restaurer
+
+Resize
+= Redimen.
+
+Rotate
+= Tourner
+
+Rotate Disp.
+= Rotation aff
+
+Self Timer
+= Retardateur
+
+Sensor Cleaning
+= Nettoy. capteur
+
+Shutter AF
+= Déclench. AF
+
+Shutter Delay
+= Retard de l'obturateur
+
+Silent Mode
+= Mode discret
+
+Slide Show
+= Diaporama
+
+Stop Motion Video
+= Vidéo image par im.
+
+Time Lapse Video
+= Vidéo accélérée
+
+Time Lapse/Animation
+= Intervalle/animation
+
+Touch Settings
+= Régl.touche
+
+Video Divide
+= Division vidéo
+
+Wind Cut
+= Vent coupé
+
+Wind Noise Canceller
+= Réduction bruit vent
+
+AF Assist Light
+= Lampe ass. AF
+
+Diffraction Compensation
+= Compensation Diffraction
+
+Flicker Decrease (Video)
+= Reduc. scint.
+
+Focus Peaking
+= Focus Peaking
+
+Focus/Shutter Priority
+= Priorité AF/Décl.
+
+Half-Press Shutter
+= Déclenc. mi-course
+
+Image Stabilizer
+= Stabilisat.
+
+Rec. File Format
+= Format enregistrement
+
+Sound Rec Level Adj.
+= Rég. niv micro
+
+Sound Rec Level Disp.
+= Aff. niv. micro
+
+Vignetting Comp.
+= Comp. ombre
+
+i.Dynamic Range
+= i.dynamique
+
+Card Format
+= Formater

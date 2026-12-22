@@ -1290,3 +1290,218 @@ NOVA + files copied
 
 NOVA copied
 =? NOVA skopiowana
+
+# 22 Dec 2026: camera menu names in the camera's own wording (G80 1.6 firmware string tables, osdover 0x2df340 + lang * 0x818c).
+
+OFF
+= Wył.
+
+ON
+= Wł.
+
+V-Log L
+= V-Log L
+
+AF/AE Lock Hold
+= Utrz.blok. AF/AE
+
+Aspect Ratio
+= Format obrazu
+
+Auto Review
+= Autopodgląd
+
+Beep
+= Sygnał dźw.
+
+Clock Set
+= Ust. zegara
+
+Color Space
+= Przestrz. kol.
+
+Constant Preview
+= Stały podgląd
+
+Continuous AF
+= AF ciągły
+
+Delete Confirmation
+= Potwierdz. usunięcia
+
+Dial Set.
+= Ustawienia pokrętła
+
+Expo.Meter
+= Skala eksp.
+
+Exposure Comp. Reset
+= Zerow. kompen. eksp.
+
+Exposure Mode
+= Tryb ekspoz.
+
+Extended ISO
+= Rozszerzone ISO
+
+Eye Sensor
+= Czujnik oczu
+
+Filter Settings
+= Ustawienia filtra
+
+Fn Button Set
+= Ustaw. "Fn"
+
+Focus Mode
+= Tryb ostrości
+
+Histogram
+= Histogram
+
+ISO Increments
+= Przyrost ISO
+
+Level Gauge Adjust.
+= Ust. wskaź. poziomu.
+
+MF Assist
+= Wspomag. MF
+
+MF Guide
+= Wskaźnik MF
+
+Menu Background
+= Kolor tła
+
+Menu Information
+= Informacje o menu
+
+Menu Resume
+= Przywróć menu
+
+Metering Mode
+= Tryb pomiaru
+
+Monochrome Live View
+= Live View monochrom.
+
+Photo Style
+= Styl. zdj.
+
+Picture Size
+= Rozmiar obrazu
+
+Picture Sort
+= Sortowanie obrazów
+
+Pixel Refresh
+= Odśw. pikseli
+
+Power Zoom Lens
+= Ob.duży zoom
+
+Protect
+= Zabezpiecz
+
+Quick AF
+= AF szybki
+
+RAW Processing
+= Przetwarzanie RAW
+
+Rec Quality
+= Jakość nagr.
+
+Red-Eye Removal
+= Red. cz.oczu
+
+Reset
+= Zerowanie
+
+Resize
+= Zm.rozm.
+
+Rotate
+= Obróć
+
+Rotate Disp.
+= Obróć wyśw.
+
+Self Timer
+= Samowyzwalacz
+
+Sensor Cleaning
+= Czyszcz. przetw.
+
+Shutter AF
+= AF z migawką
+
+Shutter Delay
+= Opóźnienie migawki
+
+Silent Mode
+= Tryb cichy
+
+Slide Show
+= Pokaz slajdów
+
+Stop Motion Video
+= Wideo poklatkowe
+
+Time Lapse Video
+= Rejestr. Poklatkowa
+
+Time Lapse/Animation
+= Poklatkowe/Animacja
+
+Touch Settings
+= Ustaw.dotyk.
+
+Video Divide
+= Podział filmu
+
+Wind Cut
+= Wycisz. wiatru
+
+Wind Noise Canceller
+= Funkcja elim. szumu wiatru
+
+AF Assist Light
+= Lampa wsp. AF
+
+Diffraction Compensation
+= Kompensacja dyfrakcji
+
+Flicker Decrease (Video)
+= Reduk. migot.
+
+Focus Peaking
+= Wyróżn. pkt. ostrości
+
+Focus/Shutter Priority
+= Priorytet ostr./zwol.
+
+Half-Press Shutter
+= Poł. przyc.- zwol.
+
+Image Stabilizer
+= Stabilizator
+
+Rec. File Format
+= Format zapisu
+
+Sound Rec Level Adj.
+= Reg. poz. mikr.
+
+Sound Rec Level Disp.
+= Wsk. poz. mikr.
+
+Vignetting Comp.
+= Komp.zacien.
+
+i.Dynamic Range
+= i.Dynamika
+
+Card Format
+= Format
