@@ -72,13 +72,21 @@ camera adds weight when drawing is unknown: compare with a camera screenshot).
 The harness and a Python decoder that drives it (`fdl_emu.py`, `fdl_decode.py`, `render.py`) were kept outside the
 repo (session scratchpad, 22 Dec); bring them in when option 2 work starts.
 
+## Look on the real camera (22 Dec)
+
+USB screen capture of the camera's own Setup menu (`tools/fontprobe/osdcap.py`, read-only, G80 OSD buffer 0x0564cd00 =
+same as GX80, 720x480 area, stride 4096, bytes A,B,G,R): the camera draws the FDL main font at exactly the weight of the
+PC render (no emboldening at draw time). So `render.py` / `out/fontprobe/menu_compare.png` are a faithful preview: the
+camera font is lighter and wider than Barlow; the 50 px condensed numbers change most. Long captures can stall the
+service interface (power cycle clears it); osdcap.py resumes from its .raw file.
+
 ## Open before option 2 ("native font rendering") is real
 
 1. **Glyph decoding**: works by running the camera's engine (above). On the camera NOVA would call the engine directly
    (G80 addresses above, not yet run) or rasterize the captured outlines itself; a static decoder is optional.
 2. **Run-time location**: traced and live-confirmed, including language switch and cold boot (see above).
 3. **Sharpness at HUD sizes** and **first-draw cost** (Smooth ISO stutter lesson): measure once glyphs decode.
-4. **Look**: replacing Barlow is a design decision (owner's call), possibly only for non-Latin languages.
+4. **Look**: replacing Barlow is a design decision (owner's call); real-camera weight now known (above).
 
 ## Option 1 measured (22 Dec): Japanese as a NOVALANG.BIN glyph pack
 
