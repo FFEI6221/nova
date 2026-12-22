@@ -316,7 +316,7 @@ static u32 nf_job(u32 a0, u32 a1, u32 a2, u32 a3)
 }
 
 /* ---------------------------------------------------------------- NOVA task: gfx.c text16 asks here first */
-static const font *const NF_FONTS[] = { &F_XS, &F_SM, &F_MD, &F_MDB, &F_LG, &F_ROW, &F_XL, &F_LNAME, &F_SMALL, &F_BODY, &F_BOLD, &F_TITLE, &F_S9L };
+static const font *const NF_FONTS[] = { &F_XS, &F_SM, &F_MD, &F_MDB, &F_LG, &F_ROW, &F_XL, &F_LNAME, &F_SMALL, &F_BODY, &F_BOLD, &F_TITLE, &F_S9L, &F_EVS };   /* F_EVS: live-view EV/ISO numerals (feat.c ev_digits) */
 #define NF_NF (int)(sizeof NF_FONTS / sizeof NF_FONTS[0])
 static u8 nf_sb[NF_NF];                                   /* size * 2 + bold, 0 = not worked out yet */
 static int nf_slot(const font *f)                          /* -1 = not a text font of ours, 0 = not ready yet */
@@ -324,8 +324,8 @@ static int nf_slot(const font *f)                          /* -1 = not a text fo
     for (int i = 0; i < NF_NF; i++) if (NF_FONTS[i] == f) {
         if (!nf_sb[i] && nf_cap16) {                           /* camera size whose cap height matches the built-in font's 'H' */
             const font *m = f == &F_XS ? &F_SM : f;            /* 22 Dec: floor = F_SM's size (camera text under it was unreadable) */
-            int gi = find(m, 'H'); if (gi < 0) return -1;
-            int cap = m->g[gi].h, size = (cap * 16000 * NF_SCALE + nf_cap16 * 50) / (nf_cap16 * 100);
+            int ev = f == &F_EVS, gi = find(m, ev ? '0' : 'H'); if (gi < 0) return -1;   /* numerals only: cap from '0', full size (as the camera's own ISO) */
+            int sc = ev ? 100 : NF_SCALE, cap = m->g[gi].h, size = (cap * 16000 * sc + nf_cap16 * 50) / (nf_cap16 * 100);
             if (size < 6) size = 6; if (size > 120) size = 120;
             nf_sb[i] = (u8)(size * 2 + (f == &F_MDB || f == &F_BOLD));
         }

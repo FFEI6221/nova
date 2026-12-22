@@ -185,6 +185,9 @@ static int raw_w(const font *f, const char *s, int track) { return text16(f, 0, 
 /* a font whose glyphs live in a blob of its own (F_EVS, evfont.c); ASCII only, no kerning; draw 0 = measure */
 int g_text_blob(const font *f, const u8 *blob, int x, int ytop, const char *s, u32 c, int draw)
 {
+#if defined(NOVA_G80) && NATFONT_TEST
+    { int w = nf_text16(f, x, ytop, s, c, 0, draw); if (w >= 0) return w; }   /* EV/ISO numerals in the camera's own font */
+#endif
     int pen = x * 16;
     for (; *s; s++) { int gi = find(f, (u8)*s); if (gi < 0) continue;
         if (draw) glyph_draw(&f->g[gi], blob, (pen + 8) >> 4, ytop, c); pen += f->g[gi].adv16; }
