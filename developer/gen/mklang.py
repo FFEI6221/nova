@@ -15,7 +15,7 @@ u16 cp[n] (sorted, padded to 4), glyph[n] (gfx glyph struct, 12 bytes), blob (4-
 usage: python3 gen/mklang.py [out/NOVALANG.BIN]
        python3 gen/mklang.py --g80 [out/NOVALANG_G80.BIN]   22 Dec 2026: the G80 draws text in the camera's own font
        (src/natfont.c, which has every letter of every language here): packs only for F_SM (the fallback while a letter is
-       not cached yet) and F_S9L (the S9 menu draws its own way). Ship it on G80 cards as NOVALANG.BIN."""
+       not cached yet) and F_S9L (the S9 menu draws its own way). Ship it on G80 cards as NOVALANG.BIN (G80 arena 146 KB)."""
 import os, sys, struct, json
 HERE = os.path.dirname(os.path.abspath(__file__)); MOD = os.path.abspath(HERE + '/..'); sys.path.insert(0, HERE)
 import fontlib

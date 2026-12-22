@@ -69,19 +69,19 @@ static const char LANG_PATH[] = "a:\\NOVALANG.BIN";
  * write itself is still 0xFFFFFFFF, else English. The last 8 bytes say how much NOVA wrote ('NLAR', size): a warm restart
  * (postboot1 not reloaded) finds its own block there. Addresses as shifts: mkg80 leaves them alone. */
 #define G80_LANG_LO  (0xcec4u << 8)
-#define G80_LANG_HI  (0xd0u << 16)                     /* 22 Dec: 0xd00000..0xd10000 is the camera-font glyph cache (natfont.c);
-                                                          G80 blocks carry no font data but F_SM / F_S9L (gen/mklang.py --g80):
-                                                          the largest, el (66,784 B), fits the 80,888 B */
-#define G80_LANG_OLDTAG ((0xd1u << 16) - 8)            /* where the tag sat before (1.0.11 and older): a warm restart from an older build */
-#define G80_LANG_OLDTAG2 ((0xd040u << 8) - 8)          /* 22 Dec camera-font test builds */
+#define G80_LANG_HI  (0xd1u << 16)                     /* 22 Dec: 0xd10000.. is g80_payload.ld .g80hi (ovl.c sprites) */
+/* 22 Dec camera-font builds kept a glyph cache at the top (0xd04000 or 0xd00000, tag 'NFC1') with the arena below it (tag
+ * at 0xd03ff8 / 0xcffff8). The cache lives in NOVA's .bss now; on a warm restart from one of them the arena is wiped. */
+#define G80_LANG_OLD1 ((0xd040u << 8) - 8)
+#define G80_LANG_OLD2 ((0xd0u << 16) - 8)
 #define G80_LANG_TAG 0x52414c4eu                       /* "NLAR" */
 static u8 *arena(u32 *len)
 {
     volatile u32 *t = (volatile u32 *)(G80_LANG_HI - 8);
-#ifdef G80_LANG_OLDTAG
-    for (int k = 0; k < 2; k++) { volatile u32 *o = (volatile u32 *)(k ? G80_LANG_OLDTAG2 : G80_LANG_OLDTAG);   /* an older build's block (tag at an
-                                                          old top): wipe the old arena whole, load afresh (same rule as natfont.c nf_ready) */
-      if (o[0] == G80_LANG_TAG) { for (u32 a = G80_LANG_LO; a < G80_LANG_OLDTAG + 8; a += 4) *(volatile u32 *)a = 0xffffffffu; } }
+#ifdef G80_LANG_OLD1
+    if (*(volatile u32 *)G80_LANG_OLD1 == G80_LANG_TAG || *(volatile u32 *)G80_LANG_OLD2 == G80_LANG_TAG ||
+        *(volatile u32 *)(G80_LANG_OLD1 + 8) == 0x3143464eu || *(volatile u32 *)(G80_LANG_OLD2 + 8) == 0x3143464eu)
+        for (u32 a = G80_LANG_LO; a < G80_LANG_HI; a += 4) *(volatile u32 *)a = 0xffffffffu;
 #endif
     u32 cap = G80_LANG_HI - 8 - G80_LANG_LO, ours = t[0] == G80_LANG_TAG && t[1] <= cap, used = ours ? t[1] : 0;
     if (!ours && (t[0] != 0xffffffffu || t[1] != 0xffffffffu)) { *len = 0; return 0; }

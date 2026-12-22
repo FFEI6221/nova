@@ -14,7 +14,7 @@
  * letter costs what a built-in one costs. Only letters the main UI font maps are asked for (its character map, read in
  * RAM), so the engine never reaches for the language font slot.
  *
- * Cache: 0xd00000..0xd10000 (the top 64 KB of the former language arena, i18n.c; KP probe: untouched by the firmware).
+ * Cache: 96 KB of NOVA's own .bss (nf_mem: the room the Barlow menu fonts left, gen/mkassets_g80.py).
  * Key = code point + camera pixel size + bold. Full -> emptied by the NOVA task and refilled on demand. */
 
 #define NF_SEM_PTR    0x0003bed0u   /* font lock id (literal of the path builder 0x93b434)                 */
@@ -31,16 +31,12 @@
 #define NF_ENG_HI     0x0092e400u
 #define NF_FONT       0x00a9a600u   /* main UI font, resident (postboot1 0x17a600)                        */
 
-#define NF_C_LO    (0xd0u << 16)    /* cache region (shifts: mkg80 leaves them alone)                      */
-#define NF_C_END   (0xd1u << 16)
-#define NF_OLD_TAG ((0xd1u << 16) - 8)   /* language tags of older builds (i18n.c), and the 22 Dec test builds' cache */
-#define NF_OLD_TAG2 ((0xd040u << 8) - 8)
-#define NF_OLD_C   (0xd040u << 8)
+#define NF_MEMSZ   (96 * 1024)
 #define NF_MAGIC   0x3143464eu      /* "NFC1" */
-#define NF_NENT    1024             /* index entries (16 B), <= 75 % used (hash: 10 bits)                  */
+#define NF_NENT    1536             /* index entries (16 B), <= 75 % used                                  */
 #define NF_MAXE    640              /* edge scratch for one letter (8 B each)                              */
-#define NF_QN      64               /* request ring                                                        */
-#define NF_PER_JOB 40               /* letters per UI-task job                                             */
+#define NF_QN      256              /* request ring                                                        */
+#define NF_PER_JOB 96               /* letters per UI-task job (~2 ms)                                     */
 #define NF_SCALE   92               /* % of the cap-height match: the camera's letters are ~9 % wider than Barlow's (22 Dec, BT.709 chip cut) */
 #define NF_PEND    0xfffffffeu      /* glyph.off states */
 #define NF_MISS    0xfffffffdu
@@ -49,17 +45,19 @@
 typedef struct { i16 x0, y0, x1, y1; } nf_edge;            /* 1/16 px, y down */
 typedef struct { u32 magic, ndata, nused, full; } nf_hdr;
 typedef struct { u32 key; glyph g; } nf_ent;
+static u32 nf_mem[NF_MEMSZ / 4];
+#define NF_C_LO  ((u32)nf_mem)
 #define NF_H     ((volatile nf_hdr *)NF_C_LO)
 #define NF_IDX   ((nf_ent *)(NF_C_LO + 16))
 #define NF_EDGES ((nf_edge *)(NF_C_LO + 16 + 16 * NF_NENT))
 #define NF_DATA  ((const u8 *)(NF_C_LO + 16 + 16 * NF_NENT + 8 * NF_MAXE))
-#define NF_DCAP  (NF_C_END - (NF_C_LO + 16 + 16 * NF_NENT + 8 * NF_MAXE))
+#define NF_DCAP  (NF_MEMSZ - (16 + 16 * NF_NENT + 8 * NF_MAXE))
 
 int nf_shrink = 0;                      /* 22 Dec: % of the size, 0 = off (feat.c: the ISO's last two digits small, as the camera's own) */
 int nf_heavy = 0;                       /* 22 Dec: HUD tags (feat.c) draw heavier, as the camera's own ISO label: key bit 9 of size/bold */
 int nf_on = 1;
 static int nf_warm, nf_warming;      /* HUD set pre-stored (reset with the cache) / pass running */
-static int nf_state;                    /* 0 not checked, 1 ready, <0 refused (region in use) */
+static int nf_state;                    /* 0 not set up yet, 1 ready */
 static volatile int nf_busy;            /* a job is queued or running */
 static volatile int nf_err;             /* last job refusal */
 static u32 nf_q[NF_QN]; static volatile u32 nf_qh, nf_qt;
@@ -70,7 +68,7 @@ static volatile int nf_cap;             /* the hook records only while set (UI t
 /* ---------------------------------------------------------------- index (NOVA task inserts, UI task fills) */
 static nf_ent *nf_find(u32 key, int insert)
 {
-    u32 i = (key * 2654435761u) >> 22;                       /* 10 bits */
+    u32 i = (key * 2654435761u) >> 21;                       /* 11 bits */
     for (u32 n = 0; n < NF_NENT; n++, i++) {
         nf_ent *e = &NF_IDX[i % NF_NENT];
         if (e->key == key) return e;
@@ -89,14 +87,6 @@ static void nf_reset(void)
 static int nf_ready(void)
 {
     if (nf_state) return nf_state > 0;
-    if (p_peek32(NF_OLD_TAG) == 0x52414c4eu || p_peek32(NF_OLD_TAG2) == 0x52414c4eu || p_peek32(NF_OLD_C) == NF_MAGIC) {
-        /* an older build's language block or cache (warm restart): wipe the old arena whole; i18n.c arena() follows the
-           same rule, whichever runs first */
-        for (u32 a = 0xcec4u << 8; a < NF_C_END; a += 4) *(volatile u32 *)a = 0xffffffffu;
-    }
-    int ok = NF_H->magic == NF_MAGIC;
-    if (!ok) { ok = 1; for (u32 a = NF_C_LO; a < NF_C_END; a += 4) if (*(volatile u32 *)a != 0xffffffffu) { ok = 0; break; } }
-    if (!ok) { nf_state = -1; return 0; }
     NF_H->magic = NF_MAGIC; nf_reset(); nf_resets = 0; nf_state = 1;
     return 1;
 }
@@ -363,6 +353,7 @@ static int nf_prewarm(void)
     ok &= nf_text16(&F_MD, 0, 0, ascii, 0, 0, 0) >= 0;
     ok &= nf_text16(&F_ROW, 0, 0, ascii, 0, 0, 0) >= 0;                 /* menu rows and titles: no flash on a page's first open */
     ok &= nf_text16(&F_LG, 0, 0, ascii, 0, 0, 0) >= 0;
+    ok &= nf_text16(&F_MDB, 0, 0, ascii, 0, 0, 0) >= 0;                 /* row values (right-aligned) */
     nf_shrink = sh; nf_heavy = hv; nf_warming = 0;
     return ok;
 }
@@ -372,6 +363,9 @@ int natfont_can(const char *s)
     while (*s) { unsigned c = next_cp(&s); if (c >= 0x80 && !nf_has(c)) return 0; }
     return 1;
 }
+/* gfx.c: a letter not cached yet is left out for a frame or two (no Barlow flash) while the camera font works; F_SM's
+ * pixels only if the engine is not up */
+int nf_blank(void) { return nf_on && nf_state > 0 && nf_base16 && !nf_err; }
 int nf_stripped(const font *f) { return f == &F_XS || f == &F_MD || f == &F_BODY || f == &F_MDB || f == &F_BOLD || f == &F_LG || f == &F_TITLE || f == &F_ROW || f == &F_XL; }
 /* width in px, or -1: draw with the built-in font (a letter not cached yet is requested; it shows from a later frame on) */
 static int nf_text16(const font *f, int x, int ytop, const char *s, u32 c, int track, int draw)
