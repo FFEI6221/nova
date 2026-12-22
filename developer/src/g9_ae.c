@@ -32,6 +32,16 @@ static const u8 o_ecapp[4]  = {0x70,0xb5,0x05,0x46};
 static int g_ok, g_on, g_hook;
 static i16 g_bias[3];                      /* indexed by firmware metering code out+0: 0 spot, 1 centre, 2 multi; EV*256 */
 static u16 g_tramp[4];                     /* displaced push/mov + b.w 0x130908 (executed from NOVA RAM) */
+#ifdef NOVA_G80
+/* 22 Dec 2026, G80 check rows (menu: Exposure offset adjust). The EC routine is byte-identical to the GX80's and has the
+ * same five callers; the live-view AE pass (0x2987e0, when block+0x1b is 1 = an auto-exposure mode) calls it from
+ * 0x155e80. The block (out) is refilled before every pass by 0x1bf3fc: out+0 is 0 / 1 / 2 for the camera's Metering
+ * Mode Spot / Centre weighted / Multiple (setting cfg+0x1e = 0 / 2 / 1), or 3..5 in special states (no offset then).
+ * Written in parts: kept out of the v1.2 address rewrite. */
+#define LV_RET    ((0x155e8u << 4) | 0x5u)       /* return address of the live-view call (thumb bit set) */
+static g9_ae_diag g_diag;
+void g9_ae_get_diag(g9_ae_diag *d) { *d = g_diag; d->on = (u8)(g_hook != 0); }
+#endif
 
 /* Thumb-2 B.W / BL encoder (same as native.c enc_branch) */
 static int enc_b(u32 at, u32 to, int link, u8 *out)
@@ -51,8 +61,24 @@ typedef void (*ecapp_fn)(u8 *out, i16 *bv, u32 ec, u32 cfg);
 static void g9_ae_ec_hook(u8 *out, i16 *bv, u32 ec, u32 cfg)
 {
     u8 m = out[0];
+#ifdef NOVA_G80
+    int lv = (u32)__builtin_return_address(0) == LV_RET;
+    i16 in = *bv;
+#endif
+#ifdef NOVA_G80
+    /* 22 Dec (camera check rows): in P with Multi the live-view pass reports code 5, not 2 (c5 s1 e15), so the offset was
+     * never taken. Above 2 the camera's own Metering Mode setting (cfg+0x1e: 0 spot, 1 multi, 2 centre) picks the row. */
+    if (m >= 3) { u8 st = ((const u8 *)cfg)[30]; m = st == 0 ? 0 : st == 1 ? 2 : st == 2 ? 1 : 3; }
+#endif
     if (m < 3 && g_bias[m]) *bv = (i16)(*bv - g_bias[m]);
     ((ecapp_fn)((u32)g_tramp | 1u))(out, bv, ec, cfg);
+#ifdef NOVA_G80
+    g_diag.calls++;
+    if (lv) {
+        g_diag.lv++; g_diag.code = out[0]; g_diag.set = ((const u8 *)cfg)[30]; g_diag.ec = (u8)ec;   /* cfg+0x1e: Metering Mode */
+        g_diag.bias = m < 3 ? g_bias[m] : 0; g_diag.bv_in = in; g_diag.bv_out = *bv;
+    }
+#endif
 }
 
 static int same(u32 a, const u8 *b, u32 n) { u32 i; for (i = 0; i < n; i++) if (p_peek8(a + i) != b[i]) return 0; return 1; }

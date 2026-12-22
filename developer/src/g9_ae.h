@@ -24,3 +24,14 @@ int  g9_ae_init(void);                    /* 0 = originals verified */
 int  g9_ae_apply(const g9_ae_cfg *c);     /* (re)install; all-zero cfg == remove */
 void g9_ae_remove(void);                  /* exact restore, idempotent */
 i16  g9_ae_minss_tv(u8 n);                /* helper for the menu: Tv APEX*256 of list index n (0 -> 0x600) */
+#ifdef NOVA_G80
+/* 22 Dec 2026 (G80): what the exposure-offset hook saw, for the menu's check rows */
+typedef struct {
+    u32 calls;                /* every call of the EC routine since the hook first went in */
+    u32 lv;                   /* of those: calls from the live-view AE pass */
+    i16 bias, bv_in, bv_out;  /* last live-view call: offset taken off Bv (EV*256), Bv on entry, Bv after the firmware's own EC */
+    u8  code, set, ec, on;    /* last live-view call: firmware metering code (out+0), the camera's Metering Mode setting
+                                 (1 multi, 2 centre, 0 spot), EC index (15 = 0 EV); on: the hook is installed now */
+} g9_ae_diag;
+void g9_ae_get_diag(g9_ae_diag *d);
+#endif

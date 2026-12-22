@@ -95,6 +95,9 @@ static int ae_apply(void)
 {
     g9_ae_cfg c; p_memset(&c, 0, sizeof c);
     c.minss_photo = (u8)cfg.g9_minss; c.minss_flash = (u8)cfg.g9_minss_flash;
+#ifdef NOVA_G80
+    c.minss_photo = 0; c.minss_flash = 0;                                /* 22 Dec: row hidden, the camera's own Min. Shtr Speed rules */
+#endif
     c.iso_lo_photo = ISOLO_V[cfg.g9_isolo]; c.iso_hi_photo = ISOHI_V[cfg.g9_isohi]; c.iso_hi_video = ISOHI_V[cfg.g9_isohiv];
     c.expo_ofs[0] = (signed char)cfg.g9_eo_multi; c.expo_ofs[1] = (signed char)cfg.g9_eo_centre; c.expo_ofs[2] = (signed char)cfg.g9_eo_spot;
     int any = c.minss_photo || c.iso_lo_photo || c.iso_hi_photo || c.iso_hi_video || c.expo_ofs[0] || c.expo_ofs[1] || c.expo_ofs[2];
@@ -234,10 +237,54 @@ static void fn_panel(const page *p, int sel, int x, int y, int w, int h)
 }
 
 /* ------------------------------------------------------------------ sub-pages */
+#ifdef NOVA_G80
+/* 22 Dec 2026 (G80): only the row of the Metering Mode the camera is set to does anything, so the page shows that mode
+ * and what the hook did at the last live-view AE pass. The three "Check" rows are the camera test of the hook (calls,
+ * the firmware's metering code, Bv before / after): to be taken out once the feature is camera-verified. */
+#include "gx80_state.h"
+static const char *inf_eo_meter(item *it) { (void)it; int m = st_metering_raw(); return m == 1 ? "Multi" : m == 2 ? "Centre weighted" : m == 0 ? "Spot" : "?"; }
+static char *eo_n(char *b, const char *k, int v) { b = s_cat(b, k); fmt_int(b, v); return b; }
+static const char *inf_eo_now(item *it)
+{
+    static char b[32]; g9_ae_diag d; (void)it; g9_ae_get_diag(&d);
+    if (!d.on) return "Off";
+    if (!d.lv) return "No AE pass yet";
+    b[0] = 0;
+    if (d.code > 2) { eo_n(b, "None, code ", d.code); return b; }
+    int q = d.bias * 3 / 128;                                            /* EV*256 -> 1/6 EV */
+    eo_n(b, q > 0 ? "+" : "", q); s_cat(b, "/6 EV");
+    return b;
+}
+static const char *inf_eo_chk1(item *it)
+{
+    static char b[48]; g9_ae_diag d; (void)it; g9_ae_get_diag(&d);
+    b[0] = 0; eo_n(b, "n", (int)(d.calls % 100000u)); eo_n(b, " lv", (int)(d.lv % 100000u));
+    return b;
+}
+static const char *inf_eo_chk2(item *it)
+{
+    static char b[32]; g9_ae_diag d; (void)it; g9_ae_get_diag(&d);
+    b[0] = 0; eo_n(b, "c", d.code); eo_n(b, " s", d.set); eo_n(b, " e", d.ec);
+    return b;
+}
+static const char *inf_eo_chk3(item *it)
+{
+    static char b[32]; g9_ae_diag d; (void)it; g9_ae_get_diag(&d);
+    b[0] = 0; eo_n(b, "", d.bv_in); eo_n(b, " > ", d.bv_out); eo_n(b, " b", d.bias);
+    return b;
+}
+#endif
 static item it_eo[] = {
  {"Multi metering", IT_INT, FL_EXP, IC_EXPOSURE, &cfg.g9_eo_multi, 0,0, -6,6,1,"/6 EV", g9p_ae_changed, 0, "Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top", 0},
  {"Centre weighted", IT_INT, FL_EXP, IC_EXPOSURE, &cfg.g9_eo_centre, 0,0, -6,6,1,"/6 EV", g9p_ae_changed, 0, "Offset for centre-weighted metering", 0},
  {"Spot", IT_INT, FL_EXP, IC_EXPOSURE, &cfg.g9_eo_spot, 0,0, -6,6,1,"/6 EV", g9p_ae_changed, 0, "Offset for spot metering", 0},
+#ifdef NOVA_G80
+ {"Camera metering", IT_INFO, FL_LIVE, IC_INFO, 0, 0,0, 0,0,0,0, 0, 0, "The camera's own Metering Mode (Rec menu). Only the row above for this mode is used", inf_eo_meter},
+ {"Offset in use", IT_INFO, FL_LIVE, IC_INFO, 0, 0,0, 0,0,0,0, 0, 0, "What the last auto-exposure pass added for that mode (M has no auto exposure)", inf_eo_now},
+ {"Check: calls", IT_INFO, FL_LIVE, IC_INFO, 0, 0,0, 0,0,0,0, 0, 0, "Test row: n all calls of the hook, lv calls from the live-view exposure pass. Both should count up", inf_eo_chk1},
+ {"Check: mode", IT_INFO, FL_LIVE, IC_INFO, 0, 0,0, 0,0,0,0, 0, 0, "Test row: c metering code (2 multi, 1 centre, 0 spot, 3-5 special), s setting (1 multi, 2 centre, 0 spot), e EC index (15 = 0)", inf_eo_chk2},
+ {"Check: Bv", IT_INFO, FL_LIVE, IC_INFO, 0, 0,0, 0,0,0,0, 0, 0, "Test row: brightness value before > after the camera's own EC (1/256 EV), b offset taken off", inf_eo_chk3},
+#endif
 };
 const page g9p_pg_eo = {"Exposure offset adjust", IC_EXPOSURE, it_eo, N(it_eo), 0, "Per metering mode, like newer Lumix cameras"};
 static item it_night[] = {
