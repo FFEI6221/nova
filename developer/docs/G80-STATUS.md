@@ -177,6 +177,7 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | Item | State |
 |---|---|
 | Card keeper: language file (22 Dec, 93f2c01) | A card NOVA fills by itself gets the language in use as a one-language NOVALANG.BIN (header + the block from RAM, only if intact). Camera-tested 22 Dec: Nederlands, 6,972 B, block byte-identical to upstream. Also: gen/mklang.py runs on Windows (NOVA_NOTO_DIR, 44d4951); en.txt has 923 strings, ~157 new ones untranslated |
+| Translations 85-89% (22 Dec) | All 9 languages: fork strings and old help lines machine-translated (=?, 306153f, 13d66b7), camera menu names from the G80 firmware string tables (7545378, exact wording; osdover 0x2df340 + lang * 0x818c). Rest = values, brand names, debug text. NOVALANG.BIN 367,568 B (ru block 94.6 KB, arena 207 KB). **Next release must ship developer/out/NOVALANG.BIN, not firmware/upstream_release's.** Camera test pending |
 
 **New features**
 
@@ -197,7 +198,6 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 |---|---|---|
 | Card keeper edge tests | Card pulled during a copy (must retry); write-locked card (fails cleanly); Keep NOVA then swap to a blank card; a target card that already has LUT01.GX3 keeps it; exFAT card (> 32 GB) folder create | 20 min test |
 | Untested rows | Hue per colour, Look colour, Texture, Auto level control off, Live LUT scrolling (False colour Fn camera-tested 21 Dec) (table below) | camera tests |
-| Translations of the new strings | ~157 fork strings (Shutter angle, Flicker-safe, HUD style, card keeper...) have no translation; mklang works now (44d4951) | 1-2 h (machine, marked =?) |
 
 The "Soon" table below lists the larger ports (camera menu theme, settings save / restore, native ISO display).
 
