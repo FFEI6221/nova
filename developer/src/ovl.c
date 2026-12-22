@@ -215,10 +215,39 @@ static void nat_hook(void)
         u8 c2[4] = { (u8)h1, (u8)(h1 >> 8), (u8)h2, (u8)(h2 >> 8) }; p_code_patch(cs, c2, 4); }
 }
 #endif
+#ifdef NOVA_G80
+/* 22 Dec 2026: the camera's ISO in the bottom bar is one icon ("ISO" box + numerals). pb1 0x9e96f4 picks its icon id and
+ * leaves through one exit, 0x9e98a0 strh.w ip, [r5] (ip = id, r5 = the element's state record; r0-r3 and lr dead: the
+ * function returns with pop pc). A bl there to iso_tramp hands over nova_iso_id instead (0 = the camera's own; id 0 from
+ * the camera = no ISO shown, kept). Ids: pb1 table 0xb4bd1e {u16 iso, u16 id}. Research: scratchpad iso/REPORT.md. */
+#ifndef ISO_TEST
+#define ISO_TEST 0                                                       /* 1 = test build: constant 0x1739 ("20000") */
+#endif
+volatile u32 nova_iso_id;
+__asm__(".text\n  .syntax unified\n  .thumb\n  .align 2\n"
+    "  .global iso_tramp\n  .type iso_tramp, %function\n  .thumb_func\n"
+    "iso_tramp:\n"
+    "  ldr r0, =nova_iso_id\n  ldr r0, [r0]\n  cbz r0, 1f\n  cmp ip, #0\n  it ne\n  movne ip, r0\n"
+    "1:\n  strh.w ip, [r5]\n  bx lr\n  .ltorg\n");
+void iso_tramp(void);
+static int iso_hooked;
+static void iso_hook(void)
+{
+    u32 at = NGA(0x9e9, 0x8a0); if (iso_hooked) return;
+    if (p_peek8(at) != 0xa5 || p_peek8(at + 1) != 0xf8 || p_peek8(at + 2) != 0x00 || p_peek8(at + 3) != 0xc0) { iso_hooked = -1; return; }
+    int off = (int)(((u32)iso_tramp & ~1u) - (at + 4)); u32 o = (u32)off, s = (o >> 24) & 1, i1 = (o >> 23) & 1, i2 = (o >> 22) & 1;
+    u16 h1 = (u16)(0xf000 | (s << 10) | ((o >> 12) & 0x3ff)), h2 = (u16)(0xd000 | (((~(i1 ^ s)) & 1) << 13) | (((~(i2 ^ s)) & 1) << 11) | ((o >> 1) & 0x7ff));
+    u8 b[4] = { (u8)h1, (u8)(h1 >> 8), (u8)h2, (u8)(h2 >> 8) };
+    p_code_patch(at, b, 4); iso_hooked = 1;
+}
+#endif
 static void setup(void)
 {
 #ifdef NOVA_G80
     nat_hook();
+#if ISO_TEST
+    nova_iso_id = 0x1739u; iso_hook();
+#endif
 #endif
 #ifdef NOVA_G80
     p_memset(spr_chip, 0, sizeof spr_chip);
