@@ -178,13 +178,13 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 |---|---|
 | Card keeper: language file (22 Dec, 93f2c01) | A card NOVA fills by itself gets the language in use as a one-language NOVALANG.BIN (header + the block from RAM, only if intact). Camera-tested 22 Dec: Nederlands, 6,972 B, block byte-identical to upstream. Also: gen/mklang.py runs on Windows (NOVA_NOTO_DIR, 44d4951); en.txt has 923 strings, ~157 new ones untranslated |
 | Translations 85-89% (22 Dec) | All 9 languages: fork strings and old help lines machine-translated (=?, 306153f, 13d66b7), camera menu names from the G80 firmware string tables (7545378, exact wording; osdover 0x2df340 + lang * 0x818c). Rest = values, brand names, debug text. NOVALANG.BIN 367,568 B (ru block 94.6 KB, arena 207 KB). **Next release must ship developer/out/NOVALANG.BIN, not firmware/upstream_release's.** Camera-tested 22 Dec (Nederlands): perfect |
+| Language arena probe: PASS (22 Dec) | KP_PROBE build db616bf1 (test only, CUBE_CACHE 7 to fit): 848 samples, 146 s with recording, playback (memory mode 0 / 2) and a card out / in: pb1tail (0xcec400..0xd1fff8) never changed; RAM image = card file except the loadmark. Wi-Fi not covered |
+| RAM: 43.6 KB free (22 Dec) | .cube cache 9 -> 7 on the G80 (7a7e45b, 3.3 KB); message / EV sprite to .g80hi 0xd10000, the top of the postboot1 tail (d1f228c, 38.7 KB; language arena now 142 KiB). Payload end 0x90d5b4. Camera test pending (f06a07e0) |
 
 **New features**
 
 | Item | What | Estimate |
 |---|---|---|
-| Language arena probe | KP_PROBE=1 build (does not fit together with other test code), NOVA on English, normal use incl. playback, recording, Wi-Fi, card swap; pass = kpprobe.py never lists "pb1tail" | 30 min test |
-| RAM cleanup | 21 Dec: ~7 KB left below the journal (0x918000, fixed by stage 1) after the Hz / SET tag sprites moved into the band buffer and the old Open gate tags went. Leasing the band from the firmware is not possible (p_scratch users in live view; p_lease has one slot, taken by the shelf). Next: spr_chip (38.7 KB) and small tables to NOLOAD / band; measure again | 1-2 h |
 | Auto keep (proposal) | Keep NOVA prepared in the background (live view, idle), so a swap or format without preparation still carries everything. Costs card reads after each playback visit (the arena is overwritten there) and conflicts with the webcam's use of the arena | 1-2 h, needs RAM |
 | Top-left NOVA space (owner idea, 21 Dec) | Option: NOVA takes over the camera's mode / Photo Style icon corner (top left) and shows mode and colour profile small in its own column; saves space. Later |  - |
 | Film/LUT tag styles C and D | Parked (owner 21 Dec: Native left-aligned covers it) | - |
