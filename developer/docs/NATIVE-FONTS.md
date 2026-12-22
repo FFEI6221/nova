@@ -72,6 +72,18 @@ camera adds weight when drawing is unknown: compare with a camera screenshot).
 The harness and a Python decoder that drives it (`fdl_emu.py`, `fdl_decode.py`, `render.py`) were kept outside the
 repo (session scratchpad, 22 Dec); bring them in when option 2 work starts.
 
+## G80 engine addresses verified (22 Dec, emulator)
+
+`tools/fontprobe/fdl_emu_g80.py` runs the G80 1.6 engine: init 0x92e898, create 0x92a54a, style 0x928d88, text->path
+0x92dc70, measure 0x92b010, malloc/realloc/free 0x9580b8/0x9580f4/0x958130, style defaults table 0xaf7668, OpenVG
+wrappers vgCreatePath 0x93bcbc / vgAppendPathData 0x93bd90 (+0x93bdc2, 0x93bd68), OpenVG library 0x967324..0x969324
+(GX80 0x9fa000.. shifted by -0x92cdc). Outlines and widths for "AgÖжあア1/50 ISO" are identical to the GX80 run.
+**Correction:** on the G80 the firmware's engine/handle block is at 0x3c052e4 (engine, +4 handle mode 8, +8 handle
+mode 1), not 0x3c05324 (that was assumed from GX80).
+Mode 8 handle: text->path refuses (-12) but measure works with whole-pixel widths; the firmware draws mode-8 text with
+0x92b676(handle, codes, n, buf, x, y, w, h) (callers 0x941496.., per-glyph callback at engine+0x2a40). Calling it in
+the emulator returned -7: not solved, parked. Proof goes with mode 1 outlines + NOVA's own rasteriser.
+
 ## Look on the real camera (22 Dec)
 
 USB screen capture of the camera's own Setup menu (`tools/fontprobe/osdcap.py`, read-only, G80 OSD buffer 0x0564cd00 =
