@@ -504,6 +504,19 @@ void ovl_tick(u32 now)
 #ifdef NOVA_G80
     iso_tick(now);
 #endif
+    {   /* 22 Dec (owner photo): after about a minute of recording the camera slims its screen and the guides / darkening it
+         * drew for NOVA are gone (they are drawn only on a full repaint). Every 0.5 s: 3 points on the first guide line; all
+         * 3 without the guide colour = lost -> ask for a repaint, at most every 3 s and 3 times until one is seen again */
+        static u32 wd_t, wd_rep; static int wd_try; u32 hud_peek(int x, int y);
+        int n = nat_n;
+        if (nat_hooked == 1 && n > 0 && nat_rgba && !menu_is_open() && !hud_hidden_reason() && now - wd_t >= 500u) { wd_t = now;
+            int y = nat_r[0][0] * 2, x0 = nat_r[0][2] * 2, w = (nat_r[0][3] - nat_r[0][2]) * 2, seen = 0;
+            if (nat_r[0][1] - nat_r[0][0] > nat_r[0][3] - nat_r[0][2]) { y = nat_r[0][2] * 2; x0 = nat_r[0][0] * 2; w = (nat_r[0][1] - nat_r[0][0]) * 2; }   /* vertical line */
+            for (int k = 1; k <= 3; k++) { int p = x0 + w * k / 4;
+                if (nat_r[0][1] - nat_r[0][0] > nat_r[0][3] - nat_r[0][2] ? hud_peek(y, p) == nat_rgba : hud_peek(p, y) == nat_rgba) seen = 1; }
+            if (seen) wd_try = 0;
+            else if (wd_try < 3 && now - wd_rep >= 3000u) { wd_try++; wd_rep = now; nat_redraw = 1; } }
+    }
     if (nat_redraw && !menu_is_open()) { nat_redraw = 0;                 /* the GUI pass draws guides only on a full repaint: ask for one */
         p_ui_call(0x001f67fcu | 1u, 0, 0, 0, 0); }   /* FW_REDRAW (G80), queued on the UI task */
 #endif

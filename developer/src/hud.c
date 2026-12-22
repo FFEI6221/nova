@@ -423,6 +423,13 @@ static int behind(const hud_elem *e)
     return 0;
 }
 void hud_set_under_mark(u32 m) { under_mark = m; }
+#ifdef NOVA_G80
+u32 hud_peek(int x, int y)                /* 22 Dec: the OSD word on screen at LCD pixel (x, y) (EVF: its block), 0 = none */
+{
+    u32 fb = osd_front(); if (!fb || x < 0 || y < 0 || x >= SCR_W || y >= SCR_H) return 0;
+    u32 *p = PX(fb, x, y); DC_CLEAN_INV(p, 4); return *p;
+}
+#endif
 void hud_set_dim_mark(u32 m) { dim_mark = m; }
 static int info_off;                                                     /* DISP "no info" view: info elements hide */
 int hud_disp_mode(void) { return p_peek8(DISP_MODE); }
