@@ -53,7 +53,7 @@ def main():
     res = json.load(open(os.path.join(HERE, 'resident.json'), encoding='utf-8'))        # written by mkassets.py
     EN = english(); ens = set(EN); blocks = []
     fonts = [(n, 'barlow', f, sz) for n, f, sz in fontlib.TEXT_FONTS] + [('F_S9L', 's9', fontlib.S9L, 0)]
-    for code in LANGS:
+    for code in LANGS + (['ja'] if g80 else []):     # 22 Dec: Japanese only on the G80 (camera's own kanji font, natfont.c)
         p = os.path.join(MOD, 'lang', code + '.txt')
         if not os.path.exists(p): continue
         meta, tr, unsure = parse(p)
@@ -67,7 +67,7 @@ def main():
         packs = bytearray(); chars = set(''.join(tr.values())) - {'\n'}; extra = {}
         for name, kind, f, sz in fonts:
             need = sorted(c for c in chars if ord(c) >= 0x100 and c not in res[name])
-            if g80 and name not in ('F_SM', 'F_S9L'): need = []   # 22 Dec: the camera font draws these on the G80
+            if g80 and (name not in ('F_SM', 'F_S9L') or code == 'ja'): need = []   # 22 Dec: the camera font draws these on the G80
             if name == 'F_MDB': need = []   # rc1: semi-bold 20 px falls back to the F_MD pack (i18n.c): -7 KB for ru, which
                                             # no longer fit the release payload's free RAM (arena 57 KB below the journal)
             if name == 'F_XL': need = []    # b25: the 50 px font only draws film names, "Loaded" and value numbers (never a translated

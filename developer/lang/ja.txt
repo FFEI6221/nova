@@ -1,0 +1,2500 @@
+# NOVA translation: 日本語
+# Japanese: DRAFT written by the NOVA developers (machine-assisted); camera terms follow the G80's own Japanese menu (フォトスタイル, 画質設定, 画像横縦比, 露出補正, シンクロスキャン ...). NEEDS REVIEW by a native speaker before any release.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain). Untranslated lines fall
+# back to English. Build: python3 gen/mklang.py (writes out/NOVALANG.BIN).
+@code ja
+@name 日本語
+@status needs-review
+
+NOVA settings reset
+= NOVA設定をリセットしました
+
+Copy NOVA to this card
+= NOVAをこのカードにコピー
+
+From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format
+=? 本体のメモリーからNOVA、設定、使用中のフィルムとLUTをコピーします。他のフィルムは「スワップ/フォーマット用にNOVAを保持」が必要です
+
+Update NOVA on this card
+= このカードのNOVAを更新
+
+This card has an older NOVA. Replaces it with this one; the card keeps its settings and films
+=? このカードのNOVAは古いバージョンです。このNOVAに置き換えます。設定とフィルムはカードに残ります
+
+Custom tone
+= カスタムトーン
+
+Camera default
+= カメラ標準
+
+shadows
+= シャドウ
+
+highlights
+= ハイライト
+
+My looks
+= マイルック
+
+Mix 
+=? ミックス 
+
+The camera's own curve for the selected Photo Style.
+= 選択中のフォトスタイルのカメラ内蔵カーブです。
+
+Active
+= 有効
+
+Not on card
+= カードにありません
+
+Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN
+= このカードにありません。ツール > スワップ/フォーマット用にNOVAを保持 を使うか、NOVALUTS.BINをコピーしてください
+
+Look off
+= ルックOFF
+
+Could not load LUT
+= LUTを読み込めません
+
+LUT off
+= LUT OFF
+
+Off
+= OFF
+
+No NOVALUTS.BIN
+= NOVALUTS.BINがありません
+
+Live LUT library
+= ライブLUTライブラリー
+
+No look
+= ルックなし
+
+Camera curves and colour
+= カメラのカーブと色
+
+Tone curve and colour response, set SET to switch on or off
+= トーンカーブと色の応答です。SETでON/OFFを切り換えます
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+= カード内のLOOKnn.GXLファイル(tools/mklook.py)
+
+Look library
+= ルックライブラリー
+
+No LUT
+= LUTなし
+
+Switch the 3D LUT stage off
+= 3D LUT処理をOFFにします
+
+SET loads it into the camera's 9x9x9 colour table
+= SETでカメラの9x9x9カラーテーブルに読み込みます
+
+Custom
+= カスタム
+
+Applied live to the viewfinder, photos and video
+= ファインダー、写真、動画にリアルタイムで反映します
+
+Contrast
+= コントラスト
+
+S-curve around middle grey
+= 中間グレー付近のS字カーブ
+
+Shadows
+= シャドウ
+
+Open or deepen the dark tones
+= 暗部を明るく、または深くします
+
+Highlights
+= ハイライト
+
+Brighten or hold back the bright tones
+= 明部を明るく、または抑えます
+
+Midtones
+= 中間調
+
+Overall brightness without moving black or white
+= 黒と白を動かさず、全体の明るさを調整します
+
+Black level
+= 黒レベル
+
+Raise the darkest output (matte look, video pedestal)
+= 最暗部の出力を上げます(マットな質感、動画のペデスタル)
+
+White level
+= 白レベル
+
+Lower the brightest output
+= 最明部の出力を下げます
+
+Tone tuner
+= トーン調整
+
+Colour mixer
+= カラーミキサー
+
+bar = saturation, number = hue
+= バー = 彩度、数値 = 色相
+
+Rotates this colour band (units to be calibrated)
+=? この色の帯域の色相を回転します(単位は調整中)
+
+Reds
+= 赤
+
+Oranges / skin
+= オレンジ/肌色
+
+Yellows
+= 黄
+
+Greens
+= 緑
+
+Cyans
+= シアン
+
+Blues
+= 青
+
+Violets
+= 紫
+
+Magentas
+= マゼンタ
+
+Hue per colour
+= 色ごとの色相
+
+Saturation of this colour band only
+= この色の帯域だけの彩度
+
+Skin tones live here
+= 肌色はここです
+
+Foliage
+= 植物の緑
+
+Skies
+= 空
+
+Shift each band towards its neighbours
+= 各帯域を隣の色へずらします
+
+No film variants
+= フィルムの種類なし
+
+Only one scan
+= スキャンは1つだけ
+
+Canonical
+=? 標準版
+
+Film default
+= フィルム標準
+
+Low
+= 弱
+
+Standard
+= 標準
+
+High
+= 強
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage, in colour. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? JPEG写真のみ(RAWは変更なし)。カメラのラフモノクローム粒状処理を通して、カラーのまま適用します。まず単写で試してください。連写では外れることがあります。Exifにラフモノクロームと記録される場合があります
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? JPEG写真のみ(RAWは変更なし)。カメラのラフモノクローム粒状処理を通します。Lumixタイプでは出力をNOVAのLumix粒状に置き換えます。まず単写で試してください。連写では外れることがあります。Exifにラフモノクロームと記録される場合があります
+
+Rough
+= ラフ
+
+Photo Styles
+= フォトスタイル
+
+Cinelike D / V in Photo Style
+= フォトスタイルのシネライク D / V
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+= カメラ内蔵メニューにある、隠れたスタイル8と9です
+
+L.Monochrome D in Photo Style
+= フォトスタイルのL.モノクローム D
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+= カメラのL.モノクロームにPanasonicのL.モノクローム Dカーブを適用します。名前はL.モノクロームのままです
+
+Looks
+= ルック
+
+Look
+= ルック
+
+Film stocks (3D LUT films), cinema and camera looks
+= フィルム(3D LUTフィルム)、シネマ、カメラのルック
+
+Live LUT
+= ライブLUT
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+= カメラ内蔵の色処理で使う3D LUT。フィルム、フォルスカラー
+
+Strength
+= 強さ
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+= フィルム: 3D LUTをニュートラル(0)からフィルム全体(100)の間でブレンドします。他のルック: カメラのカーブからルックへ
+
+Film variant
+= フィルムバリエーション
+
+Other scans of the same stock in the film LUT collection
+= フィルムLUTコレクション内にある、同じフィルムの別スキャンです
+
+Film WB
+= フィルムWB
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+= LUTの前に各フィルム特有のホワイトバランスのずれ(色温度/色かぶり)を加えます。オートWBに打ち消されません
+
+WB warmth
+= WB色温度
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+= フィルムLUTの前に、アンバー(+)または青(-)にホワイトバランスをずらします。DISP.でプレビューしながら調整できます
+
+WB tint
+= WB色かぶり
+
+Green (+) or magenta (-) white balance shift before the film LUT
+= フィルムLUTの前に、緑(+)またはマゼンタ(-)にホワイトバランスをずらします
+
+Contrast, shadows, highlights and levels on any style
+= どのスタイルでもコントラスト、シャドウ、ハイライト、レベルを調整できます
+
+Saturation and hue for eight colour bands
+= 8つの色帯域の彩度と色相
+
+Grain and texture
+= 粒状感とテクスチャー
+
+Grain (photos)
+= 粒状(写真)
+
+Grain type
+= 粒状タイプ
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix: PanasonicのGrain EffectをNOVAで計算します(細かい中間調の粒状、輝度のみ)。JPEG1枚につき約0.7~1.1秒かかります(推定)。連写や1.5秒以内の撮影ではラフになります。カメラでは未確認です
+
+Texture (video / live)
+=? テクスチャー(動画/ライブ)
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? フィルム粒状ではありません。ノイズリダクションを弱めてディテールを増やすため、センサー本来のノイズが見えます(高ISOほど強く)。液晶では分かりにくいので、ファイルで確認してください
+
+Options
+= オプション
+
+Look colour
+= ルックの色
+
+Also apply the look's colour response, not only its tone
+= トーンだけでなく、ルックの色の応答も適用します
+
+Apply instantly
+= 即時に適用
+
+Write tone and saturation into every frame (image-engine hook)
+= トーンと彩度を全フレームに書き込みます(画像エンジンのフック)
+
+Camera (100)
+= カメラ(100)
+
+On
+= ON
+
+Native-like
+= ネイティブ風
+
+Camera menu
+= カメラメニュー
+
+24.00p (crop)
+= 24.00p(クロップ)
+
+23.98p full width
+= 23.98p 全幅
+
+24.00p full width
+= 24.00p 全幅
+
+50 Hz mains
+= 電源 50 Hz
+
+60 Hz mains
+= 電源 60 Hz
+
+Camera
+= カメラ
+
+Angle
+=? アングル
+
+Synchro Scan
+= シンクロスキャン
+
+Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. 
+=? クリエイティブ動画 S / M: シャッターを1/周波数にして、照明や画面の縞を防ぎます。カメラは自分のシャッタースピードを表示し続けます。 
+
+50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there
+= 電源50 Hz(欧州): 100 Hzまたは50 Hz。電源60 Hz(米国): 120 Hzまたは60 Hz。1080 30p / 60pは最大1/60なので、100または120 Hzを使ってください
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? クリエイティブ動画モード: シャッターを1/周波数にして、画面や照明の縞を除きます。カメラは自分のシャッタースピードを表示し続けます
+
+25p / 50p: not offered for this camera's region
+= 25p / 50p: このカメラの地域では使えません
+
+Switch the camera off and on to apply
+= カメラの電源を入れ直すと反映されます
+
+Remove 29:59 limit
+= 29分59秒の制限を解除
+
+Patches the limit check in RAM; reverts at power cycle
+= RAM上の制限チェックを書き換えます。電源を入れ直すと元に戻ります
+
+Hidden quality
+=? 隠れた画質
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? 隠れたエンコーダーモード(MP4)。記録はできますが、パソコンで再生し、カメラでは再生できません。電源を切る前にカメラメニューへ戻してください
+
+4K bitrate (experimental)
+= 4Kビットレート(実験的)
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? 4K 24pとオープンゲートを含む4Kモード: エンコーダーの目標を上げます。V60以上のカードが必要です。実験的: 記録が止まったり固まったりすることがあります(その場合はカメラに戻すか、バッテリーを抜いてください)。起動のたびにカメラに戻ります
+
+Open Gate
+= オープンゲート
+
+Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
+=? 縦に広い4K動画。4:3 3328x2496は24p(クロップまたはフルセンサー)と25/30p(フルセンサー)。3:2 3504x2336は30p(クロップ)。フレームレートは画質設定の4K(MP4)で決まり、カメラの画像横縦比は無視されます。新しいクリップはカメラでも再生できます
+
+Image Area
+= 撮像エリア
+
+Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
+=? クロップ: オーバーサンプリングの4Kディテール(4:3は24pで1.11倍、3:2は30pで1.21倍)。フルセンサー2.3K: センサー全体を1画素おきに読み出し、FHDよりやや細かく、4Kに拡大します。オート: 可能ならクロップ、不可ならフルセンサー2.3K。オープンゲートがOFFのときは無効です
+
+Open gate tag
+= オープンゲートタグ
+
+Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle
+=? ライブビュー左上のGATEタグ: 横縦比と2.3Kまたはクロップ率。一時停止中は枠線のタグになり、中央に理由を3秒間表示します
+
+Open gate
+= オープンゲート
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+= 画質設定 4K 24p + 画像横縦比 4:3: センサー全高で3328x2496 24p(クロップ1.11)。4Kフォトでは使えません
+
+4K 24p full width
+= 4K 24p 全幅
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+= 先に画質設定を4K 24pにしてください。24.00pクロップ、または23.98/24.00p全幅(画像横縦比16:9)。オープンゲート/隠れた画質とは併用できません
+
+Frame rates
+= フレームレート
+
++ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p
+=? + 25p / 50pで再起動後、画質設定にPALモードが加わります。その後はNOVAインストーラーにDISPLAY + AF/AE LOCK + 右での起動(ダイヤルP)が必要で、NOVA Webcamは30p / 60pが必要です
+
+Ultraviolet
+= 紫外線
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? フルセンサーのオープンゲートのみ: センサーの色位相を入れ替え、紫がかった幻想的な色にします
+
+Shutter
+= シャッター
+
+Shutter mode
+= シャッターモード
+
+Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180° = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed
+=? カメラ: カメラ自身のシャッター。アングル: 全フレームレートでNOVAがシャッター角を保持します(180°=フレームの半分だけ開く、フィルムらしい表現。MP4のみ)。シンクロスキャン: 画面やLEDウォール向けの正確なシャッター周波数。クリエイティブ動画 S / M。カメラは最も近い標準の速度を表示し続けます
+
+Shutter angle
+= シャッター角
+
+Angle mode. 180°: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8°: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)
+=? アングルモード。180°: フレームの半分だけシャッターが開きます(25pで1/50、50pで1/100)。172.8°: 24pで1/50。後ダイヤルで角度を切り換えます(記録中はロック)。フリッカーセーフがONのときは、最も近いフリッカーのない角度を使います(括弧内に表示)
+
+Preset
+= プリセット
+
+One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure
+= よく使う周波数をワンステップで設定します。電源50 Hz(欧州): 100 Hz、4K 24p / 25pでは50 Hz。電源60 Hz(米国): 120 Hzまたは60 Hz。スムースISOではシャッター表示が1/周波数のままで、ECホイールが露出を決めます
+
+Frequency
+= 周波数
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+= 0.1 Hz刻み。DISP.でプレビューし、映像を見ながらダイヤルで調整できます
+
+Flicker-safe
+= フリッカーセーフ
+
+Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel
+=? お使いの電源周波数: 照明はその2倍でちらつきます。アングル: 最も近いフリッカーのない角度。シンクロスキャン: OFF = 後ダイヤルは1/周波数のまま。50 / 60 Hz電源 = 後ダイヤルがちらつかないシャッタースピードを切り換えます: 50 Hzは1/100、1/50、1/33、1/25。60 Hzは1/120、1/60、1/40、1/30。50 Hz: 欧州、アジアの大半、アフリカ、オーストラリア、南米の大半、東日本。60 Hz: 北米、ブラジル、韓国、台湾、フィリピン、西日本。ECホイールを後に設定している場合は前ダイヤルに移ります
+
+Audio
+= 音声
+
+Auto level control off
+= オートレベルコントロールOFF
+
+Fixed microphone gain: no pumping, but watch for clipping
+= マイクゲインを固定します。ポンピングは起きませんが、音割れに注意してください
+
+Black
+= 黒
+
+White
+= 白
+
+Amber
+= アンバー
+
+Red
+= 赤
+
+Green
+= 緑
+
+Blue
+= 青
+
+Grey
+= グレー
+
+90% (action)
+= 90%(アクション)
+
+80% (title)
+= 80%(タイトル)
+
+Frame guide
+= フレームガイド
+
+Cinema and social-format frame lines over live view
+= ライブビューにシネマやSNS用のフレームラインを重ねます
+
+Guide colour
+= ガイドの色
+
+Colour of the frame guide and safe-area lines
+= フレームガイドとセーフエリアラインの色
+
+Outside the frame
+= フレーム外
+
+Darkens the area the frame guide crops away, under the camera's icons
+= フレームガイドで切り取られる領域を暗くします。カメラのアイコンの下に表示されます
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+= フレームガイドで切り取られる領域を暗くします。カメラ情報にかかるタイルはその部分を空けます
+
+Safe area
+= セーフエリア
+
+Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker
+= 放送用セーフエリアの枠です。フレームガイドがONのときはその枠の内側に入ります(16:9 + 9:16: 16:9の内側)。3分割線と中央マークはカメラのガイドライン表示/センターマーカー表示を使ってください
+
+Auto
+= オート
+
+Manual
+= マニュアル
+
+Slow
+= スロー
+
+Normal
+= 標準
+
+Fast
+= ファスト
+
+Very fast
+= 最速
+
+Reversed
+=? 逆
+
+Rear
+=? 後
+
+Front
+=? 前
+
+Exposure comp. in M
+= Mでの露出補正
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+= Mモードでもカメラ自身の露出補正を使えるようにします(オートISOと併用すると便利)
+
+Smooth ISO (Creative Video M)
+=? スムースISO(クリエイティブ動画 M)
+
+Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400); the NOVA readout shows the real ISO, the camera's ISO stays your setting. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. EC wheel sets the EC (1/3 EV a click); with Synchro Scan on the shutter display stays at 1/hz
+=? オート: NOVAがゲインを細かく動かして露出を保ちます(ISO 200からISOオート上限(動画)まで、最大6400)。NOVAの表示は実際のISOを示し、カメラのISOは設定のままです。マニュアル: 設定ISOに露出補正を加え、操作のたびに段差なくなめらかに変化します。Mでの露出補正がECを決めます。ECホイールがECを設定します(1クリックで1/3 EV)。シンクロスキャンがONのときシャッター表示は1/Hzのままです
+
+EC wheel
+= ECホイール
+
+Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal
+=? スムースISO動作中に、どのダイヤルを露出補正(1クリックで1/3 EV)にするかを決めます。後: シャッターはそのまま。前: 絞りはそのまま(レンズのリングを使うか、OFFにして変更)。シンクロスキャンがONのときも有効です。スムースISOを使わないときは通常どおり動作します
+
+EC wheel direction
+= ECホイールの向き
+
+Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens
+= 標準: 右に回すと暗くなります(速いシャッターや小さい絞りと同じ)。逆: 右に回すと明るくなります
+
+EC wheel range
+= ECホイールの範囲
+
+How far the EC wheel goes either way
+= ECホイールが片側にどこまで動くか
+
+Auto transition speed
+= オート遷移の速さ
+
+Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more
+=? スムースISOオート: 光の変化にISOが追従する速さ。スローが最もなめらかで、最速は約2 EV/秒(30p)で追従し、変化がより目立つことがあります
+
+Manual transition time
+= マニュアル遷移の時間
+
+Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve
+=? スムースISOマニュアル: 1回の露出変化にかける時間(シネカメラのAE遷移速度のように、始まりと終わりがなめらか)。遷移中のクリックは同じカーブにつながります
+
+Stock
+=? 標準
+
+S9 colours
+= S9の配色
+
++ flat images
+=? + フラットな画像
+
++ black background
+=? + 黒背景
+
++ typeface
+=? + 書体
+
+Full S9 (rows)
+=? S9完全版(行)
+
+Lumix yellow
+= Lumixイエロー
+
+Leica red
+=? ライカレッド
+
+Teal
+=? ティール
+
+Mono
+=? モノ
+
+Hold MENU
+= MENU長押し
+
+Hold DISP.
+= DISP.長押し
+
+Hold Fn1
+= Fn1長押し
+
+Screen
+= 画面
+
+LED + Screen
+= LED + 画面
+
+Yellow (S9)
+= イエロー(S9)
+
+Language
+= 言語設定
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? オートはカメラの言語に従います。翻訳はカード内のNOVALANG.BINから読み込まれ、なければNOVAは英語のままです
+
+Menu style
+= メニュースタイル
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+= Lumix S9: MENUを短く押すと、カメラ設定とNOVAをまとめたS9風メニューが開きます。MENU長押しでは従来のNOVAメニューが開きます
+
+S9 menu guide line
+=? S9メニューのガイドライン
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+= S9メニュー下部のソフトキー(OFFでS9と同じ行間隔)
+
+S9 selection colour
+= S9の選択色
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+= S9取扱説明書のイエロー(標準)、または実機S9画面のアンバー
+
+Accent colour
+= アクセントカラー
+
+Open NOVA with
+= NOVAを開く操作
+
+A short press keeps its normal camera function
+= 短押しはカメラ本来の機能のままです
+
+Status chip in live view
+= ライブビューのステータスチップ
+
+Shows the active look while shooting
+= 撮影中に有効なルックを表示します
+
+HUD style
+= HUDスタイル
+
+Nova: NOVA's pills and tags. Native-like: one column of white LOOK / LUT / GATE / SYNC tags at the left, like the camera's ISO tag
+=? Nova: NOVAのピルとタグ。ネイティブ風: カメラのISOタグのように、白いLOOK / LUT / GATE / SYNCタグを左側に1列で表示します
+
+Start-up indicator
+= 起動インジケーター
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? NOVAの起動中と準備完了を表示し、自動で消えます。画面上のチップ、またはカメラのランプ(あるいは両方)
+
+Touch control
+= タッチ操作
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+= 標準でON: 行をタップ、ドラッグでスクロール、左端からスワイプで戻ります。OFF: NOVAのメニューはタップを無視します(メニュー表示中はタッチパネルの操作がカメラに届くことはありません)
+
+Camera UI
+= カメラUI
+
+Camera menu theme
+= カメラメニューのテーマ
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+= カメラ自身のメニューを最近のLumixのデザインにします。段階ごとに1要素ずつ加わります
+
+Red frame while recording
+= 記録中の赤枠
+
+As on recent Lumix bodies
+= 最近のLumixと同じ表示
+
+Screenshot
+= スクリーンショット
+
+Save the screen overlay to the card as a BMP
+= 画面のオーバーレイをBMPとしてカードに保存します
+
+NOVA settings
+= NOVA設定
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+= カードのNOVA.CFGに自動保存し(変更の少し後、メニューを閉じてから)、起動時に読み込みます
+
+Reset NOVA settings
+= NOVA設定リセット
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+= 全てのNOVA設定を初期値に戻してOFFにし、NOVA.CFGを削除します
+
+NOVA on this card
+= このカードのNOVA
+
+Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched
+= なし: NOVAとローダー、設定、使用中のフィルムとLUTをこのカードにコピーします。古い: このNOVAに置き換え、設定とフィルムはカードに残ります。カード上の新しいNOVAには触れません
+
+Keep NOVA for swap/format
+= スワップ/フォーマット用にNOVAを保持
+
+Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back
+=? フォーマットはしません。NOVAのフィルム、言語、テーマと、LUT、ルック、カメラ設定ファイルをメモリーに保持し、カード交換やフォーマットの後に戻します
+
+USB webcam
+= USBウェブカメラ
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+= カメラの映像をUSBでパソコンのGX80 Webcamアプリへ送ります
+
+Webcam: camera HUD (experimental)
+= ウェブカメラ: カメラHUD(実験的)
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+= カメラのHDMI画面情報をウェブカメラ映像に加えます。実験的: 数秒後にストリームが止まることがあります。HUDなしが安定モードです
+
+G80 port + loader v6
+=? G80ポート + ローダーv6
+
+1.2 + loader v6
+=? 1.2 + ローダーv6
+
+Runs from the SD card, in RAM only. Battery out = gone.
+= SDカードからRAM上のみで動作します。バッテリーを抜くと元に戻ります。
+
+Firmware
+= ファームウェア
+
+Shutter count
+= シャッター回数
+
+Releases counted by the camera since it was made
+= 製造からカメラが数えたレリーズ回数
+
+Video
+= 動画
+
+Exposure
+= 露出
+
+Focus
+= フォーカス
+
+Overlays
+= オーバーレイ
+
+Interface
+= インターフェース
+
+Tools
+= ツール
+
+About
+= 情報
+
+Touch Fn6
+= タッチFn6
+
+Touch Fn7
+= タッチFn7
+
+Touch Fn8
+= タッチFn8
+
+Touch Fn9
+= タッチFn9
+
+Touch Fn10
+= タッチFn10
+
+Touch Fn5
+= タッチFn5
+
+None
+= なし
+
+AF point scope
+= AFポイントスコープ
+
+Night mode
+= ナイトモード
+
+WB: Daylight
+= WB: 晴天
+
+WB: Cloudy
+= WB: 曇り
+
+WB: Shade
+= WB: 日陰
+
+WB: Incandescent
+= WB: 白熱灯
+
+WB: Flash
+= WB: フラッシュ
+
+WB: White set 1
+= WB: ホワイトセット1
+
+WB: White set 2
+= WB: ホワイトセット2
+
+WB: White set 3
+= WB: ホワイトセット3
+
+WB: White set 4
+= WB: ホワイトセット4
+
+WB: Colour temp.
+= WB: 色温度
+
+Style: Standard
+= スタイル: スタンダード
+
+Style: Vivid
+= スタイル: ヴィヴィッド
+
+Style: Natural
+= スタイル: ナチュラル
+
+Style: Monochrome
+= スタイル: モノクローム
+
+Style: L.Monochrome
+= スタイル: L.モノクローム
+
+Style: Scenery
+= スタイル: 風景
+
+Style: Portrait
+= スタイル: 人物
+
+Style: Custom
+= スタイル: カスタム
+
+Style: Cinelike D
+= スタイル: シネライク D
+
+Style: Cinelike V
+= スタイル: シネライク V
+
+Video record
+= 動画記録
+
+Rec / playback switch
+= 撮影/再生切換
+
+Operation lock
+= 操作ロック
+
+Open NOVA
+= NOVAを開く
+
+False colour
+= フォルスカラー
+
+firmware bytes differ (v1.2 only)
+= ファームウェアのバイトが異なります(v1.2のみ)
+
+not possible now
+= 今は設定できません
+
+invalid combination
+= 組み合わせが無効です
+
+card error
+= カードエラー
+
+no valid file
+= 有効なファイルがありません
+
+file from another camera / firmware
+= 別のカメラ/ファームウェアのファイルです
+
+file length wrong
+= ファイルの長さが不正です
+
+file damaged (CRC)
+= ファイルが破損しています(CRC)
+
+a value out of range
+= 範囲外の値があります
+
+leave the C mode first
+= 先にCモードを終了してください
+
+check failed, rolled back
+= チェックに失敗し、元に戻しました
+
+Auto ISO: camera defaults (all bytes restored)
+= オートISO: カメラ標準(全バイトを復元)
+
+Auto ISO: 
+=? オートISO: 
+
+Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)
+= オートISO上限を設定しました(カメラのISO上限はAUTOのままにしてください)
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+= オートISO上限を設定しました(カメラのISO感度上限設定はOFFにしてください)
+
+Night mode off
+= ナイトモードOFF
+
+Night mode: 
+=? ナイトモード: 
+
+Night mode: monitor + LVF
+= ナイトモード: モニター + LVF
+
+Night mode: monitor
+= ナイトモード: モニター
+
+Night mode: LVF
+= ナイトモード: LVF
+
+Set
+= 設定
+
+NOVA Fn: Fn hook site differs
+= NOVA Fn: Fnフックの位置が異なります
+
+NOVA Fn: that button is already used by NOVA
+= NOVA Fn: そのボタンはNOVAがすでに使っています
+
+NOVA Fn: that button holds no camera function
+= NOVA Fn: そのボタンにはカメラ機能が割り当てられていません
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+= NOVA Fnが有効です(電源OFFまで。カメラのFn設定は変更なし)
+
+NOVA Fn: no button assigned
+= NOVA Fn: ボタンが割り当てられていません
+
+Not applied
+= 未適用
+
+Saved, not applied: change a row
+= 保存しました。未適用: 行を変更してください
+
+No button assigned
+= ボタン未割り当て
+
+, operation lock ON
+= 、操作ロックON
+
+Button map
+= ボタン割り当て
+
+no button
+= ボタンなし
+
+Camera Fn settings stay as
+=? カメラのFn設定はそのまま
+
+they are; the button is back
+=? です。ボタンは
+
+at power-off or when Off.
+=? 電源OFFまたはOFFで元に戻ります。
+
+Multi metering
+= マルチ測光
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+= マルチ測光で測光した露出に加算します(+ = 明るく)。露出補正はさらに加わります
+
+Centre weighted
+= 中央重点
+
+Offset for centre-weighted metering
+= 中央重点測光のオフセット
+
+Spot
+= スポット
+
+Offset for spot metering
+= スポット測光のオフセット
+
+Exposure offset adjust
+= 露出オフセット調整
+
+Per metering mode, like newer Lumix cameras
+= 新しいLumixのように、測光モードごとに設定します
+
+Monitor in red
+= モニターを赤表示
+
+Rear monitor: live view and camera info shown in red
+= 背面モニター: ライブビューとカメラ情報を赤で表示します
+
+Monitor level
+= モニターレベル
+
+Red brightness 1 (dim) .. 5 (full)
+= 赤の明るさ 1(暗い)..5(最大)
+
+LVF in red
+= LVFを赤表示
+
+Viewfinder in red (switches with the eye sensor by itself)
+= ファインダーを赤で表示します(アイセンサーに連動して自動で切り換わります)
+
+LVF level
+= LVFレベル
+
+Brightness to red
+= 明るさを赤に
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+= ON: 画面全体を赤の明るさで表示します(青と緑も見えます)。OFF: 赤チャンネルのみ
+
+Also as an Fn function (NOVA Fn)
+= Fn機能としても使う(NOVA Fn)
+
+Camera (MF assist)
+= カメラ(MFアシスト)
+
+Toggle
+= 切換
+
+Hold (Fn1 / Fn2)
+= 長押し(Fn1 / Fn2)
+
+Camera setting
+= カメラ設定
+
+Full
+= 全画面
+
+Magnification
+= 拡大倍率
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+= スコープを開いている間の拡大率です。閉じるとカメラのMFアシストの値に戻ります
+
+Button behaviour
+= ボタンの動作
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+= 切換: 押すと開き、もう一度押すと閉じます。長押し: 押している間だけ開きます(Fn1 / Fn2のみ)
+
+Display
+= 表示
+
+Full screen or picture-in-picture
+= 全画面またはピクチャーインピクチャー
+
+Also in AFS without AF lock
+= AF-Sでもロックなしで使う
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? 未確認: 半押しなしでAF-Sでもスコープを開きます。最初のテストではOFFのままにしてください
+
+Works in MF, or AFS with AF+MF on while AF is locked
+= MFで動作します。またはAF+MFがONでAFロック中のAF-Sでも動作します
+
+NOVA Fn A: button
+= NOVA Fn A: ボタン
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+= 機能Aを実行するカメラのFnボタン(NOVAを開くボタンとは別)
+
+NOVA Fn A: function
+= NOVA Fn A: 機能
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+= そのボタンの動作。NOVAを開く = NOVAメニュー(S9スタイル: NOVAタブ)
+
+NOVA Fn B: button
+= NOVA Fn B: ボタン
+
+A second button with its own function
+= 独自の機能を持つ2つ目のボタン
+
+NOVA Fn B: function
+= NOVA Fn B: 機能
+
+State
+= 状態
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+= 割り当てはNOVA.CFGに保存され、カメラの設定には何も書き込まれません
+
+Apply at start-up
+= 起動時に適用
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+= OFF(標準): このページの機能は、その行を変更したときだけ組み込まれます。ON: 起動のたびに組み込みます
+
+Lock cursor keys
+= カーソルキーをロック
+
+What the Operation lock function blocks; press the same Fn again to unlock
+= 操作ロック機能でブロックする対象です。同じFnをもう一度押すと解除されます
+
+Lock dials
+= ダイヤルをロック
+
+Both dials and the dial press
+= 2つのダイヤルとダイヤルの押し込み
+
+Lock DISP.
+= DISP.をロック
+
+WB / style while recording
+= 記録中のWB/スタイル
+
+Allow the one-press WB and Photo Style functions during video recording
+= 動画記録中にワンプッシュのWBとフォトスタイル機能を使えるようにします
+
+Which camera Fn button runs which NOVA function
+= どのカメラFnボタンでどのNOVA機能を実行するかを設定します
+
+Saved 
+= 保存しました 
+
+Save failed: 
+= 保存に失敗しました: 
+
+File OK
+= ファイルOK
+
+File: 
+= ファイル: 
+
+File cleared
+= ファイルを消去しました
+
+Delete failed: 
+= 削除に失敗しました: 
+
+Include C1-C3 slots
+=? C1-C3スロットを含める
+
+Also save the custom-mode slots
+= カスタムモードのスロットも保存します
+
+Auto save + reload
+= 自動保存 + 再読み込み
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+= カメラ設定が変わるとこのファイルに保存し(記録中は除く)、NOVA起動時に読み込みます
+
+Save to card
+= カードに保存
+
+Reads the camera's settings (no change to the camera) and writes the file
+= カメラの設定を読み取り(カメラは変更しません)、ファイルに書き込みます
+
+Check file
+= ファイルを確認
+
+Validates CRC, camera model, firmware and every value, without changing anything
+= CRC、カメラ機種、ファームウェア、全ての値を、何も変更せずに検証します
+
+Delete file
+= ファイルを削除
+
+Overwrites the file with an invalid header
+= ファイルを無効なヘッダーで上書きします
+
+Last result
+= 前回の結果
+
+Result of the last action
+= 前回の操作の結果
+
+Camera settings
+= カメラ設定
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+= 撮影設定 + フォトスタイルの行。キャリブレーション、地域、カウンターは含みません
+
+Fn: not possible in this mode
+= Fn: このモードでは使えません
+
+Fn: refused
+= Fn: 拒否されました
+
+Auto ISO
+= オートISO
+
+Min. shutter speed
+= 最低シャッタースピード
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+= P / A 写真のオートISO: ISOを上げる前の最も遅いシャッター(AUTO = カメラ: 1/60、60 mm超は1/f)。カメラのISO感度上限設定はOFFにしてください
+
+ISO Auto min. (photo)
+= ISOオート下限(写真)
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+= ISOオート下限: 写真でISOオートが使う最低ISO(カメラ: 200。100/125/160は拡張低ISO)
+
+ISO Auto max. (photo)
+= ISOオート上限(写真)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+= ISOオート上限: 写真の最高ISO(カメラ: 3200)。カメラのISO感度上限設定はOFFにしてください。ONだとそちらが優先されます
+
+ISO Auto max. (video)
+= ISOオート上限(動画)
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+= 動画(クリエイティブ動画)のISOオート上限(iISOの上限も動きます)。動画の下限はありません。安全に移植できないためです
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+= 測光モードごと、1/6 EV刻みで最大±1 EV。露出補正に加算されます
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+= Fnを押すとAFエリアを拡大します(MF、またはAFロック中のAF-S + AF+MF)。インターフェース > NOVA Fnで割り当てます
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+= 暗順応を保つため、モニターとファインダーを赤で表示します。モニターとLVFは別々に設定できます
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+= NOVAの機能(ワンプッシュWB/スタイル、AFスコープ、ナイトモード、NOVAを開く…)をカメラのFnボタンに割り当てます
+
+Save / restore camera settings
+= カメラ設定の保存/復元
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+= カメラ設定をカード上のファイル(NOVACSnn.BIN)に保存し、確認します
+
+Camera style
+= カメラのスタイル
+
+MY LOOKS
+= マイルック
+
+Film Simulation
+= フィルムシミュレーション
+
+Recording limits, hidden bitrates, audio
+= 記録制限、隠れたビットレート、音声
+
+Exposure & Focus
+= 露出とフォーカス
+
+Exposure in M, Auto ISO, AF point scope
+= Mでの露出、オートISO、AFポイントスコープ
+
+Frame guides and safe area
+= フレームガイドとセーフエリア
+
+How NOVA looks, opens and behaves
+= NOVAの見た目、開き方、動作
+
+Settings file, USB webcam, camera settings
+= 設定ファイル、USBウェブカメラ、カメラ設定
+
+Version, firmware and this camera
+= バージョン、ファームウェア、このカメラ
+
+Fine-tune
+= 微調整
+
+Strength, tone and colour on top of the film
+= フィルムに重ねる強さ、トーン、色
+
+Formula
+=? 処方
+
+Opacity
+= 不透明度
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+= 0% = ベースのみ(カメラのスタイル、またはV-Log Lそのまま)、100% = LUT全体
+
+Not available yet: still being researched
+= まだ使えません。調査中です
+
+restore default
+= 標準に戻す
+
+Live LUT off
+= ライブLUT OFF
+
+Base V-Log L: the LUT gets V-Log input
+= ベース V-Log L: LUTにV-Log入力を渡します
+
+Base camera style: on top of the Photo Style
+= ベース カメラのスタイル: フォトスタイルの上に重ねます
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+= 内蔵LUTはRec.709 LUTです。ベース: カメラのスタイル
+
+Film unloaded: camera style
+= フィルム未装填: カメラのスタイル
+
+Films: only those this card can load
+= フィルム: このカードで読み込めるものだけ
+
+Films: all, also those not on this card
+= フィルム: 全て(このカードにないものも)
+
+Loaded
+= 読み込み済み
+
+Last section
+=? 最後のセクション
+
+First section
+=? 最初のセクション
+
+Open
+= 開く
+
+Step
+= ステップ
+
+Change
+= 変更
+
+Choose
+= 選択
+
+Run…
+= 実行…
+
+Run
+= 実行
+
+UNTESTED
+= 未確認
+
+EXPERIMENTAL
+= 実験的
+
+COMING LATER
+= 近日対応
+
+Sensor 
+=? センサー 
+
+, every 2nd pixel
+=? 、1画素おき
+
+Detail 
+=? ディテール 
+
+File 
+=? ファイル 
+
+ upscaled
+=?  拡大
+
+ to 
+=?  → 
+
+Select
+= 選択
+
+Back
+= 戻る
+
+Peek
+= プレビュー
+
+ loaded
+=  読み込み済み
+
+ films on the shelf
+=?  点のフィルムが棚にあります
+
+Off  ·  
+= OFF  ·  
+
+ LUTs
+=  個のLUT
+
+No film
+= フィルムなし
+
+Camera colour
+= カメラの色
+
+Tap to load a film
+= タップでフィルムを読み込み
+
+IN CAMERA
+= カメラ内
+
+Move
+= 移動
+
+Close
+= 閉じる
+
+Card
+= カード
+
+Built-in
+= 内蔵
+
+On the card
+= カード内
+
+Input base
+= 入力ベース
+
+OF THE ACTIVE CARD LUT
+=? 有効なカードLUTの
+
+BUILT-IN: CAMERA STYLE
+= 内蔵: カメラのスタイル
+
+CAMERA COLOUR
+= カメラの色
+
+Switch the 3D LUT stage off: the camera's own colour
+= 3D LUT処理をOFFにします。カメラ本来の色になります
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+= V-Log L: NOVAがV-Log Lカーブを設定し、LumixのリアルタイムLUTと同様にLUTへV-Logを入力します
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+= タップでカメラの9x9x9カラーテーブルに読み込み、もう一度タップでOFFにします
+
+READING THE CARD…
+= カードを読み込み中…
+
+OPACITY 
+= 不透明度 
+
+LUT PREVIEW
+= LUTプレビュー
+
+Pack
+= パック
+
+Apply
+= 適用
+
+No film: the camera's own Photo Style
+= フィルムなし: カメラのフォトスタイル
+
+AVAILABLE
+= 使用可能
+
+NOT ON CARD
+= カードにありません
+
+FILM LOADED
+=? フィルム読み込み済み
+
+Film
+= フィルム
+
+Shelf
+= 棚
+
+Unload
+= 取り外す
+
+Load
+= 読み込む
+
+Details
+= 詳細
+
+Try live
+= ライブで試す
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+= スワイプ: フィルム  ·  上/下: 棚
+
+ON THE SHELF
+= 棚の中
+
+VS CAMERA
+= カメラとの比較
+
+CHARACTER
+=? 特性
+
+Grain
+= 粒状
+
+Punch
+=? パンチ
+
+Colour
+=? 色
+
+Warmth
+=? 暖かさ
+
+none: black and white
+= なし: 白黒
+
+CHART  ·  FROM ITS LUT
+=? チャート  ·  LUTから
+
+CHART
+= チャート
+
+Load film
+= フィルムを読み込む
+
+Use camera
+= カメラを使う
+
+3D LUT "
+= 3D LUT「
+
+ variants in Fine-tune
+=?  個のバリエーションが微調整にあります
+
+NOVA look "
+=? NOVAルック「
+
+"  ·  ‹ › previous / next film
+=? 」  ·  ‹ › 前/次のフィルム
+
+No film: whatever Photo Style the camera is set to
+= フィルムなし: カメラに設定中のフォトスタイルのまま
+
+Button
+= ボタン
+
+LIVE LUT
+= ライブLUT
+
+LOADS LIVE
+= ライブで読み込み
+
+Cancel
+= キャンセル
+
+Done
+= 完了
+
+This cannot be undone.
+= 元に戻せません。
+
+Yes, go ahead
+= はい、実行します
+
+<  >  STEP   ·   SET  DONE
+=? <  >  ステップ   ·   SET  完了
+
+Real Time LUT
+= リアルタイムLUT
+
+Add
+= 追加
+
+Sorting
+= 並べ替え
+
+Delete
+= 削除
+
+Display from My Menu
+= マイメニューから表示
+
+Image Quality
+= 画質
+
+Flash
+= フラッシュ
+
+Others (Photo)
+= その他(写真)
+
+Image Format
+= 画像フォーマット
+
+Others (Video)
+= その他(動画)
+
+Focus/Shutter
+= フォーカス/シャッター
+
+Operation
+= 操作
+
+(Photo)
+= (写真)
+
+(Video)
+= (動画)
+
+Lens
+= レンズ
+
+Monitor
+= モニター
+
+IN/OUT
+= 入力/出力
+
+Setting
+= 設定
+
+Playback Mode
+= 再生モード
+
+Process Image
+= 画像処理
+
+Delete Info
+= 消去情報
+
+Edit Image
+= 画像編集
+
+Others
+= その他
+
+Playback
+= 再生
+
+Page 1
+= ページ1
+
+Page 2
+= ページ2
+
+Page 3
+= ページ3
+
+Edit My Menu
+= マイメニュー編集
+
+Photo
+= 写真
+
+Foto
+= 写真
+
+Personal.
+= パーソナル
+
+Setup
+= セットアップ
+
+My Menu
+= マイメニュー
+
+Mio menu
+= マイメニュー
+
+Play
+= 再生
+
+Not available while recording
+= 記録中は使えません
+
+This item cannot be set in the current mode
+= この項目は現在のモードでは設定できません
+
+This function is not available
+= この機能は使えません
+
+Not available yet
+= まだ使えません
+
+This item cannot be registered
+= この項目は登録できません
+
+Registered in My Menu
+= マイメニューに登録しました
+
+Already registered
+= 既に登録されています
+
+My Menu is full (23 items)
+= マイメニューがいっぱいです(23項目)
+
+Nothing to sort
+= 並べ替える項目がありません
+
+My Menu is empty
+= マイメニューが空です
+
+Order changed
+= 順序を変更しました
+
+Delete this menu item?
+= このメニュー項目を削除しますか?
+
+Delete Item
+= 項目を削除
+
+Delete all My Menu items?
+= マイメニューの全項目を削除しますか?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+=? 棚にフィルムとルックがあります:\n1つ読み込んで、微調整します
+
+Apply a 3D LUT in the camera's\nown colour stage
+= カメラ内蔵の色処理に\n3D LUTを適用します
+
+Add to My Menu
+= マイメニューに追加
+
+No menu registered
+= 登録されたメニューがありません
+
+No items
+= 項目なし
+
+Help
+= ヘルプ
+
+Register
+= 登録
+
+Enter
+= 決定
+
+every 2nd pixel
+= 1画素おき
+
+Yes
+= はい
+
+No
+= いいえ
+
+Delete All
+= 全て削除
+
+Drop here
+= ここにドロップ
+
+Select item
+= 項目を選択
+
+Look file from the card
+= カード内のルックファイル
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+= フィルムLUTが見つかりません。build-2のNOVALUTS.BINをカードにコピーしてください
+
+V-Log L base for the Live LUT
+= ライブLUT用のV-Log Lベース
+
+Film loaded
+= フィルムを読み込みました
+
+Tone tuner applied
+= トーン調整を適用しました
+
+Camera style restored
+= カメラのスタイルに戻しました
+
+Grain: firmware bytes differ, left off
+= 粒状: ファームウェアのバイトが異なるため、OFFのままです
+
+Lumix grain: firmware bytes differ, Rough grain used
+= Lumix粒状: ファームウェアのバイトが異なるため、ラフ粒状を使います
+
+Limit check not as expected: left alone
+= 制限チェックが想定と異なるため、変更しませんでした
+
+29:59 limit removed (takes effect at next recording)
+= 29分59秒の制限を解除しました(次の記録から有効)
+
+29:59 limit restored
+= 29分59秒の制限を元に戻しました
+
+Open gate off
+= オープンゲートOFF
+
+firmware bytes differ: not applied
+= ファームウェアのバイトが異なるため、適用されません
+
+not while recording
+= 記録中は使えません
+
+needs Rec Format MP4
+= 記録方式がMP4である必要があります
+
+leave 4K Photo drive mode first
+= 先に4Kフォトのドライブモードを終了してください
+
+set the camera's Aspect Ratio to 4:3 first
+= 先にカメラの画像横縦比を4:3にしてください
+
+set Rec Quality 4K 24p first
+= 先に画質設定を4K 24pにしてください
+
+switch 4K 24p off first
+= 先に4K 24pをOFFにしてください
+
+disabled (og24_allow)
+= 無効(og24_allow)
+
+window values invalid (og_fh_* / og_win_*)
+= ウィンドウ値が無効です(og_fh_* / og_win_*)
+
+Open gate: 
+= オープンゲート: 
+
+Open gate 4:3 24.00p on: re-enter movie mode
+= オープンゲート 4:3 24.00p ON: 動画モードに入り直してください
+
+Open gate 4:3 23.98p on: re-enter movie mode
+= オープンゲート 4:3 23.98p ON: 動画モードに入り直してください
+
+4K 24p off: camera quality back to 4K 23.98p
+= 4K 24p OFF: カメラの画質を4K 23.98pに戻しました
+
+4K 24.00p set: re-enter movie mode
+= 4K 24.00pに設定しました: 動画モードに入り直してください
+
+4K 23.98p full width set: re-enter movie mode
+= 4K 23.98p 全幅に設定しました: 動画モードに入り直してください
+
+4K 24.00p full width set: re-enter movie mode
+= 4K 24.00p 全幅に設定しました: 動画モードに入り直してください
+
+4K 24p: switch Open gate off first
+= 4K 24p: 先にオープンゲートをOFFにしてください
+
+4K 24p: set Hidden quality back to Camera menu first
+= 4K 24p: 先に隠れた画質をカメラメニューに戻してください
+
+4K 24p needs Rec Format MP4
+= 4K 24pは記録方式MP4が必要です
+
+4K 24p: not while recording
+= 4K 24p: 記録中は使えません
+
+4K 24p: engine key row 0x1037af4 (key 0x79) not stock: not applied
+= 4K 24p: エンジンキー行0x1037af4(キー0x79)が標準と異なるため適用されません
+
+4K 24p: mode-8 timing record not stock (0x6ba41e..): not applied
+= 4K 24p: モード8のタイミング記録が標準と異なる(0x6ba41e..)ため適用されません
+
+4K 24p full width: readout tables not stock (0x280a00 / 0x6b5a28 / LVM 35 / 0x6ba8d0): not applied
+= 4K 24p 全幅: 読み出しテーブルが標準と異なる(0x280a00 / 0x6b5a28 / LVM 35 / 0x6ba8d0)ため適用されません
+
+4K 24p: timing table end (0x6ba8dc) not stock: not applied
+= 4K 24p: タイミングテーブル末尾(0x6ba8dc)が標準と異なるため適用されません
+
+4K 24p: camera UI task not reachable, quality not set: nothing applied
+= 4K 24p: カメラUIタスクに届かず、画質を設定できなかったため何も適用されません
+
+4K 24p full width: set the camera's Aspect Ratio to 16:9 first
+= 4K 24p 全幅: 先にカメラの画像横縦比を16:9にしてください
+
+4K 24p: set Rec Quality to 4K 24p in the camera menu first
+= 4K 24p: 先にカメラメニューで画質設定を4K 24pにしてください
+
+Hidden quality: switch 4K 24p off first
+=? 隠れた画質: 先に4K 24pをOFFにしてください
+
+Quality override needs Rec Format = MP4
+= 画質の上書きには記録方式がMP4である必要があります
+
+Hidden quality: camera quality checks not as expected, not applied
+= 隠れた画質: カメラの画質チェックが想定と異なるため適用されません
+
+Hidden quality selected (camera setter)
+= 隠れた画質を選択しました(カメラのセッター)
+
+Hidden quality: camera UI task not reachable
+= 隠れた画質: カメラUIタスクに届きません
+
+Camera quality restored
+= カメラの画質を元に戻しました
+
+Exposure compensation in M: on (dial click as in P/A/S)
+= Mでの露出補正: ON(P/A/Sと同じダイヤル操作)
+
+Exposure compensation in M: off
+= Mでの露出補正: OFF
+
+Synchro Scan off
+= シンクロスキャンOFF
+
+Shutter angle: MP4 only
+= シャッター角: MP4のみ
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+= シンクロスキャンはクリエイティブ動画モード(MまたはS)で使えます。先にモードダイヤルを切り換えてください
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+= シンクロスキャン: クリエイティブ動画の露出モードをSまたはMにしてください
+
+Synchro Scan: frequency out of range
+= シンクロスキャン: 周波数が範囲外です
+
+Synchro Scan on (Creative Video)
+= シンクロスキャンON(クリエイティブ動画)
+
+Synchro Scan: too low for this mode, use 
+= シンクロスキャン: このモードには低すぎます。次を使ってください: 
+
+ Hz or more
+=  Hz以上
+
+USB webcam stopping
+= USBウェブカメラを停止中
+
+USB webcam is stopping
+= USBウェブカメラは停止中です
+
+USB webcam: busy state
+= USBウェブカメラ: ビジー状態
+
+USB webcam: Wi-Fi live view is running
+= USBウェブカメラ: Wi-Fiライブビューが動作中です
+
+USB webcam: firmware callbacks differ, not started
+= USBウェブカメラ: ファームウェアのコールバックが異なるため開始しません
+
+USB webcam: no live-view capture (recording mode needed)
+= USBウェブカメラ: ライブビューのキャプチャーがありません(撮影モードが必要です)
+
+USB webcam: only in plain live view, not recording
+= USBウェブカメラ: 通常のライブビューのみで、記録中は使えません
+
+USB webcam: configuration refused
+= USBウェブカメラ: 設定が拒否されました
+
+USB webcam on
+= USBウェブカメラON
+
+Running  
+=? 動作中  
+
+ frames
+=  フレーム
+
+Stopping
+= 停止中
+
+Off  (error 
+=? OFF  (エラー 
+
+Auto level control on
+= オートレベルコントロールON
+
+No False colour LUT
+= フォルスカラーLUTなし
+
+False colour off
+= フォルスカラーOFF
+
+False colour on
+= フォルスカラーON
+
+Could not read that LUT (file missing or not a 3D .cube)
+= そのLUTを読み込めません(ファイルがないか、3D .cubeではありません)
+
+Image-engine hook site not as expected: live features off
+= 画像エンジンのフック位置が想定と異なるため、ライブ機能はOFFです
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+= テーマを適用できません(THEME2UI.BIN / THEMEDCW.BINがないか、ファームウェアが異なります)
+
+Camera theme on: open a camera menu to see it
+= カメラテーマON: カメラメニューを開くと確認できます
+
+Camera theme off
+= カメラテーマOFF
+
+Could not add Cinelike to the camera menu (code -0)
+= カメラメニューにシネライクを追加できませんでした(コード -0)
+
+Cinelike D / V added to Photo Style (names not available)
+= フォトスタイルにシネライク D / Vを追加しました(名前は使えません)
+
+Cinelike D / V added to Photo Style
+= フォトスタイルにシネライク D / Vを追加しました
+
+Photo Style menu back to stock
+= フォトスタイルメニューを標準に戻しました
+
+Touch hook site not as expected
+= タッチフックの位置が想定と異なります
+
+Tone
+= トーン
+
+ +tone
+=?  +トーン
+
+NOVA ready
+= NOVA準備完了
+
+Synchro Scan: 
+= シンクロスキャン: 
+
+Synchro Scan: CV S / M only
+= シンクロスキャン: CV S / Mのみ
+
+starting
+= 起動中
+
+Saved NOVA
+= NOVAを保存しました
+
+Screenshot failed
+= スクリーンショットに失敗しました
+
+Ready
+= 準備完了
+
+Lost
+=? 消失
+
+Start
+= 開始
+
+Missing
+= なし
+
+Older
+=? 旧版
+
+Current
+=? 最新
+
+Newer
+=? 新版
+
+Other
+=? その他
+
+Ready, 
+=? 準備完了、 
+
+ file left
+=?  個のファイルが残っています
+
+ files left
+=?  個のファイルが残っています
+
+Ready: swap/format
+=? 準備完了: スワップ/フォーマット
+
+No files to keep
+= 保持するファイルがありません
+
+Live view needed
+= ライブビューが必要です
+
+NOVA update failed
+= NOVAの更新に失敗しました
+
+NOVA updated
+= NOVAを更新しました
+
+NOVA is up to date
+= NOVAは最新です
+
+Newer NOVA: kept
+= 新しいNOVAがあるため、そのままにしました
+
+No NOVA card
+= NOVAカードなし
+
+NOVA copied, 
+=? NOVAをコピーしました、 
+
+ lost
+=?  個が消失
+
+NOVA copy failed
+= NOVAのコピーに失敗しました
+
+NOVA + files copied
+= NOVAとファイルをコピーしました
+
+NOVA copied
+= NOVAをコピーしました
+
+Settings will be saved when the menu closes
+= メニューを閉じると設定が保存されます
+
+Not loaded yet
+= まだ読み込まれていません
+
+Saving after the menu closes
+= メニューを閉じた後に保存します
+
+Saved
+= 保存しました
+
+Up to date
+= 最新です
+
+NOVA settings reset; NOVA.CFG removed
+= NOVA設定をリセットしました。NOVA.CFGを削除しました
+
+: not restored (camera not set for it)
+=? : 復元されていません(カメラがその設定になっていません)
+
+NOVA.CFG damaged: defaults used
+= NOVA.CFGが破損しています。初期値を使います
+
+4K 24p off: Rec Quality was changed
+= 4K 24p OFF: 画質設定が変更されました
+
+4K 24p off: the camera did not keep Rec Quality 4K 24p (qid 0x28)
+= 4K 24p OFF: カメラが画質設定4K 24pを保持しませんでした(qid 0x28)
+
+4K 24p off: the camera UI did not run the quality change (close the menu and retry)
+= 4K 24p OFF: カメラUIが画質の変更を実行しませんでした(メニューを閉じてやり直してください)
+
+4K 24p off
+= 4K 24p OFF
+
+Open gate off: Rec Quality was changed
+= オープンゲートOFF: 画質設定が変更されました
+
+4K bitrate: the recording failed, back to Camera
+= 4Kビットレート: 記録に失敗したため、カメラに戻しました
+
+Open gate clip playable in camera: 
+= カメラで再生できるオープンゲートのクリップ: 
+
+Open gate playback mark FAILED: 
+= オープンゲートの再生マークに失敗しました: 
+
+24.00p file marked playable: 
+= 24.00pファイルを再生可能にしました: 
+
+24.00p playback mark FAILED: 
+= 24.00pの再生マークに失敗しました: 
+
+Clip audio repaired: 
+= クリップの音声を修復しました: 
+
+Clip audio repair FAILED: 
+= クリップの音声の修復に失敗しました: 
+
+Open gate off: 4K Photo selected (shares the sensor window)
+= オープンゲートOFF: 4Kフォトが選択されています(センサーウィンドウを共有)
+
+NOVA skipped one start (safety)
+= NOVAは1回の起動をスキップしました(安全のため)
+
+Exposure aids
+= 露出補助
+
+Negative colour
+=? ネガカラー
+
+Negative new
+=? ネガカラー(新)
+
+Negative old
+=? ネガカラー(旧)
+
+Colour slide
+=? カラースライド
+
+Print film
+=? プリントフィルム
+
+Instant
+=? インスタント
+
+Black & white
+=? 白黒
+
+NOVA recipes
+=? NOVAレシピ
+
+My LUTs
+= マイLUT
+
+Auto (camera)
+= オート(カメラ)
+
+AF Assist Light
+= AF補助光
+
+AF/AE Lock Hold
+= AF/AEロック維持
+
+Add/Delete Info.
+=? 情報追加/消去
+
+Aspect Ratio
+= 画像横縦比
+
+Auto Review
+= オートレビュー
+
+Beep
+= 電子音
+
+Blinking Highlights
+=? ハイライト表示
+
+Burst Shot Setting
+=? 連写設定
+
+Card Format
+= カードフォーマット
+
+Card/File
+= カード/ファイル
+
+Clock Set
+= 時計設定
+
+Color Space
+= 色空間
+
+Constant Preview
+=? 常時プレビュー
+
+Continuous AF
+= AF連続動作
+
+Delete Confirmation
+= 消去確認画面
+
+Dial Set.
+= ダイヤル設定
+
+Diffraction Compensation
+= 回折補正
+
+Expo.Meter
+= 露出メーター
+
+Exposure Comp. Reset
+= 露出補正リセット
+
+Exposure Mode
+= 動画露出設定
+
+Extended ISO
+= 拡張ISO感度
+
+Eye Sensor
+= アイセンサー
+
+File Number Reset
+= ファイル番号リセット
+
+Filter Settings
+= フィルター設定
+
+Firmware Version
+= ファームウェアバージョン
+
+Flash Setting
+= フラッシュ設定
+
+Flicker Decrease (Video)
+= フリッカー軽減(動画)
+
+Fn Button Set
+= Fnボタン設定
+
+Focus Mode
+= フォーカスモード
+
+Focus Peaking
+= ピーキング
+
+Focus/Shutter Priority
+= フォーカス/シャッター優先
+
+HDMI Connection
+= HDMI接続
+
+Half-Press Shutter
+=? シャッター半押し
+
+Histogram
+= ヒストグラム表示
+
+ISO Increments
+= ISO感度ステップ
+
+ISO Sensitivity (photo)
+= ISO感度(写真)
+
+Image Stabilizer
+= 手ブレ補正
+
+Lens / Others
+= レンズ/その他
+
+Level Gauge Adjust.
+= 水準器調整
+
+Live Cropping
+=? ライブクロップ
+
+MF Assist
+= MFアシスト
+
+MF Guide
+= MFガイド
+
+Menu Background
+= メニュー背景色
+
+Menu Information
+= メニューインフォメーション
+
+Menu Resume
+= メニュー位置メモリー
+
+Metering Mode
+= 測光モード
+
+Monitor / Display
+= モニター/表示
+
+Monitor / Display (Photo)
+= モニター/表示(写真)
+
+Monitor / Display (Video)
+= モニター/表示(動画)
+
+Monitor Backlight
+= モニターバックライト
+
+Monitor Frame Rate
+= モニターフレームレート
+
+Monitor Settings
+= モニター設定
+
+Monochrome Live View
+= モノクロライブビュー
+
+Photo Grid Line
+=? グリッドライン(写真)
+
+Photo Style
+= フォトスタイル
+
+Picture Mode in Rec.
+=? 撮影中の画質モード
+
+Picture Quality
+= 画質
+
+Picture Size
+= 記録画素数
+
+Picture Sort
+= 画像表示順
+
+Pinpoint AF Setting
+=? ピンポイントAF設定
+
+Pixel Refresh
+= ピクセルリフレッシュ
+
+Power Save Mode
+= 省電力モード
+
+Power Zoom Lens
+= パワーズームレンズ
+
+Protect
+= プロテクト
+
+Q.MENU Settings
+= Q.MENU設定
+
+Quick AF
+= クイックAF
+
+RAW Processing
+= RAW現像
+
+Rating
+= レーティング
+
+Rec Quality
+= 画質設定
+
+Rec. File Format
+=? 記録ファイル形式
+
+Red-Eye Removal
+= デジタル赤目補正
+
+Reset
+= リセット
+
+Resize
+= リサイズ
+
+Rotate
+= 画像回転
+
+Rotate Disp.
+= 縦位置自動回転
+
+Save to Custom Mode
+= カスタムモードに登録
+
+Self Timer
+= セルフタイマー
+
+Sensor Cleaning
+= センサークリーニング
+
+Shutter AF
+= シャッター半押しAF
+
+Shutter Delay
+= シャッターディレイ
+
+Silent Mode
+= サイレントモード
+
+Slide Show
+= スライドショー
+
+Sound Rec Level Adj.
+=? マイクレベル設定
+
+Sound Rec Level Disp.
+=? マイクレベル表示
+
+Stop Motion Video
+= コマ撮りアニメ作成
+
+Time Lapse Video
+= インターバル動画作成
+
+Time Lapse/Animation
+= インターバル/コマ撮り撮影
+
+Time Zone
+= タイムゾーン
+
+Touch Settings
+= タッチ設定
+
+Video Divide
+= 動画分割
+
+Viewfinder Settings
+=? ビューファインダー設定
+
+Vignetting Comp.
+=? 周辺減光補正
+
+Wind Cut
+= 風音低減
+
+Wind Noise Canceller
+= 風音キャンセラー
+
+i.Dynamic Range
+= iDレンジコントロール

@@ -21,7 +21,14 @@ static const lang_t LANGS[] = { {"", "Auto (camera)", "Auto (camera)"}, {"en", "
     {"sv", "Svenska", "Swedish"}, {"da", "Dansk", "Danish"}, {"nb", "Norsk", "Norwegian"}, {"fi", "Suomi", "Finnish"}, {"pl", "Polski", "Polish"},
     {"cs", "\xc4\x8c" "e\xc5\xa1tina", "Czech"}, {"hu", "Magyar", "Hungarian"}, {"ro", "Rom\xc3\xa2n\xc4\x83", "Romanian"}, {"tr", "T\xc3\xbcrk\xc3\xa7" "e", "Turkish"},
     {"ru", "\xd0\xa0\xd1\x83\xd1\x81\xd1\x81\xd0\xba\xd0\xb8\xd0\xb9", "Russian"}, {"uk", "\xd0\xa3\xd0\xba\xd1\x80\xd0\xb0\xd1\x97\xd0\xbd\xd1\x81\xd1\x8c\xd0\xba\xd0\xb0", "Ukrainian"},
-    {"el", "\xce\x95\xce\xbb\xce\xbb\xce\xb7\xce\xbd\xce\xb9\xce\xba\xce\xac", "Greek"} };
+    {"el", "\xce\x95\xce\xbb\xce\xbb\xce\xb7\xce\xbd\xce\xb9\xce\xba\xce\xac", "Greek"}
+#ifdef NOVA_G80
+    /* 22 Dec: only through Auto, and only while the camera's own Japanese font is loaded (natfont.c draws the kanji with it);
+     * past NOVA_LANG_MAX, so the Language row never offers it by hand */
+    , {"ja", "\xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e", "Japanese"}
+#define LANG_JA 20
+#endif
+    };
 #define NL (int)(sizeof LANGS / sizeof LANGS[0])
 /* camera language index (Setup > Language, 28 values; read from the firmware's string tables, see README) -> LANGS[] */
 static const signed char CAM[28] = { 1, 1, 3, 4, 5, 2, 1, 1, 17, 12, 13, 14, 7, 1, 1, 16, 6, 6, 1, 1, 4, 11, 9, 8, 19, 1, 1, 15 };
@@ -159,7 +166,16 @@ static int load(int li)                                 /* 0 = ok; English needs
     if (r) i18n_stats[1]++; else i18n_stats[0]++;
     gen_no++; return r;
 }
-int i18n_wanted(void) { int l = cfg.lang; if (l > 0 && l < NL) return l; int cam = nm_language(); return cam >= 0 && cam < 28 ? CAM[cam] : 1; }   /* the camera language byte 0x3c64e70 (natmenu.c) */
+int i18n_wanted(void)
+{
+    int l = cfg.lang; if (l > 0 && l <= NOVA_LANG_MAX && l < NL) return l;
+    int cam = nm_language();
+#ifdef LANG_JA
+    extern int natfont_ja(void);
+    if (cam == 0) return natfont_ja() ? LANG_JA : 1;
+#endif
+    return cam >= 0 && cam < 28 ? CAM[cam] : 1;
+}   /* the camera language byte 0x3c64e70 (natmenu.c) */
 int i18n_last_error;
 void i18n_tick(void)                                     /* NOVA's task: load the language when the wish changes */
 {
