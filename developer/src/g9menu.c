@@ -91,6 +91,9 @@ static const char *err_text(int r)
 static int once(int *st_, int (*fn)(void)) { if (*st_ == 1) *st_ = fn(); return *st_; }
 
 /* ------------------------------------------------------------------ 1+2: Auto ISO / min shutter / exposure offset */
+#ifdef NOVA_G80
+static int ae_eo_only;                                                   /* boot: the exposure offset alone */
+#endif
 static int ae_apply(void)
 {
     g9_ae_cfg c; p_memset(&c, 0, sizeof c);
@@ -100,6 +103,9 @@ static int ae_apply(void)
 #endif
     c.iso_lo_photo = ISOLO_V[cfg.g9_isolo]; c.iso_hi_photo = ISOHI_V[cfg.g9_isohi]; c.iso_hi_video = ISOHI_V[cfg.g9_isohiv];
     c.expo_ofs[0] = (signed char)cfg.g9_eo_multi; c.expo_ofs[1] = (signed char)cfg.g9_eo_centre; c.expo_ofs[2] = (signed char)cfg.g9_eo_spot;
+#ifdef NOVA_G80
+    if (ae_eo_only) { c.minss_photo = 0; c.minss_flash = 0; c.iso_lo_photo = 0; c.iso_hi_photo = 0; c.iso_hi_video = 0; }
+#endif
     int any = c.minss_photo || c.iso_lo_photo || c.iso_hi_photo || c.iso_hi_video || c.expo_ofs[0] || c.expo_ofs[1] || c.expo_ofs[2];
     if (!any) { if (ae_on) g9_ae_remove(); ae_on = 0; st("Auto ISO: camera defaults (all bytes restored)", 0); return 0; }
     int r = once(&ae_init, g9_ae_init);
@@ -359,7 +365,13 @@ void g9p_defaults(void)
 void g9p_tick(u32 now, int menu_open)
 {
     static u32 slow;
-    if (!booted) { booted = 1; if (cfg.g9_boot) { ae_apply(); night_apply(); fn_apply(); } }
+    if (!booted) { booted = 1; if (cfg.g9_boot) { ae_apply(); night_apply(); fn_apply(); }
+#ifdef NOVA_G80
+                   /* 22 Dec (owner): a saved exposure offset acts from power-on, whatever Apply at start-up says (the EXPO tag
+                    * shows it); Auto ISO limits, Night mode and NOVA Fn still follow that toggle */
+                   else if (cfg.g9_eo_multi || cfg.g9_eo_centre || cfg.g9_eo_spot) { ae_eo_only = 1; ae_apply(); ae_eo_only = 0; }
+#endif
+    }
     if (now - slow >= 150) { slow = now; if (night_on) g9_night_poll(); fn_keep_slots(); fn_keep(); }
     if (fn_seq != fn_seq_seen) {                             /* report Fn results from the UI task */
         fn_seq_seen = fn_seq;
