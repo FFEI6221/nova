@@ -1,0 +1,2301 @@
+# NOVA translation: Türkçe
+# Machine translation (22 Dec 2026), lines marked "=?"; camera menu names ("= ") from the G80 1.6 firmware string tables. Review by a native speaker welcome.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain).
+@code tr
+@name Türkçe
+@status needs-review
+
+Off
+= Kapalı
+
+Custom
+= Kişisel
+
+Contrast
+= Kontrast
+
+Low
+= Düşük
+
+Standard
+= Standart
+
+High
+= Yüksek
+
+On
+= Açık
+
+Synchro Scan
+= Senkron Tarama
+
+Preset
+= PRESET
+
+Audio
+= Ses
+
+Red
+= Kırmızı
+
+Green
+= Yeşil
+
+Auto
+= Otomatik
+
+Manual
+= Manuel
+
+Slow
+= Yavaş
+
+Normal
+= Normal
+
+Language
+= Dil
+
+Firmware
+= Yazılım
+
+Video
+= Hareketli görüntü
+
+Exposure
+= Pozlama
+
+Focus
+= Fokus
+
+Set
+= Ayarl
+
+Multi metering
+= Çoklu ölçüm
+
+Spot
+= Nokta
+
+Display
+= Görünüm
+
+Open
+= Aç
+
+Step
+= Adım
+
+Change
+= Değiştr
+
+Select
+= Seç
+
+V-Log L
+= V-Log L
+
+Cancel
+= İptal
+
+Add
+= Ekle
+
+Delete
+= Sil
+
+Flash
+= Flaş
+
+Lens
+= Lens
+
+Playback Mode
+= Oynatma modu
+
+Playback
+= Oynatma
+
+Photo
+= Foto
+
+Setup
+= Ayarlar
+
+Already registered
+= Zaten kayıtlı
+
+Yes
+= Evet
+
+No
+= Hayır
+
+Delete All
+= Tümünü sil
+
+Start
+= Başlat
+
+AF Assist Light
+= AF yardm ışığı
+
+AF/AE Lock Hold
+= AF/AE kilitli
+
+Aspect Ratio
+= En-boy oranı
+
+Auto Review
+= Oto izleme
+
+Beep
+= Bip
+
+Card Format
+= Formatlama
+
+Clock Set
+= Saat ayarı
+
+Color Space
+= Renk uzayı
+
+Constant Preview
+= Kontrast ön izle.
+
+Continuous AF
+= Sürekli AF
+
+Delete Confirmation
+= Silme Onaylama
+
+Dial Set.
+= KD ayarlandı
+
+Diffraction Compensation
+= Kırınım Telafisi
+
+Expo.Meter
+= Pozmetre
+
+Exposure Comp. Reset
+= Pozlama telafisi sıfırlm.
+
+Exposure Mode
+= Pozlama modu
+
+Extended ISO
+= Gelişmiş ISO
+
+Eye Sensor
+= Göz Sensörü
+
+Filter Settings
+= Filtre Ayarları
+
+Flicker Decrease (Video)
+= Gör. titr. azl.
+
+Fn Button Set
+= Fn tuş ayarı
+
+Focus Mode
+= Odak modu
+
+Focus Peaking
+= Fokus Vurgusu
+
+Focus/Shutter Priority
+= Fokus/Dekl. önceliği
+
+Half-Press Shutter
+= Yarım deklanşör
+
+Histogram
+= Histogram
+
+ISO Increments
+= ISO artışları
+
+Image Stabilizer
+= Optik sabitlm
+
+Level Gauge Adjust.
+= Seviye Ölçer Ayarı
+
+MF Assist
+= MF halkası
+
+MF Guide
+= MF kılavuzu
+
+Menu Background
+= Arka Plan Rengi
+
+Menu Information
+= Menü bilgisi
+
+Menu Resume
+= Menü yeniden başlat
+
+Metering Mode
+= Ölçüm modu
+
+Monochrome Live View
+= Siyh. Bey. Canlı Görntü
+
+Photo Style
+= Fotoğraf stili
+
+Picture Size
+= Resim boyutu
+
+Picture Sort
+= Resim Sıralama
+
+Pixel Refresh
+= Piksel yenile.
+
+Power Zoom Lens
+= Power zoom lens
+
+Protect
+= Koruma
+
+Quick AF
+= Hızlı AF
+
+RAW Processing
+= RAW İşleme
+
+Rec Quality
+= Kyt kalitesi
+
+Rec. File Format
+= Kayıt Formatı
+
+Red-Eye Removal
+= Kır.göz gidr
+
+Reset
+= Sıfırlama
+
+Resize
+= Boyutla
+
+Rotate
+= Döndür
+
+Rotate Disp.
+= Resmi dönd.
+
+Self Timer
+= Zamanlayıcı
+
+Sensor Cleaning
+= Snsr tmzliği
+
+Shutter AF
+= Deklanşör af
+
+Shutter Delay
+= Deklanşör Gecikmesi
+
+Silent Mode
+= Sessiz mod
+
+Slide Show
+= Slayt göst
+
+Sound Rec Level Adj.
+= Mik düzey aya.
+
+Sound Rec Level Disp.
+= Mik düzey gös.
+
+Stop Motion Video
+= Stop Motion Video
+
+Time Lapse Video
+= Zaman Ayarlı Video
+
+Time Lapse/Animation
+= Zaman Ayarlı/Animsyn
+
+Touch Settings
+= Dokunm. ayari
+
+Video Divide
+= Video bölme
+
+Vignetting Comp.
+= Gölge telafisi
+
+Wind Cut
+= Rüz sesi kes
+
+Wind Noise Canceller
+= Rüzgar Gürül. Giderici
+
+i.Dynamic Range
+= Akıllı dinamik
+
+NOVA settings reset
+=? NOVA ayarları sıfırlandı
+
+Copy NOVA to this card
+=? NOVA'yı bu karta kopyala
+
+From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format
+=? Bellekten: NOVA, ayarlarınız ve etkin film ile LUT. Diğer filmler için NOVA'yı koru: değişim/format gerekir
+
+Update NOVA on this card
+=? Bu karttaki NOVA'yı güncelle
+
+This card has an older NOVA. Replaces it with this one; the card keeps its settings and films
+=? Bu kartta eski bir NOVA var. Bununla değiştirir; kart ayarlarını ve filmlerini korur
+
+Custom tone
+=? Özel ton
+
+Camera default
+=? Kamera varsayılanı
+
+shadows
+=? gölgeler
+
+highlights
+=? parlak tonlar
+
+My looks
+=? Görünümlerim
+
+The camera's own curve for the selected Photo Style.
+=? Seçili Fotoğraf stili için kameranın kendi eğrisi.
+
+Active
+=? Etkin
+
+Not on card
+=? Kartta yok
+
+Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN
+=? Bu kartta yok: Araçlar > NOVA'yı koru: değişim/format kullanın veya NOVALUTS.BIN'i kopyalayın
+
+Look off
+=? Görünüm kapalı
+
+Could not load LUT
+=? LUT yüklenemedi
+
+LUT off
+=? LUT kapalı
+
+No NOVALUTS.BIN
+=? NOVALUTS.BIN yok
+
+Live LUT library
+=? Canlı LUT kütüphanesi
+
+No look
+=? Görünüm yok
+
+Camera curves and colour
+=? Kamera eğrileri ve renk
+
+Tone curve and colour response, set SET to switch on or off
+=? Ton eğrisi ve renk tepkisi, açıp kapatmak için SET
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+=? Karttaki LOOKnn.GXL dosyaları (tools/mklook.py)
+
+Look library
+=? Görünüm kütüphanesi
+
+No LUT
+=? LUT yok
+
+Switch the 3D LUT stage off
+=? 3D LUT aşamasını kapat
+
+SET loads it into the camera's 9x9x9 colour table
+=? SET, kameranın 9x9x9 renk tablosuna yükler
+
+Applied live to the viewfinder, photos and video
+=? Vizöre, fotoğraflara ve videoya canlı uygulanır
+
+S-curve around middle grey
+=? Orta gri çevresinde S eğrisi
+
+Shadows
+=? Gölgeler
+
+Open or deepen the dark tones
+=? Koyu tonları aç veya derinleştir
+
+Highlights
+=? Parlak tonlar
+
+Brighten or hold back the bright tones
+=? Parlak tonları aydınlat veya bastır
+
+Midtones
+=? Orta tonlar
+
+Overall brightness without moving black or white
+=? Siyahı ve beyazı oynatmadan genel parlaklık
+
+Black level
+=? Siyah seviyesi
+
+Raise the darkest output (matte look, video pedestal)
+=? En koyu çıkışı yükselt (mat görünüm, video pedestal)
+
+White level
+=? Beyaz seviyesi
+
+Lower the brightest output
+=? En parlak çıkışı düşür
+
+Tone tuner
+=? Ton ayarı
+
+Colour mixer
+=? Renk karıştırıcı
+
+bar = saturation, number = hue
+=? çubuk = doygunluk, sayı = renk tonu
+
+Rotates this colour band (units to be calibrated)
+=? Bu renk bandını döndürür (birimler kalibre edilecek)
+
+Reds
+=? Kırmızılar
+
+Oranges / skin
+=? Turuncular / ten
+
+Yellows
+=? Sarılar
+
+Greens
+=? Yeşiller
+
+Cyans
+=? Camgöbekleri
+
+Blues
+=? Maviler
+
+Violets
+=? Morlar
+
+Magentas
+=? Macentalar
+
+Hue per colour
+=? Renk başına ton
+
+Saturation of this colour band only
+=? Yalnızca bu renk bandının doygunluğu
+
+Skin tones live here
+=? Ten tonları burada
+
+Foliage
+=? Yapraklar
+
+Skies
+=? Gökyüzü
+
+Shift each band towards its neighbours
+=? Her bandı komşularına doğru kaydır
+
+No film variants
+=? Film varyantı yok
+
+Only one scan
+=? Yalnızca bir tarama
+
+Canonical
+=? Orijinal
+
+Film default
+=? Film varsayılanı
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage, in colour. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Yalnızca JPEG fotoğraflar (RAW etkilenmez), kameranın Rough Monochrome gren aşamasından renkli geçer. Önce tek çekim deneyin: uzun seriler bunu atlayabilir; Exif Rough Monochrome yazabilir
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Yalnızca JPEG fotoğraflar (RAW etkilenmez), kameranın Rough Monochrome gren aşamasından geçer; Lumix türünde çıktının yerine NOVA'nın Lumix greni gelir. Önce tek çekim deneyin: uzun seriler bunu atlayabilir; Exif Rough Monochrome yazabilir
+
+Rough
+=? Kaba
+
+Photo Styles
+=? Fotoğraf stilleri
+
+Cinelike D / V in Photo Style
+=? Fotoğraf stilinde Cinelike D / V
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+=? Yazılımın gizli 8 ve 9 numaralı stilleri, kameranın kendi menüsünde
+
+L.Monochrome D in Photo Style
+=? Fotoğraf stilinde L.Monochrome D
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+=? Kameranın L.Monochrome stili Panasonic'in L.Monochrome D eğrisini alır; adı L.Monochrome kalır
+
+Looks
+=? Görünümler
+
+Look
+=? Görünüm
+
+Film stocks (3D LUT films), cinema and camera looks
+=? Film stokları (3D LUT filmleri), sinema ve kamera görünümleri
+
+Live LUT
+=? Canlı LUT
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+=? Kameranın kendi renk aşamasında 3D LUT: film stokları, sahte renk
+
+Strength
+=? Yoğunluk
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+=? Film: 3D LUT'u nötr (0) / tam film (100) arasında karıştırır. Diğer görünümler: kamera eğrisinden görünüme
+
+Film variant
+=? Film varyantı
+
+Other scans of the same stock in the film LUT collection
+=? Film LUT koleksiyonunda aynı stokun diğer taramaları
+
+Film WB
+=? Film BD
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+=? Otomatik BD iptal etmesin diye her filmin karakteristik beyaz dengesi kaymasını (sıcaklık / ton) LUT'tan önce uygula
+
+WB warmth
+=? BD sıcaklığı
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+=? Film LUT'undan önce amber (+) veya mavi (-) beyaz dengesi kayması. Canlı ayar için Göz at (DISP.)
+
+WB tint
+=? BD ton kayması
+
+Green (+) or magenta (-) white balance shift before the film LUT
+=? Film LUT'undan önce yeşil (+) veya macenta (-) beyaz dengesi kayması
+
+Contrast, shadows, highlights and levels on any style
+=? Her stilde kontrast, gölgeler, parlak tonlar ve seviyeler
+
+Saturation and hue for eight colour bands
+=? Sekiz renk bandı için doygunluk ve renk tonu
+
+Grain and texture
+=? Gren ve doku
+
+Grain (photos)
+=? Gren (fotoğraf)
+
+Grain type
+=? Gren türü
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix: Panasonic'in Gren Efekti NOVA tarafından hesaplanır (ince, orta ton greni, yalnızca luma), JPEG başına ~0.7-1.1 s ekler (tahmini). Seri çekimler ve aralığı 1.5 s'den kısa çekimler bunun yerine Kaba alır. Kamerada henüz denenmedi
+
+Texture (video / live)
+=? Doku (video / canlı)
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? Film greni değil: daha az gürültü azaltma, daha fazla detay; sensörün kendi gürültüsü görünür (yüksek ISO'da daha güçlü). LCD'de hafif: dosyada değerlendirin
+
+Options
+=? Seçenekler
+
+Look colour
+=? Görünüm rengi
+
+Also apply the look's colour response, not only its tone
+=? Görünümün yalnızca tonunu değil, renk tepkisini de uygula
+
+Apply instantly
+=? Anında uygula
+
+Write tone and saturation into every frame (image-engine hook)
+=? Ton ve doygunluğu her kareye yaz (görüntü motoru kancası)
+
+Camera (100)
+=? Kamera (100)
+
+Native-like
+=? Kamera gibi
+
+Camera menu
+=? Kamera menüsü
+
+24.00p (crop)
+=? 24.00p (kırpma)
+
+23.98p full width
+=? 23.98p tam genişlik
+
+24.00p full width
+=? 24.00p tam genişlik
+
+50 Hz mains
+=? 50 Hz şebeke
+
+60 Hz mains
+=? 60 Hz şebeke
+
+Camera
+=? Kamera
+
+Angle
+=? Açı
+
+Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. 
+=? Yaratıcı Video S / M: deklanşör 1/frekans, böylece ışıklar ve ekranlar bant yapmaz; kamera kendi Tv değerini göstermeye devam eder. 
+
+50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there
+=? 50 Hz şebeke (AB): 100 veya 50 Hz. 60 Hz şebeke (ABD): 120 veya 60 Hz. 1080 30p / 60p en fazla 1/60 pozlar: orada 100 veya 120 Hz kullanın
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? Yaratıcı Video modu: ekran ve ışıklardaki bantlanmayı gidermek için deklanşör 1/frekans; kamera Tv değerini göstermeye devam eder
+
+25p / 50p: not offered for this camera's region
+=? 25p / 50p: bu kameranın bölgesinde sunulmuyor
+
+Switch the camera off and on to apply
+=? Uygulamak için kamerayı kapatıp açın
+
+Remove 29:59 limit
+=? 29:59 sınırını kaldır
+
+Patches the limit check in RAM; reverts at power cycle
+=? Sınır kontrolünü RAM'de yamalar; kapatıp açınca geri döner
+
+Hidden quality
+=? Gizli kalite
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? Gizli kodlayıcı modları (MP4). Sorunsuz kaydeder; klipler bilgisayarda oynar, kamerada oynamaz. Kapatmadan önce Kamera menüsü'ne geri alın
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? 4K 24p ve open gate dahil 4K modları: kodlayıcı hedefi yükseltildi; V60+ kart gerekir. Deneysel: kaydı durdurabilir veya engelleyebilir (o zaman Kamera seçin veya pili çıkarın). Her açılışta Kamera
+
+Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
+=? Daha yüksek 4K video. 24p'de 4:3 3328x2496 (Kırpma veya Tam Sensör) ve 25/30p (Tam Sensör). 30p'de 3:2 3504x2336 (Kırpma). Kare hızı Kyt kalitesi 4K (MP4)'ten; kameranın En-boy oranı ayarı yok sayılır. Yeni klipler kamerada da oynatılır
+
+Image Area
+=? Görüntü alanı
+
+Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
+=? Kırpma: aşırı örneklenmiş, 4K detay (24p'de 4:3 1.11x, 30p'de 3:2 1.21x). Tam Sensör 2.3K: tüm sensör, her 2. piksel, FHD'den biraz daha fazla detay, 4K'ya büyütülür. Otomatik: mümkünse Kırpma, değilse Tam Sensör 2.3K. Open Gate Kapalı iken etkisiz
+
+Open gate tag
+=? Open gate etiketi
+
+Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle
+=? Canlı görüntüde sol üstte GATE etiketi: en-boy ve 2.3K veya kırpma faktörü. Duraklatıldı: çerçeveli etiket ve 3 s ortada neden
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+=? Kyt kalitesi 4K 24p + En-boy oranı 4:3: tam sensör yüksekliğinden 3328x2496 24p (kırpma 1.11). 4K Foto ile olmaz
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+=? Önce Kyt kalitesi 4K 24p seçin. 24.00p kırpma veya 23.98/24.00p tam genişlik (En-boy oranı 16:9). Open gate / Gizli kalite ile olmaz
+
+Frame rates
+=? Kare hızları
+
++ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p
+=? + 25p / 50p, yeniden başlatınca Kyt kalitesi'ne PAL modlarını ekler. Sonra NOVA Installer için DISPLAY + AF/AE LOCK + RIGHT ile başlatma (kadran P'de), NOVA Webcam için 30p / 60p gerekir
+
+Ultraviolet
+=? Ultraviyole
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? Yalnızca tam sensör open gate: mor bir rüya görünümü için sensörün renk fazını değiştirir
+
+Shutter
+=? Deklanşör
+
+Shutter mode
+=? Deklanşör modu
+
+Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180° = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed
+=? Kamera: kameranın kendi deklanşörü. Açı: NOVA her kare hızında bir deklanşör açısı tutar (180° = karenin yarısı açık, film görünümü; yalnızca MP4). Synchro Scan: ekranlar ve LED duvarlar için tam bir deklanşör frekansı. Yaratıcı Video S / M; kamera en yakın standart hızı göstermeye devam eder
+
+Shutter angle
+=? Deklanşör açısı
+
+Angle mode. 180°: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8°: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)
+=? Açı modu. 180°: deklanşör karenin yarısı açık (25p'de 1/50, 50p'de 1/100). 172.8°: 24p'de 1/50. Arka kadran açılar arasında adım atar (kayıtta kilitli). Titremesiz açıkken en yakın titremesiz açı kullanılır (parantez içinde)
+
+One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure
+=? Olağan frekanslara tek adım. 50 Hz şebeke (AB): 100 Hz veya 4K 24p / 25p'de 50 Hz. 60 Hz şebeke (ABD): 120 Hz veya 60 Hz. Yumuşak ISO ile deklanşör göstergesi 1/frekansta kalır ve Telafi kadranı pozlamayı ayarlar
+
+Frequency
+=? Frekans
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+=? 0.1 Hz adımlar. Görüntüyü izlerken ayarlamak için Göz at (DISP.) ve kadranı çevirin
+
+Flicker-safe
+=? Titremesiz
+
+Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel
+=? Şebekeniz: ışıklar bunun iki katında titrer. Açı: en yakın titremesiz açı. Synchro Scan: Kapalı = arka kadran 1/frekansta kalır; 50 / 60 Hz şebeke = arka kadran hiç titremeyen deklanşör hızları arasında adım atar: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Avrupa, Asya'nın çoğu, Afrika, Avustralya, Güney Amerika'nın çoğu, doğu Japonya. 60 Hz: Kuzey Amerika, Brezilya, Kore, Tayvan, Filipinler, batı Japonya. Arka'ya ayarlı Telafi kadranı ön kadrana geçer
+
+Auto level control off
+=? Otomatik seviye kontrolü kapalı
+
+Fixed microphone gain: no pumping, but watch for clipping
+=? Sabit mikrofon kazancı: pompalama yok, ama kırpılmaya dikkat edin
+
+Black
+=? Siyah
+
+White
+=? Beyaz
+
+Blue
+=? Mavi
+
+Grey
+=? Gri
+
+90% (action)
+=? %90 (aksiyon)
+
+80% (title)
+=? %80 (başlık)
+
+Frame guide
+=? Kadraj kılavuzu
+
+Cinema and social-format frame lines over live view
+=? Canlı görüntü üzerinde sinema ve sosyal medya kadraj çizgileri
+
+Guide colour
+=? Kılavuz rengi
+
+Colour of the frame guide and safe-area lines
+=? Kadraj kılavuzu ve güvenli alan çizgilerinin rengi
+
+Outside the frame
+=? Kadraj dışı
+
+Darkens the area the frame guide crops away, under the camera's icons
+=? Kadraj kılavuzunun kestiği alanı kameranın simgelerinin altında karartır
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+=? Kadraj kılavuzunun kestiği alanı karartır. Kamera bilgisini örtecek karolar orada boşluk bırakır
+
+Safe area
+=? Güvenli alan
+
+Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker
+=? Yayın güvenli alan çerçevesi. Kadraj kılavuzu açıkken o çerçevenin içinde durur (16:9 + 9:16: 16:9'un içinde). Üçte birler ve merkez işareti için kameranın Kılavuz Çizgisi / Merkez İşareti'ni kullanın
+
+Fast
+=? Hızlı
+
+Very fast
+=? Çok hızlı
+
+Reversed
+=? Ters
+
+Rear
+=? Arka
+
+Front
+=? Ön
+
+Exposure comp. in M
+=? M'de pozlama telafisi
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+=? Kameranın kendi pozlama telafisinin M'de çalışmasını sağlar (Oto ISO ile kullanışlı)
+
+Smooth ISO (Creative Video M)
+=? Yumuşak ISO (Yaratıcı Video M)
+
+Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400); the NOVA readout shows the real ISO, the camera's ISO stays your setting. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. EC wheel sets the EC (1/3 EV a click); with Synchro Scan on the shutter display stays at 1/hz
+=? Otomatik: NOVA pozlamayı korumak için kazancı küçük adımlarla değiştirir (ISO 200'den ISO Oto maks. (video) değerine, en fazla 6400); NOVA göstergesi gerçek ISO'yu gösterir, kameranın ISO'su sizin ayarınız kalır. Manuel: ISO'nuz artı pozlama telafisi, her tık sıçrama yerine yumuşak bir geçiş. M'de pozlama telafisi telafiyi ayarlar. Telafi kadranı telafiyi ayarlar (tık başına 1/3 EV); Synchro Scan açıkken deklanşör göstergesi 1/hz'de kalır
+
+EC wheel
+=? Telafi kadranı
+
+Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal
+=? Yumuşak ISO çalışırken hangi kadranın pozlama telafisi olduğu (tık başına 1/3 EV). Arka: deklanşör olduğu yerde kalır. Ön: diyafram kalır (lens halkasını kullanın veya değiştirmek için Kapalı seçin). Synchro Scan açıkken de. Yumuşak ISO olmadan kadranlar normal çalışır
+
+EC wheel direction
+=? Telafi kadranı yönü
+
+Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens
+=? Normal: sağa çevirmek karartır, daha hızlı deklanşör veya daha küçük diyafram gibi. Ters: sağa çevirmek aydınlatır
+
+EC wheel range
+=? Telafi kadranı aralığı
+
+How far the EC wheel goes either way
+=? Telafi kadranının her iki yönde ne kadar gittiği
+
+Auto transition speed
+=? Otomatik geçiş hızı
+
+Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more
+=? Yumuşak ISO Otomatik: ISO'nun ışık değişimini ne kadar hızlı izlediği. Yavaş en yumuşağıdır; Çok hızlı saniyede yaklaşık 2 EV izler (30p) ve değişimi daha çok gösterebilir
+
+Manual transition time
+=? Manuel geçiş süresi
+
+Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve
+=? Yumuşak ISO Manuel: bir pozlama değişiminin ne kadar sürdüğü (sinema kameralarındaki AE geçiş hızı gibi yumuşak başlangıç ve bitiş). Geçiş sırasındaki tıklar aynı eğriye katılır
+
+Stock
+=? Orijinal
+
+S9 colours
+=? S9 renkleri
+
++ flat images
+=? + düz görseller
+
++ black background
+=? + siyah arka plan
+
++ typeface
+=? + yazı tipi
+
+Full S9 (rows)
+=? Tam S9 (satırlar)
+
+Lumix yellow
+=? Lumix sarısı
+
+Leica red
+=? Leica kırmızısı
+
+Teal
+=? Petrol mavisi
+
+Hold MENU
+=? MENU basılı tut
+
+Hold DISP.
+=? DISP. basılı tut
+
+Hold Fn1
+=? Fn1 basılı tut
+
+Screen
+=? Ekran
+
+LED + Screen
+=? LED + Ekran
+
+Yellow (S9)
+=? Sarı (S9)
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? Otomatik, kameranın dilini izler. Çeviriler karttaki NOVALANG.BIN'den gelir; o olmadan NOVA İngilizce kalır
+
+Menu style
+=? Menü stili
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+=? Lumix S9: kısa MENU basışı kamera ayarları ve NOVA için tek bir S9 tarzı menü açar; MENU basılı tutmak yine bu NOVA menüsünü açar
+
+S9 menu guide line
+=? S9 menü kılavuz satırı
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+=? S9 menüsünün altındaki yazılım tuşları (kapalı = tam S9 satır aralığı)
+
+S9 selection colour
+=? S9 seçim rengi
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+=? S9 kılavuz görsellerindeki gibi sarı (varsayılan) veya gerçek S9 ekranının amber rengi
+
+Accent colour
+=? Vurgu rengi
+
+Open NOVA with
+=? NOVA'yı açma tuşu
+
+A short press keeps its normal camera function
+=? Kısa basış normal kamera işlevini korur
+
+Status chip in live view
+=? Canlı görüntüde durum etiketi
+
+Shows the active look while shooting
+=? Çekim sırasında etkin görünümü gösterir
+
+HUD style
+=? HUD stili
+
+Nova: NOVA's pills and tags. Native-like: one column of white LOOK / LUT / GATE / SYNC tags at the left, like the camera's ISO tag
+=? Nova: NOVA'nın hap ve etiketleri. Kamera gibi: solda tek sütun beyaz LOOK / LUT / GATE / SYNC etiketleri, kameranın ISO etiketi gibi
+
+Start-up indicator
+=? Başlangıç göstergesi
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? NOVA'nın başladığını ve ne zaman hazır olduğunu gösterir, sonra kendiliğinden kaybolur: ekranda bir etiket ve / veya kameranın lambası
+
+Touch control
+=? Dokunmatik kontrol
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+=? Varsayılan olarak açık: bir satıra dokunun, kaydırmak için sürükleyin, geri gitmek için sol kenardan kaydırın. Kapalı: NOVA menüleri dokunmaları yok sayar (menü açıkken panel yine de kameraya hiç ulaşmaz)
+
+Camera UI
+=? Kamera arayüzü
+
+Camera menu theme
+=? Kamera menü teması
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+=? Kameranın kendi menülerini yeni Lumix gövdeleri gibi biçimlendirir; her seviye bir parça ekler
+
+Red frame while recording
+=? Kayıtta kırmızı çerçeve
+
+As on recent Lumix bodies
+=? Yeni Lumix gövdelerindeki gibi
+
+Screenshot
+=? Ekran görüntüsü
+
+Save the screen overlay to the card as a BMP
+=? Ekran katmanını karta BMP olarak kaydet
+
+NOVA settings
+=? NOVA ayarları
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+=? Karttaki NOVA.CFG'ye otomatik kaydedilir (değişiklikten kısa süre sonra, menü kapanınca) ve açılışta okunur
+
+Reset NOVA settings
+=? NOVA ayarlarını sıfırla
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+=? Tüm NOVA ayarları varsayılana döner ve kapanır; NOVA.CFG'yi siler
+
+NOVA on this card
+=? Bu karttaki NOVA
+
+Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched
+=? Eksik: NOVA'yı, yükleyicisini, ayarları ve etkin film ile LUT'u bu karta kopyalar. Eski: bu NOVA ile değiştirir, kart ayarlarını ve filmlerini korur. Karttaki daha yeni bir NOVA'ya asla dokunulmaz
+
+Keep NOVA for swap/format
+=? NOVA'yı koru: değişim/format
+
+Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back
+=? Formatlamaz. NOVA'nın filmlerini, dillerini ve temalarını, ayrıca LUT, görünüm ve kamera ayar dosyalarınızı bellekte tutar; kart değişimi veya formattan sonra geri gelirler
+
+USB webcam
+=? USB web kamerası
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+=? Kamera görüntüsünü USB üzerinden PC'deki GX80 Webcam uygulamasına aktarır
+
+Webcam: camera HUD (experimental)
+=? Web kamerası: kamera HUD (deneysel)
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+=? Kameranın HDMI ekran bilgisini web kamerası görüntüsüne ekler. Deneysel: yayını birkaç saniye sonra durdurabilir. Kararlı mod HUD'suz moddur
+
+Runs from the SD card, in RAM only. Battery out = gone.
+=? SD karttan, yalnızca RAM'de çalışır. Pil çıkarılınca silinir.
+
+Shutter count
+=? Deklanşör sayısı
+
+Releases counted by the camera since it was made
+=? Kameranın üretildiğinden beri saydığı çekimler
+
+Overlays
+=? Katmanlar
+
+Interface
+=? Arayüz
+
+Tools
+=? Araçlar
+
+About
+=? Hakkında
+
+None
+=? Yok
+
+AF point scope
+=? AF noktası büyüteci
+
+Night mode
+=? Gece modu
+
+WB: AWB
+=? BD: AWB
+
+WB: Daylight
+=? BD: Gün ışığı
+
+WB: Cloudy
+=? BD: Bulutlu
+
+WB: Shade
+=? BD: Gölge
+
+WB: Incandescent
+=? BD: Akkor
+
+WB: Flash
+=? BD: Flaş
+
+WB: White set 1
+=? BD: Beyaz ayar 1
+
+WB: White set 2
+=? BD: Beyaz ayar 2
+
+WB: White set 3
+=? BD: Beyaz ayar 3
+
+WB: White set 4
+=? BD: Beyaz ayar 4
+
+WB: Colour temp.
+=? BD: Renk sıc.
+
+Style: Standard
+=? Stil: Standart
+
+Style: Vivid
+=? Stil: Canlı
+
+Style: Natural
+=? Stil: Doğal
+
+Style: Monochrome
+=? Stil: Monokrom
+
+Style: L.Monochrome
+=? Stil: L.Monochrome
+
+Style: Scenery
+=? Stil: Manzara
+
+Style: Portrait
+=? Stil: Portre
+
+Style: Custom
+=? Stil: Kişisel
+
+Style: Cinelike D
+=? Stil: Cinelike D
+
+Style: Cinelike V
+=? Stil: Cinelike V
+
+Video record
+=? Video kaydı
+
+Rec / playback switch
+=? Kayıt / oynatma geçişi
+
+Operation lock
+=? İşlem kilidi
+
+Open NOVA
+=? NOVA'yı aç
+
+False colour
+=? Sahte renk
+
+firmware bytes differ (v1.2 only)
+=? yazılım baytları farklı (yalnızca v1.2)
+
+not possible now
+=? şu an mümkün değil
+
+invalid combination
+=? geçersiz kombinasyon
+
+card error
+=? kart hatası
+
+no valid file
+=? geçerli dosya yok
+
+file from another camera / firmware
+=? başka kamera / yazılımdan dosya
+
+file length wrong
+=? dosya uzunluğu yanlış
+
+file damaged (CRC)
+=? dosya hasarlı (CRC)
+
+a value out of range
+=? bir değer aralık dışında
+
+leave the C mode first
+=? önce C modundan çıkın
+
+check failed, rolled back
+=? kontrol başarısız, geri alındı
+
+Auto ISO: camera defaults (all bytes restored)
+=? Oto ISO: kamera varsayılanları (tüm baytlar geri yüklendi)
+
+Auto ISO: 
+=? Oto ISO: 
+
+Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)
+=? Oto ISO sınırları ayarlandı (kameranın kendi ISO üst sınırını AUTO'da bırakın)
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+=? Oto ISO sınırları ayarlandı (kameranın ISO sınır ayarı OFF olmalı)
+
+Night mode off
+=? Gece modu kapalı
+
+Night mode: 
+=? Gece modu: 
+
+Night mode: monitor + LVF
+=? Gece modu: monitör + LVF
+
+Night mode: monitor
+=? Gece modu: monitör
+
+Night mode: LVF
+=? Gece modu: LVF
+
+NOVA Fn: Fn hook site differs
+=? NOVA Fn: Fn kanca noktası farklı
+
+NOVA Fn: that button is already used by NOVA
+=? NOVA Fn: bu tuş zaten NOVA tarafından kullanılıyor
+
+NOVA Fn: that button holds no camera function
+=? NOVA Fn: bu tuşta kamera işlevi yok
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+=? NOVA Fn etkin (kapanana kadar; kamera Fn ayarları değişmedi)
+
+NOVA Fn: no button assigned
+=? NOVA Fn: tuş atanmadı
+
+Not applied
+=? Uygulanmadı
+
+Saved, not applied: change a row
+=? Kaydedildi, uygulanmadı: bir satırı değiştirin
+
+No button assigned
+=? Tuş atanmadı
+
+, operation lock ON
+=? , işlem kilidi AÇIK
+
+Button map
+=? Tuş haritası
+
+no button
+=? tuş yok
+
+Camera Fn settings stay as
+=? Kamera Fn ayarları olduğu
+
+they are; the button is back
+=? gibi kalır; tuş, kamera
+
+at power-off or when Off.
+=? kapanınca veya Kapalı'da döner.
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+=? Çoklu ölçümde ölçülen pozlamaya eklenir (+ = daha parlak); pozlama telafisi yine üstüne eklenir
+
+Centre weighted
+=? Merkez ağırlıklı
+
+Offset for centre-weighted metering
+=? Merkez ağırlıklı ölçüm için ofset
+
+Offset for spot metering
+=? Nokta ölçüm için ofset
+
+Exposure offset adjust
+=? Pozlama ofseti ayarı
+
+Per metering mode, like newer Lumix cameras
+=? Ölçüm modu başına, yeni Lumix kameralar gibi
+
+Monitor in red
+=? Monitör kırmızı
+
+Rear monitor: live view and camera info shown in red
+=? Arka monitör: canlı görüntü ve kamera bilgisi kırmızı gösterilir
+
+Monitor level
+=? Monitör seviyesi
+
+Red brightness 1 (dim) .. 5 (full)
+=? Kırmızı parlaklık 1 (loş) .. 5 (tam)
+
+LVF in red
+=? LVF kırmızı
+
+Viewfinder in red (switches with the eye sensor by itself)
+=? Vizör kırmızı (Göz Sensörü ile kendiliğinden geçer)
+
+LVF level
+=? LVF seviyesi
+
+Brightness to red
+=? Parlaklıktan kırmızıya
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+=? Açık: tüm görüntü kırmızı parlaklık olarak (mavi ve yeşil görünür kalır). Kapalı: yalnızca kırmızı kanal
+
+Also as an Fn function (NOVA Fn)
+=? Fn işlevi olarak da (NOVA Fn)
+
+Camera (MF assist)
+=? Kamera (MF yardımı)
+
+Toggle
+=? Aç/kapat
+
+Hold (Fn1 / Fn2)
+=? Basılı tut (Fn1 / Fn2)
+
+Camera setting
+=? Kamera ayarı
+
+Full
+=? Tam
+
+Magnification
+=? Büyütme
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+=? Büyüteç açıkken büyütme; kapanınca kameranın MF yardımı değeri geri gelir
+
+Button behaviour
+=? Tuş davranışı
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+=? Aç/kapat: basış açar, sonraki basış kapatır. Basılı tut: basılıyken açık (yalnızca Fn1 / Fn2'de)
+
+Full screen or picture-in-picture
+=? Tam ekran veya resim içinde resim
+
+Also in AFS without AF lock
+=? AF kilidi olmadan AFS'de de
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? Denenmedi: büyüteci AFS'de yarım basmadan açar. İlk testlerde kapalı bırakın
+
+Works in MF, or AFS with AF+MF on while AF is locked
+=? MF'de veya AF+MF açıkken AF kilitliyse AFS'de çalışır
+
+NOVA Fn A: button
+=? NOVA Fn A: tuş
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+=? A işlevini çalıştıran kamera Fn tuşu (NOVA'yı açan değil)
+
+NOVA Fn A: function
+=? NOVA Fn A: işlev
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+=? O tuşun ne yaptığı. NOVA'yı aç = NOVA menüsü (S9 stili: NOVA sekmesi)
+
+NOVA Fn B: button
+=? NOVA Fn B: tuş
+
+A second button with its own function
+=? Kendi işlevi olan ikinci bir tuş
+
+NOVA Fn B: function
+=? NOVA Fn B: işlev
+
+State
+=? Durum
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+=? Atamalar NOVA.CFG'de tutulur; kamera ayarlarına hiçbir şey yazılmaz
+
+Apply at start-up
+=? Açılışta uygula
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+=? Kapalı (varsayılan): bu sayfanın işlevleri yalnızca satırlarından birini değiştirdiğinizde kurulur. Açık: her açılışta
+
+Lock cursor keys
+=? İmleç tuşlarını kilitle
+
+What the Operation lock function blocks; press the same Fn again to unlock
+=? İşlem kilidi işlevinin neyi engellediği; açmak için aynı Fn'ye tekrar basın
+
+Lock dials
+=? Kadranları kilitle
+
+Both dials and the dial press
+=? Her iki kadran ve kadran basışı
+
+Lock DISP.
+=? DISP. kilitle
+
+WB / style while recording
+=? Kayıtta BD / stil
+
+Allow the one-press WB and Photo Style functions during video recording
+=? Video kaydı sırasında tek basışla BD ve Fotoğraf stili işlevlerine izin ver
+
+Which camera Fn button runs which NOVA function
+=? Hangi kamera Fn tuşunun hangi NOVA işlevini çalıştırdığı
+
+Saved 
+=? Kaydedildi 
+
+Save failed: 
+=? Kayıt başarısız: 
+
+File OK
+=? Dosya tamam
+
+File: 
+=? Dosya: 
+
+File cleared
+=? Dosya silindi
+
+Delete failed: 
+=? Silme başarısız: 
+
+Include C1-C3 slots
+=? C1-C3 yuvalarını dahil et
+
+Also save the custom-mode slots
+=? Kişisel mod yuvalarını da kaydet
+
+Auto save + reload
+=? Oto kaydet + yükle
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Kamera ayarları değişince bu dosyaya kaydeder (kayıt sırasında asla) ve NOVA başlarken yükler
+
+Save to card
+=? Karta kaydet
+
+Reads the camera's settings (no change to the camera) and writes the file
+=? Kameranın ayarlarını okur (kamerada değişiklik yok) ve dosyayı yazar
+
+Check file
+=? Dosyayı denetle
+
+Validates CRC, camera model, firmware and every value, without changing anything
+=? Hiçbir şeyi değiştirmeden CRC, kamera modeli, yazılım ve her değeri doğrular
+
+Delete file
+=? Dosyayı sil
+
+Overwrites the file with an invalid header
+=? Dosyanın üzerine geçersiz bir başlık yazar
+
+Last result
+=? Son sonuç
+
+Result of the last action
+=? Son işlemin sonucu
+
+Camera settings
+=? Kamera ayarları
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+=? Çekim ayarları + Fotoğraf stili satırları; asla kalibrasyon, bölge veya sayaçlar değil
+
+Fn: not possible in this mode
+=? Fn: bu modda mümkün değil
+
+Fn: refused
+=? Fn: reddedildi
+
+Auto ISO
+=? Oto ISO
+
+Min. shutter speed
+=? Min. deklanşör hızı
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+=? Oto ISO ile P / A fotoğraf: ISO yükselmeden önceki en yavaş deklanşör (AUTO = kamera: 1/60, 60 mm üstünde 1/f). Kameranın ISO sınır ayarı OFF olmalı
+
+ISO Auto min. (photo)
+=? ISO Oto min. (foto)
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+=? ISO Oto alt sınırı: Oto ISO'nun fotoğraflarda kullandığı en düşük ISO (kamera: 200; 100/125/160 = genişletilmiş düşük ISO)
+
+ISO Auto max. (photo)
+=? ISO Oto maks. (foto)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+=? ISO Oto üst sınırı: fotoğraflar için en yüksek ISO (kamera: 3200). Kameranın ISO sınır ayarı OFF olmalı, yoksa bunu geçersiz kılar
+
+ISO Auto max. (video)
+=? ISO Oto maks. (video)
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+=? Video için ISO Oto üst sınırı (Yaratıcı Video) (i.ISO tavanını da taşır). Video alt sınırı yok: güvenle taşınamıyor
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+=? Ölçüm modu başına, +-1 EV'ye kadar 1/6 EV adımlarla, pozlama telafisinin üstüne
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+=? Fn basışında AF alanını büyütür (MF veya AF kilitliyken AFS + AF+MF). Arayüz > NOVA Fn'de atayın
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+=? Gözlerinizin karanlığa uyumunu korumak için monitör ve vizör kırmızı; monitör ve LVF için ayrı
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+=? Bir kamera Fn tuşuna NOVA işlevi atayın (tek basış BD / stil, AF büyüteci, gece modu, NOVA'yı aç ...)
+
+Save / restore camera settings
+=? Kamera ayarlarını kaydet / geri yükle
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+=? Kamera ayarlarını karttaki bir dosyaya (NOVACSnn.BIN) yazar ve denetler
+
+Camera style
+=? Kamera stili
+
+Film Simulation
+=? Film Simülasyonu
+
+Recording limits, hidden bitrates, audio
+=? Kayıt sınırları, gizli bit hızları, ses
+
+Exposure & Focus
+=? Pozlama ve Fokus
+
+Exposure in M, Auto ISO, AF point scope
+=? M'de pozlama, Oto ISO, AF noktası büyüteci
+
+Frame guides and safe area
+=? Kadraj kılavuzları ve güvenli alan
+
+How NOVA looks, opens and behaves
+=? NOVA'nın görünüşü, açılışı ve davranışı
+
+Settings file, USB webcam, camera settings
+=? Ayar dosyası, USB web kamerası, kamera ayarları
+
+Version, firmware and this camera
+=? Sürüm, yazılım ve bu kamera
+
+Fine-tune
+=? İnce ayar
+
+Strength, tone and colour on top of the film
+=? Film üstüne yoğunluk, ton ve renk
+
+Formula
+=? Reçete
+
+Opacity
+=? Opaklık
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+=? %0 = yalnızca taban (kamera stili veya düz V-Log L), %100 = tam LUT
+
+Not available yet: still being researched
+=? Henüz yok: hâlâ araştırılıyor
+
+restore default
+=? varsayılana dön
+
+Live LUT off
+=? Canlı LUT kapalı
+
+Base V-Log L: the LUT gets V-Log input
+=? Taban V-Log L: LUT V-Log girişi alır
+
+Base camera style: on top of the Photo Style
+=? Taban kamera stili: Fotoğraf stilinin üstünde
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+=? Yerleşik LUT'lar Rec.709 LUT'larıdır: taban kamera stili
+
+Film unloaded: camera style
+=? Film çıkarıldı: kamera stili
+
+Loaded
+=? Yüklendi
+
+Last section
+=? Son bölüm
+
+First section
+=? İlk bölüm
+
+Choose
+=? Seç
+
+Run…
+=? Çalıştır…
+
+Run
+=? Çalıştır
+
+Sensor 
+=? Sensör 
+
+, every 2nd pixel
+=? , her 2. piksel
+
+Detail 
+=? Detay 
+
+File 
+=? Dosya 
+
+ upscaled
+=?  büyütülmüş
+
+ to 
+=?  .. 
+
+Back
+=? Geri
+
+Peek
+=? Göz at
+
+ loaded
+=?  yüklendi
+
+ films on the shelf
+=?  film rafta
+
+Off  ·  
+=? Kapalı  ·  
+
+ LUTs
+=?  LUT
+
+No film
+=? Film yok
+
+Camera colour
+=? Kamera rengi
+
+Tap to load a film
+=? Film yüklemek için dokunun
+
+Move
+=? Taşı
+
+Close
+=? Kapat
+
+Card
+=? Kart
+
+Built-in
+=? Yerleşik
+
+On the card
+=? Kartta
+
+Input base
+=? Giriş tabanı
+
+BUILT-IN: CAMERA STYLE
+=? YERLEŞİK: KAMERA STİLİ
+
+Switch the 3D LUT stage off: the camera's own colour
+=? 3D LUT aşamasını kapat: kameranın kendi rengi
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+=? V-Log L: NOVA V-Log L eğrisini ayarlar ve LUT'a V-Log verir, Lumix Real Time LUT gibi
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+=? Kameranın 9x9x9 renk tablosuna yüklemek için dokunun, kapatmak için tekrar dokunun
+
+READING THE CARD…
+=? KART OKUNUYOR…
+
+Pack
+=? Paket
+
+Apply
+=? Uygula
+
+No film: the camera's own Photo Style
+=? Film yok: kameranın kendi Fotoğraf stili
+
+Shelf
+=? Raf
+
+Unload
+=? Çıkar
+
+Load
+=? Yükle
+
+Details
+=? Ayrıntılar
+
+Try live
+=? Canlı dene
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+=? KAYDIR: FİLMLER  ·  YUKARI / AŞAĞI: RAFLAR
+
+Grain
+=? Gren
+
+Punch
+=? Canlılık
+
+Colour
+=? Renk
+
+Warmth
+=? Sıcaklık
+
+none: black and white
+=? yok: siyah beyaz
+
+CHART  ·  FROM ITS LUT
+=? GRAFİK  ·  LUT'TAN
+
+Load film
+=? Film yükle
+
+Use camera
+=? Kamerayı kullan
+
+ variants in Fine-tune
+=?  varyant İnce ayar'da
+
+NOVA look "
+=? NOVA görünümü "
+
+"  ·  ‹ › previous / next film
+=? "  ·  ‹ › önceki / sonraki film
+
+No film: whatever Photo Style the camera is set to
+=? Film yok: kamera hangi Fotoğraf stilindeyse
+
+Button
+=? Tuş
+
+Done
+=? Tamam
+
+This cannot be undone.
+=? Bu geri alınamaz.
+
+Yes, go ahead
+=? Evet, devam
+
+<  >  STEP   ·   SET  DONE
+=? <  >  ADIM   ·   SET  TAMAM
+
+Sorting
+=? Sıralama
+
+Display from My Menu
+=? Menüm'den göster
+
+Image Quality
+=? Görüntü kalitesi
+
+Others (Photo)
+=? Diğer (Foto)
+
+Image Format
+=? Görüntü formatı
+
+Others (Video)
+=? Diğer (Video)
+
+Focus/Shutter
+=? Fokus/Deklanşör
+
+Operation
+=? İşlem
+
+(Photo)
+=? (Foto)
+
+Monitor
+=? Monitör
+
+Setting
+=? Ayar
+
+Process Image
+=? Resim işle
+
+Delete Info
+=? Bilgi sil
+
+Edit Image
+=? Resim düzenle
+
+Others
+=? Diğer
+
+Page 1
+=? Sayfa 1
+
+Page 2
+=? Sayfa 2
+
+Page 3
+=? Sayfa 3
+
+Edit My Menu
+=? Menüm'ü düzenle
+
+Personal.
+=? Kişisel
+
+My Menu
+=? Menüm
+
+Mio menu
+=? Menüm
+
+Play
+=? Oynat
+
+Not available while recording
+=? Kayıt sırasında kullanılamaz
+
+This item cannot be set in the current mode
+=? Bu öğe geçerli modda ayarlanamaz
+
+This function is not available
+=? Bu işlev kullanılamaz
+
+Not available yet
+=? Henüz kullanılamaz
+
+This item cannot be registered
+=? Bu öğe kaydedilemez
+
+Registered in My Menu
+=? Menüm'e kaydedildi
+
+My Menu is full (23 items)
+=? Menüm dolu (23 öğe)
+
+Nothing to sort
+=? Sıralanacak bir şey yok
+
+My Menu is empty
+=? Menüm boş
+
+Order changed
+=? Sıra değişti
+
+Delete this menu item?
+=? Bu menü öğesi silinsin mi?
+
+Delete Item
+=? Öğeyi sil
+
+Delete all My Menu items?
+=? Tüm Menüm öğeleri silinsin mi?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+=? Raftaki film stokları ve görünümler:\nbirini yükleyin, sonra ince ayar yapın
+
+Apply a 3D LUT in the camera's\nown colour stage
+=? Kameranın kendi renk aşamasında\n3D LUT uygulayın
+
+Add to My Menu
+=? Menüm'e ekle
+
+No menu registered
+=? Kayıtlı menü yok
+
+No items
+=? Öğe yok
+
+Help
+=? Yardım
+
+Register
+=? Kaydet
+
+Enter
+=? Gir
+
+every 2nd pixel
+=? her 2. piksel
+
+Drop here
+=? Buraya bırak
+
+Select item
+=? Öğe seç
+
+Look file from the card
+=? Karttan görünüm dosyası
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+=? Film LUT bulunamadı: build-2 NOVALUTS.BIN'i karta kopyalayın
+
+V-Log L base for the Live LUT
+=? Canlı LUT için V-Log L tabanı
+
+Film loaded
+=? Film yüklendi
+
+Tone tuner applied
+=? Ton ayarı uygulandı
+
+Camera style restored
+=? Kamera stili geri yüklendi
+
+Grain: firmware bytes differ, left off
+=? Gren: yazılım baytları farklı, kapalı bırakıldı
+
+Lumix grain: firmware bytes differ, Rough grain used
+=? Lumix greni: yazılım baytları farklı, Kaba gren kullanıldı
+
+Limit check not as expected: left alone
+=? Sınır kontrolü beklendiği gibi değil: dokunulmadı
+
+29:59 limit removed (takes effect at next recording)
+=? 29:59 sınırı kaldırıldı (sonraki kayıtta etkin)
+
+29:59 limit restored
+=? 29:59 sınırı geri yüklendi
+
+Open gate off
+=? Open gate kapalı
+
+firmware bytes differ: not applied
+=? yazılım baytları farklı: uygulanmadı
+
+not while recording
+=? kayıt sırasında olmaz
+
+needs Rec Format MP4
+=? Kayıt Formatı MP4 gerekir
+
+leave 4K Photo drive mode first
+=? önce 4K Foto çekim modundan çıkın
+
+set the camera's Aspect Ratio to 4:3 first
+=? önce kameranın En-boy oranını 4:3 yapın
+
+set Rec Quality 4K 24p first
+=? önce Kyt kalitesi 4K 24p seçin
+
+switch 4K 24p off first
+=? önce 4K 24p'yi kapatın
+
+Open gate 4:3 24.00p on: re-enter movie mode
+=? Open gate 4:3 24.00p açık: video moduna yeniden girin
+
+Open gate 4:3 23.98p on: re-enter movie mode
+=? Open gate 4:3 23.98p açık: video moduna yeniden girin
+
+4K 24.00p set: re-enter movie mode
+=? 4K 24.00p ayarlandı: video moduna yeniden girin
+
+4K 23.98p full width set: re-enter movie mode
+=? 4K 23.98p tam genişlik ayarlandı: video moduna yeniden girin
+
+4K 24.00p full width set: re-enter movie mode
+=? 4K 24.00p tam genişlik ayarlandı: video moduna yeniden girin
+
+Hidden quality: switch 4K 24p off first
+=? Gizli kalite: önce 4K 24p'yi kapatın
+
+Quality override needs Rec Format = MP4
+=? Kalite geçersiz kılma için Kayıt Formatı = MP4 gerekir
+
+Hidden quality: camera quality checks not as expected, not applied
+=? Gizli kalite: kamera kalite kontrolleri beklendiği gibi değil, uygulanmadı
+
+Hidden quality selected (camera setter)
+=? Gizli kalite seçildi (kamera ayarlayıcı)
+
+Hidden quality: camera UI task not reachable
+=? Gizli kalite: kamera arayüz görevine ulaşılamıyor
+
+Camera quality restored
+=? Kamera kalitesi geri yüklendi
+
+Exposure compensation in M: on (dial click as in P/A/S)
+=? M'de pozlama telafisi: açık (kadran tıkı P/A/S'deki gibi)
+
+Exposure compensation in M: off
+=? M'de pozlama telafisi: kapalı
+
+Synchro Scan off
+=? Synchro Scan kapalı
+
+Shutter angle: MP4 only
+=? Deklanşör açısı: yalnızca MP4
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+=? Synchro Scan Yaratıcı Video modunda (M veya S) çalışır: önce mod kadranını çevirin
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+=? Synchro Scan: Yaratıcı Video pozlama modunu S veya M yapın
+
+Synchro Scan: frequency out of range
+=? Synchro Scan: frekans aralık dışında
+
+Synchro Scan on (Creative Video)
+=? Synchro Scan açık (Yaratıcı Video)
+
+Synchro Scan: too low for this mode, use 
+=? Synchro Scan: bu mod için çok düşük, en az 
+
+ Hz or more
+=?  Hz kullanın
+
+USB webcam stopping
+=? USB web kamerası duruyor
+
+USB webcam is stopping
+=? USB web kamerası durduruluyor
+
+USB webcam: busy state
+=? USB web kamerası: meşgul
+
+USB webcam: Wi-Fi live view is running
+=? USB web kamerası: Wi-Fi canlı görüntü çalışıyor
+
+USB webcam: firmware callbacks differ, not started
+=? USB web kamerası: yazılım geri çağrıları farklı, başlatılmadı
+
+USB webcam: no live-view capture (recording mode needed)
+=? USB web kamerası: canlı görüntü yakalama yok (kayıt modu gerekli)
+
+USB webcam: only in plain live view, not recording
+=? USB web kamerası: yalnızca düz canlı görüntüde, kayıtta değil
+
+USB webcam: configuration refused
+=? USB web kamerası: yapılandırma reddedildi
+
+USB webcam on
+=? USB web kamerası açık
+
+Running  
+=? Çalışıyor  
+
+ frames
+=?  kare
+
+Stopping
+=? Duruyor
+
+Off  (error 
+=? Kapalı  (hata 
+
+Auto level control on
+=? Otomatik seviye kontrolü açık
+
+No False colour LUT
+=? Sahte renk LUT'u yok
+
+False colour off
+=? Sahte renk kapalı
+
+False colour on
+=? Sahte renk açık
+
+Could not read that LUT (file missing or not a 3D .cube)
+=? Bu LUT okunamadı (dosya yok veya 3D .cube değil)
+
+Image-engine hook site not as expected: live features off
+=? Görüntü motoru kanca noktası beklendiği gibi değil: canlı özellikler kapalı
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+=? Tema uygulanmadı (THEME2UI.BIN / THEMEDCW.BIN yok veya yazılım farklı)
+
+Camera theme on: open a camera menu to see it
+=? Kamera teması açık: görmek için bir kamera menüsü açın
+
+Camera theme off
+=? Kamera teması kapalı
+
+Cinelike D / V added to Photo Style (names not available)
+=? Cinelike D / V Fotoğraf stiline eklendi (adlar yok)
+
+Cinelike D / V added to Photo Style
+=? Cinelike D / V Fotoğraf stiline eklendi
+
+Photo Style menu back to stock
+=? Fotoğraf stili menüsü orijinale döndü
+
+Touch hook site not as expected
+=? Dokunma kanca noktası beklendiği gibi değil
+
+Tone
+=? Ton
+
+ +tone
+=?  +ton
+
+NOVA ready
+=? NOVA hazır
+
+Synchro Scan: CV S / M only
+=? Synchro Scan: yalnızca CV S / M
+
+starting
+=? başlıyor
+
+Screenshot failed
+=? Ekran görüntüsü başarısız
+
+Ready
+=? Hazır
+
+Lost
+=? Kayıp
+
+Missing
+=? Eksik
+
+Older
+=? Eski
+
+Current
+=? Güncel
+
+Newer
+=? Daha yeni
+
+Other
+=? Diğer
+
+Ready, 
+=? Hazır, 
+
+ file left
+=?  dosya kaldı
+
+ files left
+=?  dosya kaldı
+
+Ready: swap/format
+=? Hazır: değişim/format
+
+No files to keep
+=? Korunacak dosya yok
+
+Live view needed
+=? Canlı görüntü gerekli
+
+NOVA update failed
+=? NOVA güncellemesi başarısız
+
+NOVA updated
+=? NOVA güncellendi
+
+NOVA is up to date
+=? NOVA güncel
+
+Newer NOVA: kept
+=? Daha yeni NOVA: korundu
+
+No NOVA card
+=? NOVA kartı yok
+
+NOVA copied, 
+=? NOVA kopyalandı, 
+
+ lost
+=?  kayıp
+
+NOVA copy failed
+=? NOVA kopyalama başarısız
+
+NOVA + files copied
+=? NOVA + dosyalar kopyalandı
+
+NOVA copied
+=? NOVA kopyalandı
+
+Settings will be saved when the menu closes
+=? Ayarlar menü kapanınca kaydedilecek
+
+Not loaded yet
+=? Henüz yüklenmedi
+
+Saving after the menu closes
+=? Menü kapanınca kaydediliyor
+
+Saved
+=? Kaydedildi
+
+Up to date
+=? Güncel
+
+NOVA settings reset; NOVA.CFG removed
+=? NOVA ayarları sıfırlandı; NOVA.CFG kaldırıldı
+
+: not restored (camera not set for it)
+=? : geri yüklenmedi (kamera buna ayarlı değil)
+
+NOVA.CFG damaged: defaults used
+=? NOVA.CFG hasarlı: varsayılanlar kullanıldı
+
+Open gate off: Rec Quality was changed
+=? Open gate kapalı: Kyt kalitesi değiştirildi
+
+24.00p file marked playable: 
+=? 24.00p dosyası oynatılabilir işaretlendi: 
+
+24.00p playback mark FAILED: 
+=? 24.00p oynatma işareti BAŞARISIZ: 
+
+Open gate off: 4K Photo selected (shares the sensor window)
+=? Open gate kapalı: 4K Foto seçildi (sensör penceresini paylaşır)
+
+NOVA skipped one start (safety)
+=? NOVA bir açılışı atladı (güvenlik)
+
+Exposure aids
+=? Pozlama yardımcıları
+
+Negative colour
+=? Renkli negatif
+
+Negative new
+=? Negatif yeni
+
+Negative old
+=? Negatif eski
+
+Colour slide
+=? Renkli slayt
+
+Print film
+=? Baskı filmi
+
+Instant
+=? Şipşak
+
+Black & white
+=? Siyah beyaz
+
+NOVA recipes
+=? NOVA reçeteleri
+
+My LUTs
+=? LUT'larım
+
+Auto (camera)
+=? Otomatik (kamera)
+
+Add/Delete Info.
+=? Bilgi ekle/sil
+
+Blinking Highlights
+=? Yanıp Sönen Vurgular
+
+Burst Shot Setting
+=? Seri çekim ayarı
+
+Card/File
+=? Kart/Dosya
+
+File Number Reset
+=? Dosya no. sıfırla
+
+Firmware Version
+=? Yazılım sürümü
+
+Flash Setting
+=? Flaş ayarı
+
+HDMI Connection
+=? HDMI bağlantısı
+
+ISO Sensitivity (photo)
+=? ISO hassasiyeti (foto)
+
+Lens / Others
+=? Lens / Diğer
+
+Live Cropping
+=? Canlı kırpma
+
+Monitor / Display
+=? Monitör / Görünüm
+
+Monitor / Display (Photo)
+=? Monitör / Görünüm (Foto)
+
+Monitor / Display (Video)
+=? Monitör / Görünüm (Video)
+
+Monitor Backlight
+=? Monitör arka ışığı
+
+Monitor Frame Rate
+=? Monitör kare hızı
+
+Monitor Settings
+=? Monitör ayarları
+
+Photo Grid Line
+=? Foto kılavuz çizgisi
+
+Picture Mode in Rec.
+=? Kayıtta resim modu
+
+Picture Quality
+=? Resim kalitesi
+
+Pinpoint AF Setting
+=? Pinpoint AF ayarı
+
+Power Save Mode
+=? Güç tasarrufu modu
+
+Q.MENU Settings
+=? Q.MENU ayarları
+
+Rating
+=? Derecelendirme
+
+Save to Custom Mode
+=? Kişisel moda kaydet
+
+Time Zone
+=? Saat dilimi
+
+Viewfinder Settings
+=? Vizör ayarları

@@ -1,0 +1,2292 @@
+# NOVA translation: Magyar
+# Machine translation (22 Dec 2026), lines marked "=?"; camera menu names ("= ") from the G80 1.6 firmware string tables. Review by a native speaker welcome.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain).
+@code hu
+@name Magyar
+@status needs-review
+
+Off
+= Ki
+
+Custom
+= Egyéni
+
+Contrast
+= Kontraszt
+
+Low
+= Alacsony
+
+Standard
+= Standard
+
+High
+= Magas
+
+On
+= Be
+
+Synchro Scan
+= Szinkron beolvasás
+
+Preset
+= PRESET
+
+Audio
+= Audió
+
+Red
+= Vörös
+
+Green
+= Zöld
+
+Auto
+= Auto
+
+Manual
+= Kézi
+
+Slow
+= Lassú
+
+Normal
+= Normál
+
+Language
+= Nyelv
+
+Firmware
+= Firmware
+
+Video
+= Mozgókép
+
+Exposure
+= Expozíció
+
+Focus
+= Fókusz
+
+Set
+= Beáll.
+
+Multi metering
+= Multi fénymérés
+
+Spot
+= Szpot
+
+Display
+= Kijelző
+
+Open
+= Nyitott
+
+Step
+= Lépés
+
+Change
+= Vált.
+
+Select
+= Kivál.
+
+V-Log L
+= V-Log L
+
+Cancel
+= Mégse
+
+Add
+= H.z.ad
+
+Delete
+= Törlés
+
+Flash
+= Vaku
+
+Lens
+= Objektiv
+
+Playback Mode
+= Lejátszási mód
+
+Playback
+= Lejátszás
+
+Photo
+= Fotó
+
+Setup
+= Beállítás
+
+Already registered
+= Ez az arc már korábban mentésre került
+
+Yes
+= Igen
+
+No
+= Nem
+
+Delete All
+= Összes kép törlése
+
+Start
+= Kezdés
+
+AF Assist Light
+= AF-segédfény
+
+AF/AE Lock Hold
+= AF/AE rögz. tart.
+
+Aspect Ratio
+= Képarány
+
+Auto Review
+= Auto képell.
+
+Beep
+= Beep hang
+
+Card Format
+= Formázás
+
+Clock Set
+= Órabeáll.
+
+Color Space
+= Színtér
+
+Constant Preview
+= Állandó előnéz.
+
+Continuous AF
+= Folyamatos AF
+
+Delete Confirmation
+= Törlés megerősítése
+
+Dial Set.
+= Tárcsabeállítás
+
+Diffraction Compensation
+= Diffrakciókompenzáció
+
+Expo.Meter
+= Expoz.mérő
+
+Exposure Comp. Reset
+= Exp. komp. alapáll.
+
+Exposure Mode
+= Expozíció mód
+
+Extended ISO
+= Bővített ISO
+
+Eye Sensor
+= Szemérzékelő
+
+Filter Settings
+= Szűrő beállításai
+
+Flicker Decrease (Video)
+= Vibráláscsök.
+
+Fn Button Set
+= Fn gomb beáll.
+
+Focus Mode
+= Fókuszmód
+
+Focus Peaking
+= Kiemelés
+
+Focus/Shutter Priority
+= Fókusz/zár elővál.
+
+Half-Press Shutter
+= Félig lenyomás
+
+Histogram
+= Hisztogram
+
+ISO Increments
+= ISO-szint emel.
+
+Image Stabilizer
+= Stabilizátor
+
+Level Gauge Adjust.
+= Szintmérő beállítása.
+
+MF Assist
+= MF-seg.
+
+MF Guide
+= MF csúszka
+
+Menu Background
+= Háttérszín
+
+Menu Information
+= Menü információ
+
+Menu Resume
+= Menüpoz. mem.
+
+Metering Mode
+= Fénymér. mód
+
+Monochrome Live View
+= Monokróm élő nézet
+
+Photo Style
+= Fotóstílus
+
+Picture Size
+= Képméret
+
+Picture Sort
+= Képrendezés
+
+Pixel Refresh
+= Pixel refresh
+
+Power Zoom Lens
+= Power Zoom objektív
+
+Protect
+= Védelem
+
+Quick AF
+= Gyors AF
+
+RAW Processing
+= RAW feldolgozás
+
+Rec Quality
+= Felv. minőség
+
+Rec. File Format
+= Felvételi formátum
+
+Red-Eye Removal
+= Vszem.csökk.
+
+Reset
+= Alapállapot
+
+Resize
+= Átméret.
+
+Rotate
+= Forgatás
+
+Rotate Disp.
+= Kijelz.forg.
+
+Self Timer
+= Önkioldó
+
+Sensor Cleaning
+= Szenzortisztítás
+
+Shutter AF
+= Zár AF
+
+Shutter Delay
+= Expozíció késleltetése
+
+Silent Mode
+= Csendes mód
+
+Slide Show
+= Diabemutató
+
+Sound Rec Level Adj.
+= Mikr.szint beá.
+
+Sound Rec Level Disp.
+= Mikr.szint kij.
+
+Stop Motion Video
+= Léptetett videófelv.
+
+Time Lapse Video
+= Időosztásos felvétel.
+
+Time Lapse/Animation
+= Késleltetett exp/anim
+
+Touch Settings
+= Érint. beállít.
+
+Video Divide
+= Videó feloszt
+
+Vignetting Comp.
+= Árnyék komp.
+
+Wind Cut
+= Szélzajcsökk.
+
+Wind Noise Canceller
+= Szélzajcsökkentés
+
+i.Dynamic Range
+= i.dinamikus
+
+NOVA settings reset
+=? NOVA beállítások visszaállítva
+
+Copy NOVA to this card
+=? NOVA másolása erre a kártyára
+
+From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format
+=? Memóriából: NOVA, a beállításaid és a bekapcsolt film és LUT. Más filmekhez kell a NOVA megtartása (csere/formázás)
+
+Update NOVA on this card
+=? NOVA frissítése ezen a kártyán
+
+This card has an older NOVA. Replaces it with this one; the card keeps its settings and films
+=? Ezen a kártyán régebbi NOVA van. Ez lecseréli; a kártya megtartja a beállításait és filmjeit
+
+Custom tone
+=? Egyéni tónus
+
+Camera default
+=? Kamera alapértéke
+
+shadows
+=? árnyékok
+
+highlights
+=? csúcsfények
+
+My looks
+=? Saját lookok
+
+The camera's own curve for the selected Photo Style.
+=? A kamera saját görbéje a kiválasztott fotóstílushoz.
+
+Active
+=? Aktív
+
+Not on card
+=? Nincs a kártyán
+
+Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN
+=? Nincs ezen a kártyán: Eszközök > NOVA megtartása (csere/formázás), vagy másold a NOVALUTS.BIN-t
+
+Look off
+=? Look ki
+
+Could not load LUT
+=? A LUT nem tölthető be
+
+LUT off
+=? LUT ki
+
+No NOVALUTS.BIN
+=? Nincs NOVALUTS.BIN
+
+Live LUT library
+=? Élő LUT-tár
+
+No look
+=? Nincs look
+
+Camera curves and colour
+=? Kameragörbék és színek
+
+Tone curve and colour response, set SET to switch on or off
+=? Tónusgörbe és színválasz, SET-tel be- vagy kikapcsolható
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+=? LOOKnn.GXL fájlok a kártyáról (tools/mklook.py)
+
+Look library
+=? Look-tár
+
+No LUT
+=? Nincs LUT
+
+Switch the 3D LUT stage off
+=? A 3D LUT fokozat kikapcsolása
+
+SET loads it into the camera's 9x9x9 colour table
+=? SET betölti a kamera 9x9x9-es színtáblájába
+
+Applied live to the viewfinder, photos and video
+=? Élőben a keresőn, fotókon és videón
+
+S-curve around middle grey
+=? S-görbe a középszürke körül
+
+Shadows
+=? Árnyékok
+
+Open or deepen the dark tones
+=? A sötét tónusok nyitása vagy mélyítése
+
+Highlights
+=? Csúcsfények
+
+Brighten or hold back the bright tones
+=? A világos tónusok világosítása vagy visszafogása
+
+Midtones
+=? Középtónusok
+
+Overall brightness without moving black or white
+=? Teljes fényesség a fekete és fehér elmozdítása nélkül
+
+Black level
+=? Feketeszint
+
+Raise the darkest output (matte look, video pedestal)
+=? A legsötétebb kimenet emelése (matt hatás, videó-talapzat)
+
+White level
+=? Fehérszint
+
+Lower the brightest output
+=? A legvilágosabb kimenet csökkentése
+
+Tone tuner
+=? Tónushangoló
+
+Colour mixer
+=? Színkeverő
+
+bar = saturation, number = hue
+=? sáv = telítettség, szám = színárnyalat
+
+Rotates this colour band (units to be calibrated)
+=? Elforgatja ezt a színsávot (egységek kalibrálás alatt)
+
+Reds
+=? Vörösek
+
+Oranges / skin
+=? Narancsok / bőr
+
+Yellows
+=? Sárgák
+
+Greens
+=? Zöldek
+
+Cyans
+=? Ciánok
+
+Blues
+=? Kékek
+
+Violets
+=? Ibolyák
+
+Magentas
+=? Bíborok
+
+Hue per colour
+=? Színárnyalat színenként
+
+Saturation of this colour band only
+=? Csak ennek a színsávnak a telítettsége
+
+Skin tones live here
+=? Itt vannak a bőrtónusok
+
+Foliage
+=? Lombozat
+
+Skies
+=? Égbolt
+
+Shift each band towards its neighbours
+=? Minden sáv eltolása a szomszédai felé
+
+No film variants
+=? Nincs filmváltozat
+
+Only one scan
+=? Csak egy szkennelés
+
+Canonical
+=? Eredeti
+
+Film default
+=? Film alapértéke
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage, in colour. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Csak JPEG fotók (a RAW érintetlen), a kamera Durva monokróm szemcsefokozatán át, színesben. Előbb egyes képekkel próbáld: hosszú sorozatoknál kimaradhat; az Exif Durva monokrómot írhat
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Csak JPEG fotók (a RAW érintetlen), a kamera Durva monokróm szemcsefokozatán át; a Lumix típusnál a kimenetet a NOVA Lumix szemcséje váltja. Előbb egyes képekkel próbáld: hosszú sorozatoknál kimaradhat; az Exif Durva monokrómot írhat
+
+Rough
+=? Durva
+
+Photo Styles
+=? Fotóstílusok
+
+Cinelike D / V in Photo Style
+=? Cinelike D / V a fotóstílusban
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+=? A firmware rejtett 8. és 9. stílusa a kamera saját menüjében
+
+L.Monochrome D in Photo Style
+=? L.Monochrome D a fotóstílusban
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+=? A kamera L.Monochrome stílusa a Panasonic L.Monochrome D görbéjét kapja; a neve L.Monochrome marad
+
+Looks
+=? Lookok
+
+Film stocks (3D LUT films), cinema and camera looks
+=? Filmek (3D LUT filmek), mozi- és kameralookok
+
+Live LUT
+=? Élő LUT
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+=? 3D LUT a kamera saját színfokozatában: filmek, hamis színek
+
+Strength
+=? Erősség
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+=? Film: a 3D LUT keverése semleges (0) / teljes film (100) között. Más lookok: kameragörbe és look között
+
+Film variant
+=? Filmváltozat
+
+Other scans of the same stock in the film LUT collection
+=? Ugyanazon film más szkennelései a film-LUT gyűjteményben
+
+Film WB
+=? Film FE
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+=? Minden film jellemző fehéregyensúly-eltolása (melegség / árnyalat) a LUT előtt, hogy az Auto FE ne semlegesítse
+
+WB warmth
+=? FE melegség
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+=? Borostyán (+) vagy kék (-) FE-eltolás a film-LUT előtt. Élőben hangolható: Előnézet (DISP.)
+
+WB tint
+=? FE árnyalat
+
+Green (+) or magenta (-) white balance shift before the film LUT
+=? Zöld (+) vagy bíbor (-) FE-eltolás a film-LUT előtt
+
+Contrast, shadows, highlights and levels on any style
+=? Kontraszt, árnyékok, csúcsfények és szintek bármely stílusra
+
+Saturation and hue for eight colour bands
+=? Telítettség és színárnyalat nyolc színsávra
+
+Grain and texture
+=? Szemcse és textúra
+
+Grain (photos)
+=? Szemcse (fotók)
+
+Grain type
+=? Szemcse típusa
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix: a Panasonic szemcseeffektusa NOVA számításával (finom, középtónus-szemcse, csak luma), JPEG-enként kb. 0,7-1,1 s (becslés). Sorozatok és 1,5 s-nál sűrűbb képek Durvát kapnak. Kamerán még nem próbált
+
+Texture (video / live)
+=? Textúra (videó / élő)
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? Nem filmszemcse: kevesebb zajcsökkentés, több részlet, így látszik a szenzor zaja (magas ISO-n erősebb). Az LCD-n alig látszik: a fájlon ítéld meg
+
+Options
+=? Opciók
+
+Look colour
+=? Look színei
+
+Also apply the look's colour response, not only its tone
+=? A look színválaszát is alkalmazza, nem csak a tónusát
+
+Apply instantly
+=? Azonnali alkalmazás
+
+Write tone and saturation into every frame (image-engine hook)
+=? Tónus és telítettség minden képkockába (képmotor-hook)
+
+Camera (100)
+=? Kamera (100)
+
+Native-like
+=? Natívszerű
+
+Camera menu
+=? Kameramenü
+
+24.00p (crop)
+=? 24.00p (vágás)
+
+23.98p full width
+=? 23.98p teljes szélesség
+
+24.00p full width
+=? 24.00p teljes szélesség
+
+50 Hz mains
+=? 50 Hz-es hálózat
+
+60 Hz mains
+=? 60 Hz-es hálózat
+
+Camera
+=? Kamera
+
+Angle
+=? Szög
+
+Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. 
+=? Kreatív videó S / M: zársebesség 1/frekvencia, így a lámpák és kijelzők nem csíkoznak; a kamera továbbra is a saját Tv-jét mutatja. 
+
+50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there
+=? 50 Hz-es hálózat (EU): 100 vagy 50 Hz. 60 Hz-es hálózat (USA): 120 vagy 60 Hz. 1080 30p / 60p legfeljebb 1/60-at exponál: ott 100 vagy 120 Hz kell
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? Kreatív videó mód: zársebesség 1/frekvencia a kijelzők és lámpák csíkozása ellen; a kamera a saját Tv-jét mutatja
+
+25p / 50p: not offered for this camera's region
+=? 25p / 50p: e kamera régiójában nem elérhető
+
+Switch the camera off and on to apply
+=? Kapcsold ki és be a kamerát az alkalmazáshoz
+
+Remove 29:59 limit
+=? 29:59 korlát eltávolítása
+
+Patches the limit check in RAM; reverts at power cycle
+=? A RAM-ban javítja a korlátellenőrzést; ki-bekapcsoláskor visszaáll
+
+Hidden quality
+=? Rejtett minőség
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? Rejtett kódolómódok (MP4). Jól rögzít; a klipek számítógépen játszhatók le, a kamerán nem. Kikapcsolás előtt állítsd vissza: Kameramenü
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? 4K módok, 4K 24p és open gate is: emelt kódolási cél; V60+ kártya kell. Kísérleti: leállíthatja vagy blokkolhatja a felvételt (akkor Kamera, vagy vedd ki az akkut). Minden indításkor Kamera
+
+Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
+=? Magasabb 4K videó. 4:3 3328x2496 24p-ben (Vágás vagy Teljes szenzor) és 25/30p-ben (Teljes szenzor). 3:2 3504x2336 30p-ben (Vágás). Képfrekvencia a Felv. minőség 4K (MP4) szerint; a kamera Képarány beállítása figyelmen kívül marad. Az új klipek a kamerán is lejátszhatók
+
+Image Area
+=? Képterület
+
+Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
+=? Vágás: túlmintavételezett, 4K részlet (4:3 1,11x 24p-ben, 3:2 1,21x 30p-ben). Teljes szenzor 2.3K: az egész szenzor, minden 2. pixel, kicsit több részlet mint FHD, 4K-ra skálázva. Auto: Vágás ahol lehet, egyébként Teljes szenzor 2.3K. Hatástalan, ha az Open Gate ki van kapcsolva
+
+Open gate tag
+=? Open gate jelölés
+
+Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle
+=? GATE jelölés élő nézetben, bal fent: képarány és 2.3K vagy vágási tényező. Szünetel: körvonalas jelölés, középen 3 s-ig az ok
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+=? Felv. minőség 4K 24p + Képarány 4:3: 3328x2496 24p a teljes szenzormagasságból (vágás 1,11). 4K fotóval nem
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+=? Előbb állítsd be: Felv. minőség 4K 24p. 24.00p vágás, vagy 23.98/24.00p teljes szélesség (Képarány 16:9). Open gate / Rejtett minőség mellett nem
+
+Frame rates
+=? Képfrekvenciák
+
++ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p
+=? + 25p / 50p újraindítás után hozzáadja a PAL módokat a Felv. minőséghez. Ezután a NOVA Installernek DISPLAY + AF/AE LOCK + JOBB indítás kell (tárcsa P-n), a NOVA Webcamnek 30p / 60p
+
+Ultraviolet
+=? Ultraibolya
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? Csak teljes szenzoros open gate: felcseréli a szenzor színfázisát egy lila álom-lookért
+
+Shutter
+=? Zár
+
+Shutter mode
+=? Zármód
+
+Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180° = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed
+=? Kamera: a kamera saját zárja. Szög: a NOVA minden képfrekvencián zárszöget tart (180° = a képkocka felében nyitva, a filmes hatás; csak MP4). Synchro Scan: pontos zárfrekvencia kijelzőkhöz és LED-falakhoz. Kreatív videó S / M; a kamera a legközelebbi szabványos zársebességet mutatja
+
+Shutter angle
+=? Zárszög
+
+Angle mode. 180°: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8°: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)
+=? Szög mód. 180°: a zár a képkocka felében nyitva (1/50 25p-nél, 1/100 50p-nél). 172.8°: 1/50 24p-nél. A hátsó tárcsa lépteti a szögeket (felvétel alatt zárolva). Vibrálásmentes bekapcsolva: a legközelebbi vibrálásmentes szög (zárójelben)
+
+One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure
+=? Egy lépés a szokásos frekvenciákhoz. 50 Hz-es hálózat (EU): 100 Hz, vagy 50 Hz 4K 24p / 25p-ben. 60 Hz-es hálózat (USA): 120 Hz, vagy 60 Hz. Smooth ISO mellett a zárkijelzés 1/frekvencián marad, az EC tárcsa állítja az expozíciót
+
+Frequency
+=? Frekvencia
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+=? 0,1 Hz-es lépések. Előnézet (DISP.), majd a tárcsával hangold a képet nézve
+
+Flicker-safe
+=? Vibrálásmentes
+
+Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel
+=? A hálózatod: a lámpák kétszeres frekvencián vibrálnak. Szög: a legközelebbi vibrálásmentes szög. Synchro Scan: Ki = a hátsó tárcsa 1/frekvencián marad; 50 / 60 Hz-es hálózat = a hátsó tárcsa csak vibrálásmentes zársebességeket léptet: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Európa, Ázsia és Dél-Amerika nagy része, Afrika, Ausztrália, Kelet-Japán. 60 Hz: Észak-Amerika, Brazília, Korea, Tajvan, Fülöp-szigetek, Nyugat-Japán. A Hátsó EC tárcsa az elsőre kerül
+
+Auto level control off
+=? Automata szintszabályozás ki
+
+Fixed microphone gain: no pumping, but watch for clipping
+=? Rögzített mikrofonerősítés: nincs pumpálás, de figyelj a túlvezérlésre
+
+Black
+=? Fekete
+
+White
+=? Fehér
+
+Amber
+=? Borostyán
+
+Blue
+=? Kék
+
+Grey
+=? Szürke
+
+90% (action)
+=? 90% (akció)
+
+80% (title)
+=? 80% (cím)
+
+Frame guide
+=? Képkeret-segéd
+
+Cinema and social-format frame lines over live view
+=? Mozi- és közösségimédia-képkeretek az élő nézeten
+
+Guide colour
+=? Segéd színe
+
+Colour of the frame guide and safe-area lines
+=? A képkeret-segéd és a biztonsági terület vonalainak színe
+
+Outside the frame
+=? A kereten kívül
+
+Darkens the area the frame guide crops away, under the camera's icons
+=? Sötétíti a keretsegéd által levágott részt, a kamera ikonjai alatt
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+=? Sötétíti a keretsegéd által levágott részt. A kamerainfót takaró csempéknél ott rés marad
+
+Safe area
+=? Biztonsági terület
+
+Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker
+=? Műsorszórási biztonsági keret. Bekapcsolt keretsegéddel annak belsejében ül (16:9 + 9:16: a 16:9-en belül). Harmadolás és középjel: a kamera Segédvonal / Középjelölő funkciója
+
+Fast
+=? Gyors
+
+Very fast
+=? Nagyon gyors
+
+Reversed
+=? Fordított
+
+Rear
+=? Hátsó
+
+Front
+=? Első
+
+Exposure comp. in M
+=? Exp. komp. M-ben
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+=? A kamera saját expozíciókompenzációja M módban is működik (Auto ISO-val hasznos)
+
+Smooth ISO (Creative Video M)
+=? Smooth ISO (Kreatív videó M)
+
+Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400); the NOVA readout shows the real ISO, the camera's ISO stays your setting. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. EC wheel sets the EC (1/3 EV a click); with Synchro Scan on the shutter display stays at 1/hz
+=? Auto: a NOVA apró lépésekben mozgatja az erősítést az expozíció tartásához (ISO 200-tól ISO Auto max. (videó)-ig, legfeljebb 6400); a NOVA kijelzés a valós ISO-t mutatja, a kamera ISO-ja a beállításod marad. Kézi: az ISO-d plusz expozíciókompenzáció, minden kattanás lágy átmenet ugrás helyett. Exp. komp. M-ben állítja az EC-t. Az EC tárcsa állítja az EC-t (1/3 EV kattanásonként); Synchro Scan mellett a zárkijelzés 1/hz marad
+
+EC wheel
+=? EC tárcsa
+
+Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal
+=? Melyik tárcsa az expozíciókompenzáció (1/3 EV kattanásonként), amíg a Smooth ISO fut. Hátsó: a zár marad. Első: a rekesz marad (objektívgyűrűvel, vagy Ki állásban állítható). Synchro Scan mellett is. Smooth ISO nélkül a tárcsák normálisan működnek
+
+EC wheel direction
+=? EC tárcsa iránya
+
+Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens
+=? Normál: jobbra forgatva sötétít, mint a gyorsabb zár vagy kisebb rekesz. Fordított: jobbra forgatva világosít
+
+EC wheel range
+=? EC tárcsa tartománya
+
+How far the EC wheel goes either way
+=? Mennyit állít az EC tárcsa mindkét irányba
+
+Auto transition speed
+=? Auto átmeneti sebesség
+
+Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more
+=? Smooth ISO Auto: milyen gyorsan követi az ISO a fényváltozást. A Lassú a legkíméletesebb; a Nagyon gyors kb. 2 EV-t követ másodpercenként (30p), és jobban látszhat
+
+Manual transition time
+=? Kézi átmeneti idő
+
+Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve
+=? Smooth ISO Kézi: meddig tart egy expozícióváltás (lágy indulás és megállás, mint az AE átmeneti sebesség filmkamerákon). Az átmenet közbeni kattanások ugyanahhoz a görbéhez csatlakoznak
+
+Stock
+=? Eredeti
+
+S9 colours
+=? S9 színek
+
++ flat images
+=? + lapos képek
+
++ black background
+=? + fekete háttér
+
++ typeface
+=? + betűtípus
+
+Full S9 (rows)
+=? Teljes S9 (sorok)
+
+Lumix yellow
+=? Lumix sárga
+
+Leica red
+=? Leica vörös
+
+Teal
+=? Kékeszöld
+
+Hold MENU
+=? MENU nyomva tartása
+
+Hold DISP.
+=? DISP. nyomva tartása
+
+Hold Fn1
+=? Fn1 nyomva tartása
+
+Screen
+=? Képernyő
+
+LED + Screen
+=? LED + képernyő
+
+Yellow (S9)
+=? Sárga (S9)
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? Az Auto a kamera nyelvét követi. A fordítások a kártyán lévő NOVALANG.BIN-ből jönnek; nélküle a NOVA angol marad
+
+Menu style
+=? Menüstílus
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+=? Lumix S9: rövid MENU nyomás egy S9-stílusú menüt nyit a kamerabeállításokhoz és a NOVA-hoz; MENU nyomva tartva továbbra is ezt a NOVA menüt nyitja
+
+S9 menu guide line
+=? S9 menü segédvonal
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+=? Funkciógombok az S9 menü alján (ki = pontos S9 sortávolság)
+
+S9 selection colour
+=? S9 kijelölés színe
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+=? Sárga, mint az S9 kézikönyv ábráin (alapért.), vagy a valódi S9 képernyő borostyánszíne
+
+Accent colour
+=? Kiemelőszín
+
+Open NOVA with
+=? NOVA megnyitása
+
+A short press keeps its normal camera function
+=? Rövid nyomásra megtartja a szokásos kamerafunkcióját
+
+Status chip in live view
+=? Állapotjelző élő nézetben
+
+Shows the active look while shooting
+=? Felvétel közben mutatja az aktív lookot
+
+HUD style
+=? HUD stílus
+
+Nova: NOVA's pills and tags. Native-like: one column of white LOOK / LUT / GATE / SYNC tags at the left, like the camera's ISO tag
+=? Nova: a NOVA saját címkéi. Natívszerű: egy oszlop fehér LOOK / LUT / GATE / SYNC címke balra, mint a kamera ISO címkéje
+
+Start-up indicator
+=? Indításjelző
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? Mutatja, hogy a NOVA indul és mikor kész, majd magától eltűnik: jelölés a képernyőn és / vagy a kamera lámpája
+
+Touch control
+=? Érintéses vezérlés
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+=? Alapból be: koppints egy sorra, húzd a görgetéshez, söpörj a bal szélről a visszalépéshez. Ki: a NOVA menüi figyelmen kívül hagyják az érintést (nyitott menünél a panel sosem jut a kamerához)
+
+Camera UI
+=? Kamera UI
+
+Camera menu theme
+=? Kameramenü téma
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+=? A kamera saját menüit újabb Lumix gépekhez igazítja; minden szint egy részt ad hozzá
+
+Red frame while recording
+=? Vörös keret felvétel közben
+
+As on recent Lumix bodies
+=? Mint az újabb Lumix gépeken
+
+Screenshot
+=? Képernyőkép
+
+Save the screen overlay to the card as a BMP
+=? A képernyő-réteg mentése a kártyára BMP-ként
+
+NOVA settings
+=? NOVA beállítások
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+=? Automatikusan mentve a kártyán a NOVA.CFG-be (változás után röviddel, a menü bezárásakor), indításkor beolvasva
+
+Reset NOVA settings
+=? NOVA beállítások visszaállítása
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+=? Minden NOVA beállítás alapértékre és kikapcsolva; törli a NOVA.CFG-t
+
+NOVA on this card
+=? NOVA ezen a kártyán
+
+Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched
+=? Hiányzik: a NOVA-t, a betöltőjét, a beállításokat és a bekapcsolt filmet és LUT-ot a kártyára másolja. Régebbi: erre a NOVA-ra cseréli, a kártya megtartja beállításait és filmjeit. Újabb NOVA-hoz a kártyán sosem nyúl
+
+Keep NOVA for swap/format
+=? NOVA megtartása (csere/formázás)
+
+Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back
+=? Nem formáz. A NOVA filmjeit, nyelveit és témáit, valamint a LUT-jaidat, lookjaidat és kamerabeállítás-fájljaidat memóriában tartja; csere vagy formázás után visszakerülnek
+
+USB webcam
+=? USB webkamera
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+=? USB-n át küldi a kameraképet a PC-n futó GX80 Webcam alkalmazásnak
+
+Webcam: camera HUD (experimental)
+=? Webkamera: kamera HUD (kísérleti)
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+=? A kamera HDMI képernyőinfóját a webkameraképhez adja. Kísérleti: pár másodperc után leállíthatja az adást. HUD nélkül a stabil mód
+
+Runs from the SD card, in RAM only. Battery out = gone.
+=? Az SD-kártyáról fut, csak RAM-ban. Akku ki = eltűnik.
+
+Shutter count
+=? Exponálásszámláló
+
+Releases counted by the camera since it was made
+=? A kamera által gyártása óta számolt exponálások
+
+Overlays
+=? Rétegek
+
+Interface
+=? Kezelőfelület
+
+Tools
+=? Eszközök
+
+About
+=? Névjegy
+
+None
+=? Nincs
+
+AF point scope
+=? AF pont nagyító
+
+Night mode
+=? Éjszakai mód
+
+WB: AWB
+=? FE: AWB
+
+WB: Daylight
+=? FE: Napfény
+
+WB: Cloudy
+=? FE: Felhős
+
+WB: Shade
+=? FE: Árnyék
+
+WB: Incandescent
+=? FE: Izzólámpa
+
+WB: Flash
+=? FE: Vaku
+
+WB: White set 1
+=? FE: Fehér beáll. 1
+
+WB: White set 2
+=? FE: Fehér beáll. 2
+
+WB: White set 3
+=? FE: Fehér beáll. 3
+
+WB: White set 4
+=? FE: Fehér beáll. 4
+
+WB: Colour temp.
+=? FE: Színhőm.
+
+Style: Standard
+=? Stílus: Standard
+
+Style: Vivid
+=? Stílus: Élénk
+
+Style: Natural
+=? Stílus: Természetes
+
+Style: Monochrome
+=? Stílus: Monokróm
+
+Style: L.Monochrome
+=? Stílus: L.Monochrome
+
+Style: Scenery
+=? Stílus: Tájkép
+
+Style: Portrait
+=? Stílus: Portré
+
+Style: Custom
+=? Stílus: Egyéni
+
+Style: Cinelike D
+=? Stílus: Cinelike D
+
+Style: Cinelike V
+=? Stílus: Cinelike V
+
+Video record
+=? Videofelvétel
+
+Rec / playback switch
+=? Felvétel / lejátszás váltás
+
+Operation lock
+=? Műveletzár
+
+Open NOVA
+=? NOVA megnyitása
+
+False colour
+=? Hamis színek
+
+firmware bytes differ (v1.2 only)
+=? eltérő firmware-bájtok (csak v1.2)
+
+not possible now
+=? most nem lehetséges
+
+invalid combination
+=? érvénytelen kombináció
+
+card error
+=? kártyahiba
+
+no valid file
+=? nincs érvényes fájl
+
+file from another camera / firmware
+=? fájl másik kamerából / firmware-ből
+
+file length wrong
+=? hibás fájlhossz
+
+file damaged (CRC)
+=? sérült fájl (CRC)
+
+a value out of range
+=? egy érték a tartományon kívül
+
+leave the C mode first
+=? előbb lépj ki a C módból
+
+check failed, rolled back
+=? ellenőrzés sikertelen, visszaállítva
+
+Auto ISO: camera defaults (all bytes restored)
+=? Auto ISO: kamera alapértékei (minden bájt visszaállítva)
+
+Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)
+=? Auto ISO korlátok beállítva (a kamera saját ISO felső korlátja maradjon AUTO)
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+=? Auto ISO korlátok beállítva (a kamera ISO-korlát beáll. legyen OFF)
+
+Night mode off
+=? Éjszakai mód ki
+
+Night mode: 
+=? Éjszakai mód: 
+
+Night mode: monitor + LVF
+=? Éjszakai mód: monitor + LVF
+
+Night mode: monitor
+=? Éjszakai mód: monitor
+
+Night mode: LVF
+=? Éjszakai mód: LVF
+
+NOVA Fn: Fn hook site differs
+=? NOVA Fn: eltérő Fn hook-hely
+
+NOVA Fn: that button is already used by NOVA
+=? NOVA Fn: ezt a gombot már a NOVA használja
+
+NOVA Fn: that button holds no camera function
+=? NOVA Fn: ezen a gombon nincs kamerafunkció
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+=? NOVA Fn aktív (kikapcsolásig; a kamera Fn beállításai változatlanok)
+
+NOVA Fn: no button assigned
+=? NOVA Fn: nincs gomb hozzárendelve
+
+Not applied
+=? Nincs alkalmazva
+
+Saved, not applied: change a row
+=? Mentve, nincs alkalmazva: módosíts egy sort
+
+No button assigned
+=? Nincs gomb hozzárendelve
+
+, operation lock ON
+=? , műveletzár BE
+
+Button map
+=? Gombkiosztás
+
+no button
+=? nincs gomb
+
+Camera Fn settings stay as
+=? A kamera Fn beállításai
+
+they are; the button is back
+=? maradnak; a gomb kikapcsoláskor
+
+at power-off or when Off.
+=? vagy Ki állásban visszatér.
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+=? Hozzáadódik a mért expozícióhoz multi fénymérésnél (+ = világosabb); az expozíciókompenzáció ezen felül adódik
+
+Centre weighted
+=? Középre súlyozott
+
+Offset for centre-weighted metering
+=? Eltolás középre súlyozott méréshez
+
+Offset for spot metering
+=? Eltolás szpot méréshez
+
+Exposure offset adjust
+=? Expozíció-eltolás
+
+Per metering mode, like newer Lumix cameras
+=? Fénymérési módonként, mint újabb Lumix gépeken
+
+Monitor in red
+=? Monitor vörösben
+
+Rear monitor: live view and camera info shown in red
+=? Hátsó monitor: élő nézet és kamerainfó vörösben
+
+Monitor level
+=? Monitor szint
+
+Red brightness 1 (dim) .. 5 (full)
+=? Vörös fényerő 1 (halvány) .. 5 (teljes)
+
+LVF in red
+=? LVF vörösben
+
+Viewfinder in red (switches with the eye sensor by itself)
+=? Kereső vörösben (a szemérzékelővel magától vált)
+
+LVF level
+=? LVF szint
+
+Brightness to red
+=? Fényerő vörösbe
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+=? Be: az egész kép vörös fényerőként (a kék és zöld is látszik). Ki: csak a vörös csatorna
+
+Also as an Fn function (NOVA Fn)
+=? Fn funkcióként is (NOVA Fn)
+
+Camera (MF assist)
+=? Kamera (MF-seg.)
+
+Toggle
+=? Váltás
+
+Hold (Fn1 / Fn2)
+=? Tartás (Fn1 / Fn2)
+
+Camera setting
+=? Kamerabeállítás
+
+Full
+=? Teljes
+
+Magnification
+=? Nagyítás
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+=? Nagyítás, amíg a nagyító nyitva van; bezáráskor visszajön a kamera MF-seg. értéke
+
+Button behaviour
+=? Gomb viselkedése
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+=? Váltás: egy nyomás nyit, a következő zár. Tartás: nyomva tartás alatt nyitva (csak Fn1 / Fn2)
+
+Full screen or picture-in-picture
+=? Teljes képernyő vagy kép a képben
+
+Also in AFS without AF lock
+=? AFS-ben AF-rögzítés nélkül is
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? Nem tesztelt: AFS-ben félig lenyomás nélkül nyitja a nagyítót. Az első tesztekhez hagyd kikapcsolva
+
+Works in MF, or AFS with AF+MF on while AF is locked
+=? MF-ben működik, vagy AFS-ben AF+MF-fel, rögzített AF mellett
+
+NOVA Fn A: button
+=? NOVA Fn A: gomb
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+=? Kamera Fn gomb, amely az A funkciót futtatja (nem az, amely a NOVA-t nyitja)
+
+NOVA Fn A: function
+=? NOVA Fn A: funkció
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+=? Mit csinál a gomb. NOVA megnyitása = a NOVA menü (S9 stílus: annak NOVA lapja)
+
+NOVA Fn B: button
+=? NOVA Fn B: gomb
+
+A second button with its own function
+=? Egy második gomb saját funkcióval
+
+NOVA Fn B: function
+=? NOVA Fn B: funkció
+
+State
+=? Állapot
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+=? A hozzárendelések a NOVA.CFG-ben maradnak; a kamerabeállításokba semmi sem íródik
+
+Apply at start-up
+=? Alkalmazás indításkor
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+=? Ki (alapért.): e lap funkciói csak akkor települnek, ha módosítod valamelyik sorukat. Be: minden indításkor
+
+Lock cursor keys
+=? Kurzorgombok zárolása
+
+What the Operation lock function blocks; press the same Fn again to unlock
+=? Mit tilt a Műveletzár funkció; ugyanazt az Fn-t újra megnyomva felold
+
+Lock dials
+=? Tárcsák zárolása
+
+Both dials and the dial press
+=? Mindkét tárcsa és a tárcsa megnyomása
+
+Lock DISP.
+=? DISP. zárolása
+
+WB / style while recording
+=? FE / stílus felvétel közben
+
+Allow the one-press WB and Photo Style functions during video recording
+=? Az egygombos FE és fotóstílus funkciók engedélyezése videofelvétel közben
+
+Which camera Fn button runs which NOVA function
+=? Melyik kamera Fn gomb melyik NOVA funkciót futtatja
+
+Saved 
+=? Mentve 
+
+Save failed: 
+=? Mentés sikertelen: 
+
+File OK
+=? Fájl OK
+
+File: 
+=? Fájl: 
+
+File cleared
+=? Fájl törölve
+
+Delete failed: 
+=? Törlés sikertelen: 
+
+Include C1-C3 slots
+=? C1-C3 helyekkel
+
+Also save the custom-mode slots
+=? Az egyéni mód helyeit is menti
+
+Auto save + reload
+=? Auto mentés + betöltés
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Változáskor ebbe a fájlba menti a kamerabeállításokat (felvétel közben soha), és a NOVA indulásakor betölti
+
+Save to card
+=? Mentés kártyára
+
+Reads the camera's settings (no change to the camera) and writes the file
+=? Beolvassa a kamera beállításait (a kamerán nem változtat) és megírja a fájlt
+
+Check file
+=? Fájl ellenőrzése
+
+Validates CRC, camera model, firmware and every value, without changing anything
+=? Ellenőrzi a CRC-t, kameramodellt, firmware-t és minden értéket, semmit sem módosít
+
+Delete file
+=? Fájl törlése
+
+Overwrites the file with an invalid header
+=? Érvénytelen fejléccel írja felül a fájlt
+
+Last result
+=? Utolsó eredmény
+
+Result of the last action
+=? Az utolsó művelet eredménye
+
+Camera settings
+=? Kamerabeállítások
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+=? Felvételi beállítások + fotóstílus sorok; kalibráció, régió és számlálók soha
+
+Fn: not possible in this mode
+=? Fn: ebben a módban nem lehetséges
+
+Fn: refused
+=? Fn: elutasítva
+
+Min. shutter speed
+=? Min. zársebesség
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+=? P / A fotó Auto ISO-val: leglassabb zár, mielőtt az ISO emelkedik (AUTO = kamera: 1/60, 60 mm felett 1/f). A kamera ISO-korlát beáll. legyen OFF
+
+ISO Auto min. (photo)
+=? ISO Auto min. (fotó)
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+=? ISO Auto alsó korlát: a legkisebb ISO, amit az Auto ISO fotóknál használ (kamera: 200; 100/125/160 = bővített alacsony ISO)
+
+ISO Auto max. (photo)
+=? ISO Auto max. (fotó)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+=? ISO Auto felső korlát: legnagyobb ISO fotóknál (kamera: 3200). A kamera ISO-korlát beáll. legyen OFF, különben felülírja
+
+ISO Auto max. (video)
+=? ISO Auto max. (videó)
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+=? ISO Auto felső korlát videóhoz (Kreatív videó) (az i.ISO plafont is mozgatja). Nincs alsó korlát videóhoz: nem vihető át biztonságosan
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+=? Fénymérési módonként, 1/6 EV lépésekben +-1 EV-ig, az expozíciókompenzáción felül
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+=? Fn nyomásra nagyítja az AF területet (MF, vagy AFS + AF+MF rögzített AF-fel). Hozzárendelés: Kezelőfelület > NOVA Fn
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+=? Monitor és kereső vörösben, hogy a szemed sötéthez szokott maradjon; monitorra és LVF-re külön
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+=? NOVA funkció (egygombos FE / stílus, AF nagyító, éjszakai mód, NOVA megnyitása ...) kamera Fn gombra
+
+Save / restore camera settings
+=? Kamerabeállítások mentése / visszaállítása
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+=? Kamerabeállítások fájlba a kártyán (NOVACSnn.BIN) és ellenőrzése
+
+Camera style
+=? Kamerastílus
+
+Film Simulation
+=? Filmszimuláció
+
+Recording limits, hidden bitrates, audio
+=? Felvételi korlátok, rejtett bitráták, hang
+
+Exposure & Focus
+=? Expozíció és fókusz
+
+Exposure in M, Auto ISO, AF point scope
+=? Expozíció M-ben, Auto ISO, AF pont nagyító
+
+Frame guides and safe area
+=? Képkeret-segédek és biztonsági terület
+
+How NOVA looks, opens and behaves
+=? A NOVA megjelenése, megnyitása és működése
+
+Settings file, USB webcam, camera settings
+=? Beállításfájl, USB webkamera, kamerabeállítások
+
+Version, firmware and this camera
+=? Verzió, firmware és ez a kamera
+
+Fine-tune
+=? Finomhangolás
+
+Strength, tone and colour on top of the film
+=? Erősség, tónus és szín a film felett
+
+Formula
+=? Recept
+
+Opacity
+=? Fedettség
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+=? 0% = csak az alap (kamerastílus vagy sima V-Log L), 100% = a teljes LUT
+
+Not available yet: still being researched
+=? Még nem elérhető: kutatás alatt
+
+restore default
+=? alapért. visszaáll.
+
+Live LUT off
+=? Élő LUT ki
+
+Base V-Log L: the LUT gets V-Log input
+=? V-Log L alap: a LUT V-Log bemenetet kap
+
+Base camera style: on top of the Photo Style
+=? Kamerastílus alap: a fotóstílus felett
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+=? A beépített LUT-ok Rec.709 LUT-ok: kamerastílus alap
+
+Film unloaded: camera style
+=? Film kiürítve: kamerastílus
+
+Loaded
+=? Betöltve
+
+Last section
+=? Utolsó szakasz
+
+First section
+=? Első szakasz
+
+Choose
+=? Választás
+
+Run…
+=? Futtatás…
+
+Run
+=? Futtatás
+
+Sensor 
+=? Szenzor 
+
+, every 2nd pixel
+=? , minden 2. pixel
+
+Detail 
+=? Részlet 
+
+File 
+=? Fájl 
+
+ upscaled
+=?  felskálázva
+
+ to 
+=?  erre: 
+
+Back
+=? Vissza
+
+Peek
+=? Előnézet
+
+ loaded
+=?  betöltve
+
+ films on the shelf
+=?  film a polcon
+
+Off  ·  
+=? Ki  ·  
+
+ LUTs
+=?  LUT
+
+No film
+=? Nincs film
+
+Camera colour
+=? Kameraszín
+
+Tap to load a film
+=? Koppints film betöltéséhez
+
+Move
+=? Mozgatás
+
+Close
+=? Bezárás
+
+Card
+=? Kártya
+
+Built-in
+=? Beépített
+
+On the card
+=? A kártyán
+
+Input base
+=? Bemeneti alap
+
+BUILT-IN: CAMERA STYLE
+=? BEÉPÍTETT: KAMERASTÍLUS
+
+Switch the 3D LUT stage off: the camera's own colour
+=? A 3D LUT fokozat kikapcsolása: a kamera saját színei
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+=? V-Log L: a NOVA beállítja a V-Log L görbét és V-Log jelet ad a LUT-nak, mint a Lumix Real Time LUT
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+=? Koppintás: betöltés a kamera 9x9x9-es színtáblájába, újabb koppintás: kikapcsolás
+
+READING THE CARD…
+=? KÁRTYA OLVASÁSA…
+
+Pack
+=? Csomag
+
+Apply
+=? Alkalmaz
+
+No film: the camera's own Photo Style
+=? Nincs film: a kamera saját fotóstílusa
+
+Shelf
+=? Polc
+
+Unload
+=? Kiürítés
+
+Load
+=? Betöltés
+
+Details
+=? Részletek
+
+Try live
+=? Élő próba
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+=? SÖPRÉS: FILMEK  ·  FEL / LE: POLCOK
+
+Grain
+=? Szemcse
+
+Punch
+=? Erő
+
+Colour
+=? Szín
+
+Warmth
+=? Melegség
+
+none: black and white
+=? nincs: fekete-fehér
+
+CHART  ·  FROM ITS LUT
+=? DIAGRAM  ·  A LUT-JÁBÓL
+
+Load film
+=? Film betöltése
+
+Use camera
+=? Kamera használata
+
+ variants in Fine-tune
+=?  változat a Finomhangolásban
+
+"  ·  ‹ › previous / next film
+=? "  ·  ‹ › előző / következő film
+
+No film: whatever Photo Style the camera is set to
+=? Nincs film: a kamerán beállított fotóstílus
+
+Button
+=? Gomb
+
+Done
+=? Kész
+
+This cannot be undone.
+=? Ez nem vonható vissza.
+
+Yes, go ahead
+=? Igen, mehet
+
+<  >  STEP   ·   SET  DONE
+=? <  >  LÉPÉS   ·   SET  KÉSZ
+
+Sorting
+=? Rendezés
+
+Display from My Menu
+=? Megjelenítés a Saját menüből
+
+Image Quality
+=? Képminőség
+
+Others (Photo)
+=? Egyéb (fotó)
+
+Image Format
+=? Képformátum
+
+Others (Video)
+=? Egyéb (videó)
+
+Focus/Shutter
+=? Fókusz/zár
+
+Operation
+=? Működés
+
+(Photo)
+=? (Fotó)
+
+(Video)
+=? (Videó)
+
+Setting
+=? Beállítás
+
+Process Image
+=? Képfeldolgozás
+
+Delete Info
+=? Infó törlése
+
+Edit Image
+=? Képszerkesztés
+
+Others
+=? Egyebek
+
+Page 1
+=? 1. oldal
+
+Page 2
+=? 2. oldal
+
+Page 3
+=? 3. oldal
+
+Edit My Menu
+=? Saját menü szerkesztése
+
+Foto
+=? Fotó
+
+Personal.
+=? Egyéni
+
+My Menu
+=? Saját menü
+
+Mio menu
+=? Saját menü
+
+Play
+=? Lejátsz.
+
+Not available while recording
+=? Felvétel közben nem elérhető
+
+This item cannot be set in the current mode
+=? Ez az elem az aktuális módban nem állítható be
+
+This function is not available
+=? Ez a funkció nem elérhető
+
+Not available yet
+=? Még nem elérhető
+
+This item cannot be registered
+=? Ez az elem nem regisztrálható
+
+Registered in My Menu
+=? Regisztrálva a Saját menüben
+
+My Menu is full (23 items)
+=? A Saját menü megtelt (23 elem)
+
+Nothing to sort
+=? Nincs mit rendezni
+
+My Menu is empty
+=? A Saját menü üres
+
+Order changed
+=? Sorrend módosítva
+
+Delete this menu item?
+=? Törli ezt a menüelemet?
+
+Delete Item
+=? Elem törlése
+
+Delete all My Menu items?
+=? Törli az összes Saját menü elemet?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+=? Filmek és lookok egy polcon:\ntölts be egyet, majd finomhangold
+
+Apply a 3D LUT in the camera's\nown colour stage
+=? 3D LUT alkalmazása a kamera\nsaját színfokozatában
+
+Add to My Menu
+=? Hozzáadás a Saját menühöz
+
+No menu registered
+=? Nincs regisztrált menü
+
+No items
+=? Nincsenek elemek
+
+Help
+=? Súgó
+
+Register
+=? Regisztrálás
+
+Enter
+=? Belépés
+
+every 2nd pixel
+=? minden 2. pixel
+
+Drop here
+=? Ejtsd ide
+
+Select item
+=? Elem kiválasztása
+
+Look file from the card
+=? Look fájl a kártyáról
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+=? Film-LUT nem található: másold a kártyára a build-2 NOVALUTS.BIN-t
+
+V-Log L base for the Live LUT
+=? V-Log L alap az Élő LUT-hoz
+
+Film loaded
+=? Film betöltve
+
+Tone tuner applied
+=? Tónushangoló alkalmazva
+
+Camera style restored
+=? Kamerastílus visszaállítva
+
+Grain: firmware bytes differ, left off
+=? Szemcse: eltérő firmware-bájtok, kikapcsolva
+
+Lumix grain: firmware bytes differ, Rough grain used
+=? Lumix szemcse: eltérő firmware-bájtok, Durva szemcse használva
+
+Limit check not as expected: left alone
+=? A korlátellenőrzés nem a várt: érintetlen
+
+29:59 limit removed (takes effect at next recording)
+=? 29:59 korlát eltávolítva (a következő felvételtől érvényes)
+
+29:59 limit restored
+=? 29:59 korlát visszaállítva
+
+Open gate off
+=? Open gate ki
+
+firmware bytes differ: not applied
+=? eltérő firmware-bájtok: nincs alkalmazva
+
+not while recording
+=? felvétel közben nem
+
+needs Rec Format MP4
+=? Felv. formátum MP4 kell
+
+leave 4K Photo drive mode first
+=? előbb lépj ki a 4K fotó módból
+
+set the camera's Aspect Ratio to 4:3 first
+=? előbb állítsd a kamera képarányát 4:3-ra
+
+set Rec Quality 4K 24p first
+=? előbb állítsd be: Felv. minőség 4K 24p
+
+switch 4K 24p off first
+=? előbb kapcsold ki a 4K 24p-t
+
+Open gate 4:3 24.00p on: re-enter movie mode
+=? Open gate 4:3 24.00p be: lépj újra mozgókép módba
+
+Open gate 4:3 23.98p on: re-enter movie mode
+=? Open gate 4:3 23.98p be: lépj újra mozgókép módba
+
+4K 24.00p set: re-enter movie mode
+=? 4K 24.00p beállítva: lépj újra mozgókép módba
+
+4K 23.98p full width set: re-enter movie mode
+=? 4K 23.98p teljes szélesség beállítva: lépj újra mozgókép módba
+
+4K 24.00p full width set: re-enter movie mode
+=? 4K 24.00p teljes szélesség beállítva: lépj újra mozgókép módba
+
+Hidden quality: switch 4K 24p off first
+=? Rejtett minőség: előbb kapcsold ki a 4K 24p-t
+
+Quality override needs Rec Format = MP4
+=? A minőség-felülíráshoz Felv. formátum = MP4 kell
+
+Hidden quality: camera quality checks not as expected, not applied
+=? Rejtett minőség: a kamera minőségellenőrzése nem a várt, nincs alkalmazva
+
+Hidden quality selected (camera setter)
+=? Rejtett minőség kiválasztva (kamera-beállító)
+
+Hidden quality: camera UI task not reachable
+=? Rejtett minőség: a kamera UI feladata nem érhető el
+
+Camera quality restored
+=? Kameraminőség visszaállítva
+
+Exposure compensation in M: on (dial click as in P/A/S)
+=? Exp. komp. M-ben: be (tárcsakattanás mint P/A/S-ben)
+
+Exposure compensation in M: off
+=? Exp. komp. M-ben: ki
+
+Synchro Scan off
+=? Synchro Scan ki
+
+Shutter angle: MP4 only
+=? Zárszög: csak MP4
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+=? A Synchro Scan Kreatív videó módban (M vagy S) működik: előbb fordítsd el a módválasztót
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+=? Synchro Scan: a Kreatív videó expozíciós módja legyen S vagy M
+
+Synchro Scan: frequency out of range
+=? Synchro Scan: frekvencia a tartományon kívül
+
+Synchro Scan on (Creative Video)
+=? Synchro Scan be (Kreatív videó)
+
+Synchro Scan: too low for this mode, use 
+=? Synchro Scan: túl alacsony ebben a módban, használj 
+
+ Hz or more
+=?  Hz-et vagy többet
+
+USB webcam stopping
+=? USB webkamera leáll
+
+USB webcam is stopping
+=? Az USB webkamera leáll
+
+USB webcam: busy state
+=? USB webkamera: foglalt állapot
+
+USB webcam: Wi-Fi live view is running
+=? USB webkamera: Wi-Fi élő nézet fut
+
+USB webcam: firmware callbacks differ, not started
+=? USB webkamera: eltérő firmware-visszahívások, nem indult
+
+USB webcam: no live-view capture (recording mode needed)
+=? USB webkamera: nincs élőkép-rögzítés (felvételi mód kell)
+
+USB webcam: only in plain live view, not recording
+=? USB webkamera: csak sima élő nézetben, felvétel közben nem
+
+USB webcam: configuration refused
+=? USB webkamera: konfiguráció elutasítva
+
+USB webcam on
+=? USB webkamera be
+
+Running  
+=? Fut  
+
+ frames
+=?  képkocka
+
+Stopping
+=? Leállás
+
+Off  (error 
+=? Ki  (hiba 
+
+Auto level control on
+=? Automata szintszabályozás be
+
+No False colour LUT
+=? Nincs hamisszín-LUT
+
+False colour off
+=? Hamis színek ki
+
+False colour on
+=? Hamis színek be
+
+Could not read that LUT (file missing or not a 3D .cube)
+=? A LUT nem olvasható (hiányzó fájl vagy nem 3D .cube)
+
+Image-engine hook site not as expected: live features off
+=? A képmotor-hook helye nem a várt: élő funkciók kikapcsolva
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+=? Téma nincs alkalmazva (hiányzó THEME2UI.BIN / THEMEDCW.BIN vagy eltérő firmware)
+
+Camera theme on: open a camera menu to see it
+=? Kamera téma be: nyiss meg egy kameramenüt
+
+Camera theme off
+=? Kamera téma ki
+
+Cinelike D / V added to Photo Style (names not available)
+=? Cinelike D / V hozzáadva a fotóstílushoz (nevek nélkül)
+
+Cinelike D / V added to Photo Style
+=? Cinelike D / V hozzáadva a fotóstílushoz
+
+Photo Style menu back to stock
+=? Fotóstílus menü gyári állapotban
+
+Touch hook site not as expected
+=? Az érintés-hook helye nem a várt
+
+Tone
+=? Tónus
+
+ +tone
+=?  +tónus
+
+NOVA ready
+=? NOVA kész
+
+Synchro Scan: CV S / M only
+=? Synchro Scan: csak CV S / M
+
+starting
+=? indul
+
+Screenshot failed
+=? Képernyőkép sikertelen
+
+Ready
+=? Kész
+
+Lost
+=? Elveszett
+
+Missing
+=? Hiányzik
+
+Older
+=? Régebbi
+
+Current
+=? Aktuális
+
+Newer
+=? Újabb
+
+Other
+=? Egyéb
+
+Ready, 
+=? Kész, 
+
+ file left
+=?  fájl maradt
+
+ files left
+=?  fájl maradt
+
+Ready: swap/format
+=? Kész: csere/formázás
+
+No files to keep
+=? Nincs megtartandó fájl
+
+Live view needed
+=? Élő nézet kell
+
+NOVA update failed
+=? NOVA frissítés sikertelen
+
+NOVA updated
+=? NOVA frissítve
+
+NOVA is up to date
+=? A NOVA naprakész
+
+Newer NOVA: kept
+=? Újabb NOVA: megtartva
+
+No NOVA card
+=? Nincs NOVA kártya
+
+NOVA copied, 
+=? NOVA másolva, 
+
+ lost
+=?  elveszett
+
+NOVA copy failed
+=? NOVA másolás sikertelen
+
+NOVA + files copied
+=? NOVA + fájlok másolva
+
+NOVA copied
+=? NOVA másolva
+
+Settings will be saved when the menu closes
+=? A beállítások a menü bezárásakor mentődnek
+
+Not loaded yet
+=? Még nincs betöltve
+
+Saving after the menu closes
+=? Mentés a menü bezárása után
+
+Saved
+=? Mentve
+
+Up to date
+=? Naprakész
+
+NOVA settings reset; NOVA.CFG removed
+=? NOVA beállítások visszaállítva; NOVA.CFG törölve
+
+: not restored (camera not set for it)
+=? : nincs visszaállítva (a kamera nincs rá beállítva)
+
+NOVA.CFG damaged: defaults used
+=? NOVA.CFG sérült: alapértékek használva
+
+Open gate off: Rec Quality was changed
+=? Open gate ki: a Felv. minőség megváltozott
+
+24.00p file marked playable: 
+=? 24.00p fájl lejátszhatóként jelölve: 
+
+24.00p playback mark FAILED: 
+=? 24.00p lejátszási jelölés SIKERTELEN: 
+
+Open gate off: 4K Photo selected (shares the sensor window)
+=? Open gate ki: 4K fotó kiválasztva (közös szenzorablak)
+
+NOVA skipped one start (safety)
+=? A NOVA kihagyott egy indítást (biztonság)
+
+Exposure aids
+=? Expozíciós segédek
+
+Negative colour
+=? Negatív színes
+
+Negative new
+=? Negatív új
+
+Negative old
+=? Negatív régi
+
+Colour slide
+=? Színes dia
+
+Print film
+=? Kópiafilm
+
+Black & white
+=? Fekete-fehér
+
+NOVA recipes
+=? NOVA receptek
+
+My LUTs
+=? Saját LUT-ok
+
+Auto (camera)
+=? Auto (kamera)
+
+Add/Delete Info.
+=? Infó hozzáad./törl.
+
+Blinking Highlights
+=? Villogó csúcsfények
+
+Burst Shot Setting
+=? Sorozatfelvétel beáll.
+
+Card/File
+=? Kártya/Fájl
+
+File Number Reset
+=? Fájlszám nullázás
+
+Firmware Version
+=? Firmware verzió
+
+Flash Setting
+=? Vaku beállítás
+
+HDMI Connection
+=? HDMI kapcsolat
+
+ISO Sensitivity (photo)
+=? ISO érzékenység (fotó)
+
+Lens / Others
+=? Objektív / Egyéb
+
+Live Cropping
+=? Élő vágás
+
+Monitor / Display
+=? Monitor / Kijelző
+
+Monitor / Display (Photo)
+=? Monitor / Kijelző (fotó)
+
+Monitor / Display (Video)
+=? Monitor / Kijelző (videó)
+
+Monitor Backlight
+=? Monitor háttérvilágítás
+
+Monitor Frame Rate
+=? Monitor képfrekvencia
+
+Monitor Settings
+=? Monitor beállítások
+
+Photo Grid Line
+=? Fotó segédvonal
+
+Picture Mode in Rec.
+=? Képmód felv.-ben
+
+Picture Quality
+=? Képminőség
+
+Pinpoint AF Setting
+=? Pontos AF beállítás
+
+Power Save Mode
+=? Energiatakarékos mód
+
+Q.MENU Settings
+=? Q.MENU beállítások
+
+Rating
+=? Értékelés
+
+Save to Custom Mode
+=? Mentés egyéni módba
+
+Time Zone
+=? Időzóna
+
+Viewfinder Settings
+=? Kereső beállítások

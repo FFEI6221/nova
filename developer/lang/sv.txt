@@ -1,0 +1,2280 @@
+# NOVA translation: Svenska
+# Machine translation (22 Dec 2026), lines marked "=?"; camera menu names ("= ") from the G80 1.6 firmware string tables. Review by a native speaker welcome.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain).
+@code sv
+@name Svenska
+@status needs-review
+
+Off
+= Av
+
+Custom
+= Anpassad
+
+Contrast
+= Kontrast
+
+Low
+= Låg
+
+Standard
+= Standard
+
+High
+= Hög
+
+On
+= På
+
+Synchro Scan
+= Synkronisera skanning
+
+Preset
+= PRESET
+
+Audio
+= Ljud
+
+Red
+= Röd
+
+Green
+= Grön
+
+Auto
+= Auto
+
+Manual
+= Manuell
+
+Slow
+= Långsam
+
+Normal
+= Normalt
+
+Language
+= Språk
+
+Firmware
+= Firmware
+
+Video
+= Film
+
+Exposure
+= Exponering
+
+Focus
+= Fokus
+
+Set
+= Inst
+
+Multi metering
+= Flermätning
+
+Spot
+= Punkt
+
+Display
+= Visa
+
+Open
+= Öppna
+
+Step
+= Steg
+
+Change
+= Ändra
+
+Select
+= Välj
+
+V-Log L
+= V-Log L
+
+Cancel
+= Avbryt
+
+Add
+= Lägg till
+
+Delete
+= Radera
+
+Flash
+= Blixt
+
+Lens
+= Optik
+
+Playback Mode
+= Visningsläge
+
+Playback
+= Spela
+
+Photo
+= Foto
+
+Setup
+= Inst.
+
+Already registered
+= Redan registrerad
+
+Yes
+= Ja
+
+No
+= Nej
+
+Delete All
+= Radera alla
+
+Start
+= Start
+
+AF Assist Light
+= AF-hjälplampa
+
+AF/AE Lock Hold
+= AF/AE lås håll
+
+Aspect Ratio
+= Bildformat
+
+Auto Review
+= Auto återvisn.
+
+Beep
+= Pipljud
+
+Card Format
+= Formatera
+
+Clock Set
+= Klockinst.
+
+Color Space
+= Färgutrymme
+
+Constant Preview
+= Alltid förhandsvisn.
+
+Continuous AF
+= Kontinuerlig AF
+
+Delete Confirmation
+= Borttagningsbekräft.
+
+Dial Set.
+= Ställ in rattreglage
+
+Diffraction Compensation
+= Diffraktionskomp.
+
+Expo.Meter
+= Exp.mätare
+
+Exposure Comp. Reset
+= Nollställ exp.komp.
+
+Exposure Mode
+= Exponeringsläge
+
+Extended ISO
+= Utökad ISO
+
+Eye Sensor
+= Ögonsensor
+
+Filter Settings
+= Filterinställningar
+
+Flicker Decrease (Video)
+= Limmer reduc.
+
+Fn Button Set
+= Fn-knappinställning
+
+Focus Mode
+= Fokusläge
+
+Focus Peaking
+= Konturmark. (peaking)
+
+Focus/Shutter Priority
+= Prio. f. fokus/slutarutl.
+
+Half-Press Shutter
+= Halvvägstry. f.slutarutl.
+
+Histogram
+= Histogram
+
+ISO Increments
+= ISO-ökning
+
+Image Stabilizer
+= Stabilisator
+
+Level Gauge Adjust.
+= Justera Nivåmätare.
+
+MF Assist
+= MF-hjälp
+
+MF Guide
+= MF-guide
+
+Menu Background
+= Bakgrundsfärg
+
+Menu Information
+= Menyinformation
+
+Menu Resume
+= Menyminne
+
+Metering Mode
+= Mätningsläge
+
+Monochrome Live View
+= Monokrom Live View
+
+Photo Style
+= Fotostil
+
+Picture Size
+= Bildstorlek
+
+Picture Sort
+= Bildsortering
+
+Pixel Refresh
+= Uppdatera pixlar
+
+Power Zoom Lens
+= Pwr-zoom-optik
+
+Protect
+= Skydda
+
+Quick AF
+= Snabb AF
+
+RAW Processing
+= RAW-bearbetning
+
+Rec Quality
+= Insp.kvalitet
+
+Rec. File Format
+= Inspelningsformat
+
+Red-Eye Removal
+= Inga röda ögon
+
+Reset
+= Nollställ
+
+Resize
+= Ändr. strl.
+
+Rotate
+= Rotera
+
+Rotate Disp.
+= Rotera disp
+
+Self Timer
+= Självutlösare
+
+Sensor Cleaning
+= Rengör sensor
+
+Shutter AF
+= AF-slutare
+
+Shutter Delay
+= Slutarfördröjning
+
+Silent Mode
+= Tyst läge
+
+Slide Show
+= Bildspel
+
+Sound Rec Level Adj.
+= Mikrofonjust.
+
+Sound Rec Level Disp.
+= Mikrofonvisn.
+
+Stop Motion Video
+= Stoppa rörelsevideo
+
+Time Lapse Video
+= Time lapse video
+
+Time Lapse/Animation
+= Time Lapse/Animering
+
+Touch Settings
+= Pekinst.
+
+Video Divide
+= Dela video
+
+Vignetting Comp.
+= Skuggkomp.
+
+Wind Cut
+= Vindbrus
+
+Wind Noise Canceller
+= Vindbrusreducerare
+
+i.Dynamic Range
+= i.dynamisk
+
+NOVA settings reset
+=? NOVA-inställningar återställda
+
+Copy NOVA to this card
+=? Kopiera NOVA till detta kort
+
+From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format
+=? Från minnet: NOVA, dina inställningar och aktiv film och LUT. Andra filmer kräver Behåll NOVA vid byte/format
+
+Update NOVA on this card
+=? Uppdatera NOVA på detta kort
+
+This card has an older NOVA. Replaces it with this one; the card keeps its settings and films
+=? Kortet har en äldre NOVA. Ersätts med denna; kortet behåller sina inställningar och filmer
+
+Custom tone
+=? Anpassad ton
+
+Camera default
+=? Kamerans standard
+
+shadows
+=? skuggor
+
+highlights
+=? högdagrar
+
+My looks
+=? Mina looks
+
+The camera's own curve for the selected Photo Style.
+=? Kamerans egen kurva för vald Fotostil.
+
+Active
+=? Aktiv
+
+Not on card
+=? Inte på kortet
+
+Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN
+=? Inte på detta kort: använd Verktyg > Behåll NOVA vid byte/format, eller kopiera NOVALUTS.BIN
+
+Look off
+=? Look av
+
+Could not load LUT
+=? Kunde inte ladda LUT
+
+LUT off
+=? LUT av
+
+No NOVALUTS.BIN
+=? Ingen NOVALUTS.BIN
+
+Live LUT library
+=? Live LUT-bibliotek
+
+No look
+=? Ingen look
+
+Camera curves and colour
+=? Kamerakurvor och färg
+
+Tone curve and colour response, set SET to switch on or off
+=? Tonkurva och färgåtergivning, SET slår på eller av
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+=? LOOKnn.GXL-filer från kortet (tools/mklook.py)
+
+Look library
+=? Look-bibliotek
+
+No LUT
+=? Ingen LUT
+
+Switch the 3D LUT stage off
+=? Stäng av 3D LUT-steget
+
+SET loads it into the camera's 9x9x9 colour table
+=? SET laddar den i kamerans 9x9x9-färgtabell
+
+Applied live to the viewfinder, photos and video
+=? Används live i sökaren, på foton och video
+
+S-curve around middle grey
+=? S-kurva kring mellangrått
+
+Shadows
+=? Skuggor
+
+Open or deepen the dark tones
+=? Lätta upp eller fördjupa de mörka tonerna
+
+Highlights
+=? Högdagrar
+
+Brighten or hold back the bright tones
+=? Ljusa upp eller håll tillbaka de ljusa tonerna
+
+Midtones
+=? Mellantoner
+
+Overall brightness without moving black or white
+=? Total ljusstyrka utan att flytta svart eller vitt
+
+Black level
+=? Svartnivå
+
+Raise the darkest output (matte look, video pedestal)
+=? Höj den mörkaste nivån (matt look, video-pedestal)
+
+White level
+=? Vitnivå
+
+Lower the brightest output
+=? Sänk den ljusaste nivån
+
+Tone tuner
+=? Tonjustering
+
+Colour mixer
+=? Färgmixer
+
+bar = saturation, number = hue
+=? stapel = mättnad, tal = nyans
+
+Rotates this colour band (units to be calibrated)
+=? Vrider detta färgband (enheterna ej kalibrerade än)
+
+Reds
+=? Röda
+
+Oranges / skin
+=? Orange / hud
+
+Yellows
+=? Gula
+
+Greens
+=? Gröna
+
+Cyans
+=? Cyan
+
+Blues
+=? Blå
+
+Violets
+=? Violetta
+
+Magentas
+=? Magenta
+
+Hue per colour
+=? Nyans per färg
+
+Saturation of this colour band only
+=? Mättnad för endast detta färgband
+
+Skin tones live here
+=? Här finns hudtonerna
+
+Foliage
+=? Lövverk
+
+Skies
+=? Himmel
+
+Shift each band towards its neighbours
+=? Förskjut varje band mot sina grannar
+
+No film variants
+=? Inga filmvarianter
+
+Only one scan
+=? Bara en skanning
+
+Canonical
+=? Original
+
+Film default
+=? Filmens standard
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage, in colour. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Endast JPEG-foton (RAW orörd), via kamerans kornsteg Rough Monochrome, i färg. Testa enstaka bilder först: långa serier kan tappa det; Exif kan visa Rough Monochrome
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Endast JPEG-foton (RAW orörd), via kamerans kornsteg Rough Monochrome; typen Lumix ersätter resultatet med NOVAs Lumix-korn. Testa enstaka bilder först: långa serier kan tappa det; Exif kan visa Rough Monochrome
+
+Rough
+=? Grov
+
+Photo Styles
+=? Fotostilar
+
+Cinelike D / V in Photo Style
+=? Cinelike D / V i Fotostil
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+=? Firmwarens dolda stilar 8 och 9 i kamerans egen meny
+
+L.Monochrome D in Photo Style
+=? L.Monochrome D i Fotostil
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+=? Kamerans L.Monochrome får Panasonics L.Monochrome D-kurva; namnet förblir L.Monochrome
+
+Film stocks (3D LUT films), cinema and camera looks
+=? Filmtyper (3D LUT-filmer), bio- och kameralooks
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+=? 3D LUT i kamerans eget färgsteg: filmtyper, falsk färg
+
+Strength
+=? Styrka
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+=? Film: blandar dess 3D LUT mot neutral (0) / full film (100). Andra looks: kamerakurva till look
+
+Film variant
+=? Filmvariant
+
+Other scans of the same stock in the film LUT collection
+=? Andra skanningar av samma film i film-LUT-samlingen
+
+Film WB
+=? Film-WB
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+=? Tillämpa varje films typiska vitbalansförskjutning (värme / färgton) före LUT så att Auto WB inte tar bort den
+
+WB warmth
+=? WB värme
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+=? Bärnsten (+) eller blå (-) vitbalansförskjutning före film-LUT. Kika (DISP.) för att justera live
+
+WB tint
+=? WB färgton
+
+Green (+) or magenta (-) white balance shift before the film LUT
+=? Grön (+) eller magenta (-) vitbalansförskjutning före film-LUT
+
+Contrast, shadows, highlights and levels on any style
+=? Kontrast, skuggor, högdagrar och nivåer på valfri stil
+
+Saturation and hue for eight colour bands
+=? Mättnad och nyans för åtta färgband
+
+Grain and texture
+=? Korn och textur
+
+Grain (photos)
+=? Korn (foton)
+
+Grain type
+=? Korntyp
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix: Panasonics korneffekt beräknad av NOVA (fint korn i mellantoner, endast luma), tar ~0.7-1.1 s extra per JPEG (uppskattning). Serier och bilder med under 1.5 s mellanrum får Grov i stället. Ännu inte testat på kameran
+
+Texture (video / live)
+=? Textur (video / live)
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? Inte filmkorn: mindre brusreducering, mer detalj, så sensorns eget brus syns (starkare vid hög ISO). Diskret på LCD: bedöm det i filen
+
+Options
+=? Alternativ
+
+Look colour
+=? Lookfärg
+
+Also apply the look's colour response, not only its tone
+=? Tillämpa även lookens färgåtergivning, inte bara dess ton
+
+Apply instantly
+=? Tillämpa direkt
+
+Write tone and saturation into every frame (image-engine hook)
+=? Skriv ton och mättnad i varje bildruta (bildmotor-hook)
+
+Camera (100)
+=? Kamera (100)
+
+Native-like
+=? Som kameran
+
+Camera menu
+=? Kameramenyn
+
+24.00p (crop)
+=? 24.00p (beskuren)
+
+23.98p full width
+=? 23.98p full bredd
+
+24.00p full width
+=? 24.00p full bredd
+
+50 Hz mains
+=? 50 Hz elnät
+
+60 Hz mains
+=? 60 Hz elnät
+
+Camera
+=? Kamera
+
+Angle
+=? Vinkel
+
+Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. 
+=? Kreativ video S / M: slutare 1/frekvens, så att lampor och skärmar inte ger band; kameran visar fortfarande sin egen Tv. 
+
+50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there
+=? 50 Hz elnät (EU): 100 eller 50 Hz. 60 Hz elnät (USA): 120 eller 60 Hz. 1080 30p / 60p exponerar högst 1/60: använd 100 eller 120 Hz där
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? Kreativt videoläge: slutare 1/frekvens tar bort band från skärmar och lampor; kameran visar fortfarande sin Tv
+
+25p / 50p: not offered for this camera's region
+=? 25p / 50p: erbjuds inte i kamerans region
+
+Switch the camera off and on to apply
+=? Stäng av och slå på kameran för att tillämpa
+
+Remove 29:59 limit
+=? Ta bort 29:59-gräns
+
+Patches the limit check in RAM; reverts at power cycle
+=? Patchar gränskontrollen i RAM; återställs vid omstart
+
+Hidden quality
+=? Dold kvalitet
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? Dolda kodarlägen (MP4). Spelar in bra; klippen spelas på dator, inte i kameran. Sätt tillbaka till Kameramenyn före avstängning
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? 4K-lägen inkl. 4K 24p och open gate: kodarens mål höjt; kräver V60+-kort. Experimentellt: kan stoppa eller blockera inspelning (välj då Kamera eller ta ur batteriet). Kamera vid varje start
+
+Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
+=? Högre 4K-video. 4:3 3328x2496 i 24p (Beskuren eller Hel sensor) och 25/30p (Hel sensor). 3:2 3504x2336 i 30p (Beskuren). Bildfrekvens från Insp.kvalitet 4K (MP4); kamerans Bildformat ignoreras. Nya klipp kan även spelas upp i kameran
+
+Image Area
+=? Bildområde
+
+Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
+=? Beskuren: översamplad, 4K-detalj (4:3 1.11x i 24p, 3:2 1.21x i 30p). Hel sensor 2.3K: hela sensorn, varannan pixel, lite mer detalj än FHD, uppskalad till 4K. Auto: Beskuren där det går, annars Hel sensor 2.3K. Ingen effekt när Open Gate är Av
+
+Open gate tag
+=? Open gate-tagg
+
+Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle
+=? GATE-tagg i live view, uppe till vänster: format och 2.3K eller cropfaktor. Pausad: konturtagg, och orsaken i 3 s i mitten
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+=? Insp.kvalitet 4K 24p + Bildformat 4:3: 3328x2496 24p från hela sensorhöjden (crop 1.11). Inte med 4K-foto
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+=? Ställ först in Insp.kvalitet 4K 24p. 24.00p beskuren, eller 23.98/24.00p full bredd (Bildformat 16:9). Inte med Open gate / Dold kvalitet
+
+Frame rates
+=? Bildfrekvenser
+
++ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p
+=? + 25p / 50p lägger till PAL-lägena i Insp.kvalitet efter omstart. Då kräver NOVA Installer start med DISPLAY + AF/AE LOCK + RIGHT (ratten på P), och NOVA Webcam kräver 30p / 60p
+
+Ultraviolet
+=? Ultraviolett
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? Endast open gate med hel sensor: byter sensorns färgfas för en lila drömlook
+
+Shutter
+=? Slutare
+
+Shutter mode
+=? Slutarläge
+
+Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180° = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed
+=? Kamera: kamerans egen slutare. Vinkel: NOVA håller en slutarvinkel i varje bildfrekvens (180° = öppen halva bildrutan, filmlooken; endast MP4). Synchro Scan: en exakt slutarfrekvens, för skärmar och LED-väggar. Kreativ video S / M; kameran visar fortfarande närmaste standardtid
+
+Shutter angle
+=? Slutarvinkel
+
+Angle mode. 180°: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8°: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)
+=? Vinkelläge. 180°: slutaren öppen halva bildrutan (1/50 i 25p, 1/100 i 50p). 172.8°: 1/50 i 24p. Bakre ratten stegar genom vinklarna (låst under inspelning). Med Flimmersäker på används närmaste flimmerfria vinkel (inom parentes)
+
+One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure
+=? Ett steg till de vanliga frekvenserna. 50 Hz elnät (EU): 100 Hz, eller 50 Hz i 4K 24p / 25p. 60 Hz elnät (USA): 120 Hz, eller 60 Hz. Med Mjuk ISO stannar slutarvisningen på 1/frekvens och EC-ratten styr exponeringen
+
+Frequency
+=? Frekvens
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+=? Steg om 0.1 Hz. Kika (DISP.) och vrid ratten för att justera medan du ser bilden
+
+Flicker-safe
+=? Flimmersäker
+
+Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel
+=? Ditt elnät: lampor flimrar med dubbla frekvensen. Vinkel: närmaste flimmerfria vinkel. Synchro Scan: Av = bakre ratten stannar på 1/frekvens; 50 / 60 Hz elnät = bakre ratten stegar genom slutartider som aldrig flimrar: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europa, större delen av Asien, Afrika, Australien, större delen av Sydamerika, östra Japan. 60 Hz: Nordamerika, Brasilien, Korea, Taiwan, Filippinerna, västra Japan. En EC-ratt inställd på Bakre flyttas till främre ratten
+
+Auto level control off
+=? Auto nivåkontroll av
+
+Fixed microphone gain: no pumping, but watch for clipping
+=? Fast mikrofonförstärkning: ingen pumpning, men se upp för klippning
+
+Black
+=? Svart
+
+White
+=? Vit
+
+Amber
+=? Bärnsten
+
+Blue
+=? Blå
+
+Grey
+=? Grå
+
+80% (title)
+=? 80% (titel)
+
+Frame guide
+=? Ramguide
+
+Cinema and social-format frame lines over live view
+=? Ramlinjer för bio och sociala format över live view
+
+Guide colour
+=? Guidefärg
+
+Colour of the frame guide and safe-area lines
+=? Färg på ramguide och säkerhetsområdets linjer
+
+Outside the frame
+=? Utanför ramen
+
+Darkens the area the frame guide crops away, under the camera's icons
+=? Mörkar området som ramguiden beskär bort, under kamerans ikoner
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+=? Mörkar området som ramguiden beskär bort. Rutor som skulle täcka kamerainfo lämnar en lucka där
+
+Safe area
+=? Säkerhetsområde
+
+Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker
+=? Säkerhetsram för TV-sändning. Med en ramguide på ligger den inuti den ramen (16:9 + 9:16: inuti 16:9). Tredjedelar och centrummarkering: använd kamerans Stödlinjer / Centrummarkör
+
+Fast
+=? Snabb
+
+Very fast
+=? Mycket snabb
+
+Reversed
+=? Omvänd
+
+Rear
+=? Bakre
+
+Front
+=? Främre
+
+Exposure comp. in M
+=? Exp.komp. i M
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+=? Låter kamerans egen exponeringskompensation fungera i M (bra med Auto ISO)
+
+Smooth ISO (Creative Video M)
+=? Mjuk ISO (Kreativ video M)
+
+Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400); the NOVA readout shows the real ISO, the camera's ISO stays your setting. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. EC wheel sets the EC (1/3 EV a click); with Synchro Scan on the shutter display stays at 1/hz
+=? Auto: NOVA flyttar förstärkningen i små steg för att hålla exponeringen (ISO 200 upp till ISO Auto max. (video), högst 6400); NOVA-visningen visar verklig ISO, kamerans ISO förblir din inställning. Manuell: din ISO plus exponeringskompensation, varje klick en mjuk övergång i stället för ett hopp. Exp.komp. i M styr EC. EC-ratt styr EC (1/3 EV per klick); med Synchro Scan på stannar slutarvisningen på 1/hz
+
+EC wheel
+=? EC-ratt
+
+Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal
+=? Vilken ratt som ger exponeringskompensation (1/3 EV per klick) när Mjuk ISO körs. Bakre: slutaren stannar där den är. Främre: bländaren stannar (använd objektivringen, eller välj Av för att ändra den). Även med Synchro Scan på. Utan Mjuk ISO fungerar rattarna som vanligt
+
+EC wheel direction
+=? EC-rattens riktning
+
+Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens
+=? Normalt: vridning åt höger mörkar, som kortare slutartid eller mindre bländare. Omvänd: vridning åt höger ljusar
+
+EC wheel range
+=? EC-rattens omfång
+
+How far the EC wheel goes either way
+=? Hur långt EC-ratten går åt vardera hållet
+
+Auto transition speed
+=? Auto övergångshastighet
+
+Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more
+=? Mjuk ISO Auto: hur snabbt ISO följer en ljusändring. Långsam är mjukast; Mycket snabb följer ca 2 EV per sekund (30p) och kan visa ändringen mer
+
+Manual transition time
+=? Manuell övergångstid
+
+Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve
+=? Mjuk ISO Manuell: hur lång tid en exponeringsändring tar (mjuk start och stopp, som AE-övergångshastighet på filmkameror). Klick under en övergång ansluter till samma kurva
+
+Stock
+=? Original
+
+S9 colours
+=? S9-färger
+
++ flat images
+=? + platta bilder
+
++ black background
+=? + svart bakgrund
+
++ typeface
+=? + typsnitt
+
+Full S9 (rows)
+=? Hel S9 (rader)
+
+Lumix yellow
+=? Lumix-gul
+
+Leica red
+=? Leica-röd
+
+Teal
+=? Petrol
+
+Hold MENU
+=? Håll MENU
+
+Hold DISP.
+=? Håll DISP.
+
+Hold Fn1
+=? Håll Fn1
+
+Screen
+=? Skärm
+
+LED + Screen
+=? LED + skärm
+
+Yellow (S9)
+=? Gul (S9)
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? Auto följer kamerans språk. Översättningar kommer från NOVALANG.BIN på kortet; utan den förblir NOVA på engelska
+
+Menu style
+=? Menystil
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+=? Lumix S9: ett kort tryck på MENU öppnar en meny i S9-stil för kamerainställningar och NOVA; håll MENU för att öppna denna NOVA-meny
+
+S9 menu guide line
+=? S9-menyns hjälprad
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+=? Skärmknappar längst ner i S9-menyn (av = exakt S9-radavstånd)
+
+S9 selection colour
+=? S9-markeringsfärg
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+=? Gul som i S9-manualens bilder (standard) eller bärnstensfärgen på en riktig S9-skärm
+
+Accent colour
+=? Accentfärg
+
+Open NOVA with
+=? Öppna NOVA med
+
+A short press keeps its normal camera function
+=? Ett kort tryck behåller knappens vanliga kamerafunktion
+
+Status chip in live view
+=? Statusbricka i live view
+
+Shows the active look while shooting
+=? Visar aktiv look under fotografering
+
+HUD style
+=? HUD-stil
+
+Nova: NOVA's pills and tags. Native-like: one column of white LOOK / LUT / GATE / SYNC tags at the left, like the camera's ISO tag
+=? Nova: NOVAs piller och taggar. Som kameran: en kolumn med vita LOOK / LUT / GATE / SYNC-taggar till vänster, som kamerans ISO-tagg
+
+Start-up indicator
+=? Startindikator
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? Visar att NOVA startar och när det är klart, försvinner sedan av sig själv: en bricka på skärmen och / eller kamerans lampa
+
+Touch control
+=? Pekstyrning
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+=? På som standard: tryck på en rad, dra för att rulla, svep från vänsterkanten för att gå tillbaka. Av: NOVAs menyer ignorerar tryck (panelen når ändå aldrig kameran medan en meny är öppen)
+
+Camera UI
+=? Kamera-UI
+
+Camera menu theme
+=? Tema för kameramenyn
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+=? Ger kamerans egna menyer stilen från nyare Lumix-kameror; varje nivå lägger till en del
+
+Red frame while recording
+=? Röd ram under inspelning
+
+As on recent Lumix bodies
+=? Som på nyare Lumix-kameror
+
+Screenshot
+=? Skärmdump
+
+Save the screen overlay to the card as a BMP
+=? Spara skärmöverlägget på kortet som BMP
+
+NOVA settings
+=? NOVA-inställningar
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+=? Sparas automatiskt i NOVA.CFG på kortet (strax efter en ändring, när menyn är stängd) och läses vid start
+
+Reset NOVA settings
+=? Återställ NOVA-inställningar
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+=? Alla NOVA-inställningar tillbaka till standard och avstängda; raderar NOVA.CFG
+
+NOVA on this card
+=? NOVA på detta kort
+
+Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched
+=? Saknas: kopierar NOVA, dess laddare, inställningar och aktiv film och LUT till detta kort. Äldre: ersätts med denna NOVA, kortet behåller sina inställningar och filmer. En nyare NOVA på kortet rörs aldrig
+
+Keep NOVA for swap/format
+=? Behåll NOVA vid byte/format
+
+Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back
+=? Formaterar inte. Behåller NOVAs filmer, språk och teman samt dina LUT, looks och kamerainställningsfiler i minnet; efter byte eller formatering kommer de tillbaka
+
+USB webcam
+=? USB-webbkamera
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+=? Strömmar kamerabilden via USB till appen GX80 Webcam på datorn
+
+Webcam: camera HUD (experimental)
+=? Webbkamera: HUD (experimentell)
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+=? Lägger till kamerans HDMI-skärminfo i webbkamerabilden. Experimentellt: kan stoppa strömmen efter några sekunder. Utan HUD är det stabila läget
+
+Runs from the SD card, in RAM only. Battery out = gone.
+=? Körs från SD-kortet, endast i RAM. Batteriet ur = borta.
+
+Shutter count
+=? Slutarräknare
+
+Releases counted by the camera since it was made
+=? Exponeringar räknade av kameran sedan tillverkningen
+
+Overlays
+=? Överlägg
+
+Interface
+=? Gränssnitt
+
+Tools
+=? Verktyg
+
+About
+=? Om
+
+None
+=? Ingen
+
+AF point scope
+=? AF-punktlupp
+
+Night mode
+=? Nattläge
+
+WB: Daylight
+=? WB: Dagsljus
+
+WB: Cloudy
+=? WB: Molnigt
+
+WB: Shade
+=? WB: Skugga
+
+WB: Incandescent
+=? WB: Glödlampa
+
+WB: Flash
+=? WB: Blixt
+
+WB: White set 1
+=? WB: Vitinst. 1
+
+WB: White set 2
+=? WB: Vitinst. 2
+
+WB: White set 3
+=? WB: Vitinst. 3
+
+WB: White set 4
+=? WB: Vitinst. 4
+
+WB: Colour temp.
+=? WB: Färgtemp.
+
+Style: Standard
+=? Stil: Standard
+
+Style: Vivid
+=? Stil: Livfull
+
+Style: Natural
+=? Stil: Naturlig
+
+Style: Monochrome
+=? Stil: Monokrom
+
+Style: L.Monochrome
+=? Stil: L.Monochrome
+
+Style: Scenery
+=? Stil: Landskap
+
+Style: Portrait
+=? Stil: Porträtt
+
+Style: Custom
+=? Stil: Anpassad
+
+Style: Cinelike D
+=? Stil: Cinelike D
+
+Style: Cinelike V
+=? Stil: Cinelike V
+
+Video record
+=? Videoinspelning
+
+Rec / playback switch
+=? Växla insp. / uppspelning
+
+Operation lock
+=? Användningslås
+
+Open NOVA
+=? Öppna NOVA
+
+False colour
+=? Falsk färg
+
+firmware bytes differ (v1.2 only)
+=? firmwarebytes skiljer sig (endast v1.2)
+
+not possible now
+=? inte möjligt nu
+
+invalid combination
+=? ogiltig kombination
+
+card error
+=? kortfel
+
+no valid file
+=? ingen giltig fil
+
+file from another camera / firmware
+=? fil från annan kamera / firmware
+
+file length wrong
+=? fel fillängd
+
+file damaged (CRC)
+=? filen skadad (CRC)
+
+a value out of range
+=? ett värde utanför intervallet
+
+leave the C mode first
+=? lämna C-läget först
+
+check failed, rolled back
+=? kontroll misslyckades, återställd
+
+Auto ISO: camera defaults (all bytes restored)
+=? Auto ISO: kamerans standard (alla bytes återställda)
+
+Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)
+=? Auto ISO-gränser satta (låt kamerans egen övre ISO-gräns stå på AUTO)
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+=? Auto ISO-gränser satta (kamerans ISO-gränsinst. måste vara OFF)
+
+Night mode off
+=? Nattläge av
+
+Night mode: 
+=? Nattläge: 
+
+Night mode: monitor + LVF
+=? Nattläge: skärm + LVF
+
+Night mode: monitor
+=? Nattläge: skärm
+
+Night mode: LVF
+=? Nattläge: LVF
+
+NOVA Fn: Fn hook site differs
+=? NOVA Fn: Fn-hookplatsen skiljer sig
+
+NOVA Fn: that button is already used by NOVA
+=? NOVA Fn: knappen används redan av NOVA
+
+NOVA Fn: that button holds no camera function
+=? NOVA Fn: knappen har ingen kamerafunktion
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+=? NOVA Fn aktiv (till avstängning; kamerans Fn-inställningar oförändrade)
+
+NOVA Fn: no button assigned
+=? NOVA Fn: ingen knapp tilldelad
+
+Not applied
+=? Inte tillämpat
+
+Saved, not applied: change a row
+=? Sparat, inte tillämpat: ändra en rad
+
+No button assigned
+=? Ingen knapp tilldelad
+
+, operation lock ON
+=? , användningslås PÅ
+
+Button map
+=? Knappkarta
+
+no button
+=? ingen knapp
+
+Camera Fn settings stay as
+=? Kamerans Fn-inställningar förblir
+
+they are; the button is back
+=? som de är; knappen återställs
+
+at power-off or when Off.
+=? vid avstängning eller vid Av.
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+=? Läggs till den uppmätta exponeringen vid flermätning (+ = ljusare); exponeringskompensation läggs fortfarande till ovanpå
+
+Centre weighted
+=? Centrumvägd
+
+Offset for centre-weighted metering
+=? Förskjutning för centrumvägd mätning
+
+Offset for spot metering
+=? Förskjutning för punktmätning
+
+Exposure offset adjust
+=? Justera exp.förskjutning
+
+Per metering mode, like newer Lumix cameras
+=? Per mätningsläge, som nyare Lumix-kameror
+
+Monitor in red
+=? Skärm i rött
+
+Rear monitor: live view and camera info shown in red
+=? Bakre skärm: live view och kamerainfo visas i rött
+
+Monitor level
+=? Skärmnivå
+
+Red brightness 1 (dim) .. 5 (full)
+=? Röd ljusstyrka 1 (svag) .. 5 (full)
+
+LVF in red
+=? LVF i rött
+
+Viewfinder in red (switches with the eye sensor by itself)
+=? Sökaren i rött (växlar själv med ögonsensorn)
+
+LVF level
+=? LVF-nivå
+
+Brightness to red
+=? Ljusstyrka till rött
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+=? På: hela bilden som röd ljusstyrka (blått och grönt syns fortfarande). Av: endast röd kanal
+
+Also as an Fn function (NOVA Fn)
+=? Även som Fn-funktion (NOVA Fn)
+
+Camera (MF assist)
+=? Kamera (MF-hjälp)
+
+Toggle
+=? Växla
+
+Hold (Fn1 / Fn2)
+=? Håll (Fn1 / Fn2)
+
+Camera setting
+=? Kamerans inställning
+
+Full
+=? Hel
+
+Magnification
+=? Förstoring
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+=? Förstoring medan luppen är öppen; kamerans MF-hjälpvärde återkommer när den stängs
+
+Button behaviour
+=? Knappbeteende
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+=? Växla: tryck öppnar, nästa tryck stänger. Håll: öppen medan knappen hålls (endast Fn1 / Fn2)
+
+Full screen or picture-in-picture
+=? Helskärm eller bild-i-bild
+
+Also in AFS without AF lock
+=? Även i AFS utan AF-lås
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? Otestat: öppnar luppen i AFS utan halvtryck. Lämna av vid de första testerna
+
+Works in MF, or AFS with AF+MF on while AF is locked
+=? Fungerar i MF, eller AFS med AF+MF på medan AF är låst
+
+NOVA Fn A: button
+=? NOVA Fn A: knapp
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+=? Kamerans Fn-knapp som kör funktion A (inte den som öppnar NOVA)
+
+NOVA Fn A: function
+=? NOVA Fn A: funktion
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+=? Vad knappen gör. Öppna NOVA = NOVA-menyn (S9-stil: dess NOVA-flik)
+
+NOVA Fn B: button
+=? NOVA Fn B: knapp
+
+A second button with its own function
+=? En andra knapp med egen funktion
+
+NOVA Fn B: function
+=? NOVA Fn B: funktion
+
+State
+=? Status
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+=? Tilldelningar sparas i NOVA.CFG; inget skrivs till kamerans inställningar
+
+Apply at start-up
+=? Tillämpa vid start
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+=? Av (standard): funktionerna på denna sida installeras bara när du ändrar en av deras rader. På: vid varje start
+
+Lock cursor keys
+=? Lås markörknappar
+
+What the Operation lock function blocks; press the same Fn again to unlock
+=? Vad funktionen Användningslås blockerar; tryck samma Fn igen för att låsa upp
+
+Lock dials
+=? Lås rattar
+
+Both dials and the dial press
+=? Båda rattarna och rattrycket
+
+Lock DISP.
+=? Lås DISP.
+
+WB / style while recording
+=? WB / stil under inspelning
+
+Allow the one-press WB and Photo Style functions during video recording
+=? Tillåt WB- och Fotostil-funktionerna med ett tryck under videoinspelning
+
+Which camera Fn button runs which NOVA function
+=? Vilken Fn-knapp på kameran som kör vilken NOVA-funktion
+
+Saved 
+=? Sparat 
+
+Save failed: 
+=? Sparning misslyckades: 
+
+File OK
+=? Fil OK
+
+File: 
+=? Fil: 
+
+File cleared
+=? Fil rensad
+
+Delete failed: 
+=? Radering misslyckades: 
+
+Include C1-C3 slots
+=? Inkl. C1-C3-platser
+
+Also save the custom-mode slots
+=? Spara även platserna för anpassat läge
+
+Auto save + reload
+=? Autospara + ladda
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Sparar kamerainställningarna i denna fil när de ändras (aldrig under inspelning) och laddar dem när NOVA startar
+
+Save to card
+=? Spara på kort
+
+Reads the camera's settings (no change to the camera) and writes the file
+=? Läser kamerans inställningar (ingen ändring i kameran) och skriver filen
+
+Check file
+=? Kontrollera fil
+
+Validates CRC, camera model, firmware and every value, without changing anything
+=? Kontrollerar CRC, kameramodell, firmware och varje värde, utan att ändra något
+
+Delete file
+=? Radera fil
+
+Overwrites the file with an invalid header
+=? Skriver över filen med ett ogiltigt huvud
+
+Last result
+=? Senaste resultat
+
+Result of the last action
+=? Resultat av senaste åtgärden
+
+Camera settings
+=? Kamerainställningar
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+=? Fotograferingsinställningar + Fotostil-rader; aldrig kalibrering, region eller räknare
+
+Fn: not possible in this mode
+=? Fn: inte möjligt i detta läge
+
+Fn: refused
+=? Fn: nekad
+
+Min. shutter speed
+=? Min. slutartid
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+=? P / A foto med Auto ISO: längsta slutartid innan ISO höjs (AUTO = kamera: 1/60, 1/f över 60 mm). Kamerans ISO-gränsinst. måste vara OFF
+
+ISO Auto min. (photo)
+=? ISO Auto min. (foto)
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+=? Nedre gräns för ISO Auto: lägsta ISO som Auto ISO använder för foton (kamera: 200; 100/125/160 = utökad låg ISO)
+
+ISO Auto max. (photo)
+=? ISO Auto max. (foto)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+=? Övre gräns för ISO Auto: högsta ISO för foton (kamera: 3200). Kamerans ISO-gränsinst. måste vara OFF, annars åsidosätter den detta
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+=? Övre gräns för ISO Auto vid video (Kreativ video) (flyttar även i.ISO-taket). Ingen nedre gräns för video: inte säkert portabel
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+=? Per mätningsläge, steg om 1/6 EV upp till +-1 EV, ovanpå exponeringskompensation
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+=? Förstorar AF-området vid ett Fn-tryck (MF, eller AFS + AF+MF med AF låst). Tilldela i Gränssnitt > NOVA Fn
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+=? Skärm och sökare i rött för att bevara mörkerseendet; separat för skärm och LVF
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+=? Lägg en NOVA-funktion (WB / stil med ett tryck, AF-lupp, nattläge, öppna NOVA ...) på en Fn-knapp
+
+Save / restore camera settings
+=? Spara / återställ kamerainst.
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+=? Kamerainställningar till en fil på kortet (NOVACSnn.BIN) och kontroll av den
+
+Camera style
+=? Kamerastil
+
+Film Simulation
+=? Filmsimulering
+
+Recording limits, hidden bitrates, audio
+=? Inspelningsgränser, dolda bithastigheter, ljud
+
+Exposure & Focus
+=? Exponering & fokus
+
+Exposure in M, Auto ISO, AF point scope
+=? Exponering i M, Auto ISO, AF-punktlupp
+
+Frame guides and safe area
+=? Ramguider och säkerhetsområde
+
+How NOVA looks, opens and behaves
+=? Hur NOVA ser ut, öppnas och beter sig
+
+Settings file, USB webcam, camera settings
+=? Inställningsfil, USB-webbkamera, kamerainställningar
+
+Version, firmware and this camera
+=? Version, firmware och denna kamera
+
+Fine-tune
+=? Finjustera
+
+Strength, tone and colour on top of the film
+=? Styrka, ton och färg ovanpå filmen
+
+Formula
+=? Recept
+
+Opacity
+=? Opacitet
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+=? 0% = endast basen (kamerastil, eller ren V-Log L), 100% = hela LUT:en
+
+Not available yet: still being researched
+=? Inte tillgängligt än: undersöks fortfarande
+
+restore default
+=? återställ standard
+
+Live LUT off
+=? Live LUT av
+
+Base V-Log L: the LUT gets V-Log input
+=? Bas V-Log L: LUT:en får V-Log-indata
+
+Base camera style: on top of the Photo Style
+=? Bas kamerastil: ovanpå Fotostilen
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+=? Inbyggda LUT är Rec.709-LUT: bas kamerastil
+
+Film unloaded: camera style
+=? Film urladdad: kamerastil
+
+Loaded
+=? Laddad
+
+Last section
+=? Sista avsnittet
+
+First section
+=? Första avsnittet
+
+Choose
+=? Välj
+
+Run…
+=? Kör…
+
+Run
+=? Kör
+
+, every 2nd pixel
+=? , varannan pixel
+
+Detail 
+=? Detalj 
+
+File 
+=? Fil 
+
+ upscaled
+=?  uppskalad
+
+ to 
+=?  till 
+
+Back
+=? Tillbaka
+
+Peek
+=? Kika
+
+ loaded
+=?  laddad
+
+ films on the shelf
+=?  filmer på hyllan
+
+Off  ·  
+=? Av  ·  
+
+ LUTs
+=?  LUT:ar
+
+No film
+=? Ingen film
+
+Camera colour
+=? Kamerafärg
+
+Tap to load a film
+=? Tryck för att ladda en film
+
+Move
+=? Flytta
+
+Close
+=? Stäng
+
+Card
+=? Kort
+
+Built-in
+=? Inbyggd
+
+On the card
+=? På kortet
+
+Input base
+=? Indatabas
+
+BUILT-IN: CAMERA STYLE
+=? INBYGGD: KAMERASTIL
+
+Switch the 3D LUT stage off: the camera's own colour
+=? Stäng av 3D LUT-steget: kamerans egen färg
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+=? V-Log L: NOVA ställer in V-Log L-kurvan och matar LUT:en med V-Log, som Lumix Real Time LUT
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+=? Tryck för att ladda den i kamerans 9x9x9-färgtabell, tryck igen för att stänga av
+
+READING THE CARD…
+=? LÄSER KORTET…
+
+Pack
+=? Paket
+
+Apply
+=? Tillämpa
+
+No film: the camera's own Photo Style
+=? Ingen film: kamerans egen Fotostil
+
+Shelf
+=? Hylla
+
+Unload
+=? Ladda ur
+
+Load
+=? Ladda
+
+Details
+=? Detaljer
+
+Try live
+=? Prova live
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+=? SVEP: FILMER  ·  UPP / NER: HYLLOR
+
+Grain
+=? Korn
+
+Punch
+=? Kraft
+
+Colour
+=? Färg
+
+Warmth
+=? Värme
+
+none: black and white
+=? ingen: svartvitt
+
+CHART  ·  FROM ITS LUT
+=? DIAGRAM  ·  FRÅN DESS LUT
+
+Load film
+=? Ladda film
+
+Use camera
+=? Använd kamera
+
+ variants in Fine-tune
+=?  varianter i Finjustera
+
+"  ·  ‹ › previous / next film
+=? "  ·  ‹ › föregående / nästa film
+
+No film: whatever Photo Style the camera is set to
+=? Ingen film: den Fotostil kameran är inställd på
+
+Button
+=? Knapp
+
+Done
+=? Klar
+
+This cannot be undone.
+=? Detta kan inte ångras.
+
+Yes, go ahead
+=? Ja, fortsätt
+
+<  >  STEP   ·   SET  DONE
+=? <  >  STEG   ·   SET  KLAR
+
+Real Time LUT
+=? Realtids-LUT
+
+Sorting
+=? Sortering
+
+Display from My Menu
+=? Visa från Min meny
+
+Image Quality
+=? Bildkvalitet
+
+Others (Photo)
+=? Övrigt (foto)
+
+Image Format
+=? Bildfilformat
+
+Others (Video)
+=? Övrigt (film)
+
+Focus/Shutter
+=? Fokus/slutare
+
+Operation
+=? Hantering
+
+(Photo)
+=? (Foto)
+
+(Video)
+=? (Film)
+
+Monitor
+=? Skärm
+
+Setting
+=? Inställning
+
+Process Image
+=? Bildbehandling
+
+Delete Info
+=? Radera info
+
+Edit Image
+=? Redigera bild
+
+Others
+=? Övrigt
+
+Page 1
+=? Sida 1
+
+Page 2
+=? Sida 2
+
+Page 3
+=? Sida 3
+
+Edit My Menu
+=? Redigera Min meny
+
+Personal.
+=? Anpassad
+
+My Menu
+=? Min meny
+
+Mio menu
+=? Min meny
+
+Play
+=? Spela
+
+Not available while recording
+=? Ej tillgängligt under inspelning
+
+This item cannot be set in the current mode
+=? Detta alternativ kan inte ställas in i aktuellt läge
+
+This function is not available
+=? Denna funktion är inte tillgänglig
+
+Not available yet
+=? Inte tillgängligt än
+
+This item cannot be registered
+=? Detta alternativ kan inte registreras
+
+Registered in My Menu
+=? Registrerad i Min meny
+
+My Menu is full (23 items)
+=? Min meny är full (23 alternativ)
+
+Nothing to sort
+=? Inget att sortera
+
+My Menu is empty
+=? Min meny är tom
+
+Order changed
+=? Ordningen ändrad
+
+Delete this menu item?
+=? Radera detta menyalternativ?
+
+Delete Item
+=? Radera alternativ
+
+Delete all My Menu items?
+=? Radera alla alternativ i Min meny?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+=? Filmtyper och looks på en hylla:\nladda en och finjustera den
+
+Apply a 3D LUT in the camera's\nown colour stage
+=? Använd en 3D LUT i kamerans\negna färgsteg
+
+Add to My Menu
+=? Lägg till i Min meny
+
+No menu registered
+=? Ingen meny registrerad
+
+No items
+=? Inga alternativ
+
+Help
+=? Hjälp
+
+Register
+=? Registrera
+
+Enter
+=? Öppna
+
+every 2nd pixel
+=? varannan pixel
+
+Drop here
+=? Släpp här
+
+Select item
+=? Välj alternativ
+
+Look file from the card
+=? Lookfil från kortet
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+=? Film-LUT hittades inte: kopiera build-2 NOVALUTS.BIN till kortet
+
+V-Log L base for the Live LUT
+=? V-Log L-bas för Live LUT
+
+Film loaded
+=? Film laddad
+
+Tone tuner applied
+=? Tonjustering tillämpad
+
+Camera style restored
+=? Kamerastil återställd
+
+Grain: firmware bytes differ, left off
+=? Korn: firmwarebytes skiljer sig, lämnat av
+
+Lumix grain: firmware bytes differ, Rough grain used
+=? Lumix-korn: firmwarebytes skiljer sig, Grov används
+
+Limit check not as expected: left alone
+=? Gränskontroll inte som väntat: orörd
+
+29:59 limit removed (takes effect at next recording)
+=? 29:59-gräns borttagen (gäller från nästa inspelning)
+
+29:59 limit restored
+=? 29:59-gräns återställd
+
+Open gate off
+=? Open gate av
+
+firmware bytes differ: not applied
+=? firmwarebytes skiljer sig: inte tillämpat
+
+not while recording
+=? inte under inspelning
+
+needs Rec Format MP4
+=? kräver Inspelningsformat MP4
+
+leave 4K Photo drive mode first
+=? lämna 4K-fotoläget först
+
+set the camera's Aspect Ratio to 4:3 first
+=? ställ först kamerans Bildformat på 4:3
+
+set Rec Quality 4K 24p first
+=? ställ först in Insp.kvalitet 4K 24p
+
+switch 4K 24p off first
+=? stäng av 4K 24p först
+
+Open gate 4:3 24.00p on: re-enter movie mode
+=? Open gate 4:3 24.00p på: gå in i videoläget igen
+
+Open gate 4:3 23.98p on: re-enter movie mode
+=? Open gate 4:3 23.98p på: gå in i videoläget igen
+
+4K 24.00p set: re-enter movie mode
+=? 4K 24.00p inställt: gå in i videoläget igen
+
+4K 23.98p full width set: re-enter movie mode
+=? 4K 23.98p full bredd inställt: gå in i videoläget igen
+
+4K 24.00p full width set: re-enter movie mode
+=? 4K 24.00p full bredd inställt: gå in i videoläget igen
+
+Hidden quality: switch 4K 24p off first
+=? Dold kvalitet: stäng av 4K 24p först
+
+Quality override needs Rec Format = MP4
+=? Kvalitetsöverstyrning kräver Inspelningsformat = MP4
+
+Hidden quality: camera quality checks not as expected, not applied
+=? Dold kvalitet: kamerans kvalitetskontroller inte som väntat, inte tillämpat
+
+Hidden quality selected (camera setter)
+=? Dold kvalitet vald (via kameran)
+
+Hidden quality: camera UI task not reachable
+=? Dold kvalitet: kamerans UI-uppgift nås inte
+
+Camera quality restored
+=? Kamerans kvalitet återställd
+
+Exposure compensation in M: on (dial click as in P/A/S)
+=? Exponeringskompensation i M: på (rattklick som i P/A/S)
+
+Exposure compensation in M: off
+=? Exponeringskompensation i M: av
+
+Synchro Scan off
+=? Synchro Scan av
+
+Shutter angle: MP4 only
+=? Slutarvinkel: endast MP4
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+=? Synchro Scan fungerar i Kreativt videoläge (M eller S): vrid lägesratten först
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+=? Synchro Scan: ställ exponeringsläget för Kreativ video på S eller M
+
+Synchro Scan: frequency out of range
+=? Synchro Scan: frekvens utanför intervallet
+
+Synchro Scan on (Creative Video)
+=? Synchro Scan på (Kreativ video)
+
+Synchro Scan: too low for this mode, use 
+=? Synchro Scan: för lågt för detta läge, använd 
+
+ Hz or more
+=?  Hz eller mer
+
+USB webcam stopping
+=? USB-webbkamera stoppas
+
+USB webcam is stopping
+=? USB-webbkameran stoppas
+
+USB webcam: busy state
+=? USB-webbkamera: upptagen
+
+USB webcam: Wi-Fi live view is running
+=? USB-webbkamera: Wi-Fi live view körs
+
+USB webcam: firmware callbacks differ, not started
+=? USB-webbkamera: firmware-callbacks skiljer sig, ej startad
+
+USB webcam: no live-view capture (recording mode needed)
+=? USB-webbkamera: ingen live view-bild (inspelningsläge krävs)
+
+USB webcam: only in plain live view, not recording
+=? USB-webbkamera: endast i vanlig live view, inte vid inspelning
+
+USB webcam: configuration refused
+=? USB-webbkamera: konfiguration nekad
+
+USB webcam on
+=? USB-webbkamera på
+
+Running  
+=? Körs  
+
+ frames
+=?  bildrutor
+
+Stopping
+=? Stoppar
+
+Off  (error 
+=? Av  (fel 
+
+Auto level control on
+=? Auto nivåkontroll på
+
+No False colour LUT
+=? Ingen LUT för falsk färg
+
+False colour off
+=? Falsk färg av
+
+False colour on
+=? Falsk färg på
+
+Could not read that LUT (file missing or not a 3D .cube)
+=? Kunde inte läsa LUT:en (fil saknas eller inte en 3D .cube)
+
+Image-engine hook site not as expected: live features off
+=? Bildmotorns hookplats inte som väntat: livefunktioner av
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+=? Tema inte tillämpat (THEME2UI.BIN / THEMEDCW.BIN saknas eller annan firmware)
+
+Camera theme on: open a camera menu to see it
+=? Kameratema på: öppna en kamerameny för att se det
+
+Camera theme off
+=? Kameratema av
+
+Cinelike D / V added to Photo Style (names not available)
+=? Cinelike D / V tillagda i Fotostil (namn ej tillgängliga)
+
+Cinelike D / V added to Photo Style
+=? Cinelike D / V tillagda i Fotostil
+
+Photo Style menu back to stock
+=? Fotostil-menyn tillbaka till original
+
+Touch hook site not as expected
+=? Pek-hookplats inte som väntat
+
+Tone
+=? Ton
+
+ +tone
+=?  +ton
+
+NOVA ready
+=? NOVA klar
+
+Synchro Scan: CV S / M only
+=? Synchro Scan: endast CV S / M
+
+starting
+=? startar
+
+Screenshot failed
+=? Skärmdump misslyckades
+
+Ready
+=? Klar
+
+Lost
+=? Förlorad
+
+Missing
+=? Saknas
+
+Older
+=? Äldre
+
+Current
+=? Aktuell
+
+Newer
+=? Nyare
+
+Other
+=? Annan
+
+Ready, 
+=? Klar, 
+
+ file left
+=?  fil kvar
+
+ files left
+=?  filer kvar
+
+Ready: swap/format
+=? Klar: byte/format
+
+No files to keep
+=? Inga filer att behålla
+
+Live view needed
+=? Live view krävs
+
+NOVA update failed
+=? NOVA-uppdatering misslyckades
+
+NOVA updated
+=? NOVA uppdaterad
+
+NOVA is up to date
+=? NOVA är aktuell
+
+Newer NOVA: kept
+=? Nyare NOVA: behållen
+
+No NOVA card
+=? Inget NOVA-kort
+
+NOVA copied, 
+=? NOVA kopierad, 
+
+ lost
+=?  förlorade
+
+NOVA copy failed
+=? NOVA-kopiering misslyckades
+
+NOVA + files copied
+=? NOVA + filer kopierade
+
+NOVA copied
+=? NOVA kopierad
+
+Settings will be saved when the menu closes
+=? Inställningarna sparas när menyn stängs
+
+Not loaded yet
+=? Inte laddad än
+
+Saving after the menu closes
+=? Sparas när menyn stängs
+
+Saved
+=? Sparat
+
+Up to date
+=? Aktuell
+
+NOVA settings reset; NOVA.CFG removed
+=? NOVA-inställningar återställda; NOVA.CFG borttagen
+
+: not restored (camera not set for it)
+=? : inte återställd (kameran inte inställd för det)
+
+NOVA.CFG damaged: defaults used
+=? NOVA.CFG skadad: standardvärden används
+
+Open gate off: Rec Quality was changed
+=? Open gate av: Insp.kvalitet ändrades
+
+24.00p file marked playable: 
+=? 24.00p-fil markerad spelbar: 
+
+24.00p playback mark FAILED: 
+=? 24.00p-uppspelningsmarkering MISSLYCKADES: 
+
+Open gate off: 4K Photo selected (shares the sensor window)
+=? Open gate av: 4K-foto valt (delar sensorfönstret)
+
+NOVA skipped one start (safety)
+=? NOVA hoppade över en start (säkerhet)
+
+Exposure aids
+=? Exponeringshjälp
+
+Negative colour
+=? Färgnegativ
+
+Negative new
+=? Negativ ny
+
+Negative old
+=? Negativ gammal
+
+Colour slide
+=? Färgdia
+
+Print film
+=? Kopiefilm
+
+Instant
+=? Instantfilm
+
+Black & white
+=? Svartvitt
+
+NOVA recipes
+=? NOVA-recept
+
+My LUTs
+=? Mina LUT
+
+Auto (camera)
+=? Auto (kamera)
+
+Add/Delete Info.
+=? Lägg till/radera info
+
+Blinking Highlights
+=? Blinkande högdagrar
+
+Burst Shot Setting
+=? Bildserieinställning
+
+Card/File
+=? Kort/fil
+
+File Number Reset
+=? Nollställ filnummer
+
+Firmware Version
+=? Firmwareversion
+
+Flash Setting
+=? Blixtinställning
+
+HDMI Connection
+=? HDMI-anslutning
+
+ISO Sensitivity (photo)
+=? ISO-känslighet (foto)
+
+Lens / Others
+=? Optik / övrigt
+
+Live Cropping
+=? Live-beskärning
+
+Monitor / Display
+=? Skärm / visning
+
+Monitor / Display (Photo)
+=? Skärm / visning (foto)
+
+Monitor / Display (Video)
+=? Skärm / visning (film)
+
+Monitor Backlight
+=? Skärmens bakgrundsljus
+
+Monitor Frame Rate
+=? Skärmens bildfrekvens
+
+Monitor Settings
+=? Skärminställningar
+
+Photo Grid Line
+=? Stödlinjer (foto)
+
+Picture Mode in Rec.
+=? Bildläge vid insp.
+
+Picture Quality
+=? Bildkvalitet
+
+Pinpoint AF Setting
+=? Pinpoint AF-inst.
+
+Power Save Mode
+=? Energisparläge
+
+Q.MENU Settings
+=? Q.MENU-inst.
+
+Rating
+=? Betyg
+
+Save to Custom Mode
+=? Spara i anpassat läge
+
+Time Zone
+=? Tidszon
+
+Viewfinder Settings
+=? Sökarinställningar

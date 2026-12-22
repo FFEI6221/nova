@@ -1,0 +1,2277 @@
+# NOVA translation: Čeština
+# Machine translation (22 Dec 2026), lines marked "=?"; camera menu names ("= ") from the G80 1.6 firmware string tables. Review by a native speaker welcome.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain).
+@code cs
+@name Čeština
+@status needs-review
+
+Off
+= Vyp.
+
+Custom
+= Vlastní
+
+Contrast
+= Kontrast
+
+Low
+= Nízká
+
+Standard
+= Standardní
+
+High
+= Vysoká
+
+On
+= Zap.
+
+Synchro Scan
+= Sken synchronizace
+
+Preset
+= PRESET
+
+Audio
+= Zvuk
+
+Red
+= Červený
+
+Green
+= Zelený
+
+Auto
+= Automat. režim
+
+Manual
+= Manuální
+
+Slow
+= Pomalý
+
+Normal
+= Běžný
+
+Language
+= Jazyk
+
+Firmware
+= Firmware
+
+Video
+= Video
+
+Exposure
+= Expozice
+
+Focus
+= Zaostřování
+
+Set
+= Nast.
+
+Multi metering
+= Multiměření
+
+Spot
+= Bodové
+
+Display
+= Zobrazení
+
+Open
+= Otevřené
+
+Step
+= Krok
+
+Change
+= Změnit
+
+Select
+= Zvol.
+
+V-Log L
+= V-Log L
+
+Cancel
+= Zrušit
+
+Add
+= Přidat
+
+Delete
+= Vymazat
+
+Flash
+= Blesk
+
+Lens
+= Objektiv
+
+Playback Mode
+= Přehrávání
+
+Playback
+= Přehrávání
+
+Photo
+= Snímky
+
+Setup
+= Nastavení
+
+Already registered
+= Již registrováno
+
+Yes
+= Ano
+
+No
+= Ne
+
+Delete All
+= Vymazat vše
+
+Start
+= Start
+
+AF Assist Light
+= AF přisvětlení
+
+AF/AE Lock Hold
+= Aretace AF/AE
+
+Aspect Ratio
+= Poměr stran
+
+Auto Review
+= Auto přehrání
+
+Beep
+= Pípnutí
+
+Card Format
+= Formátovat
+
+Clock Set
+= Nastavit hodiny
+
+Color Space
+= Prostor barev
+
+Constant Preview
+= Trvalý náhled
+
+Continuous AF
+= Kontinuální AF
+
+Delete Confirmation
+= Potvrzení vymazání
+
+Dial Set.
+= Nastavení voliče
+
+Diffraction Compensation
+= Kompenzace difrakce
+
+Expo.Meter
+= Expozimetr
+
+Exposure Comp. Reset
+= Reset. korek. expozice
+
+Exposure Mode
+= Režim expozice
+
+Extended ISO
+= Rozšířené ISO
+
+Eye Sensor
+= Senzor hledáčku
+
+Filter Settings
+= Nastavení filtru
+
+Flicker Decrease (Video)
+= Red. chvění
+
+Fn Button Set
+= Fn tlačítko
+
+Focus Mode
+= Režim ostř.
+
+Focus Peaking
+= Zvýraznění obrysů
+
+Focus/Shutter Priority
+= Priorita ostř./spouš.
+
+Half-Press Shutter
+= Spoušť s namáč.
+
+Histogram
+= Histogram
+
+ISO Increments
+= Navýšení ISO
+
+Image Stabilizer
+= Stabilizátor
+
+Level Gauge Adjust.
+= Úprava vodováhy.
+
+MF Assist
+= MF lupa
+
+MF Guide
+= MF vodítko
+
+Menu Background
+= Barva pozadí
+
+Menu Information
+= Informace o nabídce
+
+Menu Resume
+= Paměť kurzoru
+
+Metering Mode
+= Režim měření
+
+Monochrome Live View
+= Monochr. živé zobraz.
+
+Photo Style
+= Styl snímků
+
+Picture Size
+= Rozlišení
+
+Picture Sort
+= Třídění snímků
+
+Pixel Refresh
+= Obnov.pixelů
+
+Power Zoom Lens
+= Objektiv-el.zoom
+
+Protect
+= Ochrana
+
+Quick AF
+= I.ostření (AF)
+
+RAW Processing
+= Zpracování RAW
+
+Rec Quality
+= Kvalita zázn.
+
+Rec. File Format
+= Formát záznamu
+
+Red-Eye Removal
+= Red.červ.očí
+
+Reset
+= Resetovat
+
+Resize
+= Zm.rozl.
+
+Rotate
+= Otočit
+
+Rotate Disp.
+= Otáčení sn.
+
+Self Timer
+= Samospoušť
+
+Sensor Cleaning
+= Čistit snímač
+
+Shutter AF
+= AF závěrka
+
+Shutter Delay
+= Zpoždění závěrky
+
+Silent Mode
+= Tichý režim
+
+Slide Show
+= Diaprojekce
+
+Sound Rec Level Adj.
+= Úroveň mikr.
+
+Sound Rec Level Disp.
+= Zobr.nast.mik.
+
+Stop Motion Video
+= Fázové video
+
+Time Lapse Video
+= Časosběrné video
+
+Time Lapse/Animation
+= Časosběrný/Animace
+
+Touch Settings
+= Nast.dotyku
+
+Video Divide
+= Rozdělit
+
+Vignetting Comp.
+= Red. vinětace
+
+Wind Cut
+= Větrný filtr
+
+Wind Noise Canceller
+= Potlačení hluku větru
+
+i.Dynamic Range
+= i.dynamický
+
+NOVA settings reset
+=? Nastavení NOVA resetováno
+
+Copy NOVA to this card
+=? Kopírovat NOVA na tuto kartu
+
+From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format
+=? Z paměti: NOVA, vaše nastavení a zapnutý film a LUT. Ostatní filmy vyžadují Uchovat NOVA pro výměnu/formát
+
+Update NOVA on this card
+=? Aktualizovat NOVA na kartě
+
+This card has an older NOVA. Replaces it with this one; the card keeps its settings and films
+=? Na kartě je starší NOVA. Nahradí ji touto; karta si ponechá nastavení a filmy
+
+Custom tone
+=? Vlastní tón
+
+Camera default
+=? Výchozí fotoaparátu
+
+shadows
+=? stíny
+
+highlights
+=? světla
+
+My looks
+=? Moje vzhledy
+
+The camera's own curve for the selected Photo Style.
+=? Vlastní křivka fotoaparátu pro zvolený Styl snímků.
+
+Active
+=? Aktivní
+
+Not on card
+=? Není na kartě
+
+Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN
+=? Není na kartě: použijte Nástroje > Uchovat NOVA pro výměnu/formát, nebo zkopírujte NOVALUTS.BIN
+
+Look off
+=? Vzhled vyp.
+
+Could not load LUT
+=? LUT nelze načíst
+
+LUT off
+=? LUT vyp.
+
+No NOVALUTS.BIN
+=? Chybí NOVALUTS.BIN
+
+Live LUT library
+=? Knihovna Live LUT
+
+No look
+=? Bez vzhledu
+
+Camera curves and colour
+=? Křivky a barvy fotoaparátu
+
+Tone curve and colour response, set SET to switch on or off
+=? Tónová křivka a barevná odezva, SET zapne nebo vypne
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+=? Soubory LOOKnn.GXL z karty (tools/mklook.py)
+
+Look library
+=? Knihovna vzhledů
+
+No LUT
+=? Bez LUT
+
+Switch the 3D LUT stage off
+=? Vypnout stupeň 3D LUT
+
+SET loads it into the camera's 9x9x9 colour table
+=? SET jej nahraje do barevné tabulky 9x9x9 fotoaparátu
+
+Applied live to the viewfinder, photos and video
+=? Živě v hledáčku, na snímcích i ve videu
+
+S-curve around middle grey
+=? S-křivka kolem střední šedé
+
+Shadows
+=? Stíny
+
+Open or deepen the dark tones
+=? Otevřít nebo prohloubit tmavé tóny
+
+Highlights
+=? Světla
+
+Brighten or hold back the bright tones
+=? Zesvětlit nebo utlumit světlé tóny
+
+Midtones
+=? Střední tóny
+
+Overall brightness without moving black or white
+=? Celkový jas bez posunu černé a bílé
+
+Black level
+=? Úroveň černé
+
+Raise the darkest output (matte look, video pedestal)
+=? Zvednout nejtmavší výstup (matný vzhled, video pedestal)
+
+White level
+=? Úroveň bílé
+
+Lower the brightest output
+=? Snížit nejjasnější výstup
+
+Tone tuner
+=? Ladění tónů
+
+Colour mixer
+=? Mixér barev
+
+bar = saturation, number = hue
+=? pruh = sytost, číslo = odstín
+
+Rotates this colour band (units to be calibrated)
+=? Otočí toto barevné pásmo (jednotky dosud nekalibrovány)
+
+Reds
+=? Červené
+
+Oranges / skin
+=? Oranžové / pleť
+
+Yellows
+=? Žluté
+
+Greens
+=? Zelené
+
+Cyans
+=? Azurové
+
+Blues
+=? Modré
+
+Violets
+=? Fialové
+
+Magentas
+=? Purpurové
+
+Hue per colour
+=? Odstín pro každou barvu
+
+Saturation of this colour band only
+=? Sytost jen tohoto barevného pásma
+
+Skin tones live here
+=? Zde jsou tóny pleti
+
+Foliage
+=? Listí
+
+Skies
+=? Obloha
+
+Shift each band towards its neighbours
+=? Posunout každé pásmo k sousedním
+
+No film variants
+=? Žádné varianty filmu
+
+Only one scan
+=? Jen jeden sken
+
+Canonical
+=? Originál
+
+Film default
+=? Výchozí filmu
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage, in colour. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Jen fotky JPEG (RAW beze změny), přes stupeň zrna Rough Monochrome fotoaparátu, barevně. Zkuste nejdřív jednotlivé snímky: dlouhé série jej mohou vynechat; Exif může uvádět Rough Monochrome
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Jen fotky JPEG (RAW beze změny), přes stupeň zrna Rough Monochrome fotoaparátu; typ Lumix nahradí jeho výstup zrnem Lumix od NOVA. Zkuste nejdřív jednotlivé snímky: dlouhé série jej mohou vynechat; Exif může uvádět Rough Monochrome
+
+Rough
+=? Hrubé
+
+Photo Styles
+=? Styly snímků
+
+Cinelike D / V in Photo Style
+=? Cinelike D / V ve Stylu snímků
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+=? Skryté styly 8 a 9 firmwaru ve vlastní nabídce fotoaparátu
+
+L.Monochrome D in Photo Style
+=? L.Monochrome D ve Stylu snímků
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+=? L.Monochrome fotoaparátu dostane křivku L.Monochrome D od Panasonicu; název zůstane L.Monochrome
+
+Looks
+=? Vzhledy
+
+Look
+=? Vzhled
+
+Film stocks (3D LUT films), cinema and camera looks
+=? Filmové materiály (filmy 3D LUT), kino a vzhledy fotoaparátu
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+=? 3D LUT ve vlastním barevném stupni fotoaparátu: filmové materiály, falešné barvy
+
+Strength
+=? Síla
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+=? Film: prolíná svou 3D LUT od neutrálu (0) po plný film (100). Ostatní vzhledy: od křivky fotoaparátu ke vzhledu
+
+Film variant
+=? Varianta filmu
+
+Other scans of the same stock in the film LUT collection
+=? Další skeny stejného materiálu ve sbírce filmových LUT
+
+Film WB
+=? WB filmu
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+=? Použít typický posun vyvážení bílé každého filmu (teplota / odstín) před LUT, aby jej Auto WB nezrušilo
+
+WB warmth
+=? Teplota WB
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+=? Posun vyvážení bílé do jantarové (+) nebo modré (-) před filmovou LUT. Náhled (DISP.) pro živé ladění
+
+WB tint
+=? Odstín WB
+
+Green (+) or magenta (-) white balance shift before the film LUT
+=? Posun vyvážení bílé do zelené (+) nebo purpurové (-) před filmovou LUT
+
+Contrast, shadows, highlights and levels on any style
+=? Kontrast, stíny, světla a úrovně v libovolném stylu
+
+Saturation and hue for eight colour bands
+=? Sytost a odstín pro osm barevných pásem
+
+Grain and texture
+=? Zrno a textura
+
+Grain (photos)
+=? Zrno (snímky)
+
+Grain type
+=? Typ zrna
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix: Efekt zrna Panasonicu počítaný NOVA (jemné zrno ve středních tónech, jen jas), přidá ~0,7-1,1 s na JPEG (odhad). Série a snímky s odstupem pod 1,5 s dostanou místo toho Hrubé. Na fotoaparátu dosud nevyzkoušeno
+
+Texture (video / live)
+=? Textura (video / živě)
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? Není to filmové zrno: méně redukce šumu, více detailů, takže je vidět vlastní šum snímače (silnější při vysokém ISO). Na LCD nenápadné: posuzujte na souboru
+
+Options
+=? Možnosti
+
+Look colour
+=? Barva vzhledu
+
+Also apply the look's colour response, not only its tone
+=? Použít i barevnou odezvu vzhledu, nejen jeho tón
+
+Apply instantly
+=? Použít okamžitě
+
+Write tone and saturation into every frame (image-engine hook)
+=? Zapsat tón a sytost do každého snímku (hook obrazového procesoru)
+
+Camera (100)
+=? Fotoaparát (100)
+
+Native-like
+=? Jako nativní
+
+Camera menu
+=? Nabídka fotoaparátu
+
+24.00p (crop)
+=? 24.00p (výřez)
+
+23.98p full width
+=? 23.98p plná šířka
+
+24.00p full width
+=? 24.00p plná šířka
+
+50 Hz mains
+=? Síť 50 Hz
+
+60 Hz mains
+=? Síť 60 Hz
+
+Camera
+=? Fotoaparát
+
+Angle
+=? Úhel
+
+Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. 
+=? Kreativní video S / M: závěrka 1/frekvence, takže světla a obrazovky nepruhují; fotoaparát dál ukazuje svůj Tv. 
+
+50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there
+=? Síť 50 Hz (EU): 100 nebo 50 Hz. Síť 60 Hz (US): 120 nebo 60 Hz. 1080 30p / 60p exponuje nejvýše 1/60: tam použijte 100 nebo 120 Hz
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? Režim Kreativní video: závěrka 1/frekvence odstraní pruhy od obrazovek a světel; fotoaparát dál ukazuje svůj Tv
+
+25p / 50p: not offered for this camera's region
+=? 25p / 50p: pro region tohoto fotoaparátu nenabízeno
+
+Switch the camera off and on to apply
+=? Pro použití fotoaparát vypněte a zapněte
+
+Remove 29:59 limit
+=? Zrušit limit 29:59
+
+Patches the limit check in RAM; reverts at power cycle
+=? Upraví kontrolu limitu v RAM; vrátí se po vypnutí
+
+Hidden quality
+=? Skrytá kvalita
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? Skryté režimy enkodéru (MP4). Nahrává správně; klipy se přehrají v počítači, ne ve fotoaparátu. Před vypnutím vraťte na Nabídka fotoaparátu
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? Režimy 4K vč. 4K 24p a open gate: zvýšený cíl enkodéru; vyžaduje kartu V60+. Experimentální: může zastavit nebo blokovat záznam (pak nastavte Fotoaparát, nebo vyjměte baterii). Fotoaparát při každém startu
+
+Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
+=? Vyšší 4K video. 4:3 3328x2496 při 24p (Výřez nebo Celý snímač) a 25/30p (Celý snímač). 3:2 3504x2336 při 30p (Výřez). Snímková frekvence z Kvalita zázn. 4K (MP4); Poměr stran fotoaparátu se ignoruje. Nové klipy se přehrají i ve fotoaparátu
+
+Image Area
+=? Oblast obrazu
+
+Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
+=? Výřez: převzorkováno, detail 4K (4:3 1,11x při 24p, 3:2 1,21x při 30p). Celý snímač 2.3K: celý snímač, každý 2. pixel, o něco víc detailu než FHD, zvětšeno na 4K. Auto: Výřez kde to jde, jinak Celý snímač 2.3K. Bez účinku, je-li Open Gate vyp.
+
+Open gate tag
+=? Štítek open gate
+
+Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle
+=? Štítek GATE v živém zobrazení, vlevo nahoře: poměr a 2.3K nebo crop faktor. Pozastaveno: obrysový štítek a na 3 s důvod uprostřed
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+=? Kvalita zázn. 4K 24p + Poměr stran 4:3: 3328x2496 24p z plné výšky snímače (crop 1,11). Ne s 4K foto
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+=? Nejdřív nastavte Kvalita zázn. 4K 24p. 24.00p výřez, nebo 23.98/24.00p plná šířka (Poměr stran 16:9). Ne s Open gate / Skrytá kvalita
+
+Frame rates
+=? Snímkové frekvence
+
++ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p
+=? + 25p / 50p přidá po restartu režimy PAL do Kvalita zázn. Pak NOVA Installer potřebuje start DISPLAY + AF/AE LOCK + RIGHT (volič na P) a NOVA Webcam potřebuje 30p / 60p
+
+Ultraviolet
+=? Ultrafialová
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? Jen open gate celého snímače: prohodí barevnou fázi snímače pro fialový snový vzhled
+
+Shutter
+=? Závěrka
+
+Shutter mode
+=? Režim závěrky
+
+Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180° = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed
+=? Fotoaparát: vlastní závěrka fotoaparátu. Úhel: NOVA drží úhel závěrky při každé snímkové frekvenci (180° = otevřeno půl snímku, filmový vzhled; jen MP4). Synchro Scan: přesná frekvence závěrky pro obrazovky a LED stěny. Kreativní video S / M; fotoaparát dál ukazuje nejbližší standardní čas
+
+Shutter angle
+=? Úhel závěrky
+
+Angle mode. 180°: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8°: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)
+=? Režim Úhel. 180°: závěrka otevřena půl snímku (1/50 při 25p, 1/100 při 50p). 172.8°: 1/50 při 24p. Zadní volič krokuje úhly (při záznamu zamčeno). Se Bez blikání zap. se použije nejbližší úhel bez blikání (v závorce)
+
+One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure
+=? Jeden krok k obvyklým frekvencím. Síť 50 Hz (EU): 100 Hz, nebo 50 Hz ve 4K 24p / 25p. Síť 60 Hz (US): 120 Hz, nebo 60 Hz. S Plynulým ISO zůstává zobrazení závěrky na 1/frekvence a volič EC nastavuje expozici
+
+Frequency
+=? Frekvence
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+=? Kroky 0,1 Hz. Náhled (DISP.) a otáčením voliče laďte při sledování obrazu
+
+Flicker-safe
+=? Bez blikání
+
+Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel
+=? Vaše síť: světla blikají na dvojnásobku. Úhel: nejbližší úhel bez blikání. Synchro Scan: Vyp. = zadní volič zůstává na 1/frekvence; síť 50 / 60 Hz = zadní volič krokuje časy, které nikdy neblikají: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Evropa, většina Asie, Afrika, Austrálie, většina Jižní Ameriky, východ Japonska. 60 Hz: Severní Amerika, Brazílie, Korea, Tchaj-wan, Filipíny, západ Japonska. Volič EC nastavený na Zadní se přesune na přední volič
+
+Auto level control off
+=? Autom. úroveň vyp.
+
+Fixed microphone gain: no pumping, but watch for clipping
+=? Pevný zisk mikrofonu: žádné pumpování, ale hlídejte přebuzení
+
+Black
+=? Černá
+
+White
+=? Bílá
+
+Amber
+=? Jantarová
+
+Blue
+=? Modrá
+
+Grey
+=? Šedá
+
+90% (action)
+=? 90% (akce)
+
+80% (title)
+=? 80% (titulky)
+
+Frame guide
+=? Rámeček
+
+Cinema and social-format frame lines over live view
+=? Rámečky pro kino a sociální sítě přes živé zobrazení
+
+Guide colour
+=? Barva rámečku
+
+Colour of the frame guide and safe-area lines
+=? Barva rámečku a čar bezpečné oblasti
+
+Outside the frame
+=? Mimo rámeček
+
+Darkens the area the frame guide crops away, under the camera's icons
+=? Ztmaví oblast, kterou rámeček ořízne, pod ikonami fotoaparátu
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+=? Ztmaví oblast, kterou rámeček ořízne. Dlaždice, které by zakryly údaje fotoaparátu, tam nechají mezeru
+
+Safe area
+=? Bezpečná oblast
+
+Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker
+=? Vysílací bezpečná oblast. Se zapnutým rámečkem leží uvnitř něj (16:9 + 9:16: uvnitř 16:9). Třetiny a střed: použijte Vodicí čáry / Značku středu fotoaparátu
+
+Fast
+=? Rychlý
+
+Very fast
+=? Velmi rychlý
+
+Reversed
+=? Obrácený
+
+Rear
+=? Zadní
+
+Front
+=? Přední
+
+Exposure comp. in M
+=? Korekce expozice v M
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+=? Umožní vlastní korekci expozice fotoaparátu v M (užitečné s Auto ISO)
+
+Smooth ISO (Creative Video M)
+=? Plynulé ISO (Kreativní video M)
+
+Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400); the NOVA readout shows the real ISO, the camera's ISO stays your setting. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. EC wheel sets the EC (1/3 EV a click); with Synchro Scan on the shutter display stays at 1/hz
+=? Auto: NOVA mění zisk po malých krocích a drží expozici (ISO 200 až ISO Auto max. (video), nejvýše 6400); údaj NOVA ukazuje skutečné ISO, ISO fotoaparátu zůstává vaše nastavení. Manuální: vaše ISO plus korekce expozice, každé cvaknutí plynulý přechod místo skoku. Korekce expozice v M nastavuje EC. Volič EC nastavuje EC (1/3 EV na cvaknutí); se zapnutým Synchro Scan zůstává zobrazení závěrky na 1/hz
+
+EC wheel
+=? Volič EC
+
+Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal
+=? Který volič je korekce expozice (1/3 EV na cvaknutí), když běží Plynulé ISO. Zadní: závěrka zůstává. Přední: clona zůstává (použijte kroužek objektivu, nebo pro změnu nastavte Vyp.). Také se zapnutým Synchro Scan. Bez Plynulého ISO fungují voliče normálně
+
+EC wheel direction
+=? Směr voliče EC
+
+Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens
+=? Běžný: otočení doprava ztmaví, jako kratší čas nebo menší clona. Obrácený: otočení doprava zesvětlí
+
+EC wheel range
+=? Rozsah voliče EC
+
+How far the EC wheel goes either way
+=? Jak daleko jde volič EC na obě strany
+
+Auto transition speed
+=? Rychlost přechodu Auto
+
+Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more
+=? Plynulé ISO Auto: jak rychle ISO sleduje změnu světla. Pomalý je nejjemnější; Velmi rychlý sleduje asi 2 EV za sekundu (30p) a změna může být víc vidět
+
+Manual transition time
+=? Doba přechodu Manuální
+
+Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve
+=? Plynulé ISO Manuální: jak dlouho trvá jedna změna expozice (měkký start a konec, jako rychlost přechodu AE u kinokamer). Cvaknutí během přechodu se připojí ke stejné křivce
+
+Stock
+=? Původní
+
+S9 colours
+=? Barvy S9
+
++ flat images
+=? + ploché obrázky
+
++ black background
+=? + černé pozadí
+
++ typeface
+=? + písmo
+
+Full S9 (rows)
+=? Celé S9 (řádky)
+
+Lumix yellow
+=? Lumix žlutá
+
+Leica red
+=? Leica červená
+
+Teal
+=? Tyrkysová
+
+Hold MENU
+=? Držet MENU
+
+Hold DISP.
+=? Držet DISP.
+
+Hold Fn1
+=? Držet Fn1
+
+Screen
+=? Obrazovka
+
+LED + Screen
+=? LED + obrazovka
+
+Yellow (S9)
+=? Žlutá (S9)
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? Auto se řídí jazykem fotoaparátu. Překlady jsou z NOVALANG.BIN na kartě; bez něj zůstane NOVA anglicky
+
+Menu style
+=? Styl nabídky
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+=? Lumix S9: krátký stisk MENU otevře jednu nabídku ve stylu S9 pro nastavení fotoaparátu a NOVA; podržení MENU stále otevře tuto nabídku NOVA
+
+S9 menu guide line
+=? Vodicí čára nabídky S9
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+=? Softklávesy dole v nabídce S9 (vyp. = přesná rozteč řádků S9)
+
+S9 selection colour
+=? Barva výběru S9
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+=? Žlutá jako v ilustracích návodu S9 (výchozí) nebo jantarová skutečné obrazovky S9
+
+Accent colour
+=? Barva zvýraznění
+
+Open NOVA with
+=? Otevřít NOVA pomocí
+
+A short press keeps its normal camera function
+=? Krátký stisk zachová běžnou funkci fotoaparátu
+
+Status chip in live view
+=? Stavový čip v živém zobrazení
+
+Shows the active look while shooting
+=? Ukazuje aktivní vzhled při fotografování
+
+HUD style
+=? Styl HUD
+
+Nova: NOVA's pills and tags. Native-like: one column of white LOOK / LUT / GATE / SYNC tags at the left, like the camera's ISO tag
+=? Nova: pilulky a štítky NOVA. Jako nativní: jeden sloupec bílých štítků LOOK / LUT / GATE / SYNC vlevo, jako štítek ISO fotoaparátu
+
+Start-up indicator
+=? Indikátor startu
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? Ukáže, že se NOVA spouští a kdy je připravena, pak sám zmizí: čip na obrazovce a / nebo kontrolka fotoaparátu
+
+Touch control
+=? Dotykové ovládání
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+=? Výchozí zap.: klepněte na řádek, tažením posouvejte, tahem od levého okraje zpět. Vyp.: nabídky NOVA ignorují klepnutí (panel se k fotoaparátu nedostane, dokud je nabídka otevřená)
+
+Camera UI
+=? UI fotoaparátu
+
+Camera menu theme
+=? Motiv nabídek fotoaparátu
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+=? Upraví vlastní nabídky fotoaparátu jako u novějších těl Lumix; každá úroveň přidá jednu část
+
+Red frame while recording
+=? Červený rámeček při záznamu
+
+As on recent Lumix bodies
+=? Jako u novějších těl Lumix
+
+Screenshot
+=? Snímek obrazovky
+
+Save the screen overlay to the card as a BMP
+=? Uložit překryv obrazovky na kartu jako BMP
+
+NOVA settings
+=? Nastavení NOVA
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+=? Ukládá se automaticky do NOVA.CFG na kartě (krátce po změně, po zavření nabídky) a načítá se při startu
+
+Reset NOVA settings
+=? Resetovat nastavení NOVA
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+=? Všechna nastavení NOVA na výchozí a vypnuto; smaže NOVA.CFG
+
+NOVA on this card
+=? NOVA na této kartě
+
+Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched
+=? Chybí: zkopíruje NOVA, její zavaděč, nastavení a zapnutý film a LUT na tuto kartu. Starší: nahradí ji touto NOVA, karta si ponechá nastavení a filmy. Novější NOVA na kartě se nikdy nemění
+
+Keep NOVA for swap/format
+=? Uchovat NOVA pro výměnu/formát
+
+Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back
+=? Neformátuje. Uchová filmy, jazyky a motivy NOVA i vaše LUT, vzhledy a soubory nastavení fotoaparátu v paměti; po výměně nebo formátování se vrátí
+
+USB webcam
+=? USB webkamera
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+=? Streamuje obraz fotoaparátu přes USB do aplikace GX80 Webcam v PC
+
+Webcam: camera HUD (experimental)
+=? Webkamera: HUD fotoaparátu (experiment.)
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+=? Přidá údaje HDMI fotoaparátu do obrazu webkamery. Experimentální: může po několika sekundách zastavit stream. Bez HUD je stabilní režim
+
+Runs from the SD card, in RAM only. Battery out = gone.
+=? Běží z SD karty, jen v RAM. Vyjmutí baterie = pryč.
+
+Shutter count
+=? Počet expozic
+
+Releases counted by the camera since it was made
+=? Expozice započítané fotoaparátem od jeho výroby
+
+Overlays
+=? Překryvy
+
+Interface
+=? Rozhraní
+
+Tools
+=? Nástroje
+
+About
+=? O aplikaci
+
+None
+=? Žádné
+
+AF point scope
+=? Lupa bodu AF
+
+Night mode
+=? Noční režim
+
+WB: Daylight
+=? WB: Denní světlo
+
+WB: Cloudy
+=? WB: Zataženo
+
+WB: Shade
+=? WB: Stín
+
+WB: Incandescent
+=? WB: Žárovka
+
+WB: Flash
+=? WB: Blesk
+
+WB: White set 1
+=? WB: Nast. bílé 1
+
+WB: White set 2
+=? WB: Nast. bílé 2
+
+WB: White set 3
+=? WB: Nast. bílé 3
+
+WB: White set 4
+=? WB: Nast. bílé 4
+
+WB: Colour temp.
+=? WB: Barevná tepl.
+
+Style: Standard
+=? Styl: Standardní
+
+Style: Vivid
+=? Styl: Živý
+
+Style: Natural
+=? Styl: Přirozený
+
+Style: Monochrome
+=? Styl: Monochromat.
+
+Style: Scenery
+=? Styl: Krajina
+
+Style: Portrait
+=? Styl: Portrét
+
+Style: Custom
+=? Styl: Vlastní
+
+Video record
+=? Záznam videa
+
+Rec / playback switch
+=? Přepnutí záznam / přehrávání
+
+Operation lock
+=? Zámek ovládání
+
+Open NOVA
+=? Otevřít NOVA
+
+False colour
+=? Falešné barvy
+
+firmware bytes differ (v1.2 only)
+=? bajty firmwaru se liší (jen v1.2)
+
+not possible now
+=? teď není možné
+
+invalid combination
+=? neplatná kombinace
+
+card error
+=? chyba karty
+
+no valid file
+=? žádný platný soubor
+
+file from another camera / firmware
+=? soubor z jiného fotoaparátu / firmwaru
+
+file length wrong
+=? chybná délka souboru
+
+file damaged (CRC)
+=? soubor poškozen (CRC)
+
+a value out of range
+=? hodnota mimo rozsah
+
+leave the C mode first
+=? nejdřív opusťte režim C
+
+check failed, rolled back
+=? kontrola selhala, vráceno zpět
+
+Auto ISO: camera defaults (all bytes restored)
+=? Auto ISO: výchozí fotoaparátu (všechny bajty obnoveny)
+
+Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)
+=? Limity Auto ISO nastaveny (horní limit ISO fotoaparátu nechte na AUTO)
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+=? Limity Auto ISO nastaveny (Nast. limitu ISO fotoaparátu musí být OFF)
+
+Night mode off
+=? Noční režim vyp.
+
+Night mode: 
+=? Noční režim: 
+
+Night mode: monitor + LVF
+=? Noční režim: monitor + LVF
+
+Night mode: monitor
+=? Noční režim: monitor
+
+Night mode: LVF
+=? Noční režim: LVF
+
+NOVA Fn: Fn hook site differs
+=? NOVA Fn: místo hooku Fn se liší
+
+NOVA Fn: that button is already used by NOVA
+=? NOVA Fn: tlačítko už používá NOVA
+
+NOVA Fn: that button holds no camera function
+=? NOVA Fn: tlačítko nemá funkci fotoaparátu
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+=? NOVA Fn aktivní (do vypnutí; nastavení Fn fotoaparátu beze změny)
+
+NOVA Fn: no button assigned
+=? NOVA Fn: žádné tlačítko přiřazeno
+
+Not applied
+=? Nepoužito
+
+Saved, not applied: change a row
+=? Uloženo, nepoužito: změňte řádek
+
+No button assigned
+=? Žádné tlačítko přiřazeno
+
+, operation lock ON
+=? , zámek ovládání ZAP.
+
+Button map
+=? Mapa tlačítek
+
+no button
+=? žádné tlačítko
+
+Camera Fn settings stay as
+=? Nastavení Fn fotoaparátu zůstanou
+
+they are; the button is back
+=? jak jsou; tlačítko se vrátí
+
+at power-off or when Off.
+=? po vypnutí nebo při Vyp.
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+=? Přičte se k naměřené expozici v multiměření (+ = světlejší); korekce expozice se přičte navíc
+
+Centre weighted
+=? Zdůraznění středu
+
+Offset for centre-weighted metering
+=? Posun pro měření se zdůrazněním středu
+
+Offset for spot metering
+=? Posun pro bodové měření
+
+Exposure offset adjust
+=? Úprava posunu expozice
+
+Per metering mode, like newer Lumix cameras
+=? Pro každý režim měření, jako novější Lumix
+
+Monitor in red
+=? Monitor červeně
+
+Rear monitor: live view and camera info shown in red
+=? Zadní monitor: živé zobrazení a údaje fotoaparátu červeně
+
+Monitor level
+=? Úroveň monitoru
+
+Red brightness 1 (dim) .. 5 (full)
+=? Jas červené 1 (tlumený) .. 5 (plný)
+
+LVF in red
+=? LVF červeně
+
+Viewfinder in red (switches with the eye sensor by itself)
+=? Hledáček červeně (přepíná se sám se senzorem hledáčku)
+
+LVF level
+=? Úroveň LVF
+
+Brightness to red
+=? Jas do červené
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+=? Zap.: celý obraz jako jas v červené (modrá a zelená zůstanou vidět). Vyp.: jen červený kanál
+
+Also as an Fn function (NOVA Fn)
+=? Také jako funkce Fn (NOVA Fn)
+
+Camera (MF assist)
+=? Fotoaparát (MF lupa)
+
+Toggle
+=? Přepínat
+
+Hold (Fn1 / Fn2)
+=? Držet (Fn1 / Fn2)
+
+Camera setting
+=? Nastavení fotoaparátu
+
+Full
+=? Celý obraz
+
+Magnification
+=? Zvětšení
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+=? Zvětšení, dokud je lupa otevřená; hodnota MF lupy fotoaparátu se po zavření vrátí
+
+Button behaviour
+=? Chování tlačítka
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+=? Přepínat: stisk otevře, další stisk zavře. Držet: otevřeno při držení (jen na Fn1 / Fn2)
+
+Full screen or picture-in-picture
+=? Celá obrazovka nebo obraz v obraze
+
+Also in AFS without AF lock
+=? Také v AFS bez aretace AF
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? Netestováno: otevře lupu v AFS bez namáčknutí. Pro první testy nechte vyp.
+
+Works in MF, or AFS with AF+MF on while AF is locked
+=? Funguje v MF, nebo v AFS se zap. AF+MF, když je AF zaaretováno
+
+NOVA Fn A: button
+=? NOVA Fn A: tlačítko
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+=? Tlačítko Fn fotoaparátu, které spouští funkci A (ne to, které otevírá NOVA)
+
+NOVA Fn A: function
+=? NOVA Fn A: funkce
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+=? Co tlačítko dělá. Otevřít NOVA = nabídka NOVA (styl S9: její karta NOVA)
+
+NOVA Fn B: button
+=? NOVA Fn B: tlačítko
+
+A second button with its own function
+=? Druhé tlačítko s vlastní funkcí
+
+NOVA Fn B: function
+=? NOVA Fn B: funkce
+
+State
+=? Stav
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+=? Přiřazení se ukládají v NOVA.CFG; do nastavení fotoaparátu se nic nezapisuje
+
+Apply at start-up
+=? Použít při startu
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+=? Vyp. (výchozí): funkce této stránky se nainstalují, jen když změníte některý jejich řádek. Zap.: při každém startu
+
+Lock cursor keys
+=? Zamknout kurzorová tlačítka
+
+What the Operation lock function blocks; press the same Fn again to unlock
+=? Co blokuje funkce Zámek ovládání; odemknete dalším stiskem stejného Fn
+
+Lock dials
+=? Zamknout voliče
+
+Both dials and the dial press
+=? Oba voliče a stisk voliče
+
+Lock DISP.
+=? Zamknout DISP.
+
+WB / style while recording
+=? WB / styl při záznamu
+
+Allow the one-press WB and Photo Style functions during video recording
+=? Povolit funkce WB a Styl snímků jedním stiskem během záznamu videa
+
+Which camera Fn button runs which NOVA function
+=? Které tlačítko Fn fotoaparátu spouští kterou funkci NOVA
+
+Saved 
+=? Uloženo 
+
+Save failed: 
+=? Uložení selhalo: 
+
+File OK
+=? Soubor OK
+
+File: 
+=? Soubor: 
+
+File cleared
+=? Soubor vymazán
+
+Delete failed: 
+=? Mazání selhalo: 
+
+Include C1-C3 slots
+=? Včetně slotů C1-C3
+
+Also save the custom-mode slots
+=? Uložit i sloty vlastních režimů
+
+Auto save + reload
+=? Auto uložení + načtení
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Uloží nastavení fotoaparátu do tohoto souboru při změně (nikdy při záznamu) a načte je při startu NOVA
+
+Save to card
+=? Uložit na kartu
+
+Reads the camera's settings (no change to the camera) and writes the file
+=? Přečte nastavení fotoaparátu (bez změny fotoaparátu) a zapíše soubor
+
+Check file
+=? Ověřit soubor
+
+Validates CRC, camera model, firmware and every value, without changing anything
+=? Ověří CRC, model fotoaparátu, firmware a každou hodnotu, nic nemění
+
+Delete file
+=? Smazat soubor
+
+Overwrites the file with an invalid header
+=? Přepíše soubor neplatnou hlavičkou
+
+Last result
+=? Poslední výsledek
+
+Result of the last action
+=? Výsledek poslední akce
+
+Camera settings
+=? Nastavení fotoaparátu
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+=? Nastavení snímání + řádky Stylu snímků; nikdy kalibrace, region nebo počítadla
+
+Fn: not possible in this mode
+=? Fn: v tomto režimu nelze
+
+Fn: refused
+=? Fn: odmítnuto
+
+Min. shutter speed
+=? Min. čas závěrky
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+=? Fotky P / A s Auto ISO: nejdelší čas před zvýšením ISO (AUTO = fotoaparát: 1/60, 1/f nad 60 mm). Nast. limitu ISO fotoaparátu musí být OFF
+
+ISO Auto min. (photo)
+=? ISO Auto min. (foto)
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+=? Dolní limit ISO Auto: nejnižší ISO, které Auto ISO použije pro fotky (fotoaparát: 200; 100/125/160 = rozšířené nízké ISO)
+
+ISO Auto max. (photo)
+=? ISO Auto max. (foto)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+=? Horní limit ISO Auto: nejvyšší ISO pro fotky (fotoaparát: 3200). Nast. limitu ISO fotoaparátu musí být OFF, jinak toto přebije
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+=? Horní limit ISO Auto pro video (Kreativní video) (posune i strop i.ISO). Dolní limit pro video není: nelze bezpečně přenést
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+=? Pro každý režim měření, kroky 1/6 EV až +-1 EV, navíc ke korekci expozice
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+=? Zvětší oblast AF stiskem Fn (MF, nebo AFS + AF+MF se zaaretovaným AF). Přiřaďte v Rozhraní > NOVA Fn
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+=? Monitor a hledáček červeně, aby si oči udržely adaptaci na tmu; zvlášť pro monitor a LVF
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+=? Dát funkci NOVA (WB / styl jedním stiskem, lupa AF, noční režim, otevřít NOVA ...) na tlačítko Fn fotoaparátu
+
+Save / restore camera settings
+=? Uložit / obnovit nastavení fotoaparátu
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+=? Nastavení fotoaparátu do souboru na kartě (NOVACSnn.BIN) a jeho kontrola
+
+Camera style
+=? Styl fotoaparátu
+
+Film Simulation
+=? Simulace filmu
+
+Recording limits, hidden bitrates, audio
+=? Limity záznamu, skryté datové toky, zvuk
+
+Exposure & Focus
+=? Expozice a ostření
+
+Exposure in M, Auto ISO, AF point scope
+=? Expozice v M, Auto ISO, lupa bodu AF
+
+Frame guides and safe area
+=? Rámečky a bezpečná oblast
+
+How NOVA looks, opens and behaves
+=? Jak NOVA vypadá, otevírá se a chová
+
+Settings file, USB webcam, camera settings
+=? Soubor nastavení, USB webkamera, nastavení fotoaparátu
+
+Version, firmware and this camera
+=? Verze, firmware a tento fotoaparát
+
+Fine-tune
+=? Doladění
+
+Strength, tone and colour on top of the film
+=? Síla, tón a barva navrch filmu
+
+Formula
+=? Vzorec
+
+Opacity
+=? Krytí
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+=? 0% = jen základ (styl fotoaparátu, nebo čistý V-Log L), 100% = plná LUT
+
+Not available yet: still being researched
+=? Zatím nedostupné: stále se zkoumá
+
+restore default
+=? obnovit výchozí
+
+Live LUT off
+=? Live LUT vyp.
+
+Base V-Log L: the LUT gets V-Log input
+=? Základ V-Log L: LUT dostane vstup V-Log
+
+Base camera style: on top of the Photo Style
+=? Základ styl fotoaparátu: navrch Stylu snímků
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+=? Vestavěné LUT jsou LUT Rec.709: základ styl fotoaparátu
+
+Film unloaded: camera style
+=? Film vyjmut: styl fotoaparátu
+
+Loaded
+=? Načteno
+
+Last section
+=? Poslední sekce
+
+First section
+=? První sekce
+
+Choose
+=? Vybrat
+
+Run…
+=? Spustit…
+
+Run
+=? Spustit
+
+Sensor 
+=? Snímač 
+
+, every 2nd pixel
+=? , každý 2. pixel
+
+File 
+=? Soubor 
+
+ upscaled
+=?  zvětšeno
+
+ to 
+=?  na 
+
+Back
+=? Zpět
+
+Peek
+=? Náhled
+
+ loaded
+=?  načteno
+
+ films on the shelf
+=?  filmů v polici
+
+Off  ·  
+=? Vyp.  ·  
+
+ LUTs
+=?  LUT
+
+No film
+=? Bez filmu
+
+Camera colour
+=? Barvy fotoaparátu
+
+Tap to load a film
+=? Klepnutím načtete film
+
+Move
+=? Přesunout
+
+Close
+=? Zavřít
+
+Card
+=? Karta
+
+Built-in
+=? Vestavěné
+
+On the card
+=? Na kartě
+
+Input base
+=? Vstupní základ
+
+BUILT-IN: CAMERA STYLE
+=? VESTAVĚNÉ: STYL FOTOAPARÁTU
+
+Switch the 3D LUT stage off: the camera's own colour
+=? Vypnout stupeň 3D LUT: vlastní barvy fotoaparátu
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+=? V-Log L: NOVA nastaví křivku V-Log L a pošle LUT vstup V-Log, jako Lumix Real Time LUT
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+=? Klepnutím ji nahrajete do barevné tabulky 9x9x9 fotoaparátu, dalším klepnutím vypnete
+
+READING THE CARD…
+=? ČTU KARTU…
+
+Pack
+=? Balíček
+
+Apply
+=? Použít
+
+No film: the camera's own Photo Style
+=? Bez filmu: vlastní Styl snímků fotoaparátu
+
+Shelf
+=? Police
+
+Unload
+=? Vyjmout
+
+Load
+=? Načíst
+
+Details
+=? Podrobnosti
+
+Try live
+=? Zkusit živě
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+=? TAH: FILMY  ·  NAHORU / DOLŮ: POLICE
+
+Grain
+=? Zrno
+
+Punch
+=? Výraznost
+
+Colour
+=? Barva
+
+Warmth
+=? Teplota
+
+none: black and white
+=? žádná: černobílé
+
+CHART  ·  FROM ITS LUT
+=? GRAF  ·  Z JEHO LUT
+
+Load film
+=? Načíst film
+
+Use camera
+=? Použít fotoaparát
+
+ variants in Fine-tune
+=?  variant v Doladění
+
+NOVA look "
+=? Vzhled NOVA "
+
+"  ·  ‹ › previous / next film
+=? "  ·  ‹ › předchozí / další film
+
+No film: whatever Photo Style the camera is set to
+=? Bez filmu: jakýkoli Styl snímků nastavený ve fotoaparátu
+
+Button
+=? Tlačítko
+
+Done
+=? Hotovo
+
+This cannot be undone.
+=? Toto nelze vrátit zpět.
+
+Yes, go ahead
+=? Ano, pokračovat
+
+<  >  STEP   ·   SET  DONE
+=? <  >  KROK   ·   SET  HOTOVO
+
+Sorting
+=? Třídění
+
+Display from My Menu
+=? Zobrazit z Mé nabídky
+
+Image Quality
+=? Kvalita obrazu
+
+Others (Photo)
+=? Ostatní (foto)
+
+Image Format
+=? Formát obrazu
+
+Others (Video)
+=? Ostatní (video)
+
+Focus/Shutter
+=? Ostření/spoušť
+
+Operation
+=? Ovládání
+
+(Photo)
+=? (Foto)
+
+Setting
+=? Nastavení
+
+Process Image
+=? Zpracovat snímek
+
+Delete Info
+=? Info o mazání
+
+Edit Image
+=? Upravit snímek
+
+Others
+=? Ostatní
+
+Page 1
+=? Strana 1
+
+Page 2
+=? Strana 2
+
+Page 3
+=? Strana 3
+
+Edit My Menu
+=? Upravit Mou nabídku
+
+Foto
+=? Snímky
+
+Personal.
+=? Vlastní
+
+My Menu
+=? Moje nabídka
+
+Mio menu
+=? Moje nabídka
+
+Play
+=? Přehr.
+
+Not available while recording
+=? Během záznamu nedostupné
+
+This item cannot be set in the current mode
+=? Tuto položku nelze v aktuálním režimu nastavit
+
+This function is not available
+=? Tato funkce není dostupná
+
+Not available yet
+=? Zatím nedostupné
+
+This item cannot be registered
+=? Tuto položku nelze registrovat
+
+Registered in My Menu
+=? Registrováno v Mé nabídce
+
+My Menu is full (23 items)
+=? Moje nabídka je plná (23 položek)
+
+Nothing to sort
+=? Není co třídit
+
+My Menu is empty
+=? Moje nabídka je prázdná
+
+Order changed
+=? Pořadí změněno
+
+Delete this menu item?
+=? Vymazat tuto položku nabídky?
+
+Delete Item
+=? Vymazat položku
+
+Delete all My Menu items?
+=? Vymazat všechny položky Mé nabídky?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+=? Filmové materiály a vzhledy v polici:\nnačtěte jeden a dolaďte jej
+
+Apply a 3D LUT in the camera's\nown colour stage
+=? Použít 3D LUT ve vlastním\nbarevném stupni fotoaparátu
+
+Add to My Menu
+=? Přidat do Mé nabídky
+
+No menu registered
+=? Žádná nabídka registrována
+
+No items
+=? Žádné položky
+
+Help
+=? Nápověda
+
+Register
+=? Registrovat
+
+Enter
+=? Potvrdit
+
+every 2nd pixel
+=? každý 2. pixel
+
+Drop here
+=? Pustit sem
+
+Select item
+=? Vyberte položku
+
+Look file from the card
+=? Soubor vzhledu z karty
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+=? Filmová LUT nenalezena: zkopírujte NOVALUTS.BIN build-2 na kartu
+
+V-Log L base for the Live LUT
+=? Základ V-Log L pro Live LUT
+
+Film loaded
+=? Film načten
+
+Tone tuner applied
+=? Ladění tónů použito
+
+Camera style restored
+=? Styl fotoaparátu obnoven
+
+Grain: firmware bytes differ, left off
+=? Zrno: bajty firmwaru se liší, ponecháno vyp.
+
+Lumix grain: firmware bytes differ, Rough grain used
+=? Zrno Lumix: bajty firmwaru se liší, použito Hrubé
+
+Limit check not as expected: left alone
+=? Kontrola limitu není dle očekávání: ponecháno beze změny
+
+29:59 limit removed (takes effect at next recording)
+=? Limit 29:59 zrušen (platí od dalšího záznamu)
+
+29:59 limit restored
+=? Limit 29:59 obnoven
+
+Open gate off
+=? Open gate vyp.
+
+firmware bytes differ: not applied
+=? bajty firmwaru se liší: nepoužito
+
+not while recording
+=? ne během záznamu
+
+needs Rec Format MP4
+=? vyžaduje Formát záznamu MP4
+
+leave 4K Photo drive mode first
+=? nejdřív opusťte režim závěrky 4K foto
+
+set the camera's Aspect Ratio to 4:3 first
+=? nejdřív nastavte Poměr stran na 4:3
+
+set Rec Quality 4K 24p first
+=? nejdřív nastavte Kvalita zázn. 4K 24p
+
+switch 4K 24p off first
+=? nejdřív vypněte 4K 24p
+
+Open gate 4:3 24.00p on: re-enter movie mode
+=? Open gate 4:3 24.00p zap.: znovu do režimu videa
+
+Open gate 4:3 23.98p on: re-enter movie mode
+=? Open gate 4:3 23.98p zap.: znovu do režimu videa
+
+4K 24.00p set: re-enter movie mode
+=? 4K 24.00p nastaveno: znovu do režimu videa
+
+4K 23.98p full width set: re-enter movie mode
+=? 4K 23.98p plná šířka: znovu do režimu videa
+
+4K 24.00p full width set: re-enter movie mode
+=? 4K 24.00p plná šířka: znovu do režimu videa
+
+Hidden quality: switch 4K 24p off first
+=? Skrytá kvalita: nejdřív vypněte 4K 24p
+
+Quality override needs Rec Format = MP4
+=? Změna kvality vyžaduje Formát záznamu = MP4
+
+Hidden quality: camera quality checks not as expected, not applied
+=? Skrytá kvalita: kontroly kvality fotoaparátu nejsou dle očekávání, nepoužito
+
+Hidden quality selected (camera setter)
+=? Skrytá kvalita zvolena (setter fotoaparátu)
+
+Hidden quality: camera UI task not reachable
+=? Skrytá kvalita: úloha UI fotoaparátu nedostupná
+
+Camera quality restored
+=? Kvalita fotoaparátu obnovena
+
+Exposure compensation in M: on (dial click as in P/A/S)
+=? Korekce expozice v M: zap. (cvaknutí voliče jako v P/A/S)
+
+Exposure compensation in M: off
+=? Korekce expozice v M: vyp.
+
+Synchro Scan off
+=? Synchro Scan vyp.
+
+Shutter angle: MP4 only
+=? Úhel závěrky: jen MP4
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+=? Synchro Scan funguje v režimu Kreativní video (M nebo S): nejdřív otočte volič režimů
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+=? Synchro Scan: nastavte režim expozice Kreativního videa na S nebo M
+
+Synchro Scan: frequency out of range
+=? Synchro Scan: frekvence mimo rozsah
+
+Synchro Scan on (Creative Video)
+=? Synchro Scan zap. (Kreativní video)
+
+Synchro Scan: too low for this mode, use 
+=? Synchro Scan: pro tento režim příliš nízko, použijte 
+
+ Hz or more
+=?  Hz nebo více
+
+USB webcam stopping
+=? USB webkamera se zastavuje
+
+USB webcam is stopping
+=? USB webkamera se zastavuje
+
+USB webcam: busy state
+=? USB webkamera: zaneprázdněna
+
+USB webcam: Wi-Fi live view is running
+=? USB webkamera: běží živý náhled přes Wi-Fi
+
+USB webcam: firmware callbacks differ, not started
+=? USB webkamera: callbacky firmwaru se liší, nespuštěno
+
+USB webcam: no live-view capture (recording mode needed)
+=? USB webkamera: žádné snímání živého náhledu (je třeba režim záznamu)
+
+USB webcam: only in plain live view, not recording
+=? USB webkamera: jen v čistém živém náhledu, ne při záznamu
+
+USB webcam: configuration refused
+=? USB webkamera: konfigurace odmítnuta
+
+USB webcam on
+=? USB webkamera zap.
+
+Running  
+=? Běží  
+
+ frames
+=?  snímků
+
+Stopping
+=? Zastavuje se
+
+Off  (error 
+=? Vyp.  (chyba 
+
+Auto level control on
+=? Autom. úroveň zap.
+
+No False colour LUT
+=? Žádná LUT falešných barev
+
+False colour off
+=? Falešné barvy vyp.
+
+False colour on
+=? Falešné barvy zap.
+
+Could not read that LUT (file missing or not a 3D .cube)
+=? Tuto LUT nelze přečíst (soubor chybí nebo není 3D .cube)
+
+Image-engine hook site not as expected: live features off
+=? Místo hooku obrazového procesoru není dle očekávání: živé funkce vyp.
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+=? Motiv nepoužit (chybí THEME2UI.BIN / THEMEDCW.BIN nebo se liší firmware)
+
+Camera theme on: open a camera menu to see it
+=? Motiv fotoaparátu zap.: otevřete nabídku fotoaparátu
+
+Camera theme off
+=? Motiv fotoaparátu vyp.
+
+Cinelike D / V added to Photo Style (names not available)
+=? Cinelike D / V přidány do Stylu snímků (názvy nedostupné)
+
+Cinelike D / V added to Photo Style
+=? Cinelike D / V přidány do Stylu snímků
+
+Photo Style menu back to stock
+=? Nabídka Styl snímků vrácena do původního stavu
+
+Touch hook site not as expected
+=? Místo dotykového hooku není dle očekávání
+
+Tone
+=? Tón
+
+ +tone
+=?  +tón
+
+NOVA ready
+=? NOVA připravena
+
+Synchro Scan: CV S / M only
+=? Synchro Scan: jen Kreat. video S / M
+
+starting
+=? spouští se
+
+Screenshot failed
+=? Snímek obrazovky selhal
+
+Ready
+=? Připraveno
+
+Lost
+=? Ztraceno
+
+Missing
+=? Chybí
+
+Older
+=? Starší
+
+Current
+=? Aktuální
+
+Newer
+=? Novější
+
+Other
+=? Jiná
+
+Ready, 
+=? Připraveno, 
+
+ file left
+=?  soubor zbývá
+
+ files left
+=?  souborů zbývá
+
+Ready: swap/format
+=? Připraveno: výměna/formát
+
+No files to keep
+=? Žádné soubory k uchování
+
+Live view needed
+=? Je třeba živé zobrazení
+
+NOVA update failed
+=? Aktualizace NOVA selhala
+
+NOVA updated
+=? NOVA aktualizována
+
+NOVA is up to date
+=? NOVA je aktuální
+
+Newer NOVA: kept
+=? Novější NOVA: ponechána
+
+No NOVA card
+=? Žádná karta NOVA
+
+NOVA copied, 
+=? NOVA zkopírována, 
+
+ lost
+=?  ztraceno
+
+NOVA copy failed
+=? Kopírování NOVA selhalo
+
+NOVA + files copied
+=? NOVA + soubory zkopírovány
+
+NOVA copied
+=? NOVA zkopírována
+
+Settings will be saved when the menu closes
+=? Nastavení se uloží po zavření nabídky
+
+Not loaded yet
+=? Zatím nenačteno
+
+Saving after the menu closes
+=? Uloží se po zavření nabídky
+
+Saved
+=? Uloženo
+
+Up to date
+=? Aktuální
+
+NOVA settings reset; NOVA.CFG removed
+=? Nastavení NOVA resetováno; NOVA.CFG odstraněn
+
+: not restored (camera not set for it)
+=? : neobnoveno (fotoaparát na to není nastaven)
+
+NOVA.CFG damaged: defaults used
+=? NOVA.CFG poškozen: použity výchozí hodnoty
+
+Open gate off: Rec Quality was changed
+=? Open gate vyp.: Kvalita zázn. byla změněna
+
+24.00p file marked playable: 
+=? Soubor 24.00p označen jako přehratelný: 
+
+24.00p playback mark FAILED: 
+=? Značka přehrávání 24.00p SELHALA: 
+
+Open gate off: 4K Photo selected (shares the sensor window)
+=? Open gate vyp.: zvoleno 4K foto (sdílí okno snímače)
+
+NOVA skipped one start (safety)
+=? NOVA vynechala jeden start (bezpečnost)
+
+Exposure aids
+=? Pomůcky expozice
+
+Negative colour
+=? Barevný negativ
+
+Negative new
+=? Negativ nový
+
+Negative old
+=? Negativ starý
+
+Colour slide
+=? Barevný diapozitiv
+
+Print film
+=? Kopírovací film
+
+Instant
+=? Instantní
+
+Black & white
+=? Černobílé
+
+NOVA recipes
+=? Recepty NOVA
+
+My LUTs
+=? Moje LUT
+
+Auto (camera)
+=? Auto (fotoaparát)
+
+Add/Delete Info.
+=? Přidat/vymazat info
+
+Blinking Highlights
+=? Blikání přeexpozice
+
+Burst Shot Setting
+=? Nastavení sériového snímání
+
+Card/File
+=? Karta/soubor
+
+File Number Reset
+=? Reset čísla souboru
+
+Firmware Version
+=? Verze firmwaru
+
+Flash Setting
+=? Nastavení blesku
+
+HDMI Connection
+=? Připojení HDMI
+
+ISO Sensitivity (photo)
+=? Citlivost ISO (foto)
+
+Lens / Others
+=? Objektiv / ostatní
+
+Live Cropping
+=? Živý ořez
+
+Monitor / Display
+=? Monitor / displej
+
+Monitor / Display (Photo)
+=? Monitor / displej (foto)
+
+Monitor / Display (Video)
+=? Monitor / displej (video)
+
+Monitor Backlight
+=? Podsvícení monitoru
+
+Monitor Frame Rate
+=? Snímk. frekv. monitoru
+
+Monitor Settings
+=? Nastavení monitoru
+
+Photo Grid Line
+=? Mřížka pro foto
+
+Picture Mode in Rec.
+=? Režim snímku při zázn.
+
+Picture Quality
+=? Kvalita obrazu
+
+Pinpoint AF Setting
+=? Nastavení bodového AF
+
+Power Save Mode
+=? Úsporný režim
+
+Q.MENU Settings
+=? Nastavení Q.MENU
+
+Rating
+=? Hodnocení
+
+Save to Custom Mode
+=? Uložit do vlast. režimu
+
+Time Zone
+=? Časové pásmo
+
+Viewfinder Settings
+=? Nastavení hledáčku

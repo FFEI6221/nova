@@ -1,0 +1,2298 @@
+# NOVA translation: Ελληνικά
+# Machine translation (22 Dec 2026), lines marked "=?"; camera menu names ("= ") from the G80 1.6 firmware string tables. Review by a native speaker welcome.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain).
+@code el
+@name Ελληνικά
+@status needs-review
+
+Off
+= Off
+
+Custom
+= Προσαρμογή
+
+Contrast
+= Αντίθεση
+
+Low
+= Χαμηλός
+
+Standard
+= Κανονικό
+
+High
+= Υψηλός
+
+On
+= On
+
+Synchro Scan
+= Συγχρ. Σάρωση
+
+Preset
+= PRESET
+
+Audio
+= Ήχος
+
+Red
+= Κόκκινο
+
+Green
+= Πράσινο
+
+Auto
+= Αυτόματα
+
+Manual
+= Χειροκίνητη
+
+Slow
+= Αργό
+
+Normal
+= Κανονικό
+
+Language
+= Γλώσσα
+
+Firmware
+= Firmware
+
+Video
+= Bίντεο
+
+Exposure
+= Έκθεση
+
+Focus
+= Εστίαση
+
+Set
+= Ρύθμ.
+
+Multi metering
+= Πολλαπλή φωτομέτρ.
+
+Spot
+= Spot
+
+Display
+= Οθόνη
+
+Open
+= Άνοιγμα
+
+Step
+= Βήμα
+
+Change
+= Αλλαγη
+
+Select
+= Επιλ.
+
+V-Log L
+= V-Log L
+
+Cancel
+= Ακύρ.
+
+Add
+= Προσθ.
+
+Delete
+= Διαγρ.
+
+Flash
+= Φλας
+
+Lens
+= Φακός
+
+Playback Mode
+= Λειτ. αναπαρ.
+
+Playback
+= Αναπαραγωγή
+
+Photo
+= Φωτό
+
+Setup
+= Ρυθμίσεις
+
+Already registered
+= Ήδη καταχωρισμένο
+
+Yes
+= Ναι
+
+No
+= Όχι
+
+Delete All
+= Διαγραφή όλων
+
+Start
+= Έναρξη
+
+AF Assist Light
+= Λυχν. υποβ. AF
+
+AF/AE Lock Hold
+= Διατ. κλειδ. AF/AE
+
+Aspect Ratio
+= Αναλ. πλευρών
+
+Auto Review
+= Αυτ. ανασκ.
+
+Beep
+= Ήχος "μπιπ"
+
+Card Format
+= Μορφοποίηση
+
+Clock Set
+= Ρύθμ. ρολογιού
+
+Color Space
+= Χρωμ.πρότυπο
+
+Constant Preview
+= Συνεχής προεπισκ.
+
+Continuous AF
+= Συνεχόμενο AF
+
+Delete Confirmation
+= Επιβεβ. διαγραφής
+
+Dial Set.
+= Ρύθμιση επιλογέα
+
+Diffraction Compensation
+= Αντιστ. διάθλασης
+
+Expo.Meter
+= Μετρ. έκθεσης
+
+Exposure Comp. Reset
+= Επαν. αντιστ. έκθεσ.
+
+Exposure Mode
+= Είδος έκθεσης
+
+Extended ISO
+= Επέκταση ISO
+
+Eye Sensor
+= Αισθητ. ματιού
+
+Filter Settings
+= Ρυθμίσεις φίλτρου
+
+Flicker Decrease (Video)
+= Μειως.τρεμοπ.
+
+Fn Button Set
+= Ρύθμ. πλήκτρου Fn
+
+Focus Mode
+= Είδος εστίασης
+
+Focus Peaking
+= Όξυνση
+
+Focus/Shutter Priority
+= Προτερ. εστ./λήψης
+
+Half-Press Shutter
+= Λήψη πατ. ως μέση
+
+Histogram
+= Ιστόγραμμα
+
+ISO Increments
+= Κλίμακα ISO
+
+Image Stabilizer
+= Σταθερ/τής
+
+Level Gauge Adjust.
+= Προσ. Ηλ/νικό Αλ.
+
+MF Assist
+= Υποβοήθηση MF
+
+MF Guide
+= Οδηγός MF
+
+Menu Background
+= Χρώμα Φόντου
+
+Menu Information
+= Πληροφορίες μενού
+
+Menu Resume
+= Επαναφορά μενού
+
+Metering Mode
+= Λειτ.φωτομ.
+
+Monochrome Live View
+= Μονόχρ. Live View
+
+Photo Style
+= Στιλ φωτογρ.
+
+Picture Size
+= Μέγεθος εικόνας
+
+Picture Sort
+= Ταξινόμηση εικόνων
+
+Pixel Refresh
+= Ανανέωση pixel
+
+Power Zoom Lens
+= Power zoom
+
+Protect
+= Προστασία
+
+Quick AF
+= Γρήγορο AF
+
+RAW Processing
+= Επεξεργασία RAW
+
+Rec Quality
+= Ποιότητ. λήψης
+
+Rec. File Format
+= Μορφή λήψης
+
+Red-Eye Removal
+= Αφαίρ. κόκ. ματ.
+
+Reset
+= Επαναφορά
+
+Resize
+= Αλλαγ. μεγέθ.
+
+Rotate
+= Περιστρ.
+
+Rotate Disp.
+= Περιστροφή
+
+Self Timer
+= Αυτοχρονόμετρο
+
+Sensor Cleaning
+= Καθαρισμός αισθητήρα
+
+Shutter AF
+= AF με πλήκ.λήψης
+
+Shutter Delay
+= Καθυστ. Φωτοφρ.
+
+Silent Mode
+= Αθόρυβη λειτουργία
+
+Slide Show
+= Slide Show
+
+Sound Rec Level Adj.
+= Στάθμη μικροφ.
+
+Sound Rec Level Disp.
+= Ένδ/ξη μικροφ
+
+Stop Motion Video
+= Βίντεο Stop Motion
+
+Time Lapse Video
+= Βίντεο Time Lapse
+
+Time Lapse/Animation
+= Time Lapse/Λήψη
+
+Touch Settings
+= Ρύθμισ.αφής
+
+Video Divide
+= Διαίρεση βίντεο
+
+Vignetting Comp.
+= Αντίστ.σκιάς
+
+Wind Cut
+= Αποκοπή ανέμου
+
+Wind Noise Canceller
+= Εξουδ. θορ. ανέμου
+
+i.Dynamic Range
+= Έξυπ.δυναμικό
+
+NOVA settings reset
+=? Επαναφορά ρυθμίσεων NOVA
+
+Copy NOVA to this card
+=? Αντιγραφή NOVA σε αυτή την κάρτα
+
+From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format
+=? Από τη μνήμη: NOVA, οι ρυθμίσεις σας και το ενεργό φιλμ και LUT. Άλλα φιλμ: Διατήρ. NOVA για αλλαγή/μορφ.
+
+Update NOVA on this card
+=? Ενημέρωση NOVA στην κάρτα
+
+This card has an older NOVA. Replaces it with this one; the card keeps its settings and films
+=? Η κάρτα έχει παλαιότερο NOVA. Το αντικαθιστά με αυτό, η κάρτα κρατά ρυθμίσεις και φιλμ
+
+Custom tone
+=? Προσαρμ. τόνος
+
+Camera default
+=? Προεπιλογή κάμερας
+
+shadows
+=? σκιές
+
+highlights
+=? φωτεινά
+
+My looks
+=? Τα look μου
+
+The camera's own curve for the selected Photo Style.
+=? Η καμπύλη της κάμερας για το επιλεγμένο Στιλ φωτογρ.
+
+Active
+=? Ενεργό
+
+Not on card
+=? Όχι στην κάρτα
+
+Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN
+=? Όχι στην κάρτα: Εργαλεία > Διατήρ. NOVA για αλλαγή/μορφ., ή αντιγράψτε NOVALUTS.BIN
+
+Look off
+=? Look ανενεργό
+
+Could not load LUT
+=? Αποτυχία φόρτωσης LUT
+
+LUT off
+=? LUT ανενεργό
+
+No NOVALUTS.BIN
+=? Χωρίς NOVALUTS.BIN
+
+Live LUT library
+=? Βιβλιοθήκη Live LUT
+
+No look
+=? Χωρίς look
+
+Camera curves and colour
+=? Καμπύλες και χρώμα κάμερας
+
+Tone curve and colour response, set SET to switch on or off
+=? Καμπύλη τόνων και απόκριση χρώματος, SET για ενεργ./απενεργ.
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+=? Αρχεία LOOKnn.GXL από την κάρτα (tools/mklook.py)
+
+Look library
+=? Βιβλιοθήκη look
+
+No LUT
+=? Χωρίς LUT
+
+Switch the 3D LUT stage off
+=? Απενεργοποίηση του σταδίου 3D LUT
+
+SET loads it into the camera's 9x9x9 colour table
+=? Το SET το φορτώνει στον πίνακα χρωμάτων 9x9x9 της κάμερας
+
+Applied live to the viewfinder, photos and video
+=? Εφαρμόζεται ζωντανά σε σκόπευτρο, φωτογραφίες και βίντεο
+
+S-curve around middle grey
+=? Καμπύλη S γύρω από το μεσαίο γκρι
+
+Shadows
+=? Σκιές
+
+Open or deepen the dark tones
+=? Ανοίγει ή βαθαίνει τους σκοτεινούς τόνους
+
+Highlights
+=? Φωτεινά
+
+Brighten or hold back the bright tones
+=? Φωτίζει ή συγκρατεί τους φωτεινούς τόνους
+
+Midtones
+=? Μεσαίοι τόνοι
+
+Overall brightness without moving black or white
+=? Συνολική φωτεινότητα χωρίς αλλαγή μαύρου ή λευκού
+
+Black level
+=? Στάθμη μαύρου
+
+Raise the darkest output (matte look, video pedestal)
+=? Ανεβάζει την πιο σκοτεινή έξοδο (ματ look, pedestal βίντεο)
+
+White level
+=? Στάθμη λευκού
+
+Lower the brightest output
+=? Χαμηλώνει την πιο φωτεινή έξοδο
+
+Tone tuner
+=? Ρύθμιση τόνων
+
+Colour mixer
+=? Μίκτης χρωμάτων
+
+bar = saturation, number = hue
+=? μπάρα = κορεσμός, αριθμός = απόχρωση
+
+Rotates this colour band (units to be calibrated)
+=? Περιστρέφει αυτή τη χρωματική ζώνη (μονάδες υπό βαθμονόμηση)
+
+Reds
+=? Κόκκινα
+
+Oranges / skin
+=? Πορτοκαλί / δέρμα
+
+Yellows
+=? Κίτρινα
+
+Greens
+=? Πράσινα
+
+Cyans
+=? Κυανά
+
+Blues
+=? Μπλε
+
+Violets
+=? Βιολετί
+
+Magentas
+=? Ματζέντα
+
+Hue per colour
+=? Απόχρωση ανά χρώμα
+
+Saturation of this colour band only
+=? Κορεσμός μόνο αυτής της χρωματικής ζώνης
+
+Skin tones live here
+=? Εδώ είναι οι τόνοι δέρματος
+
+Foliage
+=? Φύλλωμα
+
+Skies
+=? Ουρανός
+
+Shift each band towards its neighbours
+=? Μετατοπίζει κάθε ζώνη προς τις γειτονικές
+
+No film variants
+=? Χωρίς παραλλαγές φιλμ
+
+Only one scan
+=? Μόνο μία σάρωση
+
+Canonical
+=? Πρωτότυπο
+
+Film default
+=? Προεπιλογή φιλμ
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage, in colour. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Μόνο φωτογραφίες JPEG (το RAW ανέγγιχτο), μέσω του σταδίου κόκκου Rough Monochrome της κάμερας, έγχρωμα. Δοκιμάστε πρώτα μεμονωμένες λήψεις: μεγάλες ριπές μπορεί να το χάσουν, το Exif ίσως γράφει Rough Monochrome
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Μόνο φωτογραφίες JPEG (το RAW ανέγγιχτο), μέσω του σταδίου κόκκου Rough Monochrome της κάμερας. Ο τύπος Lumix το αντικαθιστά με τον κόκκο Lumix του NOVA. Δοκιμάστε πρώτα μεμονωμένες λήψεις: μεγάλες ριπές μπορεί να το χάσουν, το Exif ίσως γράφει Rough Monochrome
+
+Rough
+=? Τραχύς
+
+Photo Styles
+=? Στιλ φωτογρ.
+
+Cinelike D / V in Photo Style
+=? Cinelike D / V στο Στιλ φωτογρ.
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+=? Τα κρυφά στιλ 8 και 9 του firmware στο μενού της κάμερας
+
+L.Monochrome D in Photo Style
+=? L.Monochrome D στο Στιλ φωτογρ.
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+=? Το L.Monochrome της κάμερας παίρνει την καμπύλη L.Monochrome D της Panasonic, το όνομα μένει L.Monochrome
+
+Looks
+=? Look
+
+Film stocks (3D LUT films), cinema and camera looks
+=? Φιλμ (φιλμ 3D LUT), κινηματογραφικά look και look κάμερας
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+=? 3D LUT στο στάδιο χρώματος της κάμερας: φιλμ, ψευδοχρώματα
+
+Strength
+=? Ένταση
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+=? Φιλμ: αναμιγνύει το 3D LUT από ουδέτερο (0) έως πλήρες φιλμ (100). Άλλα look: από καμπύλη κάμερας έως look
+
+Film variant
+=? Παραλλαγή φιλμ
+
+Other scans of the same stock in the film LUT collection
+=? Άλλες σαρώσεις του ίδιου φιλμ στη συλλογή LUT φιλμ
+
+Film WB
+=? WB φιλμ
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+=? Εφαρμόζει τη χαρακτηριστική μετατόπιση WB κάθε φιλμ (θερμότητα / απόχρωση) πριν από το LUT, ώστε το AWB να μην την ακυρώνει
+
+WB warmth
+=? WB θερμότητα
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+=? Μετατόπιση WB προς κεχριμπαρί (+) ή μπλε (-) πριν από το LUT φιλμ. Προεπισκ. (DISP.) για ζωντανή ρύθμιση
+
+WB tint
+=? WB απόχρωση
+
+Green (+) or magenta (-) white balance shift before the film LUT
+=? Μετατόπιση WB προς πράσινο (+) ή ματζέντα (-) πριν από το LUT φιλμ
+
+Contrast, shadows, highlights and levels on any style
+=? Αντίθεση, σκιές, φωτεινά και στάθμες σε κάθε στιλ
+
+Saturation and hue for eight colour bands
+=? Κορεσμός και απόχρωση για οκτώ χρωματικές ζώνες
+
+Grain and texture
+=? Κόκκος και υφή
+
+Grain (photos)
+=? Κόκκος (φωτογρ.)
+
+Grain type
+=? Τύπος κόκκου
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix: το Grain Effect της Panasonic υπολογισμένο από το NOVA (λεπτός κόκκος μεσαίων τόνων, μόνο φωτεινότητα), +0.7-1.1 s ανά JPEG (εκτίμηση). Ριπές και λήψεις με κενό κάτω από 1.5 s παίρνουν Τραχύ. Δεν έχει δοκιμαστεί ακόμα στην κάμερα
+
+Texture (video / live)
+=? Υφή (βίντεο / live)
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? Όχι κόκκος φιλμ: λιγότερη μείωση θορύβου, περισσότερη λεπτομέρεια, οπότε φαίνεται ο θόρυβος του αισθητήρα (εντονότερος σε υψηλό ISO). Διακριτικό στην LCD: κρίνετε στο αρχείο
+
+Options
+=? Επιλογές
+
+Look colour
+=? Χρώμα look
+
+Also apply the look's colour response, not only its tone
+=? Εφαρμόζει και την απόκριση χρώματος του look, όχι μόνο τον τόνο
+
+Apply instantly
+=? Άμεση εφαρμογή
+
+Write tone and saturation into every frame (image-engine hook)
+=? Γράφει τόνο και κορεσμό σε κάθε καρέ (hook μηχανής εικόνας)
+
+Camera (100)
+=? Κάμερα (100)
+
+Native-like
+=? Σαν της κάμερας
+
+Camera menu
+=? Μενού κάμερας
+
+24.00p (crop)
+=? 24.00p (περικοπή)
+
+23.98p full width
+=? 23.98p πλήρες πλάτος
+
+24.00p full width
+=? 24.00p πλήρες πλάτος
+
+50 Hz mains
+=? Δίκτυο 50 Hz
+
+60 Hz mains
+=? Δίκτυο 60 Hz
+
+Camera
+=? Κάμερα
+
+Angle
+=? Γωνία
+
+Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. 
+=? Δημιουργικό βίντεο S / M: κλείστρο 1/συχνότητα, ώστε φώτα και οθόνες να μη δείχνουν λωρίδες, η κάμερα δείχνει ακόμα το δικό της Tv. 
+
+50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there
+=? Δίκτυο 50 Hz (ΕΕ): 100 ή 50 Hz. Δίκτυο 60 Hz (ΗΠΑ): 120 ή 60 Hz. Τα 1080 30p / 60p εκθέτουν έως 1/60: εκεί χρησιμοποιήστε 100 ή 120 Hz
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? Δημιουργικό βίντεο: κλείστρο 1/συχνότητα κατά των λωρίδων από οθόνες και φώτα, η κάμερα δείχνει ακόμα το Tv της
+
+25p / 50p: not offered for this camera's region
+=? 25p / 50p: δεν προσφέρονται για την περιοχή αυτής της κάμερας
+
+Switch the camera off and on to apply
+=? Σβήστε και ανάψτε την κάμερα για εφαρμογή
+
+Remove 29:59 limit
+=? Κατάργηση ορίου 29:59
+
+Patches the limit check in RAM; reverts at power cycle
+=? Τροποποιεί τον έλεγχο ορίου στη RAM, επανέρχεται με επανεκκίνηση
+
+Hidden quality
+=? Κρυφή ποιότητα
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? Κρυφές λειτουργίες κωδικοποιητή (MP4). Εγγράφει κανονικά, τα κλιπ παίζουν σε υπολογιστή, όχι στην κάμερα. Επαναφέρετε σε Μενού κάμερας πριν το σβήσιμο
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? Λειτουργίες 4K με 4K 24p και open gate: αυξημένος στόχος κωδικοποιητή, θέλει κάρτα V60+. Πειραματικό: μπορεί να διακόψει ή να μπλοκάρει την εγγραφή (τότε Κάμερα ή βγάλτε την μπαταρία). Κάμερα σε κάθε εκκίνηση
+
+Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
+=? Ψηλότερο βίντεο 4K. 4:3 3328x2496 σε 24p (Περικοπή ή Πλήρης αισθητήρας) και 25/30p (Πλήρης αισθητήρας). 3:2 3504x2336 σε 30p (Περικοπή). Ρυθμός καρέ από Ποιότητ. λήψης 4K (MP4), η Αναλ. πλευρών της κάμερας αγνοείται. Τα νέα κλιπ παίζουν και στην κάμερα
+
+Image Area
+=? Περιοχή εικόνας
+
+Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
+=? Περικοπή: υπερδειγματοληψία, λεπτομέρεια 4K (4:3 1.11x σε 24p, 3:2 1.21x σε 30p). Πλήρης αισθητήρας 2.3K: όλος ο αισθητήρας, κάθε 2ο pixel, λίγο πιο λεπτομερές από FHD, κλιμάκωση σε 4K. Αυτόματα: Περικοπή όπου γίνεται, αλλιώς Πλήρης αισθητήρας 2.3K. Χωρίς επίδραση με Open Gate σε Off
+
+Open gate tag
+=? Ετικέτα open gate
+
+Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle
+=? Ετικέτα GATE στο live view, πάνω αριστερά: αναλογία και 2.3K ή συντελεστής περικοπής. Σε παύση: ετικέτα με περίγραμμα και η αιτία για 3 s στο κέντρο
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+=? Ποιότητ. λήψης 4K 24p + Αναλ. πλευρών 4:3: 3328x2496 24p από το πλήρες ύψος αισθητήρα (περικοπή 1.11). Όχι με 4K Photo
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+=? Ορίστε πρώτα Ποιότητ. λήψης 4K 24p. 24.00p περικοπή ή 23.98/24.00p πλήρες πλάτος (Αναλ. πλευρών 16:9). Όχι με Open gate / Κρυφή ποιότητα
+
+Frame rates
+=? Ρυθμοί καρέ
+
++ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p
+=? Το + 25p / 50p προσθέτει τις λειτουργίες PAL στην Ποιότητ. λήψης μετά από επανεκκίνηση. Τότε το NOVA Installer θέλει εκκίνηση με DISPLAY + AF/AE LOCK + RIGHT (επιλογέας σε P) και το NOVA Webcam θέλει 30p / 60p
+
+Ultraviolet
+=? Υπεριώδες
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? Μόνο open gate πλήρους αισθητήρα: αλλάζει τη φάση χρώματος του αισθητήρα για ονειρικό μωβ look
+
+Shutter
+=? Κλείστρο
+
+Shutter mode
+=? Λειτουργία κλείστρου
+
+Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180° = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed
+=? Κάμερα: το κλείστρο της κάμερας. Γωνία: το NOVA κρατά γωνία κλείστρου σε κάθε ρυθμό καρέ (180° = ανοιχτό μισό καρέ, το look του φιλμ, μόνο MP4). Synchro Scan: ακριβής συχνότητα κλείστρου, για οθόνες και τοίχους LED. Δημιουργικό βίντεο S / M, η κάμερα δείχνει την πλησιέστερη τυπική ταχύτητα
+
+Shutter angle
+=? Γωνία κλείστρου
+
+Angle mode. 180°: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8°: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)
+=? Λειτ. Γωνία. 180°: κλείστρο ανοιχτό μισό καρέ (1/50 σε 25p, 1/100 σε 50p). 172.8°: 1/50 σε 24p. Ο πίσω επιλογέας αλλάζει γωνίες (κλειδωμένος στην εγγραφή). Με ενεργό Αντιτρεμόπαιγμα, χρήση της πλησιέστερης γωνίας χωρίς τρεμόπαιγμα (σε αγκύλες)
+
+One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure
+=? Ένα βήμα στις συνήθεις συχνότητες. Δίκτυο 50 Hz (ΕΕ): 100 Hz ή 50 Hz σε 4K 24p / 25p. Δίκτυο 60 Hz (ΗΠΑ): 120 Hz ή 60 Hz. Με Ομαλό ISO η ένδειξη κλείστρου μένει 1/συχνότητα και ο επιλογέας EC ορίζει την έκθεση
+
+Frequency
+=? Συχνότητα
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+=? Βήματα 0.1 Hz. Προεπισκ. (DISP.) και γυρίστε τον επιλογέα για ρύθμιση βλέποντας την εικόνα
+
+Flicker-safe
+=? Αντιτρεμόπαιγμα
+
+Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel
+=? Το δίκτυό σας: τα φώτα τρεμοπαίζουν στο διπλάσιο. Γωνία: η πλησιέστερη γωνία χωρίς τρεμόπαιγμα. Synchro Scan: Off = ο πίσω επιλογέας μένει στο 1/συχνότητα, δίκτυο 50 / 60 Hz = ο πίσω επιλογέας περνά από ταχύτητες χωρίς τρεμόπαιγμα: 50 Hz 1/100, 1/50, 1/33, 1/25, 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Ευρώπη, μεγάλο μέρος Ασίας, Αφρική, Αυστραλία, μεγάλο μέρος Νότιας Αμερικής, ανατολική Ιαπωνία. 60 Hz: Βόρεια Αμερική, Βραζιλία, Κορέα, Ταϊβάν, Φιλιππίνες, δυτική Ιαπωνία. Επιλογέας EC σε Πίσω πάει στον μπροστινό
+
+Auto level control off
+=? Αυτ. έλεγχος στάθμης: Off
+
+Fixed microphone gain: no pumping, but watch for clipping
+=? Σταθερή ενίσχυση μικροφώνου: χωρίς pumping, αλλά προσοχή στο ψαλίδισμα
+
+Black
+=? Μαύρο
+
+White
+=? Λευκό
+
+Amber
+=? Κεχριμπαρί
+
+Blue
+=? Μπλε
+
+Grey
+=? Γκρι
+
+90% (action)
+=? 90% (δράση)
+
+80% (title)
+=? 80% (τίτλοι)
+
+Frame guide
+=? Οδηγός κάδρου
+
+Cinema and social-format frame lines over live view
+=? Γραμμές κάδρου σινεμά και social μέσων πάνω στο live view
+
+Guide colour
+=? Χρώμα οδηγού
+
+Colour of the frame guide and safe-area lines
+=? Χρώμα του οδηγού κάδρου και των γραμμών ασφαλούς περιοχής
+
+Outside the frame
+=? Εκτός κάδρου
+
+Darkens the area the frame guide crops away, under the camera's icons
+=? Σκουραίνει την περιοχή που κόβει ο οδηγός κάδρου, κάτω από τα εικονίδια της κάμερας
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+=? Σκουραίνει την περιοχή που κόβει ο οδηγός κάδρου. Πλακίδια που θα κάλυπταν πληροφορίες κάμερας αφήνουν εκεί κενό
+
+Safe area
+=? Ασφαλής περιοχή
+
+Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker
+=? Πλαίσιο ασφαλούς περιοχής εκπομπής. Με ενεργό οδηγό κάδρου, μπαίνει μέσα σε αυτόν (16:9 + 9:16: μέσα στο 16:9). Τρίτα και σημάδι κέντρου: Γραμμές πλέγματος / Σημάδι κέντρου της κάμερας
+
+Fast
+=? Γρήγορο
+
+Very fast
+=? Πολύ γρήγορο
+
+Reversed
+=? Αντίστροφα
+
+Rear
+=? Πίσω
+
+Front
+=? Μπροστά
+
+Exposure comp. in M
+=? Αντιστ. έκθεσης σε M
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+=? Επιτρέπει την αντιστάθμιση έκθεσης της κάμερας σε M (χρήσιμο με Αυτόματο ISO)
+
+Smooth ISO (Creative Video M)
+=? Ομαλό ISO (Δημ. βίντεο M)
+
+Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400); the NOVA readout shows the real ISO, the camera's ISO stays your setting. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. EC wheel sets the EC (1/3 EV a click); with Synchro Scan on the shutter display stays at 1/hz
+=? Αυτόματα: το NOVA αλλάζει την ενίσχυση σε μικρά βήματα για να κρατά την έκθεση (από ISO 200 έως ISO Auto μέγ. (βίντεο), το πολύ 6400), η ένδειξη NOVA δείχνει το πραγματικό ISO, το ISO της κάμερας μένει η ρύθμισή σας. Χειροκίνητη: το ISO σας και αντιστάθμιση έκθεσης, κάθε κλικ ομαλή μετάβαση αντί για άλμα. Το Αντιστ. έκθεσης σε M ορίζει το EC. Ο επιλογέας EC ορίζει το EC (1/3 EV ανά κλικ), με ενεργό Synchro Scan η ένδειξη κλείστρου μένει 1/hz
+
+EC wheel
+=? Επιλογέας EC
+
+Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal
+=? Ποιος επιλογέας κάνει αντιστάθμιση έκθεσης (1/3 EV ανά κλικ) όσο λειτουργεί το Ομαλό ISO. Πίσω: το κλείστρο μένει ως έχει. Μπροστά: το διάφραγμα μένει (δαχτυλίδι φακού, ή Off για αλλαγή). Και με ενεργό Synchro Scan. Χωρίς Ομαλό ISO οι επιλογείς λειτουργούν κανονικά
+
+EC wheel direction
+=? Φορά επιλογέα EC
+
+Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens
+=? Κανονικό: δεξιά σκουραίνει, όπως ταχύτερο κλείστρο ή μικρότερο διάφραγμα. Αντίστροφα: δεξιά φωτίζει
+
+EC wheel range
+=? Εύρος επιλογέα EC
+
+How far the EC wheel goes either way
+=? Πόσο πηγαίνει ο επιλογέας EC προς κάθε πλευρά
+
+Auto transition speed
+=? Ταχύτητα αυτόμ. μετάβασης
+
+Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more
+=? Ομαλό ISO Αυτόματα: πόσο γρήγορα ακολουθεί το ISO μια αλλαγή φωτός. Το Αργό είναι το πιο ήπιο, το Πολύ γρήγορο ακολουθεί περίπου 2 EV το δευτερόλεπτο (30p) και ίσως δείχνει περισσότερο την αλλαγή
+
+Manual transition time
+=? Χρόνος χειρ. μετάβασης
+
+Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve
+=? Ομαλό ISO Χειροκίνητη: πόσο διαρκεί μια αλλαγή έκθεσης (ήπια αρχή και τέλος, όπως η ταχύτητα μετάβασης AE στις κινηματογραφικές κάμερες). Κλικ κατά τη μετάβαση ενώνονται στην ίδια καμπύλη
+
+Stock
+=? Αρχικό
+
+S9 colours
+=? Χρώματα S9
+
++ flat images
+=? + επίπεδες εικόνες
+
++ black background
+=? + μαύρο φόντο
+
++ typeface
+=? + γραμματοσειρά
+
+Full S9 (rows)
+=? Πλήρες S9 (σειρές)
+
+Lumix yellow
+=? Κίτρινο Lumix
+
+Leica red
+=? Κόκκινο Leica
+
+Teal
+=? Πετρόλ
+
+Mono
+=? Μονόχρωμο
+
+Hold MENU
+=? Κράτημα MENU
+
+Hold DISP.
+=? Κράτημα DISP.
+
+Hold Fn1
+=? Κράτημα Fn1
+
+Screen
+=? Οθόνη
+
+LED + Screen
+=? LED + Οθόνη
+
+Yellow (S9)
+=? Κίτρινο (S9)
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? Το Αυτόματα ακολουθεί τη γλώσσα της κάμερας. Οι μεταφράσεις έρχονται από το NOVALANG.BIN στην κάρτα, χωρίς αυτό το NOVA μένει στα Αγγλικά
+
+Menu style
+=? Στιλ μενού
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+=? Lumix S9: σύντομο πάτημα MENU ανοίγει ένα μενού τύπου S9 για ρυθμίσεις κάμερας και NOVA, κράτημα MENU ανοίγει ακόμα αυτό το μενού NOVA
+
+S9 menu guide line
+=? Γραμμή οδηγιών μενού S9
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+=? Πλήκτρα οθόνης στο κάτω μέρος του μενού S9 (off = ακριβές βήμα σειρών S9)
+
+S9 selection colour
+=? Χρώμα επιλογής S9
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+=? Κίτρινο όπως στις εικόνες του εγχειριδίου S9 (προεπιλογή) ή το κεχριμπαρί της πραγματικής οθόνης S9
+
+Accent colour
+=? Χρώμα έμφασης
+
+Open NOVA with
+=? Άνοιγμα NOVA με
+
+A short press keeps its normal camera function
+=? Το σύντομο πάτημα κρατά την κανονική λειτουργία της κάμερας
+
+Status chip in live view
+=? Ένδειξη κατάστασης στο live view
+
+Shows the active look while shooting
+=? Δείχνει το ενεργό look κατά τη λήψη
+
+HUD style
+=? Στιλ HUD
+
+Nova: NOVA's pills and tags. Native-like: one column of white LOOK / LUT / GATE / SYNC tags at the left, like the camera's ISO tag
+=? Nova: οι ετικέτες και κάψουλες του NOVA. Σαν της κάμερας: μία στήλη λευκών ετικετών LOOK / LUT / GATE / SYNC αριστερά, όπως η ετικέτα ISO της κάμερας
+
+Start-up indicator
+=? Ένδειξη εκκίνησης
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? Δείχνει ότι το NOVA ξεκινά και πότε είναι έτοιμο, μετά χάνεται μόνη της: ένδειξη στην οθόνη και / ή η λυχνία της κάμερας
+
+Touch control
+=? Έλεγχος αφής
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+=? Ενεργό από προεπιλογή: πατήστε μια σειρά, σύρετε για κύλιση, σάρωση από την αριστερή άκρη για πίσω. Off: τα μενού NOVA αγνοούν τα πατήματα (η οθόνη αφής δεν φτάνει ποτέ στην κάμερα όσο ένα μενού είναι ανοιχτό)
+
+Camera UI
+=? Περιβάλλον κάμερας
+
+Camera menu theme
+=? Θέμα μενού κάμερας
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+=? Αλλάζει την εμφάνιση των μενού της κάμερας όπως στα νεότερα Lumix, κάθε επίπεδο προσθέτει ένα μέρος
+
+Red frame while recording
+=? Κόκκινο πλαίσιο στην εγγραφή
+
+As on recent Lumix bodies
+=? Όπως στα νεότερα Lumix
+
+Screenshot
+=? Στιγμιότυπο οθόνης
+
+Save the screen overlay to the card as a BMP
+=? Αποθήκευση της επικάλυψης οθόνης στην κάρτα ως BMP
+
+NOVA settings
+=? Ρυθμίσεις NOVA
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+=? Αποθηκεύονται αυτόματα στο NOVA.CFG στην κάρτα (λίγο μετά από αλλαγή, όταν κλείσει το μενού) και διαβάζονται στην εκκίνηση
+
+Reset NOVA settings
+=? Επαναφορά ρυθμίσεων NOVA
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+=? Κάθε ρύθμιση NOVA στην προεπιλογή και ανενεργή, διαγράφει το NOVA.CFG
+
+NOVA on this card
+=? NOVA σε αυτή την κάρτα
+
+Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched
+=? Λείπει: αντιγράφει NOVA, loader, ρυθμίσεις και το ενεργό φιλμ και LUT σε αυτή την κάρτα. Παλαιότερο: το αντικαθιστά με αυτό το NOVA, η κάρτα κρατά ρυθμίσεις και φιλμ. Νεότερο NOVA στην κάρτα δεν αγγίζεται ποτέ
+
+Keep NOVA for swap/format
+=? Διατήρ. NOVA για αλλαγή/μορφ.
+
+Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back
+=? Δεν μορφοποιεί. Κρατά στη μνήμη φιλμ, γλώσσες και θέματα του NOVA και τα LUT, look και αρχεία ρυθμίσεων κάμερας σας, μετά από αλλαγή ή μορφοποίηση επιστρέφουν
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+=? Μεταδίδει την εικόνα μέσω USB στην εφαρμογή GX80 Webcam στον υπολογιστή
+
+Webcam: camera HUD (experimental)
+=? Webcam: HUD κάμερας (πειραμ.)
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+=? Προσθέτει τις πληροφορίες οθόνης HDMI της κάμερας στην εικόνα webcam. Πειραματικό: ίσως σταματήσει τη ροή μετά από λίγα δευτερόλεπτα. Χωρίς HUD είναι η σταθερή λειτουργία
+
+Runs from the SD card, in RAM only. Battery out = gone.
+=? Τρέχει από την κάρτα SD, μόνο στη RAM. Χωρίς μπαταρία = χάνεται.
+
+Shutter count
+=? Μετρητής κλείστρου
+
+Releases counted by the camera since it was made
+=? Λήψεις που μέτρησε η κάμερα από την κατασκευή της
+
+Overlays
+=? Επικαλύψεις
+
+Interface
+=? Διεπαφή
+
+Tools
+=? Εργαλεία
+
+About
+=? Πληροφορίες
+
+None
+=? Κανένα
+
+AF point scope
+=? Μεγέθυνση σημείου AF
+
+Night mode
+=? Νυχτερινή λειτ.
+
+WB: Daylight
+=? WB: Φως ημέρας
+
+WB: Cloudy
+=? WB: Συννεφιά
+
+WB: Shade
+=? WB: Σκιά
+
+WB: Incandescent
+=? WB: Λαμπτήρας πυρακτ.
+
+WB: Flash
+=? WB: Φλας
+
+WB: White set 1
+=? WB: Ρύθμ. λευκού 1
+
+WB: White set 2
+=? WB: Ρύθμ. λευκού 2
+
+WB: White set 3
+=? WB: Ρύθμ. λευκού 3
+
+WB: White set 4
+=? WB: Ρύθμ. λευκού 4
+
+WB: Colour temp.
+=? WB: Θερμ. χρώματος
+
+Style: Standard
+=? Στιλ: Κανονικό
+
+Style: Vivid
+=? Στιλ: Ζωντανό
+
+Style: Natural
+=? Στιλ: Φυσικό
+
+Style: Monochrome
+=? Στιλ: Μονόχρωμο
+
+Style: L.Monochrome
+=? Στιλ: L.Monochrome
+
+Style: Scenery
+=? Στιλ: Τοπίο
+
+Style: Portrait
+=? Στιλ: Πορτρέτο
+
+Style: Custom
+=? Στιλ: Προσαρμογή
+
+Style: Cinelike D
+=? Στιλ: Cinelike D
+
+Style: Cinelike V
+=? Στιλ: Cinelike V
+
+Video record
+=? Εγγραφή βίντεο
+
+Rec / playback switch
+=? Εναλλαγή λήψης / αναπαρ.
+
+Operation lock
+=? Κλείδωμα λειτουργίας
+
+Open NOVA
+=? Άνοιγμα NOVA
+
+False colour
+=? Ψευδοχρώματα
+
+firmware bytes differ (v1.2 only)
+=? τα bytes του firmware διαφέρουν (μόνο v1.2)
+
+not possible now
+=? δεν είναι δυνατό τώρα
+
+invalid combination
+=? μη έγκυρος συνδυασμός
+
+card error
+=? σφάλμα κάρτας
+
+no valid file
+=? κανένα έγκυρο αρχείο
+
+file from another camera / firmware
+=? αρχείο από άλλη κάμερα / firmware
+
+file length wrong
+=? λάθος μήκος αρχείου
+
+file damaged (CRC)
+=? κατεστραμμένο αρχείο (CRC)
+
+a value out of range
+=? μια τιμή εκτός ορίων
+
+leave the C mode first
+=? βγείτε πρώτα από τη λειτουργία C
+
+check failed, rolled back
+=? ο έλεγχος απέτυχε, έγινε επαναφορά
+
+Auto ISO: camera defaults (all bytes restored)
+=? Αυτόματο ISO: προεπιλογές κάμερας (όλα τα bytes επανήλθαν)
+
+Auto ISO: 
+=? Αυτόματο ISO: 
+
+Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)
+=? Όρια Αυτόματου ISO ορίστηκαν (κρατήστε το άνω όριο ISO της κάμερας σε AUTO)
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+=? Όρια Αυτόματου ISO ορίστηκαν (το όριο ISO της κάμερας πρέπει να είναι OFF)
+
+Night mode off
+=? Νυχτερινή λειτ. ανενεργή
+
+Night mode: 
+=? Νυχτερινή λειτ.: 
+
+Night mode: monitor + LVF
+=? Νυχτερινή λειτ.: οθόνη + LVF
+
+Night mode: monitor
+=? Νυχτερινή λειτ.: οθόνη
+
+Night mode: LVF
+=? Νυχτερινή λειτ.: LVF
+
+NOVA Fn: Fn hook site differs
+=? NOVA Fn: η θέση hook Fn διαφέρει
+
+NOVA Fn: that button is already used by NOVA
+=? NOVA Fn: το πλήκτρο χρησιμοποιείται ήδη από το NOVA
+
+NOVA Fn: that button holds no camera function
+=? NOVA Fn: το πλήκτρο δεν έχει λειτουργία κάμερας
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+=? NOVA Fn ενεργό (έως το σβήσιμο, οι ρυθμίσεις Fn της κάμερας δεν αλλάζουν)
+
+NOVA Fn: no button assigned
+=? NOVA Fn: δεν έχει οριστεί πλήκτρο
+
+Not applied
+=? Δεν εφαρμόστηκε
+
+Saved, not applied: change a row
+=? Αποθηκ., όχι εφαρμογή: αλλάξτε μια σειρά
+
+No button assigned
+=? Δεν ορίστηκε πλήκτρο
+
+, operation lock ON
+=? , κλείδωμα λειτουργίας ON
+
+Button map
+=? Αντιστοίχιση πλήκτρων
+
+no button
+=? χωρίς πλήκτρο
+
+Camera Fn settings stay as
+=? Οι ρυθμίσεις Fn της κάμερας
+
+they are; the button is back
+=? μένουν ίδιες, το πλήκτρο επανέρχεται
+
+at power-off or when Off.
+=? στο σβήσιμο ή σε Off.
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+=? Προστίθεται στη μετρημένη έκθεση σε πολλαπλή φωτομέτρηση (+ = φωτεινότερο), η αντιστάθμιση έκθεσης προστίθεται επιπλέον
+
+Centre weighted
+=? Κεντροβαρής
+
+Offset for centre-weighted metering
+=? Διόρθωση για κεντροβαρή φωτομέτρηση
+
+Offset for spot metering
+=? Διόρθωση για φωτομέτρηση spot
+
+Exposure offset adjust
+=? Ρύθμ. διόρθωσης έκθεσης
+
+Per metering mode, like newer Lumix cameras
+=? Ανά λειτ. φωτομέτρησης, όπως στις νεότερες Lumix
+
+Monitor in red
+=? Οθόνη σε κόκκινο
+
+Rear monitor: live view and camera info shown in red
+=? Πίσω οθόνη: live view και πληροφορίες κάμερας σε κόκκινο
+
+Monitor level
+=? Στάθμη οθόνης
+
+Red brightness 1 (dim) .. 5 (full)
+=? Φωτεινότητα κόκκινου 1 (αμυδρό) .. 5 (πλήρες)
+
+LVF in red
+=? LVF σε κόκκινο
+
+Viewfinder in red (switches with the eye sensor by itself)
+=? Σκόπευτρο σε κόκκινο (εναλλάσσεται μόνο του με τον αισθητ. ματιού)
+
+LVF level
+=? Στάθμη LVF
+
+Brightness to red
+=? Φωτεινότητα σε κόκκινο
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+=? On: όλη η εικόνα ως φωτεινότητα κόκκινου (μπλε και πράσινο μένουν ορατά). Off: μόνο το κόκκινο κανάλι
+
+Also as an Fn function (NOVA Fn)
+=? Και ως λειτουργία Fn (NOVA Fn)
+
+Camera (MF assist)
+=? Κάμερα (Υποβοήθηση MF)
+
+Toggle
+=? Εναλλαγή
+
+Hold (Fn1 / Fn2)
+=? Κράτημα (Fn1 / Fn2)
+
+Camera setting
+=? Ρύθμιση κάμερας
+
+Full
+=? Πλήρης
+
+Magnification
+=? Μεγέθυνση
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+=? Μεγέθυνση όσο είναι ανοιχτή η μεγέθυνση σημείου, η τιμή Υποβοήθησης MF της κάμερας επανέρχεται όταν κλείσει
+
+Button behaviour
+=? Συμπεριφορά πλήκτρου
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+=? Εναλλαγή: πάτημα ανοίγει, επόμενο πάτημα κλείνει. Κράτημα: ανοιχτό όσο κρατιέται (μόνο σε Fn1 / Fn2)
+
+Full screen or picture-in-picture
+=? Πλήρης οθόνη ή εικόνα σε εικόνα
+
+Also in AFS without AF lock
+=? Και σε AFS χωρίς κλείδωμα AF
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? Μη δοκιμασμένο: ανοίγει τη μεγέθυνση σε AFS χωρίς μισό πάτημα. Αφήστε off στις πρώτες δοκιμές
+
+Works in MF, or AFS with AF+MF on while AF is locked
+=? Λειτουργεί σε MF ή σε AFS με AF+MF ενεργό ενώ το AF είναι κλειδωμένο
+
+NOVA Fn A: button
+=? NOVA Fn A: πλήκτρο
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+=? Πλήκτρο Fn της κάμερας που εκτελεί τη λειτουργία A (όχι αυτό που ανοίγει το NOVA)
+
+NOVA Fn A: function
+=? NOVA Fn A: λειτουργία
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+=? Τι κάνει το πλήκτρο. Άνοιγμα NOVA = το μενού NOVA (στιλ S9: η καρτέλα NOVA)
+
+NOVA Fn B: button
+=? NOVA Fn B: πλήκτρο
+
+A second button with its own function
+=? Δεύτερο πλήκτρο με δική του λειτουργία
+
+NOVA Fn B: function
+=? NOVA Fn B: λειτουργία
+
+State
+=? Κατάσταση
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+=? Οι αντιστοιχίσεις κρατιούνται στο NOVA.CFG, τίποτα δεν γράφεται στις ρυθμίσεις κάμερας
+
+Apply at start-up
+=? Εφαρμογή στην εκκίνηση
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+=? Off (προεπιλογή): οι λειτουργίες της σελίδας εγκαθίστανται μόνο όταν αλλάξετε μια σειρά τους. On: σε κάθε εκκίνηση
+
+Lock cursor keys
+=? Κλείδωμα πλήκτρων κέρσορα
+
+What the Operation lock function blocks; press the same Fn again to unlock
+=? Τι μπλοκάρει το Κλείδωμα λειτουργίας, πατήστε ξανά το ίδιο Fn για ξεκλείδωμα
+
+Lock dials
+=? Κλείδωμα επιλογέων
+
+Both dials and the dial press
+=? Και οι δύο επιλογείς και το πάτημα επιλογέα
+
+Lock DISP.
+=? Κλείδωμα DISP.
+
+WB / style while recording
+=? WB / στιλ στην εγγραφή
+
+Allow the one-press WB and Photo Style functions during video recording
+=? Επιτρέπει τις λειτουργίες WB και Στιλ φωτογρ. ενός πατήματος κατά την εγγραφή βίντεο
+
+Which camera Fn button runs which NOVA function
+=? Ποιο πλήκτρο Fn της κάμερας εκτελεί ποια λειτουργία NOVA
+
+Saved 
+=? Αποθηκεύτηκε 
+
+Save failed: 
+=? Αποτυχία αποθήκ.: 
+
+File OK
+=? Αρχείο OK
+
+File: 
+=? Αρχείο: 
+
+File cleared
+=? Το αρχείο διαγράφηκε
+
+Delete failed: 
+=? Αποτυχία διαγραφής: 
+
+Include C1-C3 slots
+=? Με θέσεις C1-C3
+
+Also save the custom-mode slots
+=? Αποθηκεύει και τις θέσεις προσαρμ. λειτουργιών
+
+Auto save + reload
+=? Αυτόμ. αποθήκ. + φόρτωση
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Αποθηκεύει τις ρυθμίσεις κάμερας σε αυτό το αρχείο όταν αλλάζουν (ποτέ στην εγγραφή) και τις φορτώνει όταν ξεκινά το NOVA
+
+Save to card
+=? Αποθήκ. στην κάρτα
+
+Reads the camera's settings (no change to the camera) and writes the file
+=? Διαβάζει τις ρυθμίσεις της κάμερας (χωρίς αλλαγή) και γράφει το αρχείο
+
+Check file
+=? Έλεγχος αρχείου
+
+Validates CRC, camera model, firmware and every value, without changing anything
+=? Ελέγχει CRC, μοντέλο κάμερας, firmware και κάθε τιμή, χωρίς να αλλάζει τίποτα
+
+Delete file
+=? Διαγραφή αρχείου
+
+Overwrites the file with an invalid header
+=? Αντικαθιστά το αρχείο με άκυρη κεφαλίδα
+
+Last result
+=? Τελευταίο αποτέλεσμα
+
+Result of the last action
+=? Αποτέλεσμα της τελευταίας ενέργειας
+
+Camera settings
+=? Ρυθμίσεις κάμερας
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+=? Ρυθμίσεις λήψης + σειρές Στιλ φωτογρ., ποτέ βαθμονόμηση, περιοχή ή μετρητές
+
+Fn: not possible in this mode
+=? Fn: δεν γίνεται σε αυτή τη λειτουργία
+
+Fn: refused
+=? Fn: απορρίφθηκε
+
+Auto ISO
+=? Αυτόματο ISO
+
+Min. shutter speed
+=? Ελάχ. ταχύτ. κλείστρου
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+=? P / A φωτογραφία με Αυτόματο ISO: η πιο αργή ταχύτητα πριν ανέβει το ISO (AUTO = κάμερα: 1/60, 1/f πάνω από 60 mm). Το όριο ISO της κάμερας πρέπει να είναι OFF
+
+ISO Auto min. (photo)
+=? ISO Auto ελάχ. (φωτογρ.)
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+=? Κάτω όριο ISO Auto: το χαμηλότερο ISO του Αυτόματου ISO στις φωτογραφίες (κάμερα: 200, 100/125/160 = εκτεταμένο χαμηλό ISO)
+
+ISO Auto max. (photo)
+=? ISO Auto μέγ. (φωτογρ.)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+=? Άνω όριο ISO Auto: το υψηλότερο ISO για φωτογραφίες (κάμερα: 3200). Το όριο ISO της κάμερας πρέπει να είναι OFF, αλλιώς υπερισχύει
+
+ISO Auto max. (video)
+=? ISO Auto μέγ. (βίντεο)
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+=? Άνω όριο ISO Auto για βίντεο (Δημιουργικό βίντεο) (μετακινεί και το ανώτατο i.ISO). Χωρίς κάτω όριο βίντεο: δεν μεταφέρεται με ασφάλεια
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+=? Ανά λειτ. φωτομέτρησης, βήματα 1/6 EV έως +-1 EV, επιπλέον της αντιστάθμισης έκθεσης
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+=? Μεγεθύνει την περιοχή AF με πάτημα Fn (MF ή AFS + AF+MF με κλειδωμένο AF). Ορίστε το στο Διεπαφή > NOVA Fn
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+=? Οθόνη και σκόπευτρο σε κόκκινο για προσαρμογή των ματιών στο σκοτάδι, χωριστά για οθόνη και LVF
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+=? Βάλτε μια λειτουργία NOVA (WB / στιλ με ένα πάτημα, μεγέθυνση AF, νυχτερινή λειτ., άνοιγμα NOVA ...) σε πλήκτρο Fn της κάμερας
+
+Save / restore camera settings
+=? Αποθήκ. / επαναφ. ρυθμίσεων
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+=? Ρυθμίσεις κάμερας σε αρχείο στην κάρτα (NOVACSnn.BIN) και έλεγχός του
+
+Camera style
+=? Στιλ κάμερας
+
+Film Simulation
+=? Προσομοίωση φιλμ
+
+Recording limits, hidden bitrates, audio
+=? Όρια εγγραφής, κρυφά bitrate, ήχος
+
+Exposure & Focus
+=? Έκθεση & Εστίαση
+
+Exposure in M, Auto ISO, AF point scope
+=? Έκθεση σε M, Αυτόματο ISO, μεγέθυνση σημείου AF
+
+Frame guides and safe area
+=? Οδηγοί κάδρου και ασφαλής περιοχή
+
+How NOVA looks, opens and behaves
+=? Πώς φαίνεται, ανοίγει και συμπεριφέρεται το NOVA
+
+Settings file, USB webcam, camera settings
+=? Αρχείο ρυθμίσεων, USB webcam, ρυθμίσεις κάμερας
+
+Version, firmware and this camera
+=? Έκδοση, firmware και αυτή η κάμερα
+
+Fine-tune
+=? Μικρορύθμιση
+
+Strength, tone and colour on top of the film
+=? Ένταση, τόνος και χρώμα πάνω στο φιλμ
+
+Formula
+=? Συνταγή
+
+Opacity
+=? Αδιαφάνεια
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+=? 0% = μόνο η βάση (στιλ κάμερας ή σκέτο V-Log L), 100% = όλο το LUT
+
+Not available yet: still being researched
+=? Μη διαθέσιμο ακόμα: υπό έρευνα
+
+restore default
+=? επαναφορά προεπιλογής
+
+Live LUT off
+=? Live LUT ανενεργό
+
+Base V-Log L: the LUT gets V-Log input
+=? Βάση V-Log L: το LUT παίρνει είσοδο V-Log
+
+Base camera style: on top of the Photo Style
+=? Βάση στιλ κάμερας: πάνω στο Στιλ φωτογρ.
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+=? Τα ενσωματωμένα LUT είναι Rec.709: βάση στιλ κάμερας
+
+Film unloaded: camera style
+=? Φιλμ αφαιρέθηκε: στιλ κάμερας
+
+Loaded
+=? Φορτώθηκε
+
+Last section
+=? Τελευταία ενότητα
+
+First section
+=? Πρώτη ενότητα
+
+Choose
+=? Επιλογή
+
+Run…
+=? Εκτέλεση…
+
+Run
+=? Εκτέλεση
+
+Sensor 
+=? Αισθητήρας 
+
+, every 2nd pixel
+=? , κάθε 2ο pixel
+
+Detail 
+=? Λεπτομέρεια 
+
+File 
+=? Αρχείο 
+
+ upscaled
+=?  με κλιμάκωση
+
+ to 
+=?  σε 
+
+Back
+=? Πίσω
+
+Peek
+=? Προεπισκ.
+
+ loaded
+=?  φορτώθηκε
+
+ films on the shelf
+=?  φιλμ στο ράφι
+
+ LUTs
+=?  LUT
+
+No film
+=? Χωρίς φιλμ
+
+Camera colour
+=? Χρώμα κάμερας
+
+Tap to load a film
+=? Πατήστε για φόρτωση φιλμ
+
+Move
+=? Μετακίνηση
+
+Close
+=? Κλείσιμο
+
+Card
+=? Κάρτα
+
+Built-in
+=? Ενσωματωμένα
+
+On the card
+=? Στην κάρτα
+
+Input base
+=? Βάση εισόδου
+
+BUILT-IN: CAMERA STYLE
+=? ΕΝΣΩΜΑΤΩΜΕΝΟ: ΣΤΙΛ ΚΑΜΕΡΑΣ
+
+Switch the 3D LUT stage off: the camera's own colour
+=? Απενεργοποίηση σταδίου 3D LUT: το χρώμα της κάμερας
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+=? V-Log L: το NOVA ορίζει την καμπύλη V-Log L και δίνει στο LUT είσοδο V-Log, όπως τα Lumix Real Time LUT
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+=? Πατήστε για φόρτωση στον πίνακα χρωμάτων 9x9x9 της κάμερας, ξανά για απενεργοποίηση
+
+READING THE CARD…
+=? ΑΝΑΓΝΩΣΗ ΚΑΡΤΑΣ…
+
+Pack
+=? Πακέτο
+
+Apply
+=? Εφαρμογή
+
+No film: the camera's own Photo Style
+=? Χωρίς φιλμ: το Στιλ φωτογρ. της κάμερας
+
+Film
+=? Φιλμ
+
+Shelf
+=? Ράφι
+
+Unload
+=? Αφαίρεση
+
+Load
+=? Φόρτωση
+
+Details
+=? Λεπτομέρειες
+
+Try live
+=? Δοκιμή live
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+=? ΣΑΡΩΣΗ: ΦΙΛΜ  ·  ΠΑΝΩ / ΚΑΤΩ: ΡΑΦΙΑ
+
+Grain
+=? Κόκκος
+
+Punch
+=? Ζωντάνια
+
+Colour
+=? Χρώμα
+
+Warmth
+=? Θερμότητα
+
+none: black and white
+=? κανένα: ασπρόμαυρο
+
+CHART  ·  FROM ITS LUT
+=? ΔΙΑΓΡΑΜΜΑ  ·  ΑΠΟ ΤΟ LUT ΤΟΥ
+
+Load film
+=? Φόρτωση φιλμ
+
+Use camera
+=? Χρήση κάμερας
+
+ variants in Fine-tune
+=?  παραλλαγές στη Μικρορύθμιση
+
+"  ·  ‹ › previous / next film
+=? "  ·  ‹ › προηγ. / επόμ. φιλμ
+
+No film: whatever Photo Style the camera is set to
+=? Χωρίς φιλμ: όποιο Στιλ φωτογρ. έχει η κάμερα
+
+Button
+=? Πλήκτρο
+
+Done
+=? Τέλος
+
+This cannot be undone.
+=? Δεν μπορεί να αναιρεθεί.
+
+Yes, go ahead
+=? Ναι, συνέχεια
+
+<  >  STEP   ·   SET  DONE
+=? <  >  ΒΗΜΑ   ·   SET  ΤΕΛΟΣ
+
+Sorting
+=? Ταξινόμηση
+
+Display from My Menu
+=? Εμφάνιση από το μενού μου
+
+Image Quality
+=? Ποιότητα εικόνας
+
+Others (Photo)
+=? Άλλα (Φωτό)
+
+Image Format
+=? Μορφή εικόνας
+
+Others (Video)
+=? Άλλα (Βίντεο)
+
+Focus/Shutter
+=? Εστίαση/Κλείστρο
+
+Operation
+=? Λειτουργία
+
+(Photo)
+=? (Φωτό)
+
+(Video)
+=? (Βίντεο)
+
+Monitor
+=? Οθόνη
+
+Setting
+=? Ρύθμιση
+
+Process Image
+=? Επεξεργασία εικόνας
+
+Delete Info
+=? Διαγραφή πληρ.
+
+Edit Image
+=? Διόρθωση εικόνας
+
+Others
+=? Άλλα
+
+Page 1
+=? Σελίδα 1
+
+Page 2
+=? Σελίδα 2
+
+Page 3
+=? Σελίδα 3
+
+Edit My Menu
+=? Επεξ. Το μενού μου
+
+Foto
+=? Φωτό
+
+Personal.
+=? Προσωπ.
+
+My Menu
+=? Το μενού μου
+
+Mio menu
+=? Το μενού μου
+
+Play
+=? Αναπαρ.
+
+Not available while recording
+=? Μη διαθέσιμο κατά την εγγραφή
+
+This item cannot be set in the current mode
+=? Αυτό το στοιχείο δεν ρυθμίζεται στην τρέχουσα λειτουργία
+
+This function is not available
+=? Αυτή η λειτουργία δεν είναι διαθέσιμη
+
+Not available yet
+=? Μη διαθέσιμο ακόμα
+
+This item cannot be registered
+=? Αυτό το στοιχείο δεν μπορεί να καταχωριστεί
+
+Registered in My Menu
+=? Καταχωρίστηκε στο μενού μου
+
+My Menu is full (23 items)
+=? Το μενού μου είναι πλήρες (23 στοιχεία)
+
+Nothing to sort
+=? Τίποτα για ταξινόμηση
+
+My Menu is empty
+=? Το μενού μου είναι κενό
+
+Order changed
+=? Η σειρά άλλαξε
+
+Delete this menu item?
+=? Διαγραφή αυτού του στοιχείου μενού;
+
+Delete Item
+=? Διαγραφή στοιχείου
+
+Delete all My Menu items?
+=? Διαγραφή όλων των στοιχείων του μενού μου;
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+=? Φιλμ και look σε ράφι:\nφορτώστε ένα, μετά ρυθμίστε το
+
+Apply a 3D LUT in the camera's\nown colour stage
+=? Εφαρμογή 3D LUT στο στάδιο\nχρώματος της κάμερας
+
+Add to My Menu
+=? Προσθήκη στο μενού μου
+
+No menu registered
+=? Κανένα μενού καταχωρισμένο
+
+No items
+=? Κανένα στοιχείο
+
+Help
+=? Βοήθεια
+
+Register
+=? Καταχώριση
+
+Enter
+=? Είσοδος
+
+every 2nd pixel
+=? κάθε 2ο pixel
+
+Drop here
+=? Αφήστε εδώ
+
+Select item
+=? Επιλογή στοιχείου
+
+Look file from the card
+=? Αρχείο look από την κάρτα
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+=? Δεν βρέθηκε LUT φιλμ: αντιγράψτε το NOVALUTS.BIN build-2 στην κάρτα
+
+V-Log L base for the Live LUT
+=? Βάση V-Log L για το Live LUT
+
+Film loaded
+=? Φιλμ φορτώθηκε
+
+Tone tuner applied
+=? Ρύθμιση τόνων εφαρμόστηκε
+
+Camera style restored
+=? Στιλ κάμερας επανήλθε
+
+Grain: firmware bytes differ, left off
+=? Κόκκος: τα bytes του firmware διαφέρουν, έμεινε off
+
+Lumix grain: firmware bytes differ, Rough grain used
+=? Κόκκος Lumix: τα bytes του firmware διαφέρουν, χρήση κόκκου Τραχύς
+
+Limit check not as expected: left alone
+=? Έλεγχος ορίου όχι ως αναμενόταν: δεν άλλαξε
+
+29:59 limit removed (takes effect at next recording)
+=? Όριο 29:59 καταργήθηκε (ισχύει από την επόμενη εγγραφή)
+
+29:59 limit restored
+=? Όριο 29:59 επανήλθε
+
+Open gate off
+=? Open gate ανενεργό
+
+firmware bytes differ: not applied
+=? τα bytes του firmware διαφέρουν: δεν εφαρμόστηκε
+
+not while recording
+=? όχι κατά την εγγραφή
+
+needs Rec Format MP4
+=? χρειάζεται Μορφή λήψης MP4
+
+leave 4K Photo drive mode first
+=? βγείτε πρώτα από τη λειτουργία 4K Photo
+
+set the camera's Aspect Ratio to 4:3 first
+=? ορίστε πρώτα Αναλ. πλευρών 4:3 στην κάμερα
+
+set Rec Quality 4K 24p first
+=? ορίστε πρώτα Ποιότητ. λήψης 4K 24p
+
+switch 4K 24p off first
+=? απενεργοποιήστε πρώτα το 4K 24p
+
+Open gate 4:3 24.00p on: re-enter movie mode
+=? Open gate 4:3 24.00p ενεργό: μπείτε ξανά σε λειτ. βίντεο
+
+Open gate 4:3 23.98p on: re-enter movie mode
+=? Open gate 4:3 23.98p ενεργό: μπείτε ξανά σε λειτ. βίντεο
+
+4K 24.00p set: re-enter movie mode
+=? 4K 24.00p ορίστηκε: μπείτε ξανά σε λειτ. βίντεο
+
+4K 23.98p full width set: re-enter movie mode
+=? 4K 23.98p πλήρες πλάτος ορίστηκε: μπείτε ξανά σε λειτ. βίντεο
+
+4K 24.00p full width set: re-enter movie mode
+=? 4K 24.00p πλήρες πλάτος ορίστηκε: μπείτε ξανά σε λειτ. βίντεο
+
+Hidden quality: switch 4K 24p off first
+=? Κρυφή ποιότητα: απενεργοποιήστε πρώτα το 4K 24p
+
+Quality override needs Rec Format = MP4
+=? Η παράκαμψη ποιότητας θέλει Μορφή λήψης = MP4
+
+Hidden quality: camera quality checks not as expected, not applied
+=? Κρυφή ποιότητα: έλεγχοι ποιότητας κάμερας όχι ως αναμενόταν, δεν εφαρμόστηκε
+
+Hidden quality selected (camera setter)
+=? Κρυφή ποιότητα επιλέχθηκε (setter κάμερας)
+
+Hidden quality: camera UI task not reachable
+=? Κρυφή ποιότητα: η εργασία UI της κάμερας δεν είναι προσβάσιμη
+
+Camera quality restored
+=? Ποιότητα κάμερας επανήλθε
+
+Exposure compensation in M: on (dial click as in P/A/S)
+=? Αντιστάθμιση έκθεσης σε M: ενεργή (κλικ επιλογέα όπως σε P/A/S)
+
+Exposure compensation in M: off
+=? Αντιστάθμιση έκθεσης σε M: ανενεργή
+
+Synchro Scan off
+=? Synchro Scan ανενεργό
+
+Shutter angle: MP4 only
+=? Γωνία κλείστρου: μόνο MP4
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+=? Το Synchro Scan λειτουργεί σε Δημιουργικό βίντεο (M ή S): γυρίστε πρώτα τον επιλογέα λειτουργιών
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+=? Synchro Scan: ορίστε την έκθεση Δημιουργικού βίντεο σε S ή M
+
+Synchro Scan: frequency out of range
+=? Synchro Scan: συχνότητα εκτός ορίων
+
+Synchro Scan on (Creative Video)
+=? Synchro Scan ενεργό (Δημιουργικό βίντεο)
+
+Synchro Scan: too low for this mode, use 
+=? Synchro Scan: πολύ χαμηλό για αυτή τη λειτ., χρησιμοποιήστε 
+
+ Hz or more
+=?  Hz ή περισσότερο
+
+USB webcam stopping
+=? USB webcam: διακοπή
+
+USB webcam is stopping
+=? USB webcam: σταματά
+
+USB webcam: busy state
+=? USB webcam: απασχολημένο
+
+USB webcam: Wi-Fi live view is running
+=? USB webcam: τρέχει Wi-Fi live view
+
+USB webcam: firmware callbacks differ, not started
+=? USB webcam: τα callbacks του firmware διαφέρουν, δεν ξεκίνησε
+
+USB webcam: no live-view capture (recording mode needed)
+=? USB webcam: χωρίς λήψη live view (χρειάζεται λειτ. λήψης)
+
+USB webcam: only in plain live view, not recording
+=? USB webcam: μόνο σε απλό live view, όχι στην εγγραφή
+
+USB webcam: configuration refused
+=? USB webcam: η διαμόρφωση απορρίφθηκε
+
+USB webcam on
+=? USB webcam ενεργό
+
+Running  
+=? Σε λειτουργία  
+
+ frames
+=?  καρέ
+
+Stopping
+=? Διακοπή
+
+Off  (error 
+=? Off  (σφάλμα 
+
+Auto level control on
+=? Αυτ. έλεγχος στάθμης: On
+
+No False colour LUT
+=? Χωρίς LUT ψευδοχρωμάτων
+
+False colour off
+=? Ψευδοχρώματα ανενεργά
+
+False colour on
+=? Ψευδοχρώματα ενεργά
+
+Could not read that LUT (file missing or not a 3D .cube)
+=? Αδύνατη η ανάγνωση του LUT (λείπει το αρχείο ή δεν είναι 3D .cube)
+
+Image-engine hook site not as expected: live features off
+=? Θέση hook μηχανής εικόνας όχι ως αναμενόταν: live λειτουργίες ανενεργές
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+=? Το θέμα δεν εφαρμόστηκε (λείπει THEME2UI.BIN / THEMEDCW.BIN ή διαφέρει το firmware)
+
+Camera theme on: open a camera menu to see it
+=? Θέμα κάμερας ενεργό: ανοίξτε ένα μενού κάμερας για να το δείτε
+
+Camera theme off
+=? Θέμα κάμερας ανενεργό
+
+Cinelike D / V added to Photo Style (names not available)
+=? Cinelike D / V προστέθηκαν στο Στιλ φωτογρ. (χωρίς ονόματα)
+
+Cinelike D / V added to Photo Style
+=? Cinelike D / V προστέθηκαν στο Στιλ φωτογρ.
+
+Photo Style menu back to stock
+=? Μενού Στιλ φωτογρ. στην αρχική μορφή
+
+Touch hook site not as expected
+=? Θέση hook αφής όχι ως αναμενόταν
+
+Tone
+=? Τόνος
+
+ +tone
+=?  +τόνος
+
+NOVA ready
+=? NOVA έτοιμο
+
+Synchro Scan: CV S / M only
+=? Synchro Scan: μόνο CV S / M
+
+starting
+=? εκκίνηση
+
+Screenshot failed
+=? Αποτυχία στιγμιότυπου
+
+Ready
+=? Έτοιμο
+
+Lost
+=? Χάθηκε
+
+Missing
+=? Λείπει
+
+Older
+=? Παλαιότερο
+
+Current
+=? Τρέχον
+
+Newer
+=? Νεότερο
+
+Other
+=? Άλλο
+
+Ready, 
+=? Έτοιμο, 
+
+ file left
+=?  αρχείο απέμεινε
+
+ files left
+=?  αρχεία απέμειναν
+
+Ready: swap/format
+=? Έτοιμο: αλλαγή/μορφ.
+
+No files to keep
+=? Κανένα αρχείο προς διατήρηση
+
+Live view needed
+=? Χρειάζεται live view
+
+NOVA update failed
+=? Αποτυχία ενημέρωσης NOVA
+
+NOVA updated
+=? NOVA ενημερώθηκε
+
+NOVA is up to date
+=? Το NOVA είναι ενημερωμένο
+
+Newer NOVA: kept
+=? Νεότερο NOVA: διατηρήθηκε
+
+No NOVA card
+=? Κάρτα χωρίς NOVA
+
+NOVA copied, 
+=? NOVA αντιγράφηκε, 
+
+ lost
+=?  χάθηκαν
+
+NOVA copy failed
+=? Αποτυχία αντιγραφής NOVA
+
+NOVA + files copied
+=? NOVA + αρχεία αντιγράφηκαν
+
+NOVA copied
+=? NOVA αντιγράφηκε
+
+Settings will be saved when the menu closes
+=? Οι ρυθμίσεις θα αποθηκευτούν όταν κλείσει το μενού
+
+Not loaded yet
+=? Δεν φορτώθηκε ακόμα
+
+Saving after the menu closes
+=? Αποθήκευση μετά το κλείσιμο του μενού
+
+Saved
+=? Αποθηκεύτηκε
+
+Up to date
+=? Ενημερωμένο
+
+NOVA settings reset; NOVA.CFG removed
+=? Επαναφορά ρυθμίσεων NOVA, το NOVA.CFG διαγράφηκε
+
+: not restored (camera not set for it)
+=? : δεν επανήλθε (η κάμερα δεν είναι ρυθμισμένη γι' αυτό)
+
+NOVA.CFG damaged: defaults used
+=? NOVA.CFG κατεστραμμένο: χρήση προεπιλογών
+
+Open gate off: Rec Quality was changed
+=? Open gate ανενεργό: άλλαξε η Ποιότητ. λήψης
+
+24.00p file marked playable: 
+=? Αρχείο 24.00p σημειώθηκε ως αναπαραγώγιμο: 
+
+24.00p playback mark FAILED: 
+=? Σήμανση αναπαραγωγής 24.00p ΑΠΕΤΥΧΕ: 
+
+Open gate off: 4K Photo selected (shares the sensor window)
+=? Open gate ανενεργό: επιλέχθηκε 4K Photo (κοινό παράθυρο αισθητήρα)
+
+NOVA skipped one start (safety)
+=? Το NOVA παρέλειψε μία εκκίνηση (ασφάλεια)
+
+Exposure aids
+=? Βοηθήματα έκθεσης
+
+Negative colour
+=? Έγχρωμο αρνητικό
+
+Negative new
+=? Αρνητικό νέο
+
+Negative old
+=? Αρνητικό παλιό
+
+Colour slide
+=? Έγχρωμη διαφάνεια
+
+Print film
+=? Φιλμ εκτύπωσης
+
+Instant
+=? Στιγμιαίο
+
+Black & white
+=? Ασπρόμαυρο
+
+NOVA recipes
+=? Συνταγές NOVA
+
+My LUTs
+=? Τα LUT μου
+
+Auto (camera)
+=? Αυτόματα (κάμερα)
+
+Add/Delete Info.
+=? Προσθ./Διαγρ. πληρ.
+
+Blinking Highlights
+=? Αναβόσβημα φωτεινών
+
+Burst Shot Setting
+=? Ρύθμιση ριπής
+
+Card/File
+=? Κάρτα/Αρχείο
+
+File Number Reset
+=? Επαναφορά αριθμ. αρχείων
+
+Firmware Version
+=? Έκδοση firmware
+
+Flash Setting
+=? Ρύθμιση φλας
+
+HDMI Connection
+=? Σύνδεση HDMI
+
+ISO Sensitivity (photo)
+=? Ευαισθησία ISO (φωτογρ.)
+
+Lens / Others
+=? Φακός / Άλλα
+
+Live Cropping
+=? Ζωντανή περικοπή
+
+Monitor / Display
+=? Οθόνη / Ένδειξη
+
+Monitor / Display (Photo)
+=? Οθόνη / Ένδειξη (Φωτό)
+
+Monitor / Display (Video)
+=? Οθόνη / Ένδειξη (Βίντεο)
+
+Monitor Backlight
+=? Φωτισμός οθόνης
+
+Monitor Frame Rate
+=? Ρυθμός καρέ οθόνης
+
+Monitor Settings
+=? Ρυθμίσεις οθόνης
+
+Photo Grid Line
+=? Γραμμές πλέγματος
+
+Picture Mode in Rec.
+=? Λειτ. εικόνας σε λήψη
+
+Picture Quality
+=? Ποιότητα εικόνας
+
+Pinpoint AF Setting
+=? Ρύθμιση Pinpoint AF
+
+Power Save Mode
+=? Εξοικονόμηση ενέργειας
+
+Q.MENU Settings
+=? Ρυθμίσεις Q.MENU
+
+Rating
+=? Βαθμολογία
+
+Save to Custom Mode
+=? Αποθήκ. σε Προσαρμ. λειτ.
+
+Time Zone
+=? Ζώνη ώρας
+
+Viewfinder Settings
+=? Ρυθμίσεις σκοπεύτρου

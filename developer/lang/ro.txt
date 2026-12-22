@@ -1,0 +1,2277 @@
+# NOVA translation: Română
+# Machine translation (22 Dec 2026), lines marked "=?"; camera menu names ("= ") from the G80 1.6 firmware string tables. Review by a native speaker welcome.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain).
+@code ro
+@name Română
+@status needs-review
+
+Off
+= Oprit
+
+Custom
+= Personalizat
+
+Contrast
+= Contrast
+
+Low
+= Scăzut
+
+Standard
+= Standard
+
+High
+= Ridicat
+
+On
+= Pornit
+
+Synchro Scan
+= Scanare Sincronizată
+
+Preset
+= PRST
+
+Audio
+= Audio
+
+Red
+= Roşu
+
+Green
+= Verde
+
+Auto
+= Auto
+
+Manual
+= Manual
+
+Slow
+= Lent
+
+Normal
+= Normal
+
+Language
+= Limbă
+
+Firmware
+= Firmware
+
+Video
+= Video
+
+Exposure
+= Expunere
+
+Focus
+= Focus
+
+Set
+= Setare
+
+Multi metering
+= Măsurare Multiplă
+
+Spot
+= Punct
+
+Display
+= Afişaj
+
+Open
+= Deschidere
+
+Step
+= Pas
+
+Change
+= Modif.
+
+Select
+= Select
+
+V-Log L
+= V-Log L
+
+Cancel
+= Anulare
+
+Add
+= Adăugare
+
+Delete
+= Ştergere
+
+Flash
+= Bliţ
+
+Lens
+= Obiectiv
+
+Playback Mode
+= Modul Redare
+
+Playback
+= Redare
+
+Photo
+= Fotografie
+
+Setup
+= Configurare
+
+Already registered
+= Deja Înregistrat
+
+Yes
+= Da
+
+No
+= Nu
+
+Delete All
+= Ştergere Toate
+
+Start
+= Start
+
+AF Assist Light
+= Lampă asist. AF
+
+AF/AE Lock Hold
+= Menţ. Blocare AF/AE
+
+Aspect Ratio
+= Raport aspect
+
+Auto Review
+= Auto Corectare
+
+Beep
+= Bip
+
+Card Format
+= Formatare
+
+Clock Set
+= Setare ceas
+
+Color Space
+= Spaţiu Culoare
+
+Constant Preview
+= Previz. Constantă
+
+Continuous AF
+= AF continuu
+
+Delete Confirmation
+= Confirmare ştergere
+
+Dial Set.
+= Set. Selector
+
+Diffraction Compensation
+= Compens. Difracţie
+
+Expo.Meter
+= Expometru
+
+Exposure Comp. Reset
+= Comp. Exp. Reset
+
+Exposure Mode
+= Mod Expunere
+
+Extended ISO
+= ISO Extins
+
+Eye Sensor
+= Senzor Ochi
+
+Filter Settings
+= Setări Filtru
+
+Flicker Decrease (Video)
+= Flkr Reducere
+
+Fn Button Set
+= Setare Buton Fn
+
+Focus Mode
+= Mod Focalizare
+
+Focus Peaking
+= Maxim
+
+Focus/Shutter Priority
+= Priorit. Focaliz./Elib.
+
+Half-Press Shutter
+= Debl. Apăs. Jum.
+
+Histogram
+= Histogramă
+
+ISO Increments
+= Incrementări ISO
+
+Image Stabilizer
+= Stabilizator
+
+Level Gauge Adjust.
+= Reglare indic. nivel.
+
+MF Assist
+= Asistare MF
+
+MF Guide
+= Ghid MF
+
+Menu Background
+= Fundal Meniu
+
+Menu Information
+= Informaţii Meniu
+
+Menu Resume
+= Reluare Meniu
+
+Metering Mode
+= Mod măsurare
+
+Monochrome Live View
+= Viz. Monocrm T Real
+
+Photo Style
+= Stil Foto
+
+Picture Size
+= Dimensiune imagine
+
+Picture Sort
+= Sortare Fotografii
+
+Pixel Refresh
+= Reîmprospătare Pixeli
+
+Power Zoom Lens
+= Ob. Zoom Autom.
+
+Protect
+= Protejare
+
+Quick AF
+= AF Rapidă
+
+RAW Processing
+= Procesare RAW
+
+Rec Quality
+= Calitate Înreg
+
+Rec. File Format
+= Format Înreg
+
+Red-Eye Removal
+= Îndepărtare Ochi Roşii
+
+Reset
+= Resetare
+
+Resize
+= Redimensionare
+
+Rotate
+= Rotire
+
+Rotate Disp.
+= Rotire Afiş.
+
+Self Timer
+= Temporizator Auto
+
+Sensor Cleaning
+= Curăţare Senzor
+
+Shutter AF
+= Declanşator AF
+
+Shutter Delay
+= Întârziere Declanşator
+
+Silent Mode
+= Mod Silenţios
+
+Slide Show
+= Succesiune de Imagini
+
+Sound Rec Level Adj.
+= Regl. Nivel Mic.
+
+Sound Rec Level Disp.
+= Afiş. Nivel Mic.
+
+Stop Motion Video
+= Video Stop Cadru
+
+Time Lapse Video
+= Video secvențial
+
+Time Lapse/Animation
+= Secvențial/Animaţie
+
+Touch Settings
+= Setări Tactile
+
+Video Divide
+= Împărţire video
+
+Vignetting Comp.
+= Comp. umbră
+
+Wind Cut
+= Reducere Vânt
+
+Wind Noise Canceller
+= Anulare Zgomot Vânt
+
+i.Dynamic Range
+= i.Dinamic
+
+NOVA settings reset
+=? Setări NOVA resetate
+
+Copy NOVA to this card
+=? Copiază NOVA pe acest card
+
+From memory: NOVA, your settings and the film and LUT that are on. Other films need Keep NOVA for swap/format
+=? Din memorie: NOVA, setările tale şi filmul şi LUT-ul active. Alte filme necesită Păstrare NOVA pt. schimb/format
+
+Update NOVA on this card
+=? Actualizează NOVA pe acest card
+
+This card has an older NOVA. Replaces it with this one; the card keeps its settings and films
+=? Acest card are un NOVA mai vechi. Îl înlocuieşte cu acesta; cardul îşi păstrează setările şi filmele
+
+Custom tone
+=? Ton personalizat
+
+Camera default
+=? Implicit cameră
+
+shadows
+=? umbre
+
+highlights
+=? lumini
+
+My looks
+=? Look-urile mele
+
+The camera's own curve for the selected Photo Style.
+=? Curba proprie a camerei pentru Stilul Foto selectat.
+
+Active
+=? Activ
+
+Not on card
+=? Nu e pe card
+
+Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN
+=? Nu e pe acest card: folosiţi Instrumente > Păstrare NOVA pt. schimb/format, sau copiaţi NOVALUTS.BIN
+
+Look off
+=? Look oprit
+
+Could not load LUT
+=? LUT-ul nu a putut fi încărcat
+
+LUT off
+=? LUT oprit
+
+No NOVALUTS.BIN
+=? Lipseşte NOVALUTS.BIN
+
+Live LUT library
+=? Bibliotecă LUT live
+
+No look
+=? Fără look
+
+Camera curves and colour
+=? Curbe şi culoare cameră
+
+Tone curve and colour response, set SET to switch on or off
+=? Curba de ton şi răspunsul culorii, SET porneşte sau opreşte
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+=? Fişiere LOOKnn.GXL de pe card (tools/mklook.py)
+
+Look library
+=? Bibliotecă look-uri
+
+No LUT
+=? Fără LUT
+
+Switch the 3D LUT stage off
+=? Opreşte etapa LUT 3D
+
+SET loads it into the camera's 9x9x9 colour table
+=? SET îl încarcă în tabelul de culoare 9x9x9 al camerei
+
+Applied live to the viewfinder, photos and video
+=? Aplicat live în vizor, fotografii şi video
+
+S-curve around middle grey
+=? Curbă S în jurul griului mediu
+
+Shadows
+=? Umbre
+
+Open or deepen the dark tones
+=? Deschide sau adânceşte tonurile închise
+
+Highlights
+=? Lumini
+
+Brighten or hold back the bright tones
+=? Luminează sau reţine tonurile luminoase
+
+Midtones
+=? Tonuri medii
+
+Overall brightness without moving black or white
+=? Luminozitate generală fără a muta negrul sau albul
+
+Black level
+=? Nivel negru
+
+Raise the darkest output (matte look, video pedestal)
+=? Ridică ieşirea cea mai închisă (aspect mat, pedestal video)
+
+White level
+=? Nivel alb
+
+Lower the brightest output
+=? Coboară ieşirea cea mai luminoasă
+
+Tone tuner
+=? Reglaj ton
+
+Colour mixer
+=? Mixer culori
+
+bar = saturation, number = hue
+=? bară = saturaţie, număr = nuanţă
+
+Rotates this colour band (units to be calibrated)
+=? Roteşte această bandă de culoare (unităţi de calibrat)
+
+Reds
+=? Roşii
+
+Oranges / skin
+=? Portocalii / piele
+
+Yellows
+=? Galbene
+
+Greens
+=? Verzi
+
+Cyans
+=? Cyan
+
+Blues
+=? Albastre
+
+Violets
+=? Violete
+
+Magentas
+=? Magenta
+
+Hue per colour
+=? Nuanţă pe culoare
+
+Saturation of this colour band only
+=? Saturaţia doar a acestei benzi de culoare
+
+Skin tones live here
+=? Aici sunt tonurile pielii
+
+Foliage
+=? Vegetaţie
+
+Skies
+=? Cer
+
+Shift each band towards its neighbours
+=? Mută fiecare bandă spre vecinele ei
+
+No film variants
+=? Fără variante de film
+
+Only one scan
+=? O singură scanare
+
+Canonical
+=? Original
+
+Film default
+=? Implicit film
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage, in colour. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Doar fotografii JPEG (RAW neatins), prin etapa de granulaţie Monocrom Brut a camerei, în culoare. Încercaţi întâi cadre unice: rafalele lungi o pot pierde; Exif poate indica Monocrom Brut
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Doar fotografii JPEG (RAW neatins), prin etapa de granulaţie Monocrom Brut a camerei; tipul Lumix îi înlocuieşte ieşirea cu granulaţia Lumix NOVA. Încercaţi întâi cadre unice: rafalele lungi o pot pierde; Exif poate indica Monocrom Brut
+
+Rough
+=? Brut
+
+Photo Styles
+=? Stiluri Foto
+
+Cinelike D / V in Photo Style
+=? Cinelike D / V în Stil Foto
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+=? Stilurile ascunse 8 şi 9 ale firmware-ului în meniul camerei
+
+L.Monochrome D in Photo Style
+=? L.Monochrome D în Stil Foto
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+=? L.Monochrome al camerei primeşte curba L.Monochrome D Panasonic; numele rămâne L.Monochrome
+
+Looks
+=? Look-uri
+
+Film stocks (3D LUT films), cinema and camera looks
+=? Filme (filme LUT 3D), look-uri cinema şi cameră
+
+Live LUT
+=? LUT live
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+=? LUT 3D în etapa de culoare a camerei: filme, culori false
+
+Strength
+=? Intensitate
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+=? Film: amestecă LUT-ul 3D spre neutru (0) / film complet (100). Alte look-uri: de la curba camerei la look
+
+Film variant
+=? Variantă film
+
+Other scans of the same stock in the film LUT collection
+=? Alte scanări ale aceluiaşi film în colecţia de LUT-uri
+
+Film WB
+=? WB film
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+=? Aplică deplasarea de balans de alb tipică fiecărui film (căldură / tentă) înainte de LUT, ca Auto WB să nu o anuleze
+
+WB warmth
+=? Căldură WB
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+=? Deplasare balans de alb chihlimbar (+) sau albastru (-) înainte de LUT-ul filmului. Previzualizare (DISP.) pt. reglaj live
+
+WB tint
+=? Tentă WB
+
+Green (+) or magenta (-) white balance shift before the film LUT
+=? Deplasare balans de alb verde (+) sau magenta (-) înainte de LUT-ul filmului
+
+Contrast, shadows, highlights and levels on any style
+=? Contrast, umbre, lumini şi niveluri pe orice stil
+
+Saturation and hue for eight colour bands
+=? Saturaţie şi nuanţă pentru opt benzi de culoare
+
+Grain and texture
+=? Granulaţie şi textură
+
+Grain (photos)
+=? Granulaţie (foto)
+
+Grain type
+=? Tip granulaţie
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix: efectul de granulaţie Panasonic calculat de NOVA (fină, în tonuri medii, doar luminanţă), adaugă ~0,7-1,1 s per JPEG (estimare). Rafalele şi cadrele la sub 1,5 s distanţă primesc Brut. Neîncercat încă pe cameră
+
+Texture (video / live)
+=? Textură (video / live)
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? Nu e granulaţie de film: mai puţină reducere de zgomot, mai mult detaliu, deci se vede zgomotul senzorului (mai puternic la ISO mare). Subtil pe LCD: judecaţi pe fişier
+
+Options
+=? Opţiuni
+
+Look colour
+=? Culoare look
+
+Also apply the look's colour response, not only its tone
+=? Aplică şi răspunsul de culoare al look-ului, nu doar tonul
+
+Apply instantly
+=? Aplicare instantă
+
+Write tone and saturation into every frame (image-engine hook)
+=? Scrie tonul şi saturaţia în fiecare cadru (hook motor imagine)
+
+Camera (100)
+=? Cameră (100)
+
+Native-like
+=? Ca nativul
+
+Camera menu
+=? Meniu cameră
+
+24.00p (crop)
+=? 24.00p (decupat)
+
+23.98p full width
+=? 23.98p lăţime completă
+
+24.00p full width
+=? 24.00p lăţime completă
+
+50 Hz mains
+=? Reţea 50 Hz
+
+60 Hz mains
+=? Reţea 60 Hz
+
+Camera
+=? Cameră
+
+Angle
+=? Unghi
+
+Creative Video S / M: shutter 1/frequency, so lights and screens do not band; the camera keeps showing its own Tv. 
+=? Video Creativ S / M: obturator 1/frecvenţă, ca luminile şi ecranele să nu facă benzi; camera afişează în continuare propriul Tv. 
+
+50 Hz mains (EU): 100 or 50 Hz. 60 Hz mains (US): 120 or 60 Hz. 1080 30p / 60p expose 1/60 at most: use 100 or 120 Hz there
+=? Reţea 50 Hz (UE): 100 sau 50 Hz. Reţea 60 Hz (SUA): 120 sau 60 Hz. 1080 30p / 60p expun cel mult 1/60: folosiţi acolo 100 sau 120 Hz
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? Mod Video Creativ: obturator 1/frecvenţă, elimină benzile de la ecrane şi lumini; camera afişează în continuare Tv-ul ei
+
+25p / 50p: not offered for this camera's region
+=? 25p / 50p: neoferit pentru regiunea acestei camere
+
+Switch the camera off and on to apply
+=? Opriţi şi porniţi camera pentru aplicare
+
+Remove 29:59 limit
+=? Elimină limita 29:59
+
+Patches the limit check in RAM; reverts at power cycle
+=? Modifică verificarea limitei în RAM; revine la repornire
+
+Hidden quality
+=? Calitate ascunsă
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? Moduri ascunse ale encoderului (MP4). Înregistrează bine; clipurile rulează pe computer, nu în cameră. Reveniţi la Meniu cameră înainte de oprire
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? Moduri 4K incl. 4K 24p şi open gate: ţintă encoder mărită; necesită card V60+. Experimental: poate opri sau bloca înregistrarea (atunci setaţi Cameră sau scoateţi bateria). Cameră la fiecare pornire
+
+Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
+=? Video 4K mai înalt. 4:3 3328x2496 la 24p (Decupat sau Senzor complet) şi 25/30p (Senzor complet). 3:2 3504x2336 la 30p (Decupat). Cadenţa din Calitate Înreg 4K (MP4); Raportul aspect al camerei e ignorat. Clipurile noi rulează şi în cameră
+
+Image Area
+=? Zonă imagine
+
+Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
+=? Decupat: supraeşantionat, detaliu 4K (4:3 1.11x la 24p, 3:2 1.21x la 30p). Senzor complet 2.3K: tot senzorul, fiecare al 2-lea pixel, puţin mai mult detaliu decât FHD, scalat la 4K. Auto: Decupat unde se poate, altfel Senzor complet 2.3K. Fără efect cât Open Gate e Oprit
+
+Open gate tag
+=? Etichetă open gate
+
+Live-view GATE tag, top left: aspect and 2.3K or crop factor. Paused: outlined tag, and the reason for 3 s in the middle
+=? Eticheta GATE în imaginea live, stânga sus: aspect şi 2.3K sau factor de decupare. În pauză: etichetă conturată şi motivul 3 s în mijloc
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+=? Calitate Înreg 4K 24p + Raport aspect 4:3: 3328x2496 24p din toată înălţimea senzorului (decupare 1.11). Nu cu Foto 4K
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+=? Setaţi întâi Calitate Înreg 4K 24p. 24.00p decupat, sau 23.98/24.00p lăţime completă (Raport aspect 16:9). Nu cu Open gate / Calitate ascunsă
+
+Frame rates
+=? Cadenţe
+
++ 25p / 50p adds the PAL modes to Rec Quality after a restart. Then the NOVA Installer needs the DISPLAY + AF/AE LOCK + RIGHT start (dial on P), and NOVA Webcam needs 30p / 60p
+=? + 25p / 50p adaugă modurile PAL în Calitate Înreg după repornire. Apoi NOVA Installer necesită pornirea cu DISPLAY + AF/AE LOCK + DREAPTA (selector pe P), iar NOVA Webcam necesită 30p / 60p
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? Doar open gate pe tot senzorul: inversează faza de culoare a senzorului pentru un look violet de vis
+
+Shutter
+=? Obturator
+
+Shutter mode
+=? Mod obturator
+
+Camera: the camera's own shutter. Angle: NOVA holds a shutter angle in every frame rate (180° = open half the frame, the film look; MP4 only). Synchro Scan: an exact shutter frequency, for screens and LED walls. Creative Video S / M; the camera keeps showing its nearest standard speed
+=? Cameră: obturatorul propriu al camerei. Unghi: NOVA menţine un unghi de obturator la orice cadenţă (180° = deschis jumătate din cadru, look de film; doar MP4). Synchro Scan: o frecvenţă exactă a obturatorului, pentru ecrane şi pereţi LED. Video Creativ S / M; camera afişează cea mai apropiată viteză standard
+
+Shutter angle
+=? Unghi obturator
+
+Angle mode. 180°: shutter open half the frame (1/50 at 25p, 1/100 at 50p). 172.8°: 1/50 at 24p. The rear wheel steps through the angles (locked while recording). With Flicker-safe on, the nearest flicker-free angle is used (shown in brackets)
+=? Mod Unghi. 180°: obturator deschis jumătate din cadru (1/50 la 25p, 1/100 la 50p). 172.8°: 1/50 la 24p. Selectorul spate trece prin unghiuri (blocat în timpul înregistrării). Cu Fără pâlpâire pornit se foloseşte cel mai apropiat unghi fără pâlpâire (între paranteze)
+
+One step to the usual frequencies. 50 Hz mains (EU): 100 Hz, or 50 Hz in 4K 24p / 25p. 60 Hz mains (US): 120 Hz, or 60 Hz. With Smooth ISO the shutter display stays at 1/frequency and the EC wheel sets the exposure
+=? Un pas la frecvenţele uzuale. Reţea 50 Hz (UE): 100 Hz, sau 50 Hz în 4K 24p / 25p. Reţea 60 Hz (SUA): 120 Hz, sau 60 Hz. Cu ISO Fluent afişajul obturatorului rămâne la 1/frecvenţă şi selectorul EC setează expunerea
+
+Frequency
+=? Frecvenţă
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+=? Paşi de 0,1 Hz. Previzualizare (DISP.) şi rotiţi selectorul pentru reglaj urmărind imaginea
+
+Flicker-safe
+=? Fără pâlpâire
+
+Your mains: lights flicker at twice it. Angle: the nearest flicker-free angle. Synchro Scan: Off = the rear wheel stays at 1/frequency; 50 / 60 Hz mains = the rear wheel steps through shutter speeds that never flicker: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europe, most of Asia, Africa, Australia, most of South America, east Japan. 60 Hz: North America, Brazil, Korea, Taiwan, Philippines, west Japan. An EC wheel set to Rear moves to the front wheel
+=? Reţeaua dvs.: luminile pâlpâie la dublul ei. Unghi: cel mai apropiat unghi fără pâlpâire. Synchro Scan: Oprit = selectorul spate rămâne la 1/frecvenţă; reţea 50 / 60 Hz = selectorul spate trece prin viteze care nu pâlpâie niciodată: 50 Hz 1/100, 1/50, 1/33, 1/25; 60 Hz 1/120, 1/60, 1/40, 1/30. 50 Hz: Europa, cea mai mare parte a Asiei, Africa, Australia, cea mai mare parte a Americii de Sud, estul Japoniei. 60 Hz: America de Nord, Brazilia, Coreea, Taiwan, Filipine, vestul Japoniei. Un selector EC setat pe Spate trece pe selectorul faţă
+
+Auto level control off
+=? Control automat nivel oprit
+
+Fixed microphone gain: no pumping, but watch for clipping
+=? Câştig fix al microfonului: fără pompare, dar atenţie la saturare
+
+Black
+=? Negru
+
+White
+=? Alb
+
+Amber
+=? Chihlimbar
+
+Blue
+=? Albastru
+
+Grey
+=? Gri
+
+90% (action)
+=? 90% (acţiune)
+
+80% (title)
+=? 80% (titlu)
+
+Frame guide
+=? Ghid cadru
+
+Cinema and social-format frame lines over live view
+=? Linii de cadru cinema şi formate sociale peste imaginea live
+
+Guide colour
+=? Culoare ghid
+
+Colour of the frame guide and safe-area lines
+=? Culoarea ghidului de cadru şi a liniilor zonei sigure
+
+Outside the frame
+=? În afara cadrului
+
+Darkens the area the frame guide crops away, under the camera's icons
+=? Întunecă zona decupată de ghidul de cadru, sub pictogramele camerei
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+=? Întunecă zona decupată de ghidul de cadru. Plăcile care ar acoperi informaţiile camerei lasă acolo un gol
+
+Safe area
+=? Zonă sigură
+
+Broadcast safe-area frame. With a frame guide on, it sits inside that frame (16:9 + 9:16: inside the 16:9). Thirds and centre mark: use the camera's Guide Line / Center Marker
+=? Cadru de zonă sigură pentru difuzare. Cu un ghid de cadru pornit, stă în interiorul acestuia (16:9 + 9:16: în 16:9). Treimi şi marcaj central: folosiţi Linie Ghid / Marcaj Centru ale camerei
+
+Fast
+=? Rapid
+
+Very fast
+=? Foarte rapid
+
+Reversed
+=? Inversat
+
+Rear
+=? Spate
+
+Front
+=? Faţă
+
+Exposure comp. in M
+=? Comp. expunere în M
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+=? Permite compensarea de expunere proprie a camerei în M (util cu ISO Auto)
+
+Smooth ISO (Creative Video M)
+=? ISO Fluent (Video Creativ M)
+
+Auto: NOVA moves the gain in tiny steps to hold the exposure (ISO 200 up to ISO Auto max. (video), at most 6400); the NOVA readout shows the real ISO, the camera's ISO stays your setting. Manual: your ISO plus exposure compensation, every click a smooth transition instead of a jump. Exposure comp. in M sets the EC. EC wheel sets the EC (1/3 EV a click); with Synchro Scan on the shutter display stays at 1/hz
+=? Auto: NOVA mută câştigul în paşi mici pentru a menţine expunerea (ISO 200 până la ISO Auto max. (video), cel mult 6400); afişajul NOVA arată ISO-ul real, ISO-ul camerei rămâne setarea dvs. Manual: ISO-ul dvs. plus compensarea expunerii, fiecare clic o tranziţie fluentă în loc de un salt. Comp. expunere în M setează EC. Selectorul EC setează EC (1/3 EV pe clic); cu Synchro Scan pornit afişajul obturatorului rămâne la 1/hz
+
+EC wheel
+=? Selector EC
+
+Which wheel is exposure compensation (1/3 EV a click) while Smooth ISO runs. Rear: the shutter stays where it is. Front: the aperture stays (use the lens ring, or set Off to change it). Also with Synchro Scan on. Without Smooth ISO the wheels work as normal
+=? Ce selector e compensarea expunerii (1/3 EV pe clic) cât rulează ISO Fluent. Spate: obturatorul rămâne unde e. Faţă: diafragma rămâne (folosiţi inelul obiectivului sau setaţi Oprit pt. a o schimba). Şi cu Synchro Scan pornit. Fără ISO Fluent selectoarele funcţionează normal
+
+EC wheel direction
+=? Direcţie selector EC
+
+Normal: turning right darkens, like a faster shutter or a smaller aperture. Reversed: turning right brightens
+=? Normal: rotirea la dreapta întunecă, ca un obturator mai rapid sau o diafragmă mai mică. Inversat: rotirea la dreapta luminează
+
+EC wheel range
+=? Interval selector EC
+
+How far the EC wheel goes either way
+=? Cât de departe merge selectorul EC în fiecare sens
+
+Auto transition speed
+=? Viteză tranziţie Auto
+
+Smooth ISO Auto: how fast the ISO follows a change of light. Slow is the gentlest; Very fast follows about 2 EV a second (30p) and may show the change more
+=? ISO Fluent Auto: cât de repede urmează ISO-ul o schimbare de lumină. Lent este cel mai blând; Foarte rapid urmează cca 2 EV pe secundă (30p) şi poate face schimbarea mai vizibilă
+
+Manual transition time
+=? Durată tranziţie Manual
+
+Smooth ISO Manual: how long one exposure change takes (soft start and stop, like AE transition speed on cine cameras). Clicks during a transition join the same curve
+=? ISO Fluent Manual: cât durează o schimbare de expunere (pornire şi oprire line, ca viteza de tranziţie AE la camerele cine). Clicurile din timpul unei tranziţii se unesc în aceeaşi curbă
+
+Stock
+=? Original
+
+S9 colours
+=? Culori S9
+
++ flat images
+=? + imagini plate
+
++ black background
+=? + fundal negru
+
++ typeface
+=? + font
+
+Full S9 (rows)
+=? S9 complet (rânduri)
+
+Lumix yellow
+=? Galben Lumix
+
+Leica red
+=? Roşu Leica
+
+Hold MENU
+=? Ţineţi MENU
+
+Hold DISP.
+=? Ţineţi DISP.
+
+Hold Fn1
+=? Ţineţi Fn1
+
+Screen
+=? Ecran
+
+LED + Screen
+=? LED + Ecran
+
+Yellow (S9)
+=? Galben (S9)
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? Auto urmează limba camerei. Traducerile vin din NOVALANG.BIN de pe card; fără el NOVA rămâne în engleză
+
+Menu style
+=? Stil meniu
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+=? Lumix S9: o apăsare scurtă pe MENU deschide un meniu stil S9 pentru setările camerei şi NOVA; ţinând MENU se deschide tot acest meniu NOVA
+
+S9 menu guide line
+=? Linie ghid meniu S9
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+=? Taste soft în partea de jos a meniului S9 (oprit = pas exact de rând S9)
+
+S9 selection colour
+=? Culoare selecţie S9
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+=? Galben ca în ilustraţiile manualului S9 (implicit) sau chihlimbarul ecranului real S9
+
+Accent colour
+=? Culoare accent
+
+Open NOVA with
+=? Deschide NOVA cu
+
+A short press keeps its normal camera function
+=? O apăsare scurtă îşi păstrează funcţia normală a camerei
+
+Status chip in live view
+=? Indicator stare în imaginea live
+
+Shows the active look while shooting
+=? Afişează look-ul activ în timpul fotografierii
+
+HUD style
+=? Stil HUD
+
+Nova: NOVA's pills and tags. Native-like: one column of white LOOK / LUT / GATE / SYNC tags at the left, like the camera's ISO tag
+=? Nova: pastilele şi etichetele NOVA. Ca nativul: o coloană de etichete albe LOOK / LUT / GATE / SYNC în stânga, ca eticheta ISO a camerei
+
+Start-up indicator
+=? Indicator de pornire
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? Arată că NOVA porneşte şi când e gata, apoi dispare singur: un indicator pe ecran şi / sau lampa camerei
+
+Touch control
+=? Control tactil
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+=? Pornit implicit: atingeţi orice rând, trageţi pentru derulare, glisaţi de la marginea stângă pentru înapoi. Oprit: meniurile NOVA ignoră atingerile (panoul tot nu ajunge la cameră cât un meniu e deschis)
+
+Camera UI
+=? Interfaţă cameră
+
+Camera menu theme
+=? Temă meniu cameră
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+=? Restilizează meniurile camerei ca la modelele Lumix recente; fiecare nivel adaugă o parte
+
+Red frame while recording
+=? Cadru roşu la înregistrare
+
+As on recent Lumix bodies
+=? Ca la modelele Lumix recente
+
+Screenshot
+=? Captură ecran
+
+Save the screen overlay to the card as a BMP
+=? Salvează suprapunerea ecranului pe card ca BMP
+
+NOVA settings
+=? Setări NOVA
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+=? Salvate automat în NOVA.CFG pe card (la scurt timp după o schimbare, după ce meniul e închis) şi citite la pornire
+
+Reset NOVA settings
+=? Resetare setări NOVA
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+=? Fiecare setare NOVA revine la implicit şi e oprită; şterge NOVA.CFG
+
+NOVA on this card
+=? NOVA pe acest card
+
+Missing: copies NOVA, its loader, settings and the film and LUT that are on to this card. Older: replaces it with this NOVA, the card keeps its settings and films. A newer NOVA on the card is never touched
+=? Lipsă: copiază pe acest card NOVA, loaderul, setările şi filmul şi LUT-ul active. Mai vechi: îl înlocuieşte cu acest NOVA, cardul îşi păstrează setările şi filmele. Un NOVA mai nou pe card nu e atins niciodată
+
+Keep NOVA for swap/format
+=? Păstrare NOVA pt. schimb/format
+
+Does not format. Keeps NOVA's films, languages and themes and your LUTs, looks and camera settings files in memory; after a swap or format they come back
+=? Nu formatează. Păstrează în memorie filmele, limbile şi temele NOVA şi LUT-urile, look-urile şi fişierele de setări ale camerei; după schimbare sau formatare revin
+
+USB webcam
+=? Webcam USB
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+=? Transmite imaginea camerei prin USB către aplicaţia GX80 Webcam de pe PC
+
+Webcam: camera HUD (experimental)
+=? Webcam: HUD cameră (experimental)
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+=? Adaugă informaţiile HDMI ale camerei pe imaginea webcam. Experimental: poate opri fluxul după câteva secunde. Fără HUD e modul stabil
+
+Runs from the SD card, in RAM only. Battery out = gone.
+=? Rulează de pe cardul SD, doar în RAM. Fără baterie = dispărut.
+
+Shutter count
+=? Număr declanşări
+
+Releases counted by the camera since it was made
+=? Declanşări numărate de cameră de la fabricare
+
+Overlays
+=? Suprapuneri
+
+Interface
+=? Interfaţă
+
+Tools
+=? Instrumente
+
+About
+=? Despre
+
+None
+=? Niciunul
+
+AF point scope
+=? Lupă punct AF
+
+Night mode
+=? Mod noapte
+
+WB: Daylight
+=? WB: Lumină zi
+
+WB: Cloudy
+=? WB: Înnorat
+
+WB: Shade
+=? WB: Umbră
+
+WB: Flash
+=? WB: Bliţ
+
+WB: White set 1
+=? WB: Setare alb 1
+
+WB: White set 2
+=? WB: Setare alb 2
+
+WB: White set 3
+=? WB: Setare alb 3
+
+WB: White set 4
+=? WB: Setare alb 4
+
+WB: Colour temp.
+=? WB: Temp. culoare
+
+Style: Standard
+=? Stil: Standard
+
+Style: Vivid
+=? Stil: Intens
+
+Style: Natural
+=? Stil: Natural
+
+Style: Monochrome
+=? Stil: Monocrom
+
+Style: L.Monochrome
+=? Stil: L.Monocrom
+
+Style: Scenery
+=? Stil: Peisaj
+
+Style: Portrait
+=? Stil: Portret
+
+Style: Custom
+=? Stil: Personalizat
+
+Style: Cinelike D
+=? Stil: Cinelike D
+
+Style: Cinelike V
+=? Stil: Cinelike V
+
+Video record
+=? Înregistrare video
+
+Rec / playback switch
+=? Comutare înreg. / redare
+
+Operation lock
+=? Blocare operare
+
+Open NOVA
+=? Deschide NOVA
+
+False colour
+=? Culori false
+
+firmware bytes differ (v1.2 only)
+=? octeţii firmware diferă (doar v1.2)
+
+not possible now
+=? imposibil acum
+
+invalid combination
+=? combinaţie invalidă
+
+card error
+=? eroare card
+
+no valid file
+=? niciun fişier valid
+
+file from another camera / firmware
+=? fişier de la altă cameră / firmware
+
+file length wrong
+=? lungime fişier greşită
+
+file damaged (CRC)
+=? fişier deteriorat (CRC)
+
+a value out of range
+=? o valoare în afara intervalului
+
+leave the C mode first
+=? ieşiţi întâi din modul C
+
+check failed, rolled back
+=? verificare eşuată, anulat
+
+Auto ISO: camera defaults (all bytes restored)
+=? ISO Auto: implicit cameră (toţi octeţii restabiliţi)
+
+Auto ISO: 
+=? ISO Auto: 
+
+Auto ISO limits set (keep the camera's own ISO upper limit on AUTO)
+=? Limite ISO Auto setate (lăsaţi limita superioară ISO a camerei pe AUTO)
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+=? Limite ISO Auto setate (Setare Limită ISO a camerei trebuie să fie OFF)
+
+Night mode off
+=? Mod noapte oprit
+
+Night mode: 
+=? Mod noapte: 
+
+Night mode: monitor + LVF
+=? Mod noapte: monitor + LVF
+
+Night mode: monitor
+=? Mod noapte: monitor
+
+Night mode: LVF
+=? Mod noapte: LVF
+
+NOVA Fn: Fn hook site differs
+=? NOVA Fn: locul hook-ului Fn diferă
+
+NOVA Fn: that button is already used by NOVA
+=? NOVA Fn: butonul e deja folosit de NOVA
+
+NOVA Fn: that button holds no camera function
+=? NOVA Fn: butonul nu are funcţie de cameră
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+=? NOVA Fn activ (până la oprire; setările Fn ale camerei neschimbate)
+
+NOVA Fn: no button assigned
+=? NOVA Fn: niciun buton atribuit
+
+Not applied
+=? Neaplicat
+
+Saved, not applied: change a row
+=? Salvat, neaplicat: schimbaţi un rând
+
+No button assigned
+=? Niciun buton atribuit
+
+, operation lock ON
+=? , blocare operare PORNITĂ
+
+Button map
+=? Hartă butoane
+
+no button
+=? niciun buton
+
+Camera Fn settings stay as
+=? Setările Fn ale camerei rămân
+
+they are; the button is back
+=? cum sunt; butonul revine
+
+at power-off or when Off.
+=? la oprire sau când e Oprit.
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+=? Adăugat la expunerea măsurată în măsurare multiplă (+ = mai luminos); compensarea expunerii se adaugă în continuare
+
+Centre weighted
+=? Ponderat central
+
+Offset for centre-weighted metering
+=? Decalaj pentru măsurarea ponderată central
+
+Offset for spot metering
+=? Decalaj pentru măsurarea spot
+
+Exposure offset adjust
+=? Reglare decalaj expunere
+
+Per metering mode, like newer Lumix cameras
+=? Pe mod de măsurare, ca la camerele Lumix mai noi
+
+Monitor in red
+=? Monitor în roşu
+
+Rear monitor: live view and camera info shown in red
+=? Monitor spate: imaginea live şi informaţiile camerei afişate în roşu
+
+Monitor level
+=? Nivel monitor
+
+Red brightness 1 (dim) .. 5 (full)
+=? Luminozitate roşu 1 (slab) .. 5 (maxim)
+
+LVF in red
+=? LVF în roşu
+
+Viewfinder in red (switches with the eye sensor by itself)
+=? Vizor în roşu (comută singur cu senzorul de ochi)
+
+LVF level
+=? Nivel LVF
+
+Brightness to red
+=? Luminozitate în roşu
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+=? Pornit: întreaga imagine ca luminozitate roşie (albastrul şi verdele rămân vizibile). Oprit: doar canalul roşu
+
+Also as an Fn function (NOVA Fn)
+=? Şi ca funcţie Fn (NOVA Fn)
+
+Camera (MF assist)
+=? Cameră (Asistare MF)
+
+Toggle
+=? Comutare
+
+Hold (Fn1 / Fn2)
+=? Ţinere (Fn1 / Fn2)
+
+Camera setting
+=? Setare cameră
+
+Full
+=? Complet
+
+Magnification
+=? Mărire
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+=? Mărirea cât lupa e deschisă; valoarea Asistare MF a camerei revine la închidere
+
+Button behaviour
+=? Comportament buton
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+=? Comutare: o apăsare deschide, următoarea închide. Ţinere: deschis cât e ţinut (doar pe Fn1 / Fn2)
+
+Full screen or picture-in-picture
+=? Ecran complet sau imagine-în-imagine
+
+Also in AFS without AF lock
+=? Şi în AFS fără blocare AF
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? Netestat: deschide lupa în AFS fără apăsare la jumătate. Lăsaţi oprit la primele teste
+
+Works in MF, or AFS with AF+MF on while AF is locked
+=? Funcţionează în MF, sau AFS cu AF+MF pornit cât AF e blocat
+
+NOVA Fn A: button
+=? NOVA Fn A: buton
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+=? Butonul Fn al camerei care rulează funcţia A (nu cel care deschide NOVA)
+
+NOVA Fn A: function
+=? NOVA Fn A: funcţie
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+=? Ce face acel buton. Deschide NOVA = meniul NOVA (stil S9: fila sa NOVA)
+
+NOVA Fn B: button
+=? NOVA Fn B: buton
+
+A second button with its own function
+=? Un al doilea buton cu propria funcţie
+
+NOVA Fn B: function
+=? NOVA Fn B: funcţie
+
+State
+=? Stare
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+=? Atribuirile sunt păstrate în NOVA.CFG; nimic nu e scris în setările camerei
+
+Apply at start-up
+=? Aplicare la pornire
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+=? Oprit (implicit): funcţiile acestei pagini se instalează doar când schimbaţi unul din rândurile lor. Pornit: la fiecare pornire
+
+Lock cursor keys
+=? Blocare taste cursor
+
+What the Operation lock function blocks; press the same Fn again to unlock
+=? Ce blochează funcţia Blocare operare; apăsaţi acelaşi Fn din nou pt. deblocare
+
+Lock dials
+=? Blocare selectoare
+
+Both dials and the dial press
+=? Ambele selectoare şi apăsarea selectorului
+
+Lock DISP.
+=? Blocare DISP.
+
+WB / style while recording
+=? WB / stil la înregistrare
+
+Allow the one-press WB and Photo Style functions during video recording
+=? Permite funcţiile WB şi Stil Foto cu o apăsare în timpul înregistrării video
+
+Which camera Fn button runs which NOVA function
+=? Ce buton Fn al camerei rulează ce funcţie NOVA
+
+Saved 
+=? Salvat 
+
+Save failed: 
+=? Salvare eşuată: 
+
+File OK
+=? Fişier OK
+
+File: 
+=? Fişier: 
+
+File cleared
+=? Fişier golit
+
+Delete failed: 
+=? Ştergere eşuată: 
+
+Include C1-C3 slots
+=? Include sloturile C1-C3
+
+Also save the custom-mode slots
+=? Salvează şi sloturile modurilor personalizate
+
+Auto save + reload
+=? Salvare + reîncărcare auto
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Salvează setările camerei în acest fişier când se schimbă (niciodată în timpul înregistrării) şi le încarcă la pornirea NOVA
+
+Save to card
+=? Salvare pe card
+
+Reads the camera's settings (no change to the camera) and writes the file
+=? Citeşte setările camerei (fără schimbări în cameră) şi scrie fişierul
+
+Check file
+=? Verificare fişier
+
+Validates CRC, camera model, firmware and every value, without changing anything
+=? Validează CRC, modelul camerei, firmware-ul şi fiecare valoare, fără a schimba nimic
+
+Delete file
+=? Ştergere fişier
+
+Overwrites the file with an invalid header
+=? Suprascrie fişierul cu un antet invalid
+
+Last result
+=? Ultimul rezultat
+
+Result of the last action
+=? Rezultatul ultimei acţiuni
+
+Camera settings
+=? Setări cameră
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+=? Setări fotografiere + rânduri Stil Foto; niciodată calibrare, regiune sau contoare
+
+Fn: not possible in this mode
+=? Fn: imposibil în acest mod
+
+Fn: refused
+=? Fn: refuzat
+
+Auto ISO
+=? ISO Auto
+
+Min. shutter speed
+=? Viteză min. obturator
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+=? P / A foto cu ISO Auto: cel mai lent obturator înainte să crească ISO (AUTO = camera: 1/60, 1/f peste 60 mm). Setare Limită ISO a camerei trebuie să fie OFF
+
+ISO Auto min. (photo)
+=? ISO Auto min. (foto)
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+=? Limita inferioară ISO Auto: cel mai mic ISO folosit de ISO Auto la fotografii (camera: 200; 100/125/160 = ISO extins jos)
+
+ISO Auto max. (photo)
+=? ISO Auto max. (foto)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+=? Limita superioară ISO Auto: cel mai mare ISO pt. fotografii (camera: 3200). Setare Limită ISO a camerei trebuie să fie OFF, altfel o suprascrie
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+=? Limita superioară ISO Auto pt. video (Video Creativ) (mută şi plafonul i.ISO). Fără limită inferioară video: nu e portabilă sigur
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+=? Pe mod de măsurare, paşi de 1/6 EV până la +-1 EV, peste compensarea expunerii
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+=? Măreşte zona AF la o apăsare Fn (MF, sau AFS + AF+MF cu AF blocat). Atribuiţi-o în Interfaţă > NOVA Fn
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+=? Monitor şi vizor în roşu, pt. ochi adaptaţi la întuneric; separat pt. monitor şi LVF
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+=? Puneţi o funcţie NOVA (WB / stil cu o apăsare, lupă AF, mod noapte, deschide NOVA ...) pe un buton Fn al camerei
+
+Save / restore camera settings
+=? Salvare / restabilire setări cameră
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+=? Setările camerei într-un fişier pe card (NOVACSnn.BIN) şi verificarea lui
+
+Camera style
+=? Stil cameră
+
+Film Simulation
+=? Simulare film
+
+Recording limits, hidden bitrates, audio
+=? Limite înregistrare, bitrate-uri ascunse, audio
+
+Exposure & Focus
+=? Expunere şi Focus
+
+Exposure in M, Auto ISO, AF point scope
+=? Expunere în M, ISO Auto, lupă punct AF
+
+Frame guides and safe area
+=? Ghiduri cadru şi zonă sigură
+
+How NOVA looks, opens and behaves
+=? Cum arată, se deschide şi se comportă NOVA
+
+Settings file, USB webcam, camera settings
+=? Fişier setări, webcam USB, setări cameră
+
+Version, firmware and this camera
+=? Versiune, firmware şi această cameră
+
+Fine-tune
+=? Reglaj fin
+
+Strength, tone and colour on top of the film
+=? Intensitate, ton şi culoare peste film
+
+Formula
+=? Formulă
+
+Opacity
+=? Opacitate
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+=? 0% = doar baza (stil cameră sau V-Log L simplu), 100% = LUT-ul complet
+
+Not available yet: still being researched
+=? Indisponibil încă: în curs de cercetare
+
+restore default
+=? restabilire implicit
+
+Live LUT off
+=? LUT live oprit
+
+Base V-Log L: the LUT gets V-Log input
+=? Bază V-Log L: LUT-ul primeşte intrare V-Log
+
+Base camera style: on top of the Photo Style
+=? Bază stil cameră: peste Stilul Foto
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+=? LUT-urile încorporate sunt LUT-uri Rec.709: bază stil cameră
+
+Film unloaded: camera style
+=? Film descărcat: stil cameră
+
+Loaded
+=? Încărcat
+
+Last section
+=? Ultima secţiune
+
+First section
+=? Prima secţiune
+
+Choose
+=? Alegere
+
+Run…
+=? Rulare…
+
+Run
+=? Rulare
+
+Sensor 
+=? Senzor 
+
+, every 2nd pixel
+=? , fiecare al 2-lea pixel
+
+Detail 
+=? Detaliu 
+
+File 
+=? Fişier 
+
+ upscaled
+=?  scalat
+
+ to 
+=?  la 
+
+Back
+=? Înapoi
+
+Peek
+=? Previz.
+
+ loaded
+=?  încărcat
+
+ films on the shelf
+=?  filme pe raft
+
+Off  ·  
+=? Oprit  ·  
+
+ LUTs
+=?  LUT-uri
+
+No film
+=? Fără film
+
+Camera colour
+=? Culoare cameră
+
+Tap to load a film
+=? Atingeţi pt. a încărca un film
+
+Move
+=? Mutare
+
+Close
+=? Închidere
+
+Built-in
+=? Încorporat
+
+On the card
+=? Pe card
+
+Input base
+=? Bază intrare
+
+BUILT-IN: CAMERA STYLE
+=? ÎNCORPORAT: STIL CAMERĂ
+
+Switch the 3D LUT stage off: the camera's own colour
+=? Opreşte etapa LUT 3D: culoarea proprie a camerei
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+=? V-Log L: NOVA setează curba V-Log L şi alimentează LUT-ul cu V-Log, ca LUT-urile Lumix Real Time
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+=? Atingeţi pt. a-l încărca în tabelul de culoare 9x9x9 al camerei, atingeţi din nou pt. oprire
+
+READING THE CARD…
+=? SE CITEŞTE CARDUL…
+
+Pack
+=? Pachet
+
+Apply
+=? Aplicare
+
+No film: the camera's own Photo Style
+=? Fără film: Stilul Foto propriu al camerei
+
+Shelf
+=? Raft
+
+Unload
+=? Descărcare
+
+Load
+=? Încărcare
+
+Details
+=? Detalii
+
+Try live
+=? Încercare live
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+=? GLISARE: FILME  ·  SUS / JOS: RAFTURI
+
+Grain
+=? Granulaţie
+
+Punch
+=? Forţă
+
+Colour
+=? Culoare
+
+Warmth
+=? Căldură
+
+none: black and white
+=? niciuna: alb-negru
+
+CHART  ·  FROM ITS LUT
+=? DIAGRAMĂ  ·  DIN LUT-UL SĂU
+
+Load film
+=? Încărcare film
+
+Use camera
+=? Folosire cameră
+
+3D LUT "
+=? LUT 3D "
+
+ variants in Fine-tune
+=?  variante în Reglaj fin
+
+NOVA look "
+=? Look NOVA "
+
+"  ·  ‹ › previous / next film
+=? "  ·  ‹ › film anterior / următor
+
+No film: whatever Photo Style the camera is set to
+=? Fără film: orice Stil Foto e setat pe cameră
+
+Button
+=? Buton
+
+Done
+=? Gata
+
+This cannot be undone.
+=? Acţiunea nu poate fi anulată.
+
+Yes, go ahead
+=? Da, continuă
+
+<  >  STEP   ·   SET  DONE
+=? <  >  PAS   ·   SET  GATA
+
+Sorting
+=? Sortare
+
+Display from My Menu
+=? Afişare din Meniul Meu
+
+Image Quality
+=? Calitate Imagine
+
+Others (Photo)
+=? Altele (Foto)
+
+Image Format
+=? Format Imagine
+
+Others (Video)
+=? Altele (Video)
+
+Focus/Shutter
+=? Focalizare/Declanşator
+
+Operation
+=? Operare
+
+(Photo)
+=? (Foto)
+
+Setting
+=? Setare
+
+Process Image
+=? Procesare Imagine
+
+Delete Info
+=? Ştergere Info
+
+Edit Image
+=? Editare Imagine
+
+Others
+=? Altele
+
+Page 1
+=? Pagina 1
+
+Page 2
+=? Pagina 2
+
+Page 3
+=? Pagina 3
+
+Edit My Menu
+=? Editare Meniul Meu
+
+My Menu
+=? Meniul Meu
+
+Mio menu
+=? Meniul Meu
+
+Play
+=? Redare
+
+Not available while recording
+=? Indisponibil în timpul înregistrării
+
+This item cannot be set in the current mode
+=? Acest element nu poate fi setat în modul curent
+
+This function is not available
+=? Această funcţie nu este disponibilă
+
+Not available yet
+=? Indisponibil încă
+
+This item cannot be registered
+=? Acest element nu poate fi înregistrat
+
+Registered in My Menu
+=? Înregistrat în Meniul Meu
+
+My Menu is full (23 items)
+=? Meniul Meu e plin (23 elemente)
+
+Nothing to sort
+=? Nimic de sortat
+
+My Menu is empty
+=? Meniul Meu e gol
+
+Order changed
+=? Ordine schimbată
+
+Delete this menu item?
+=? Ştergeţi acest element de meniu?
+
+Delete Item
+=? Ştergere Element
+
+Delete all My Menu items?
+=? Ştergeţi toate elementele din Meniul Meu?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+=? Filme şi look-uri pe un raft:\nîncărcaţi unul, apoi reglaţi-l fin
+
+Apply a 3D LUT in the camera's\nown colour stage
+=? Aplică un LUT 3D în etapa de\nculoare proprie a camerei
+
+Add to My Menu
+=? Adăugare la Meniul Meu
+
+No menu registered
+=? Niciun meniu înregistrat
+
+No items
+=? Niciun element
+
+Help
+=? Ajutor
+
+Register
+=? Înregistrare
+
+Enter
+=? Intrare
+
+every 2nd pixel
+=? fiecare al 2-lea pixel
+
+Drop here
+=? Plasaţi aici
+
+Select item
+=? Selectaţi elementul
+
+Look file from the card
+=? Fişier look de pe card
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+=? LUT-ul filmului negăsit: copiaţi NOVALUTS.BIN build-2 pe card
+
+V-Log L base for the Live LUT
+=? Bază V-Log L pentru LUT live
+
+Film loaded
+=? Film încărcat
+
+Tone tuner applied
+=? Reglaj ton aplicat
+
+Camera style restored
+=? Stil cameră restabilit
+
+Grain: firmware bytes differ, left off
+=? Granulaţie: octeţii firmware diferă, lăsată oprită
+
+Lumix grain: firmware bytes differ, Rough grain used
+=? Granulaţie Lumix: octeţii firmware diferă, folosită granulaţia Brut
+
+Limit check not as expected: left alone
+=? Verificarea limitei nu e cum se aştepta: neatinsă
+
+29:59 limit removed (takes effect at next recording)
+=? Limita 29:59 eliminată (efect la următoarea înregistrare)
+
+29:59 limit restored
+=? Limita 29:59 restabilită
+
+Open gate off
+=? Open gate oprit
+
+firmware bytes differ: not applied
+=? octeţii firmware diferă: neaplicat
+
+not while recording
+=? nu în timpul înregistrării
+
+needs Rec Format MP4
+=? necesită Format Înreg MP4
+
+leave 4K Photo drive mode first
+=? ieşiţi întâi din modul de acţionare Foto 4K
+
+set the camera's Aspect Ratio to 4:3 first
+=? setaţi întâi Raportul aspect al camerei la 4:3
+
+set Rec Quality 4K 24p first
+=? setaţi întâi Calitate Înreg 4K 24p
+
+switch 4K 24p off first
+=? opriţi întâi 4K 24p
+
+Open gate 4:3 24.00p on: re-enter movie mode
+=? Open gate 4:3 24.00p pornit: reintraţi în modul film
+
+Open gate 4:3 23.98p on: re-enter movie mode
+=? Open gate 4:3 23.98p pornit: reintraţi în modul film
+
+4K 24.00p set: re-enter movie mode
+=? 4K 24.00p setat: reintraţi în modul film
+
+4K 23.98p full width set: re-enter movie mode
+=? 4K 23.98p lăţime completă setat: reintraţi în modul film
+
+4K 24.00p full width set: re-enter movie mode
+=? 4K 24.00p lăţime completă setat: reintraţi în modul film
+
+Hidden quality: switch 4K 24p off first
+=? Calitate ascunsă: opriţi întâi 4K 24p
+
+Quality override needs Rec Format = MP4
+=? Suprascrierea calităţii necesită Format Înreg = MP4
+
+Hidden quality: camera quality checks not as expected, not applied
+=? Calitate ascunsă: verificările de calitate ale camerei nu sunt cum se aştepta, neaplicat
+
+Hidden quality selected (camera setter)
+=? Calitate ascunsă selectată (setter cameră)
+
+Hidden quality: camera UI task not reachable
+=? Calitate ascunsă: sarcina UI a camerei inaccesibilă
+
+Camera quality restored
+=? Calitate cameră restabilită
+
+Exposure compensation in M: on (dial click as in P/A/S)
+=? Compensare expunere în M: pornită (clic selector ca în P/A/S)
+
+Exposure compensation in M: off
+=? Compensare expunere în M: oprită
+
+Synchro Scan off
+=? Synchro Scan oprit
+
+Shutter angle: MP4 only
+=? Unghi obturator: doar MP4
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+=? Synchro Scan funcţionează în modul Video Creativ (M sau S): rotiţi întâi selectorul de mod
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+=? Synchro Scan: setaţi modul de expunere Video Creativ pe S sau M
+
+Synchro Scan: frequency out of range
+=? Synchro Scan: frecvenţă în afara intervalului
+
+Synchro Scan on (Creative Video)
+=? Synchro Scan pornit (Video Creativ)
+
+Synchro Scan: too low for this mode, use 
+=? Synchro Scan: prea mic pentru acest mod, folosiţi 
+
+ Hz or more
+=?  Hz sau mai mult
+
+USB webcam stopping
+=? Webcam USB se opreşte
+
+USB webcam is stopping
+=? Webcam USB se opreşte
+
+USB webcam: busy state
+=? Webcam USB: stare ocupată
+
+USB webcam: Wi-Fi live view is running
+=? Webcam USB: rulează vizualizarea live Wi-Fi
+
+USB webcam: firmware callbacks differ, not started
+=? Webcam USB: callback-urile firmware diferă, nepornit
+
+USB webcam: no live-view capture (recording mode needed)
+=? Webcam USB: fără captură live (necesită modul înregistrare)
+
+USB webcam: only in plain live view, not recording
+=? Webcam USB: doar în imaginea live simplă, nu la înregistrare
+
+USB webcam: configuration refused
+=? Webcam USB: configuraţie refuzată
+
+USB webcam on
+=? Webcam USB pornit
+
+Running  
+=? Rulează  
+
+ frames
+=?  cadre
+
+Stopping
+=? Se opreşte
+
+Off  (error 
+=? Oprit  (eroare 
+
+Auto level control on
+=? Control automat nivel pornit
+
+No False colour LUT
+=? Niciun LUT de culori false
+
+False colour off
+=? Culori false oprite
+
+False colour on
+=? Culori false pornite
+
+Could not read that LUT (file missing or not a 3D .cube)
+=? LUT-ul nu a putut fi citit (fişier lipsă sau nu e .cube 3D)
+
+Image-engine hook site not as expected: live features off
+=? Locul hook-ului motorului de imagine nu e cum se aştepta: funcţii live oprite
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+=? Temă neaplicată (lipsesc THEME2UI.BIN / THEMEDCW.BIN sau firmware-ul diferă)
+
+Camera theme on: open a camera menu to see it
+=? Temă cameră pornită: deschideţi un meniu al camerei pt. a o vedea
+
+Camera theme off
+=? Temă cameră oprită
+
+Cinelike D / V added to Photo Style (names not available)
+=? Cinelike D / V adăugate la Stil Foto (nume indisponibile)
+
+Cinelike D / V added to Photo Style
+=? Cinelike D / V adăugate la Stil Foto
+
+Photo Style menu back to stock
+=? Meniul Stil Foto revenit la original
+
+Touch hook site not as expected
+=? Locul hook-ului tactil nu e cum se aştepta
+
+Tone
+=? Ton
+
+ +tone
+=?  +ton
+
+NOVA ready
+=? NOVA gata
+
+Synchro Scan: CV S / M only
+=? Synchro Scan: doar CV S / M
+
+starting
+=? pornire
+
+Screenshot failed
+=? Captură ecran eşuată
+
+Ready
+=? Gata
+
+Lost
+=? Pierdut
+
+Missing
+=? Lipsă
+
+Older
+=? Mai vechi
+
+Current
+=? Actual
+
+Newer
+=? Mai nou
+
+Other
+=? Altul
+
+Ready, 
+=? Gata, 
+
+ file left
+=?  fişier rămas
+
+ files left
+=?  fişiere rămase
+
+Ready: swap/format
+=? Gata: schimb/format
+
+No files to keep
+=? Niciun fişier de păstrat
+
+Live view needed
+=? Necesită imagine live
+
+NOVA update failed
+=? Actualizare NOVA eşuată
+
+NOVA updated
+=? NOVA actualizat
+
+NOVA is up to date
+=? NOVA e la zi
+
+Newer NOVA: kept
+=? NOVA mai nou: păstrat
+
+No NOVA card
+=? Niciun card NOVA
+
+NOVA copied, 
+=? NOVA copiat, 
+
+ lost
+=?  pierdute
+
+NOVA copy failed
+=? Copiere NOVA eşuată
+
+NOVA + files copied
+=? NOVA + fişiere copiate
+
+NOVA copied
+=? NOVA copiat
+
+Settings will be saved when the menu closes
+=? Setările vor fi salvate la închiderea meniului
+
+Not loaded yet
+=? Neîncărcat încă
+
+Saving after the menu closes
+=? Salvare după închiderea meniului
+
+Saved
+=? Salvat
+
+Up to date
+=? La zi
+
+NOVA settings reset; NOVA.CFG removed
+=? Setări NOVA resetate; NOVA.CFG şters
+
+: not restored (camera not set for it)
+=? : nerestabilit (camera nu e setată pt. asta)
+
+NOVA.CFG damaged: defaults used
+=? NOVA.CFG deteriorat: se folosesc valorile implicite
+
+Open gate off: Rec Quality was changed
+=? Open gate oprit: Calitate Înreg a fost schimbată
+
+24.00p file marked playable: 
+=? Fişier 24.00p marcat redabil: 
+
+24.00p playback mark FAILED: 
+=? Marcaj redare 24.00p EŞUAT: 
+
+Open gate off: 4K Photo selected (shares the sensor window)
+=? Open gate oprit: Foto 4K selectat (foloseşte aceeaşi fereastră a senzorului)
+
+NOVA skipped one start (safety)
+=? NOVA a sărit o pornire (siguranţă)
+
+Exposure aids
+=? Ajutoare expunere
+
+Negative colour
+=? Negativ color
+
+Negative new
+=? Negativ nou
+
+Negative old
+=? Negativ vechi
+
+Colour slide
+=? Diapozitiv color
+
+Print film
+=? Film de copiere
+
+Black & white
+=? Alb-negru
+
+NOVA recipes
+=? Reţete NOVA
+
+My LUTs
+=? LUT-urile mele
+
+Auto (camera)
+=? Auto (cameră)
+
+Add/Delete Info.
+=? Adăug./Şterg. Info.
+
+Blinking Highlights
+=? Evidenţiere Luminozitate
+
+Burst Shot Setting
+=? Setare Fotografiere Rafală
+
+Card/File
+=? Card/Fişier
+
+File Number Reset
+=? Resetare Număr Fişier
+
+Firmware Version
+=? Versiune Firmware
+
+Flash Setting
+=? Setare Bliţ
+
+HDMI Connection
+=? Conexiune HDMI
+
+ISO Sensitivity (photo)
+=? Sensibilitate ISO (foto)
+
+Lens / Others
+=? Obiectiv / Altele
+
+Live Cropping
+=? Decupare Live
+
+Monitor / Display
+=? Monitor / Afişaj
+
+Monitor / Display (Photo)
+=? Monitor / Afişaj (Foto)
+
+Monitor / Display (Video)
+=? Monitor / Afişaj (Video)
+
+Monitor Backlight
+=? Iluminare Monitor
+
+Monitor Frame Rate
+=? Frecvenţă Cadre Monitor
+
+Monitor Settings
+=? Setări Monitor
+
+Photo Grid Line
+=? Linie Grilă Foto
+
+Picture Mode in Rec.
+=? Mod Imagine în Înreg.
+
+Picture Quality
+=? Calitate Imagine
+
+Pinpoint AF Setting
+=? Setare AF Punctual
+
+Power Save Mode
+=? Mod Economic
+
+Q.MENU Settings
+=? Setări Q.MENU
+
+Rating
+=? Evaluare
+
+Save to Custom Mode
+=? Salvare în Mod Personalizat
+
+Time Zone
+=? Fus Orar
+
+Viewfinder Settings
+=? Setări Vizor
