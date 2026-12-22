@@ -219,9 +219,7 @@ static void nat_hook(void)
  * leaves through one exit, 0x9e98a0 strh.w ip, [r5] (ip = id, r5 = the element's state record; r0-r3 and lr dead: the
  * function returns with pop pc). A bl there to iso_tramp hands over nova_iso_id instead (0 = the camera's own; id 0 from
  * the camera = no ISO shown, kept). Ids: pb1 table 0xb4bd1e {u16 iso, u16 id}. Research: scratchpad iso/REPORT.md. */
-#ifndef ISO_TEST
-#define ISO_TEST 0                                                       /* 1 = test: constant 0x1739 ("20000"); 2 = test: the real ISO */
-#endif
+/* 22 Dec 2026 (owner-tested iso1 + iso2): the camera's bottom-bar ISO shows the ISO Smooth ISO runs at, not AUTO / the setting */
 volatile u32 nova_iso_id;
 u32 nova_scr = 0x01d6dba0u;                                              /* UI screen id (hud.c UI_SCREEN): the tramp swaps on 0x1001 only */
 __asm__(".text\n  .syntax unified\n  .thumb\n  .align 2\n"
@@ -242,8 +240,7 @@ static void iso_hook(void)
     u8 b[4] = { (u8)h1, (u8)(h1 >> 8), (u8)h2, (u8)(h2 >> 8) };
     p_code_patch(at, b, 4); iso_hooked = 1;
 }
-#if ISO_TEST == 2
-/* 22 Dec test iso2: the bottom bar shows the ISO Smooth ISO runs at, as the camera's own icon (table pb1 0xb4bd1e:
+/* 22 Dec (iso2, camera-tested): the bottom bar shows the ISO Smooth ISO runs at, as the camera's own icon (table pb1 0xb4bd1e:
  * the nearest step); the camera repaints the icon on its AE dirty bits (0x1f67e6(0xff), as at 0x2c5446), rate-limited */
 static const u16 ISO_TAB[][2] = { {200,0x10e2},{250,0x1124},{320,0x1126},{400,0x10e3},{500,0x1127},{640,0x1128},{800,0x10e4},
     {1000,0x111f},{1250,0x1120},{1600,0x10e5},{2000,0x1122},{2500,0x1123},{3200,0x1125},{4000,0x1129},{5000,0x112a},{6400,0x112b},
@@ -260,16 +257,11 @@ static void iso_tick(u32 now)
         if (!menu_is_open()) p_ui_call(NGA(0x1f6, 0x7e6) | 1u, 0xff, 0, 0, 0); }
 }
 #endif
-#endif
 static void setup(void)
 {
 #ifdef NOVA_G80
     nat_hook();
-#if ISO_TEST == 1
-    nova_iso_id = 0x1739u; iso_hook();
-#elif ISO_TEST == 2
     iso_hook();
-#endif
 #endif
 #ifdef NOVA_G80
     p_memset(spr_chip, 0, sizeof spr_chip);
@@ -509,7 +501,7 @@ static void guides_update(void)
 void ovl_tick(u32 now)
 {
 #ifdef NOVA_G80
-#if ISO_TEST == 2
+#ifdef NOVA_G80
     iso_tick(now);
 #endif
     if (nat_redraw && !menu_is_open()) { nat_redraw = 0;                 /* the GUI pass draws guides only on a full repaint: ask for one */
@@ -598,9 +590,7 @@ void ovl_tick(u32 now)
 #endif
     int nat = look_tag_style == 1, ss_s = ss_on;
     { int iso, ec, lim, on = cfg.hud && sg_hud(&iso, &ec, &lim) != 0;   /* the camera's ISO is a setting while Smooth ISO runs */
-#if ISO_TEST == 2
-      on = 0;                                                            /* test iso2: the camera's icon shows the real ISO itself */
-#endif
+      if (iso_hooked == 1) on = 0;                                       /* the camera's icon shows the real ISO itself: no dim */
       if (on != ist_on) { ist_on = on; hud_show(e_ist, on); hud_show(e_isd[0], on); hud_show(e_isd[1], on); } }
     { og_info_t oi; int amb = 0, gate = 0;              /* 21 Dec (agreed): the GATE row of the tag column, both styles */
       static int okey = -1, pend, was_hid = 1, lastm = -1;
