@@ -609,9 +609,6 @@ static void key_home(u32 k)
     if (k & K_RIGHT) home_move(1, 0);
     if (k & K_DIAL) { if (home_ft) { home_ft = 0; L.sel = 1 % nsects; } else if (L.sel == 0) home_ft = 1; else L.sel = (L.sel + 1) % nsects; }
     if (k & K_MENU) { if (home_ft) push(SC_PAGE, SECT_FINETUNE, 0); else open_section(L.sel); }
-#if defined(NOVA_G80) && NATFONT_TEST
-    if (k & K_AFAE) { extern int natfont_toggle(char *msg); static char m[96]; natfont_toggle(m); menu_toast(m, 4000); }   /* camera font on / off (test phase) */
-#endif
 }
 static void key_picker(u32 k)
 {

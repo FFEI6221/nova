@@ -1,5 +1,8 @@
-/* natfont.c — G80 1.6: NOVA's text in the camera's own font, through a glyph cache (TEST PHASE: NATFONT_TEST, plat.h).
- * Included by gfx.c (text16 asks nf_text16 first; -1 = draw with the built-in font as before). See docs/NATIVE-FONTS.md.
+/* natfont.c — G80 1.6: NOVA's text in the camera's own font, through a glyph cache (on by default since 22 Dec 2026).
+ * Included by gfx.c (text16 asks nf_text16 first; -1 = not cached yet: gfx.c draws F_SM, the one Barlow size the G80 build
+ * still carries, see gen/mkassets_g80.py). See docs/NATIVE-FONTS.md.
+ * Pre-stored as soon as the engine is measured (nf_warm): what the live-view HUD can show for the first time while
+ * recording, when no letter is fetched (EV/ISO numerals, tag words, names in F_MD and F_SM). Everything else on demand.
  *
  * Glyphs come from the firmware's own DigiType engine (mode-1 handle [0x3c052ec], the one its text path builder uses):
  * one job in the camera's UI task (p_ui_call) takes the firmware's font lock, points the vgAppendPathData wrapper
@@ -51,7 +54,8 @@ typedef struct { u32 key; glyph g; } nf_ent;
 
 int nf_shrink = 0;                      /* 22 Dec: % of the size, 0 = off (feat.c: the ISO's last two digits small, as the camera's own) */
 int nf_heavy = 0;                       /* 22 Dec: HUD tags (feat.c) draw heavier, as the camera's own ISO label: key bit 9 of size/bold */
-int nf_on = 0;                          /* Home AF/AE toggles (test phase; starts off: 22 Dec first cache build left NOVA's UI blank) */
+int nf_on = 1;
+static int nf_warm, nf_warming;      /* HUD set pre-stored (reset with the cache) / pass running */
 static int nf_state;                    /* 0 not checked, 1 ready, <0 refused (region in use) */
 static volatile int nf_busy;            /* a job is queued or running */
 static volatile int nf_err;             /* last job refusal */
@@ -77,7 +81,7 @@ static nf_ent *nf_find(u32 key, int insert)
 static void nf_reset(void)
 {
     p_memset((void *)NF_IDX, 0, 16 * NF_NENT);
-    NF_H->ndata = 0; NF_H->nused = 0; NF_H->full = 0; nf_qt = nf_qh; nf_resets++;
+    NF_H->ndata = 0; NF_H->nused = 0; NF_H->full = 0; nf_qt = nf_qh; nf_resets++; nf_warm = 0;
 }
 static int nf_ready(void)
 {
@@ -342,11 +346,28 @@ static void nf_kick(void)
     nf_busy = 1;
     if (p_ui_call((u32)nf_job | 1, 0, 0, 0, 0) < 0) nf_busy = 0;
 }
+static int nf_text16(const font *f, int x, int ytop, const char *s, u32 c, int track, int draw);
+/* one pass over the HUD set (queues what is missing, up to the ring); 1 = all cached */
+static int nf_prewarm(void)
+{
+    static const char ascii[] = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\xc2\xb7\xc3\x97";
+    int ok = 1, sh = nf_shrink, hv = nf_heavy; nf_warming = 1;            /* a caller may be mid-draw with its own weight / size */
+    ok &= nf_text16(&F_EVS, 0, 0, "+-.0123456789", 0, 0, 0) >= 0;
+    nf_shrink = 72; ok &= nf_text16(&F_EVS, 0, 0, "0123456789", 0, 0, 0) >= 0; nf_shrink = 0;
+    nf_heavy = 1; ok &= nf_text16(&F_SM, 0, 0, "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", 0, 0, 0) >= 0; nf_heavy = 0;
+    ok &= nf_text16(&F_MD, 0, 0, ascii, 0, 0, 0) >= 0;
+    ok &= nf_text16(&F_SM, 0, 0, ascii, 0, 0, 0) >= 0;
+    nf_shrink = sh; nf_heavy = hv; nf_warming = 0;
+    return ok;
+}
+int nf_stripped(const font *f) { return f == &F_XS || f == &F_MD || f == &F_BODY || f == &F_MDB || f == &F_BOLD || f == &F_LG || f == &F_TITLE || f == &F_ROW || f == &F_XL; }
 /* width in px, or -1: draw with the built-in font (a letter not cached yet is requested; it shows from a later frame on) */
 static int nf_text16(const font *f, int x, int ytop, const char *s, u32 c, int track, int draw)
 {
     if (!nf_on || !nf_ready()) return -1;
     if (NF_H->full && !nf_busy) nf_reset();
+    if (nf_qt != nf_qh) nf_kick();                           /* a job takes 40: the rest of the ring goes next, missed or not */
+    if (!nf_warm && !nf_warming && nf_base16 && !nf_busy && nf_qt == nf_qh) nf_warm = nf_prewarm();   /* ring empty: next part of the HUD set */
     int sb = nf_slot(f); if (sb < 0) return -1;
     if (sb == 0) { nf_kick(); return -1; }                   /* baseline not measured yet */
     if (nf_shrink) { int sz = (sb >> 1) * nf_shrink / 100; if (sz < 6) sz = 6; sb = (sb & 1) | sz << 1; }
@@ -367,16 +388,4 @@ static int nf_text16(const font *f, int x, int ytop, const char *s, u32 c, int t
     }
     if (any) pen -= track;
     return (pen - x * 16 + 8) >> 4;
-}
-/* Home AF/AE (menu.c): on/off, and a line for the toast */
-int natfont_toggle(char *msg)
-{
-    extern int fmt_int(char *d, int v);
-    nf_on = !nf_on;
-    char *d = msg; const char *t = nf_on ? "Camera font ON  " : "Camera font OFF  "; while (*t) *d++ = *t++;
-    d += fmt_int(d, nf_state > 0 ? (int)NF_H->nused : 0); t = " glyphs "; while (*t) *d++ = *t++;
-    d += fmt_int(d, nf_state > 0 ? (int)(NF_H->ndata >> 10) : 0); t = " KB  job "; while (*t) *d++ = *t++;
-    d += fmt_int(d, (int)nf_ms_job); t = " ms  "; while (*t) *d++ = *t++;
-    d += fmt_int(d, nf_state); *d++ = '/'; d += fmt_int(d, nf_err); *d++ = '/'; d += fmt_int(d, (int)nf_over); *d++ = '/'; d += fmt_int(d, (int)nf_resets); *d = 0;
-    return nf_on;
 }

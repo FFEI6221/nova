@@ -69,13 +69,9 @@ static const char LANG_PATH[] = "a:\\NOVALANG.BIN";
  * write itself is still 0xFFFFFFFF, else English. The last 8 bytes say how much NOVA wrote ('NLAR', size): a warm restart
  * (postboot1 not reloaded) finds its own block there. Addresses as shifts: mkg80 leaves them alone. */
 #define G80_LANG_LO  (0xcec4u << 8)
-#if NATFONT_TEST
 #define G80_LANG_HI  (0xd040u << 8)                    /* 22 Dec: 0xd04000..0xd10000 is the camera-font glyph cache (natfont.c);
                                                           ru, the largest block (94,588 B), still fits the 97,272 B left */
-#define G80_LANG_OLDTAG ((0xd1u << 16) - 8)            /* where the tag sat before: a warm restart from an older build */
-#else
-#define G80_LANG_HI  (0xd1u << 16)                     /* 22 Dec: 0xd10000.. is g80_payload.ld .g80hi (ovl.c sprites) */
-#endif
+#define G80_LANG_OLDTAG ((0xd1u << 16) - 8)            /* where the tag sat before (1.0.11 and older): a warm restart from an older build */
 #define G80_LANG_TAG 0x52414c4eu                       /* "NLAR" */
 static u8 *arena(u32 *len)
 {

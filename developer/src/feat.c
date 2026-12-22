@@ -1309,18 +1309,18 @@ void feat_draw_tags(int w, const char *b, int hol)
 }
 void feat_draw_tag(int x, int y, int w, int h, const char *t, int hollow)   /* hollow: on but not acting (greyed, like Lumix) */
 {
-#if defined(NOVA_G80) && NATFONT_TEST
+#ifdef NOVA_G80
     extern int nf_heavy; nf_heavy = 1;                                      /* camera font: heavy, like the camera's own ISO label */
 #endif
     if (hollow) { g_fill(x, y, w, h, RGB(150, 150, 150)); g_fill(x + 1, y + 1, w - 2, h - 2, RGBA(16, 16, 16, 200));
                   g_textb_c(&F_SM, x + w / 2, y + h - 4, t, RGB(165, 165, 165), 0);
-#if defined(NOVA_G80) && NATFONT_TEST
+#ifdef NOVA_G80
                   nf_heavy = 0;
 #endif
                   return; }
     g_fill(x, y, w, h, RGB(10, 10, 10)); g_fill(x + 1, y + 1, w - 2, h - 2, RGB(242, 242, 242));
     g_textb_c(&F_SM, x + w / 2, y + h - 4, t, RGB(15, 15, 15), 0);
-#if defined(NOVA_G80) && NATFONT_TEST
+#ifdef NOVA_G80
     nf_heavy = 0;
 #endif
 }
@@ -1344,7 +1344,7 @@ static int ev_digits(const font *f, int x, int ctop, int cap, const char *s, int
 /* the ISO as the camera draws its own: the last two digits smaller on the same baseline (camera font only) */
 static int iso_digits(int x, int ctop, const char *s, int draw)
 {
-#if defined(NOVA_G80) && NATFONT_TEST
+#ifdef NOVA_G80
     extern int nf_shrink; int n = 0; while (s[n]) n++;
     if (n >= 3) {
         char hd[8]; int i; for (i = 0; i < n - 2 && i < 7; i++) hd[i] = s[i]; hd[i] = 0;

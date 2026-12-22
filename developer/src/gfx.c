@@ -154,15 +154,19 @@ static void glyph_draw(const glyph *g, const u8 *blob, int x, int ytop, u32 c)
         }
     }
 }
-#if defined(NOVA_G80) && NATFONT_TEST
+#ifdef NOVA_G80
 #include "natfont.c"
 #endif
 static int text16(const font *f, int x, int ytop, const char *s, u32 c, int track, int draw)
 {
     int pen = x * 16, prev = -1, any = 0;
     if (draw && (ytop >= cy1 + 6 || ytop + f->height + 4 <= cy0)) draw = 0;      /* line outside this band: only measure (marks may rise ~6 px) */
-#if defined(NOVA_G80) && NATFONT_TEST
+#ifdef NOVA_G80
     { int w = nf_text16(f, x, ytop, s, c, track, draw); if (w >= 0) return w; }   /* the camera's own font (natfont.c) */
+    if (draw && nf_stripped(f)) {                       /* no pixels of its own on the G80 (assets_g80.c): F_SM on the same baseline until the
+                                                           camera's letters are in; the width stays this font's, so nothing moves when they come */
+        text16(&F_SM, x, ytop + f->ascent - F_SM.ascent, s, c, track, 1); draw = 0;
+    }
 #endif
     while (*s) {
         unsigned cp = next_cp(&s); const u8 *blob = asset_blob; const glyph *g, *mk = 0; glyph mg; int gi = find(f, cp);
@@ -185,7 +189,7 @@ static int raw_w(const font *f, const char *s, int track) { return text16(f, 0, 
 /* a font whose glyphs live in a blob of its own (F_EVS, evfont.c); ASCII only, no kerning; draw 0 = measure */
 int g_text_blob(const font *f, const u8 *blob, int x, int ytop, const char *s, u32 c, int draw)
 {
-#if defined(NOVA_G80) && NATFONT_TEST
+#ifdef NOVA_G80
     { int w = nf_text16(f, x, ytop, s, c, 0, draw); if (w >= 0) return w; }   /* EV/ISO numerals in the camera's own font */
 #endif
     int pen = x * 16;
