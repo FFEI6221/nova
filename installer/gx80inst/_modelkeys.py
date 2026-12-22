@@ -2,7 +2,7 @@
 
 These decrypt Panasonic's own firmware so the installer can rebuild an update package from the person's own
 download. Each is recoverable from that model's own camera (read-only, over USB) and already circulates upstream;
-the project ships them so a tester needs no separate code. MC262 = GX80 / GX85 / GX7 Mk II; MC361 = G80 / G85 / G81.
+the project ships them so a tester needs no separate code. MC262 = GX80 / GX85 / GX7 Mk II; MC361 = G80 / G85 / G81 / G8.
 
 A model with no entry here must supply its key as a local file (aeskey.py). To add a camera, drop its key in.
 """

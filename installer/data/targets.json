@@ -660,18 +660,21 @@
     "size": 76730368,
     "also_named": [
      "G81__V16.bin",
-     "G85__V16.bin"
+     "G85__V16.bin",
+     "G8___V16.bin"
     ],
-    "_also_named": "Panasonic's G81 and G85 downloads hold the same file byte for byte (same SHA-256, checked 16 Dec), only named for that model.",
+    "_also_named": "Panasonic's G81 and G85 downloads hold the same file byte for byte (same SHA-256, checked 16 Dec), only named for that model. Japan's DMC-G8 download (G8___V16.zip, av.jpn.support.panasonic.com/support/dsc/download/fts/dl/g8.html) holds it too: same SHA-256, checked 22 Dec.",
     "search": [
      "firmware/G80__V16.bin",
      "firmware/G85__V16.bin",
      "firmware/G81__V16.bin",
+     "firmware/G8___V16.bin",
      "~/Downloads/G80__V16.bin",
      "~/Downloads/G85__V16.bin",
-     "~/Downloads/G81__V16.bin"
+     "~/Downloads/G81__V16.bin",
+     "~/Downloads/G8___V16.bin"
     ],
-    "download": "DMC-G80/G81/G85 body firmware Ver.1.6 (unpack it to get G80__V16.bin, G81__V16.bin or G85__V16.bin: same file)",
+    "download": "DMC-G80/G81/G85 body firmware Ver.1.6 (unpack it to get G80__V16.bin, G81__V16.bin or G85__V16.bin: same file; Japan's DMC-G8 download G8___V16.bin is the same file too)",
     "download_site": "https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/fts/dl/g80_g81_g85.html"
    },
    "calibration_ram": {
@@ -691,8 +694,10 @@
     "models": [
      "DMC-G80",
      "DMC-G85",
-     "DMC-G81"
+     "DMC-G81",
+     "DMC-G8"
     ],
+    "_models": "DMC-G8 = Japan's G80 (area codes 0x100/0x11d), same firmware file; its identity string is inferred from the DMC-GX7MK2 pattern, not yet read from a live G8.",
     "_note": "word_index 0x5ea0 CONFIRMED live 14 Dec: the camera reports 'Panasonic DMC-G80' through it."
    },
    "settings": {
@@ -948,7 +953,8 @@
    "card_names": {
     "_comment": "The camera only accepts the update file under its own model's name; the package bytes are the same (Panasonic's G80/G81/G85 1.6 files share one SHA-256; tester's G85 accepted the renamed G80 file, 16 Dec).",
     "DMC-G85": "G85__V16.bin",
-    "DMC-G81": "G81__V16.bin"
+    "DMC-G81": "G81__V16.bin",
+    "DMC-G8": "G8___V16.bin"
    },
    "battery": {
     "bar_code_addr": "0x1dad9d1",

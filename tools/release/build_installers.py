@@ -350,7 +350,7 @@ Licence: see LICENSE.txt (NOVA and this installer: MIT with the Commons Clause, 
 sale). Third-party components: see THIRD-PARTY-NOTICES.txt.
 
 Prepares a Lumix camera for NOVA:
-  - G80 / G85 / G81 (firmware 1.6)
+  - G80 / G85 / G81 / G8 (firmware 1.6)
   - GX80 / GX85 / GX7 Mark II
 You need: the camera with a fully charged battery, its USB
 cable, its SD card (formatted in the camera, one photo taken) and a card reader. The installer asks for Panasonic's

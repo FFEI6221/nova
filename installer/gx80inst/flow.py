@@ -21,7 +21,7 @@ DISCLAIMER = [
     "its firmware, it may never start again, and no repair method is known.",
 ]
 
-SERVICE_COMBO = ["G80, G85, G81: AF/AE LOCK + RIGHT arrow + DISP.",
+SERVICE_COMBO = ["G80, G85, G81, G8: AF/AE LOCK + RIGHT arrow + DISP.",
                  "GX80: AF/AE LOCK + RIGHT arrow + PLAYBACK"]
 # A step that starts with "• " is shown by the app as an unnumbered sub-line of the step before it.
 SERVICE_ON_STEPS = (["Mode dial on P, drive mode on Single.",
@@ -38,7 +38,7 @@ CONNECT = ("Turn the mode dial to P and set the drive mode to Single (one photo 
            "hub): with the cable in, the camera may not start in service mode.")
 SERVICE_START = ("The camera was not found. Unplug the USB cable. Check that the mode dial is on P and the drive mode is Single: "
                  "the buttons below do nothing otherwise. Switch the camera OFF. Then hold down three buttons together: "
-                 "on a G80, G85 or G81: DISP., AF/AE LOCK and the RIGHT arrow; "
+                 "on a G80, G85, G81 or G8: DISP., AF/AE LOCK and the RIGHT arrow; "
                  "on a GX80: PLAYBACK, AF/AE LOCK and the RIGHT arrow. "
                  "Switch the camera ON while holding them and let go when the screen comes on. "
                  "To check: in MENU > Setup, the bottom of the list now shows ROM BACKUP. Then plug the USB cable back in.")

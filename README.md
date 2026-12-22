@@ -38,7 +38,7 @@ into the camera's own memory.
 > [Safety and limitations](#safety-and-limitations) before you use it.
 
 > [!NOTE]
-> **Lumix G80 / G85 / G81 (firmware 1.6):** the G80 build lives on this fork. Download it from
+> **Lumix G80 / G85 / G81 / G8 (firmware 1.6):** the G80 build lives on this fork. Download it from
 > [mockery903/nova releases](https://github.com/mockery903/nova/releases) and report G80 / G85 / G81 problems at
 > [mockery903/nova/issues](https://github.com/mockery903/nova/issues).
 

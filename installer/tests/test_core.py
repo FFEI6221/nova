@@ -310,7 +310,7 @@ class TestG80(unittest.TestCase):
     def test_card_file_named_for_the_camera_model(self):
         # same package bytes; a G85 only takes the update file as G85__V16.bin (tester report, 16 Dec)
         for model, area, want in (("DMC-G80", "0x109", "G80__V16.bin"), ("DMC-G85", "0x001", "G85__V16.bin"),
-                                  ("DMC-G81", "0x102", "G81__V16.bin")):
+                                  ("DMC-G81", "0x102", "G81__V16.bin"), ("DMC-G8", "0x100", "G8___V16.bin")):
             d = decide(T, FakeCamera(T, f"stock,fw=g80-v1.6,model={model},area={area}").facts())
             self.assertTrue(d.supported, (model, d.reasons))
             self.assertEqual(d.profile["card_name"], want)
@@ -331,6 +331,8 @@ class TestG80(unittest.TestCase):
                 z.writestr("G85__V16.bin", data)
             self.assertEqual(find_official(prof, str(zp)).read_bytes(), data)
         self.assertIn("G85__V16.bin", self.prof["official_package"]["also_named"])
+        # Japan's DMC-G8 download is the same file too (same SHA-256, checked 22 Dec)
+        self.assertIn("G8___V16.bin", self.prof["official_package"]["also_named"])
 
     def test_card_commands_pick_the_g80_profile(self):
         # prepare-card --for final --nova <g80 zip> used the v1.2 profile and refused the release (G85 tester, 17 Dec)
@@ -340,6 +342,7 @@ class TestG80(unittest.TestCase):
         self.assertEqual(card_profile(T, ns(firmware="G80 1.6"))["id"], "g80-v1.6")
         self.assertEqual(card_profile(T, ns(firmware="g80-v1.6", model="DMC-G85"))["card_name"], "G85__V16.bin")
         self.assertEqual(card_profile(T, ns(firmware="g80-v1.6", model="G81"))["card_name"], "G81__V16.bin")
+        self.assertEqual(card_profile(T, ns(firmware="g80-v1.6", model="G8"))["card_name"], "G8___V16.bin")
         self.assertEqual(card_profile(T, ns())["id"], "v1.2")
         from gx80inst import paths
         z = paths.bundled_nova("G80 1.6")
