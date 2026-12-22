@@ -146,3 +146,15 @@ held in the memory Barlow frees.
   by a native speaker.
 - Boot chip: its kanji were not cached at the first draw and the chip redraws only on a text change; gfx.c now flags a
   blank draw and ovl.c redraws the chip when new letters arrive.
+
+## Chinese, Korean, Vietnamese (22 Dec 2026, camera-verified, ca48b45 / f199946 / 8c15862)
+
+- font_load creates the firmware's handles as create(engine, list 0x3476b64, mode, list + 8 * font idx, 0): they carry the
+  resident language font as fallback (the live handle looks exactly like an emulated one made with the fallback). natfont now
+  asks the camera's own handle; only if that gives no outline does a job create a handle of its own and destroy it
+  (0x92a696) before it releases the font lock. The own handle of 68ab8ed (kept for the whole boot) is gone.
+- Cache byte 0x530ecff: 1 Japanese, 2 Simplified Chinese, 3 Traditional Chinese, 4 Korean (5 Arabic, 6 Thai, 7 Hindi: not drawn).
+- Camera language byte -> NOVA: 0 ja, 6 zhs, 7 zht, 13 ko (the byte is 13 on the camera; the string tables have Korean at 14
+  and Thai at 13, so both are accepted and the loaded font decides), 25 vi (main font, no language font).
+- Translations zhs / zht / ko / vi: machine-assisted drafts with the camera's own terms (osdover string tables, 28 pointer
+  tables 0x818c apart from 0x2df340), every letter checked against the fonts. Need native review.
