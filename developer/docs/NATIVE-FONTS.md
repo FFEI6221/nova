@@ -130,3 +130,19 @@ Timings (camera, 26 px): outline capture 29 ms for 32 strings (< 1 ms per string
 4 rows 23/30 ms (typical/max) scanning all edges per sub-row, 12/19 ms with per-row active edges. Too slow to
 rasterise every frame for a full menu: production needs a glyph cache (rasterise once per code and size, blit after),
 held in the memory Barlow frees.
+
+## Japanese on the camera (22 Dec 2026, camera-verified, 68ab8ed + 69bfb9f)
+
+- Live read (camera set to Japanese): the engine block [0x3c052e4] = 0x3434b00 holds a font record per font data
+  ({ptr, len, id, engine}): main font 0xa9a600 / 0x59a7b and the Japanese font 0x520ed00 / 0x7d13e. The firmware's mode-1
+  handle [0x3c052ec] links the main font only, so text->path fails for kanji (rc 1, also in the emulator).
+- natfont.c creates one handle of its own, once, under the font lock: create 0x92a54a(engine, {main, len}, 1,
+  {0x520ed00, 0x7d13e} as fallback, 0). It is used only for letters the main font lacks. Engine heap, never freed.
+- The Japanese font's character map has 4111 ranges (the main font's loop cap of 4000 missed the last ones): both maps are
+  counted once and searched by halves.
+- Language: Auto (camera) with camera language 0 gives ja only while byte 0x530ecff == 1 and "FDL Font" sits at
+  0x520ed00; no manual entry in the Language row. If the engine refuses the handle, NOVA stays English.
+- lang/ja.txt: machine-assisted draft (831/925 strings), G80 only (mklang --g80), block 43 KB, no glyph packs. Needs review
+  by a native speaker.
+- Boot chip: its kanji were not cached at the first draw and the chip redraws only on a text change; gfx.c now flags a
+  blank draw and ovl.c redraws the chip when new letters arrive.
