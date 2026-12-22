@@ -171,11 +171,17 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | Languages on the G80 | Arena moved to the postboot1 0xFF tail (66f7e95, other session). Camera-tested 21 Dec with upstream 1.3 NOVALANG.BIN: Deutsch works. Strings added since 1.3 stay English until mklang runs (needs its font) |
 | Shutter section: Camera / Angle / Synchro Scan | Video > Shutter (3f85181, agreed 21 Dec). Angle holds 45 / 90 / 172.8 / 180 / 270 / 360° in every MP4 frame rate through the Synchro engine (fps from the Rec Quality code, hardware map 21 Dec; AVCHD: "MP4 only"). Flicker-safe (Off / 50 / 60 Hz mains) gives the nearest flicker-free angle, or the stepping wheel in Synchro Scan mode. Rear wheel steps angles, locked while recording; tag row ANGL 180°. Camera-tested 21 Dec: works great |
 
+
+**Done since 1.0.11 (not released yet)**
+
+| Item | State |
+|---|---|
+| Card keeper: language file (22 Dec, 93f2c01) | A card NOVA fills by itself gets the language in use as a one-language NOVALANG.BIN (header + the block from RAM, only if intact). Camera-tested 22 Dec: Nederlands, 6,972 B, block byte-identical to upstream. Also: gen/mklang.py runs on Windows (NOVA_NOTO_DIR, 44d4951); en.txt has 923 strings, ~157 new ones untranslated |
+
 **New features**
 
 | Item | What | Estimate |
 |---|---|---|
-| Card keeper: language file | A card NOVA fills by itself (option 1) gets no NOVALANG.BIN, so it starts in English. Write a 1-language file from the loaded block (RAM 0xcec400, size in the 'NLAR' tag at 0xd1fff8). Found by the other session 21 Dec | 1 h, needs RAM |
 | Language arena probe | KP_PROBE=1 build (does not fit together with other test code), NOVA on English, normal use incl. playback, recording, Wi-Fi, card swap; pass = kpprobe.py never lists "pb1tail" | 30 min test |
 | RAM cleanup | 21 Dec: ~7 KB left below the journal (0x918000, fixed by stage 1) after the Hz / SET tag sprites moved into the band buffer and the old Open gate tags went. Leasing the band from the firmware is not possible (p_scratch users in live view; p_lease has one slot, taken by the shelf). Next: spr_chip (38.7 KB) and small tables to NOLOAD / band; measure again | 1-2 h |
 | Auto keep (proposal) | Keep NOVA prepared in the background (live view, idle), so a swap or format without preparation still carries everything. Costs card reads after each playback visit (the arena is overwritten there) and conflicts with the webcam's use of the arena | 1-2 h, needs RAM |
@@ -191,7 +197,7 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 |---|---|---|
 | Card keeper edge tests | Card pulled during a copy (must retry); write-locked card (fails cleanly); Keep NOVA then swap to a blank card; a target card that already has LUT01.GX3 keeps it; exFAT card (> 32 GB) folder create | 20 min test |
 | Untested rows | Hue per colour, Look colour, Texture, Auto level control off, Live LUT scrolling (False colour Fn camera-tested 21 Dec) (table below) | camera tests |
-| NOVALANG.BIN rebuild | gen/mklang.py needs its font (PIL "cannot open resource"); without it the fork's new strings stay English | 30 min |
+| Translations of the new strings | ~157 fork strings (Shutter angle, Flicker-safe, HUD style, card keeper...) have no translation; mklang works now (44d4951) | 1-2 h (machine, marked =?) |
 
 The "Soon" table below lists the larger ports (camera menu theme, settings save / restore, native ISO display).
 
