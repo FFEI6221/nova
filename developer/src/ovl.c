@@ -139,12 +139,23 @@ static void nat_pal(void) { if (nat_rgba) *(volatile u32 *)(NGA(0x3dec, 0x718) +
     if (nat_drgba) *(volatile u32 *)(NGA(0x3dec, 0x718) + NAT_DSLOT * 4u) = nat_drgba; }
 typedef void (*nat_fr_t)(int, int, int, int, u32, u32);
 #define NAT_FR ((nat_fr_t)(NGA(0x9fb, 0x9f8) | 1u))
+/* 22 Dec 2026 (owner: guides, darkening, safe area too small in the EVF): with the EVF on the GUI pass draws on the whole
+ * 1024x768 surface, its units 512x384 instead of 360x240. Our rects stay in LCD units; scaled here like the HUD (hud.c
+ * EX/EY: x 64/45, y 8/5), the same rounding on every edge so pieces that touch keep touching. */
+static int nat_evf(void) { return p_peek8(0x01f5d0c8u + 0x24) != 0; }
+static void nat_one(const volatile short *r, int ev, int ca0, int ca1, int cb0, int cb1, u32 col, int clip)
+{
+    int a0 = r[0], a1 = r[1], b0 = r[2], b1 = r[3];
+    if (ev) { a0 = (a0 * 8 + 4) / 5; a1 = (a1 * 8 + 4) / 5; b0 = (b0 * 64 + 44) / 45; b1 = (b1 * 64 + 44) / 45; }
+    if (clip) { if (a0 < ca0) a0 = ca0; if (a1 > ca1) a1 = ca1; if (b0 < cb0) b0 = cb0; if (b1 > cb1) b1 = cb1; }
+    if (a0 < a1 && b0 < b1) NAT_FR(a0, a1, b0, b1, col, 0);
+}
 void nat_guides_draw(void)
 {
-    int n = nat_n; u32 c = nat_col; nat_pal();
-    for (int i = 0, m = nat_dn; i < m; i++) NAT_FR(nat_d[i][0], nat_d[i][1], nat_d[i][2], nat_d[i][3], NAT_DSLOT, 0);
-    for (int i = 0; i < n; i++) NAT_FR(nat_r[i][0], nat_r[i][1], nat_r[i][2], nat_r[i][3], c, 0);
-    for (int i = 0, m = nat_sn; i < m; i++) NAT_FR(nat_s[i][0], nat_s[i][1], nat_s[i][2], nat_s[i][3], c, 0);
+    int n = nat_n, ev = nat_evf(); u32 c = nat_col; nat_pal();
+    for (int i = 0, m = nat_dn; i < m; i++) nat_one(nat_d[i], ev, 0, 0, 0, 0, NAT_DSLOT, 0);
+    for (int i = 0; i < n; i++) nat_one(nat_r[i], ev, 0, 0, 0, 0, c, 0);
+    for (int i = 0, m = nat_sn; i < m; i++) nat_one(nat_s[i], ev, 0, 0, 0, 0, c, 0);
 }
 /* the camera redraws one icon: clears its rect, redraws the guide clipped to it (pb1 0xa2cdbc), draws the icon. Ours
  * follow the same way, clipped, on the same layer condition as the camera's ([0x3e056c0+0x451] == 1 vs the arg). */
@@ -152,22 +163,10 @@ void nat_clip_wrap(int a0, int a1, int b0, int b1, u32 col, u32 layer)
 {
     ((nat_fr_t)(NGA(0xa2c, 0xdbc) | 1u))(a0, a1, b0, b1, col, layer);
     u32 f = p_peek8(NGA(0x3e05, 0x6c0) + 0x451) == 1; if (layer != f) return;
-    int n = nat_n; u32 c = nat_col; nat_pal();
-    for (int i = 0, m = nat_dn; i < m; i++) {
-        int y0 = nat_d[i][0] > a0 ? nat_d[i][0] : a0, y1 = nat_d[i][1] < a1 ? nat_d[i][1] : a1;
-        int x0 = nat_d[i][2] > b0 ? nat_d[i][2] : b0, x1 = nat_d[i][3] < b1 ? nat_d[i][3] : b1;
-        if (y0 < y1 && x0 < x1) NAT_FR(y0, y1, x0, x1, NAT_DSLOT, 0);
-    }
-    for (int i = 0; i < n; i++) {
-        int y0 = nat_r[i][0] > a0 ? nat_r[i][0] : a0, y1 = nat_r[i][1] < a1 ? nat_r[i][1] : a1;
-        int x0 = nat_r[i][2] > b0 ? nat_r[i][2] : b0, x1 = nat_r[i][3] < b1 ? nat_r[i][3] : b1;
-        if (y0 < y1 && x0 < x1) NAT_FR(y0, y1, x0, x1, c, 0);
-    }
-    for (int i = 0, m = nat_sn; i < m; i++) {
-        int y0 = nat_s[i][0] > a0 ? nat_s[i][0] : a0, y1 = nat_s[i][1] < a1 ? nat_s[i][1] : a1;
-        int x0 = nat_s[i][2] > b0 ? nat_s[i][2] : b0, x1 = nat_s[i][3] < b1 ? nat_s[i][3] : b1;
-        if (y0 < y1 && x0 < x1) NAT_FR(y0, y1, x0, x1, c, 0);
-    }
+    int n = nat_n, ev = nat_evf(); u32 c = nat_col; nat_pal();
+    for (int i = 0, m = nat_dn; i < m; i++) nat_one(nat_d[i], ev, a0, a1, b0, b1, NAT_DSLOT, 1);
+    for (int i = 0; i < n; i++) nat_one(nat_r[i], ev, a0, a1, b0, b1, c, 1);
+    for (int i = 0, m = nat_sn; i < m; i++) nat_one(nat_s[i], ev, a0, a1, b0, b1, c, 1);
 }
 static int nat_add(int k, int x0, int y0, int x1, int y1)               /* LCD px rect -> GUI units */
 {
@@ -221,13 +220,16 @@ static void nat_hook(void)
  * function returns with pop pc). A bl there to iso_tramp hands over nova_iso_id instead (0 = the camera's own; id 0 from
  * the camera = no ISO shown, kept). Ids: pb1 table 0xb4bd1e {u16 iso, u16 id}. Research: scratchpad iso/REPORT.md. */
 #ifndef ISO_TEST
-#define ISO_TEST 0                                                       /* 1 = test build: constant 0x1739 ("20000") */
+#define ISO_TEST 0                                                       /* 1 = test: constant 0x1739 ("20000"); 2 = test: the real ISO */
 #endif
 volatile u32 nova_iso_id;
+u32 nova_scr = 0x01d6dba0u;                                              /* UI screen id (hud.c UI_SCREEN): the tramp swaps on 0x1001 only */
 __asm__(".text\n  .syntax unified\n  .thumb\n  .align 2\n"
     "  .global iso_tramp\n  .type iso_tramp, %function\n  .thumb_func\n"
     "iso_tramp:\n"
-    "  ldr r0, =nova_iso_id\n  ldr r0, [r0]\n  cbz r0, 1f\n  cmp ip, #0\n  it ne\n  movne ip, r0\n"
+    "  ldr r0, =nova_iso_id\n  ldr r0, [r0]\n  cbz r0, 1f\n"
+    "  ldr r1, =nova_scr\n  ldr r1, [r1]\n  ldrh r1, [r1]\n  movw r2, #0x1001\n  cmp r1, r2\n  bne 1f\n"
+    "  cmp ip, #0\n  it ne\n  movne ip, r0\n"
     "1:\n  strh.w ip, [r5]\n  bx lr\n  .ltorg\n");
 void iso_tramp(void);
 static int iso_hooked;
@@ -240,13 +242,33 @@ static void iso_hook(void)
     u8 b[4] = { (u8)h1, (u8)(h1 >> 8), (u8)h2, (u8)(h2 >> 8) };
     p_code_patch(at, b, 4); iso_hooked = 1;
 }
+#if ISO_TEST == 2
+/* 22 Dec test iso2: the bottom bar shows the ISO Smooth ISO runs at, as the camera's own icon (table pb1 0xb4bd1e:
+ * the nearest step); the camera repaints the icon on its AE dirty bits (0x1f67e6(0xff), as at 0x2c5446), rate-limited */
+static const u16 ISO_TAB[][2] = { {200,0x10e2},{250,0x1124},{320,0x1126},{400,0x10e3},{500,0x1127},{640,0x1128},{800,0x10e4},
+    {1000,0x111f},{1250,0x1120},{1600,0x10e5},{2000,0x1122},{2500,0x1123},{3200,0x1125},{4000,0x1129},{5000,0x112a},{6400,0x112b},
+    {8000,0x1421},{10000,0x141e},{12800,0x1420},{16000,0x1738},{20000,0x1739},{25600,0x173b} };
+static void iso_tick(u32 now)
+{
+    static u32 last_t; int iso, ec, lim; u32 id = 0;
+    if (iso_hooked == 1 && cfg.hud && sg_hud(&iso, &ec, &lim)) {
+        int n = (int)(sizeof ISO_TAB / sizeof ISO_TAB[0]), k = 0;
+        while (k + 1 < n && iso * iso > (int)ISO_TAB[k][0] * (int)ISO_TAB[k + 1][0]) k++;   /* geometric midpoints */
+        id = ISO_TAB[k][1];
+    }
+    if (id != nova_iso_id && (int)(now - last_t) >= 150) { nova_iso_id = id; last_t = now;
+        if (!menu_is_open()) p_ui_call(NGA(0x1f6, 0x7e6) | 1u, 0xff, 0, 0, 0); }
+}
+#endif
 #endif
 static void setup(void)
 {
 #ifdef NOVA_G80
     nat_hook();
-#if ISO_TEST
+#if ISO_TEST == 1
     nova_iso_id = 0x1739u; iso_hook();
+#elif ISO_TEST == 2
+    iso_hook();
 #endif
 #endif
 #ifdef NOVA_G80
@@ -487,6 +509,9 @@ static void guides_update(void)
 void ovl_tick(u32 now)
 {
 #ifdef NOVA_G80
+#if ISO_TEST == 2
+    iso_tick(now);
+#endif
     if (nat_redraw && !menu_is_open()) { nat_redraw = 0;                 /* the GUI pass draws guides only on a full repaint: ask for one */
         p_ui_call(0x001f67fcu | 1u, 0, 0, 0, 0); }   /* FW_REDRAW (G80), queued on the UI task */
 #endif
@@ -573,6 +598,9 @@ void ovl_tick(u32 now)
 #endif
     int nat = look_tag_style == 1, ss_s = ss_on;
     { int iso, ec, lim, on = cfg.hud && sg_hud(&iso, &ec, &lim) != 0;   /* the camera's ISO is a setting while Smooth ISO runs */
+#if ISO_TEST == 2
+      on = 0;                                                            /* test iso2: the camera's icon shows the real ISO itself */
+#endif
       if (on != ist_on) { ist_on = on; hud_show(e_ist, on); hud_show(e_isd[0], on); hud_show(e_isd[1], on); } }
     { og_info_t oi; int amb = 0, gate = 0;              /* 21 Dec (agreed): the GATE row of the tag column, both styles */
       static int okey = -1, pend, was_hid = 1, lastm = -1;
