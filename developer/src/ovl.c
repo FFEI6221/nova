@@ -106,7 +106,12 @@ volatile u32 ovl_counts[4];               /* for the PC tools / emulator: instal
 
 static void draw_begin(u32 *px, int w, int h) { g_target(px, 0, 0, w, h, w); g_noclip(); }
 static void draw_end(u32 *px, int w, int h) { g_to_osd(px, w, h, w); ovl_counts[3]++; }
+#ifdef NOVA_G80
+extern int nf_missed; u32 natfont_gen(void); static volatile int chip_short;     /* 22 Dec: the chip drew a letter blank (Japanese "NOVA ready" at boot) */
+static void d_chip(hud_elem *e, u32 *px, int w, int h, void *u) { (void)e; (void)u; nf_missed = 0; draw_begin(px, w, h); feat_draw_chip(w, h, chip_txt, chip_kind); draw_end(px, w, h); chip_short = nf_missed; }
+#else
 static void d_chip(hud_elem *e, u32 *px, int w, int h, void *u) { (void)e; (void)u; draw_begin(px, w, h); feat_draw_chip(w, h, chip_txt, chip_kind); draw_end(px, w, h); }
+#endif
 static u32 osd(u32 c) { u32 a = c >> 24; return a ? (c << 8) | a : 0; }
 #ifdef NOVA_G80
 static void d_col(hud_elem *e, u32 *px, int w, int h, void *u)
@@ -589,6 +594,9 @@ void ovl_tick(u32 now)
       if (!same) chip_t = now; }
 #endif
     if (!same) { for (int i = 0; i < 80; i++) { chip_txt[i] = t[i]; if (!t[i]) break; } chip_kind = k; hud_invalidate(e_chip); }
+#ifdef NOVA_G80
+    else if (chip_short) { static u32 cg; u32 g = natfont_gen(); if (g != cg) { cg = g; chip_short = 0; hud_invalidate(e_chip); } }   /* letters arrived: draw again */
+#endif
     { int boot = (k & 0xff) == 5 || (k & 0xff) == 6;
 #ifdef NOVA_G80
       boot = 0;                       /* port13 G80: the GX80's fixed boot spot (top centre, y 48) is native OSD on the G80

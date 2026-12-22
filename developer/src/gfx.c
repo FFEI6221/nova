@@ -163,7 +163,7 @@ static int text16(const font *f, int x, int ytop, const char *s, u32 c, int trac
     if (draw && (ytop >= cy1 + 6 || ytop + f->height + 4 <= cy0)) draw = 0;      /* line outside this band: only measure (marks may rise ~6 px) */
 #ifdef NOVA_G80
     { int w = nf_text16(f, x, ytop, s, c, track, draw); if (w >= 0) return w; }   /* the camera's own font (natfont.c) */
-    if (draw && nf_blank() && nf_slot(f) >= 0) draw = 0;   /* camera font up, letter on its way: blank for a frame (widths stay) */
+    if (draw && nf_blank() && nf_slot(f) >= 0) { draw = 0; nf_missed = 1; }   /* camera font up, letter on its way: blank for a frame (widths stay) */
     if (draw && nf_stripped(f)) {                       /* engine not up: no pixels of its own on the G80 (assets_g80.c): F_SM on the
                                                            same baseline; the width stays this font's, so nothing moves */
         text16(&F_SM, x, ytop + f->ascent - F_SM.ascent, s, c, track, 1); draw = 0;

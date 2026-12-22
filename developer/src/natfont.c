@@ -65,6 +65,8 @@ static u32 nf_mem[NF_MEMSZ / 4];
 int nf_shrink = 0;                      /* 22 Dec: % of the size, 0 = off (feat.c: the ISO's last two digits small, as the camera's own) */
 int nf_heavy = 0;                       /* 22 Dec: HUD tags (feat.c) draw heavier, as the camera's own ISO label: key bit 9 of size/bold */
 int nf_on = 1;
+int nf_missed;                          /* 22 Dec: a text drew blank (letter on its way); ovl.c redraws the chip when letters arrive */
+u32 natfont_gen(void);
 static int nf_warm, nf_warming;      /* HUD set pre-stored (reset with the cache) / pass running */
 static int nf_state;                    /* 0 not set up yet, 1 ready */
 static volatile int nf_busy;            /* a job is queued or running */
@@ -396,6 +398,7 @@ static int nf_prewarm(void)
     nf_shrink = sh; nf_heavy = hv; nf_warming = 0;
     return ok;
 }
+u32 natfont_gen(void) { return nf_glyphs; }
 /* i18n.c: a language's native name in the Language row (else its English name) */
 int natfont_can(const char *s)
 {
