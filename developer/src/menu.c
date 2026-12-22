@@ -27,6 +27,12 @@ static int s_has(const char *s, const char *w) { for (; s && *s; s++) { int i = 
 static void upper(char *d, const char *s, int n) { g_upper(d, s, n); }   /* phase 4: translated first (gfx.c) */
 #define ABS(v) ((v) < 0 ? -(v) : (v))
 static inline int clampi(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; }
+#ifndef NATFONT_TEST
+#define NATFONT_TEST 0                        /* 22 Dec 2026 camera-font proof (natfont.c): 1 = G80 test build only */
+#endif
+#if defined(NOVA_G80) && NATFONT_TEST
+#include "natfont.c"
+#endif
 /* ---------------------------------------------------------------- layout (fos_pages.c; touch pass night 4: touch-first) */
 #define P_X 12
 #define P_W 468
@@ -232,7 +238,11 @@ void menu_open(void)
     g_open = 1; opened_at = now; picker = confirm = 0; adj = 0; compact = 0; tc.down = 0;
     sheet.x = sheet.v = 0; enter(0); home_spin.x = -Q16(1) / 4;
 }
-void menu_close(void) { g_open = 0; picker = confirm = 0; ASK_CLR adj = 0; app_draw = 0; if (stk[sp].scr == SC_APP) sp--;
+void menu_close(void) {
+#if defined(NOVA_G80) && NATFONT_TEST
+    nf_show = 0;
+#endif
+    g_open = 0; picker = confirm = 0; ASK_CLR adj = 0; app_draw = 0; if (stk[sp].scr == SC_APP) sp--;
     if (s9_ret) s9_return(1); else if (s9_is_open()) s9_close(); }   /* S9: */
 void menu_run_app(void (*draw)(int, int, int, int, u32), int (*key)(u32))
 {
@@ -609,6 +619,9 @@ static void key_home(u32 k)
     if (k & K_RIGHT) home_move(1, 0);
     if (k & K_DIAL) { if (home_ft) { home_ft = 0; L.sel = 1 % nsects; } else if (L.sel == 0) home_ft = 1; else L.sel = (L.sel + 1) % nsects; }
     if (k & K_MENU) { if (home_ft) push(SC_PAGE, SECT_FINETUNE, 0); else open_section(L.sel); }
+#if defined(NOVA_G80) && NATFONT_TEST
+    if (k & K_AFAE) natfont_key();
+#endif
 }
 static void key_picker(u32 k)
 {
@@ -644,6 +657,9 @@ void menu_key(u32 k, u32 held)
     if (!g_open) return;
     if (k) touch_mode = 0;                                           /* the hints follow the input used last */
     if (k & K_HALF) { menu_close(); return; }
+#if defined(NOVA_G80) && NATFONT_TEST
+    if (nf_show) { if (k & K_AFAE) natfont_key(); return; }
+#endif
     if (stk[sp].scr == SC_APP) { if ((k & K_FN2) || (app_key && !app_key(k))) pop(); return; }
     if (confirm) { if (k & (K_UP | K_DOWN | K_RIGHT | K_DIAL)) conf_focus = !conf_focus;
         if (k & K_MENU) { item *it = confirm; confirm = 0; if (conf_focus && it->changed) it->changed(it); } else if (k & (K_FN2 | K_LEFT)) confirm = 0;
@@ -1524,4 +1540,7 @@ void menu_draw(void)
     draw_sheets();
     ui_toast_draw(now);
     if (iris_on()) { int t = (int)(now - opened_at); ui_iris(ease_out(clamp12(t, 380)), 2000 + t * 9); }
+#if defined(NOVA_G80) && NATFONT_TEST
+    g_noclip(); natfont_draw();
+#endif
 }
