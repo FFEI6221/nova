@@ -338,7 +338,12 @@ static void chips_layout(void)
 {
     static const char *lab[3] = { "ISO", "PROCESS", "TYPE" }; const char *wide[3] = { "3200", "ECN-2", "Formula" }; int total = 0;
     for (int i = 0; i < 3; i++) { chip_w[i] = g_textb_w(&F_XS, lab[i], 24) + g_textb_w(&F_MDB, wide[i], 0) + 32; total += chip_w[i] + (i ? 10 : 0); }
-    int x = 360 - total / 2; for (int i = 0; i < 3; i++) { chip_x[i] = x; chip_vx[i] = x + 12 + g_textb_w(&F_XS, lab[i], 24) + 8; x += chip_w[i] + 10; }
+#ifdef NOVA_G80
+    int x = 320 - total / 2;                      /* 22 Dec: room for the Show pill at the right */
+#else
+    int x = 360 - total / 2;
+#endif
+    for (int i = 0; i < 3; i++) { chip_x[i] = x; chip_vx[i] = x + 12 + g_textb_w(&F_XS, lab[i], 24) + 8; x += chip_w[i] + 10; }
 }
 static void shelf_enter(void)
 {
@@ -1216,10 +1221,11 @@ static void draw_static(int alpha)
         g_textb(&F_XS, chip_x[i] + 12, CHIPS_Y + 18, lab[i], ALPHA(C_TEXT3, alpha), 24); }
 #ifdef NOVA_G80
     {   /* the SHOW pill, right of the chips: state + AF/AE LOCK (touch: tap it) */
-        const char *v = film_show_avail ? "AVAILABLE" : "ALL"; int w = g_textb_w(&F_XS, "SHOW", 24) + g_textb_w(&F_XS, v, 24) + 30, x = SCR_W - 18 - w;
+        const char *v = film_show_avail ? "AVAILABLE" : "ALL"; int lw = touch_mode ? g_textb_w(&F_XS, "SHOW", 24) : ui_keycap_w("AF/AE");   /* buttons: the key that flips it */
+        int w = lw + g_textb_w(&F_XS, v, 24) + 30, x = SCR_W - 18 - w;
         g_rrect(x, CHIPS_Y, w, 26, 13, ALPHA(ui_gray(17), alpha)); g_rframe(x, CHIPS_Y, w, 26, 13, 1, ALPHA(film_show_avail ? C_ACCENT : ui_gray(46), alpha));
-        g_textb(&F_XS, x + 12, CHIPS_Y + 18, "SHOW", ALPHA(C_TEXT3, alpha), 24);
-        g_textb(&F_XS, x + 18 + g_textb_w(&F_XS, "SHOW", 24), CHIPS_Y + 18, v, ALPHA(film_show_avail ? C_ACCENT : C_TEXT2, alpha), 24);
+        if (touch_mode) g_textb(&F_XS, x + 12, CHIPS_Y + 18, "SHOW", ALPHA(C_TEXT3, alpha), 24); else if (alpha == 255) ui_keycap(x + 8, CHIPS_Y + 18, "AF/AE");
+        g_textb(&F_XS, x + 18 + lw, CHIPS_Y + 18, v, ALPHA(film_show_avail ? C_ACCENT : C_TEXT2, alpha), 24);
         if (alpha == 255) ui_hit(x - 6, CHIPS_Y - 10, w + 12, 46, HT(T_SHOW, 0), 0); }
 #endif
     int n = sh_n, step = n > 40 ? 8 : 12, x0 = 360 - n * step / 2;
