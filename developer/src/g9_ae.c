@@ -55,6 +55,7 @@ static g9_ae_diag g_diag;
 static const u32 ev_site[4] = { ((0x29b22u << 4) | 0xcu), ((0x29b23u << 4) | 0xeu), ((0x29e86u << 4) | 0x6u), ((0x29e8au << 4) | 0x0u) };
 static u8 ev_orig[4][4];
 static int g_ev;                                  /* the four BLs point at ev_stub */
+static volatile u32 g_ev_t, g_ev_seen;              /* last time the firmware asked for the EC of the exposure target */
 static i32 ev_stub(u32 idx)
 {
     i32 v = ((i32 (*)(u32))(EC_EV | 1u))(idx);
@@ -62,6 +63,10 @@ static i32 ev_stub(u32 idx)
     int m = s == 1 ? 2 : s == 2 ? 1 : s == 0 ? 0 : 3;
     return m < 3 ? v + g_bias[m] : v;
 }
+/* the two exposure-target sites (0x29b22c stills / live view, 0x29b23e movie): the firmware reaches them only when the
+ * mode takes EC (sl 1 / 2 = no EC, e.g. M): that is when the offset acts (owner 22 Dec: a mode word reads 0x12 in every
+ * Creative Video mode, so the mode could not tell) */
+static i32 ev_stub_t(u32 idx) { g_ev_t = p_ticks(); g_ev_seen = 1; return ev_stub(idx); }
 /* the EXPO row of the tag column (agreed 22 Dec): the offset of the camera's Metering Mode as "+1/3 EV" into p.
  * 0 = no row (offset 0 or the hook not in), 1 = acting, 2 = hollow: set but M / Creative Video M (no auto exposure;
  * Smooth ISO runs only there and meters itself) */
@@ -76,8 +81,8 @@ int g9_ae_expo_tag(char *p)
     *p++ = q > 0 ? '+' : '-';
     { const char *f = fr[q < 0 ? -q : q]; while (*f) *p++ = *f++; }
     *p++ = ' '; *p++ = 'E'; *p++ = 'V'; *p = 0;
-    { extern int expo_cv_manual(void); int cv = expo_cv_manual();
-      return (cv < 0 ? st_mode() == ST_MODE_M : cv) ? 2 : 1; }
+    if (g_ev) return g_ev_seen && (u32)(p_ticks() - g_ev_t) < 500u ? 1 : 2;
+    return st_mode() == ST_MODE_M ? 2 : 1;
 }
 void g9_ae_get_diag(g9_ae_diag *d) { *d = g_diag; d->on = (u8)(g_hook != 0); }
 #endif
@@ -206,7 +211,7 @@ int g9_ae_apply(const g9_ae_cfg *c)
         {   /* live view + movie: only when all four sites still hold BL 0x29a89c */
             u32 k; int ok = 1;
             for (k = 0; k < 4 && ok; k++) { if (enc_b(ev_site[k], EC_EV, 1, ev_orig[k]) || !same(ev_site[k], ev_orig[k], 4)) ok = 0; }
-            if (ok) { for (k = 0; k < 4; k++) { if (enc_b(ev_site[k], (u32)&ev_stub, 1, b)) break; p_code_patch(ev_site[k], b, 4); }
+            if (ok) { for (k = 0; k < 4; k++) { if (enc_b(ev_site[k], k < 2 ? (u32)&ev_stub_t : (u32)&ev_stub, 1, b)) break; p_code_patch(ev_site[k], b, 4); }
                       if (k < 4) { while (k--) p_code_patch(ev_site[k], ev_orig[k], 4); } else g_ev = 1; }
         }
 #endif
