@@ -19,8 +19,6 @@
 #define NF_SEM_GIVE   0x0002fb3au
 #define NF_STYLE      0x00928d88u   /* (handle, id, value)                                                */
 #define NF_TXT2PATH   0x0092dc70u   /* (handle, u16 codes, n, &vgpath, 0)                                 */
-#define NF_MEASURE    0x0092b010u   /* (handle, u16 codes, n, int out[4], 0, work): out[2] = advance        */
-#define NF_MEAS_BUF   0x03474ff0u   /* the work buffer the path builder passes (used under the same lock) */
 #define NF_APPEND     0x0093bd90u   /* vgAppendPathData wrapper (path, nseg, segs, coords)                */
 #define NF_APPEND_W   0x41f0e92du   /* stock: push.w {r4-r8, lr}                                          */
 #define NF_TXT2PATH_W 0x4fffe92du
@@ -50,12 +48,12 @@ typedef struct { u32 key; glyph g; } nf_ent;
 #define NF_DATA  ((const u8 *)(NF_C_LO + 16 + 16 * NF_NENT + 8 * NF_MAXE))
 #define NF_DCAP  (NF_C_END - (NF_C_LO + 16 + 16 * NF_NENT + 8 * NF_MAXE))
 
-int nf_on = 1;                          /* Home AF/AE toggles (test phase) */
+int nf_on = 0;                          /* Home AF/AE toggles (test phase; starts off: 22 Dec first cache build left NOVA's UI blank) */
 static int nf_state;                    /* 0 not checked, 1 ready, <0 refused (region in use) */
 static volatile int nf_busy;            /* a job is queued or running */
 static volatile int nf_err;             /* last job refusal */
 static u32 nf_q[NF_QN]; static volatile u32 nf_qh, nf_qt;
-static volatile int nf_base16, nf_cap16; /* baseline and cap height of 'H' in font units * 16 (0 = not measured yet) */
+static volatile int nf_base16, nf_cap16, nf_lsb16; /* baseline, cap height, left bearing of 'H' in font units * 16 (0 = not measured yet) */
 static volatile u32 nf_ms_job, nf_jobs, nf_glyphs, nf_resets, nf_fwd, nf_over;
 static volatile int nf_cap;             /* the hook records only while set (UI task, font lock held) */
 
@@ -93,7 +91,7 @@ static int nf_ready(void)
 }
 
 /* ---------------------------------------------------------------- outline capture (UI task) */
-static int c_ox, c_oy, c_size, c_sx, c_sy, c_cx, c_cy, c_sub, c_ne;
+static int c_ox, c_oy, c_size, c_sx, c_sy, c_cx, c_cy, c_sub, c_ne, c_nap, c_lastap;   /* c_lastap: first edge of the last glyph */
 static int nf_f16(u32 b)                                  /* float bits -> value * 16, rounded (soft-float build) */
 {
     int e = (int)((b >> 23) & 255); if (e == 0) return 0;
@@ -118,6 +116,7 @@ u32 nf_append_c(u32 *r)
 {
     if (!nf_cap || r[5] < NF_ENG_LO || r[5] >= NF_ENG_HI) { nf_fwd++; return 0; }
     u32 ns = r[1]; const u8 *sg = (const u8 *)r[2]; const u32 *co = (const u32 *)r[3];
+    nf_close(); c_lastap = c_ne; c_nap++;                         /* one call per glyph */
     for (u32 i = 0; i < ns; i++) {
         if (sg[i] & 1) { nf_over++; return 1; }                 /* relative: never seen from this engine */
         switch (sg[i] & 0x1e) {
@@ -191,7 +190,6 @@ static int nf_has(u32 cp)
 
 typedef u32 (*nf_f3)(u32, u32, u32);
 typedef u32 (*nf_f5)(u32, u32, u32, u32, u32);
-typedef u32 (*nf_f6)(u32, u32, u32, u32, u32, u32);
 
 /* edges of one letter (c_ne, NF_EDGES; 1/16 px, pen at x 0, baseline at y 0) -> 4-bit RLE record in NF_DATA */
 static u16 nf_acc[256], nf_act[NF_MAXE];
@@ -253,11 +251,19 @@ static void nf_styles(u32 h)
     ((nf_f3)(NF_STYLE | 1))(h, 1, 256); ((nf_f3)(NF_STYLE | 1))(h, 2, 256);      /* outlines are in font units whatever the size; advances in 1/256 em */
     ((nf_f3)(NF_STYLE | 1))(h, 0x2f, 0); ((nf_f3)(NF_STYLE | 1))(h, 0x2a, 0x200e); ((nf_f3)(NF_STYLE | 1))(h, 0x14, 0);
 }
-static void nf_outline(u32 h, u16 cp, int size)
+/* the letter followed by 'H': the H's left edge gives the letter's advance (no measure call: the firmware measures only
+ * small sizes in its 7 KB work buffer). Leaves the letter's edges in NF_EDGES[0..c_ne); returns the advance in 1/16 px */
+static int nf_outline(u32 h, u16 cp, int size)
 {
-    u32 path = 0; c_ne = 0; c_sub = 0; c_cx = c_cy = c_sx = c_sy = 0; c_size = size; c_ox = 0; c_oy = -(nf_base16 * size / 1000);
-    ((nf_f5)(NF_TXT2PATH | 1))(h, (u32)&cp, 1, (u32)&path, 0);
+    u16 two[2] = { cp, 'H' }; u32 path = 0;
+    c_ne = 0; c_nap = 0; c_lastap = 0; c_sub = 0; c_cx = c_cy = c_sx = c_sy = 0; c_size = size; c_ox = 0; c_oy = -(nf_base16 * size / 1000);
+    ((nf_f5)(NF_TXT2PATH | 1))(h, (u32)two, 2, (u32)&path, 0);
     nf_close();
+    if (c_nap < 1 || c_lastap >= c_ne) { c_ne = 0; return -1; }
+    int mx = 1 << 30;
+    for (int k = c_lastap; k < c_ne; k++) { int a = NF_EDGES[k].x0 < NF_EDGES[k].x1 ? NF_EDGES[k].x0 : NF_EDGES[k].x1; if (a < mx) mx = a; }
+    c_ne = c_nap >= 2 ? c_lastap : 0;                          /* one append only: the letter has no outline (space) */
+    return mx - nf_lsb16 * size / 1000;
 }
 
 /* UI task (queued by p_ui_call) */
@@ -274,11 +280,12 @@ static u32 nf_job(u32 a0, u32 a1, u32 a2, u32 a3)
     nf_cap = 1;
     nf_styles(h);
     if (!nf_base16) {                                          /* baseline / cap height from 'H', in font units * 16 */
-        c_ne = 0; c_sub = 0; c_size = 1000; c_ox = c_oy = 0; u16 H = 'H'; u32 path = 0;
+        c_ne = 0; c_nap = 0; c_lastap = 0; c_sub = 0; c_size = 1000; c_ox = c_oy = 0; u16 H = 'H'; u32 path = 0;
         ((nf_f5)(NF_TXT2PATH | 1))(h, (u32)&H, 1, (u32)&path, 0); nf_close();
-        int lo = 1 << 30, hi = -(1 << 30);
-        for (int k = 0; k < c_ne; k++) { int a = NF_EDGES[k].y0, b = NF_EDGES[k].y1; if (a < lo) lo = a; if (b < lo) lo = b; if (a > hi) hi = a; if (b > hi) hi = b; }
-        if (c_ne && hi > lo) { nf_cap16 = hi - lo; nf_base16 = hi; } else nf_err = -5;
+        int lo = 1 << 30, hi = -(1 << 30), lx = 1 << 30;
+        for (int k = 0; k < c_ne; k++) { nf_edge *q = &NF_EDGES[k]; int a = q->y0, b = q->y1;
+            if (a < lo) lo = a; if (b < lo) lo = b; if (a > hi) hi = a; if (b > hi) hi = b; if (q->x0 < lx) lx = q->x0; if (q->x1 < lx) lx = q->x1; }
+        if (c_ne && hi > lo) { nf_cap16 = hi - lo; nf_lsb16 = lx; nf_base16 = hi; } else nf_err = -5;
     }
     for (int n = 0; n < NF_PER_JOB && nf_base16 && nf_qt != nf_qh && !NF_H->full; n++) {
         u32 key = nf_q[nf_qt % NF_QN];
@@ -287,12 +294,11 @@ static u32 nf_job(u32 a0, u32 a1, u32 a2, u32 a3)
             u32 cp = key & NF_CPMASK, sb = key >> 21, size = sb >> 1, bold = sb & 1; glyph g;
             if (!nf_has(cp)) { e->g.w = 0; e->g.adv16 = 0; e->g.off = NF_MISS; }
             else {
-                u16 c16 = (u16)cp; int out[4] = {0, 0, 0, 0};
-                ((nf_f6)(NF_MEASURE | 1))(h, (u32)&c16, 1, (u32)out, 0, NF_MEAS_BUF);
                 int bold256 = bold ? (int)size * 256 / 28 : 0;
-                nf_outline(h, c16, (int)size);
+                int adv = nf_outline(h, (u16)cp, (int)size);
+                if (adv < 0 || adv > 0xfff0) { e->g.w = 0; e->g.adv16 = 0; e->g.off = NF_MISS; nf_qt++; continue; }
                 if (nf_raster(&g, bold256) < 0) { NF_H->full = 1; break; }
-                g.adv16 = (u16)((out[2] * (int)size * 16 + 128) / 256 + bold256 / 16);
+                g.adv16 = (u16)(adv + bold256 / 16);
                 e->g.bx = g.bx; e->g.by = g.by; e->g.w = g.w; e->g.h = g.h; e->g.adv16 = g.adv16;
                 e->g.off = g.off;                                /* last: the NOVA task draws from here on */
                 nf_glyphs++;
@@ -327,7 +333,8 @@ static int nf_slot(const font *f)                          /* -1 = not a text fo
 }
 static void nf_kick(void)
 {
-    if (nf_busy || p_recording()) return;
+    extern int menu_is_open(void);
+    if (nf_busy || p_recording() || !menu_is_open()) return;      /* fetch only while NOVA's menu is open */
     if (nf_base16 && nf_qt == nf_qh) return;
     nf_busy = 1;
     if (p_ui_call((u32)nf_job | 1, 0, 0, 0, 0) < 0) nf_busy = 0;
