@@ -323,8 +323,9 @@ static int nf_slot(const font *f)                          /* -1 = not a text fo
 {
     for (int i = 0; i < NF_NF; i++) if (NF_FONTS[i] == f) {
         if (!nf_sb[i] && nf_cap16) {                           /* camera size whose cap height matches the built-in font's 'H' */
-            int gi = find(f, 'H'); if (gi < 0) return -1;
-            int cap = f->g[gi].h, size = (cap * 16000 * NF_SCALE + nf_cap16 * 50) / (nf_cap16 * 100);
+            const font *m = f == &F_XS ? &F_SM : f;            /* 22 Dec: floor = F_SM's size (camera text under it was unreadable) */
+            int gi = find(m, 'H'); if (gi < 0) return -1;
+            int cap = m->g[gi].h, size = (cap * 16000 * NF_SCALE + nf_cap16 * 50) / (nf_cap16 * 100);
             if (size < 6) size = 6; if (size > 120) size = 120;
             nf_sb[i] = (u8)(size * 2 + (f == &F_MDB || f == &F_BOLD));
         }
@@ -334,8 +335,7 @@ static int nf_slot(const font *f)                          /* -1 = not a text fo
 }
 static void nf_kick(void)
 {
-    extern int menu_is_open(void);
-    if (nf_busy || p_recording() || !menu_is_open()) return;      /* fetch only while NOVA's menu is open */
+    if (nf_busy || p_recording()) return;                      /* 22 Dec: live view too (HUD), never while recording */
     if (nf_base16 && nf_qt == nf_qh) return;
     nf_busy = 1;
     if (p_ui_call((u32)nf_job | 1, 0, 0, 0, 0) < 0) nf_busy = 0;
