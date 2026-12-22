@@ -371,7 +371,7 @@ static void dim_update(void)
     u32 irq; hud_lock(&irq); int n = 0; u32 col = A[cfg.guide_dim > 5 ? 5 : cfg.guide_dim < 0 ? 0 : cfg.guide_dim];
     for (int i = 0; i < NDIM; i++) if (e_dim[i]) e_dim[i]->want = 0;
 #ifdef NOVA_G80
-    if (nat_hooked == 1 && !nat_own) {                                               /* 19 Dec: drawn by the camera's GUI pass, under its icons */
+    if (nat_hooked == 1) {                                               /* 19 Dec: drawn by the camera's GUI pass, under its icons */
         nat_map_stale(); nat_dn = 0; __asm volatile("dmb ish" ::: "memory");
         u32 m = col >= 255u ? 0x000100ffu : col;                         /* the camera drops the marker green on a see-through */
         nat_drgba = m; hud_set_dim_mark(m);                              /* colour (19 Dec: wrote 00000066 for 00010066) */
@@ -380,7 +380,14 @@ static void dim_update(void)
         if (kind == 1) { NAT_D(fx0, fy0, fx1, a) NAT_D(fx0, b + 2, fx1, fy1) }
         else if (kind == 2) { NAT_D(fx0, fy0, a, fy1) NAT_D(b + 2, fy0, fx1, fy1) }
         #undef NAT_D
-        __asm volatile("dmb ish" ::: "memory"); nat_dn = col ? k : 0; kind = 0; nat_redraw = 1;
+        __asm volatile("dmb ish" ::: "memory"); nat_dn = col ? k : 0; kind = 0;
+        if (!nat_own) nat_redraw = 1;
+        /* 22 Dec, later (owner photos: whole tiles missing next to the tag column and the camera's icons): on the camera's
+         * slimmed recording screen (nat_own) NOVA fills the same rectangles with the same word, under everything (hud.c
+         * hud_set_fill); the list and the map stay, so the readouts treat it as the camera's band. No tiles any more. */
+        { short f[8][4]; int nf = nat_own && col ? k : 0;
+          for (int i = 0; i < nf; i++) { f[i][0] = (short)(d[i][2] * 2); f[i][1] = (short)(d[i][0] * 2); f[i][2] = (short)(d[i][3] * 2); f[i][3] = (short)(d[i][1] * 2); }
+          hud_set_fill(f, nf, m, !nat_own); }
     }
 #endif
 #ifdef NOVA_G80
@@ -450,7 +457,11 @@ int ovl_init(void)
 }
 int ovl_refused(void) { return refused; }
 #ifdef NOVA_G80
-void ovl_band_claim(void) { if (e_col && e_col->want) col_claims++; if (e_col) { if (e_col->want) hud_show_sync(e_col, 0); col_rows = -1; }
+/* 22 Dec 2026 (owner videos: the tag column blinks about four times while the camera starts). Every user of the band buffer
+ * (p_scratch: the background .cube converter, one file a loop after power-on; LUT loads; the card keeper) took the column
+ * off the screen for as long as it worked, and the next tick put it back. Now the column is lent out instead (hud_lend):
+ * what is on screen stays, the compositor reads no sprite pixel meanwhile, and the next tick redraws the sprite. */
+void ovl_band_claim(void) { if (e_col && e_col->want) { col_claims++; hud_lend(e_col); }
                             if (e_ist) { if (e_ist->want) hud_show_sync(e_ist, 0); hud_invalidate(e_ist); ist_on = -1; } }
 #else
 void ovl_band_claim(void) {}                /* slim: no element borrows the band buffer any more */
@@ -532,6 +543,11 @@ void ovl_tick(u32 now)
             for (int k = 1; k <= 3; k++) { int p = b0 + w * k / 4; if ((vt ? hud_peek(a, p) : hud_peek(p, a)) == nat_rgba) seen = 1; }
             if (seen) wd_try = 0;
             else if (wd_try < 3 && now - wd_rep >= 3000u) { wd_try++; wd_rep = now; wd_calls = nat_calls; wd_chk = now + 1000u; if (!wd_chk) wd_chk = 1; nat_redraw = 1; } }
+        /* 22 Dec, later: NOVA's own darkening is written by the swap hook only (hud_set_fill). Should the camera not swap
+         * for 1.5 s on its slimmed screen, one repaint brings a swap (at most 3 in a row) */
+        { static u32 fp_t; static int fp_try;
+          if (!nat_own || !hud_fill_pending() || menu_is_open() || hud_hidden_reason()) { fp_t = now; fp_try = 0; }
+          else if (now - fp_t >= 1500u && fp_try < 3) { fp_try++; fp_t = now; nat_redraw = 1; } }
     }
     if (nat_redraw && !menu_is_open()) { nat_redraw = 0;                 /* the GUI pass draws guides only on a full repaint: ask for one */
         p_ui_call(0x001f67fcu | 1u, 0, 0, 0, 0); }   /* FW_REDRAW (G80), queued on the UI task */

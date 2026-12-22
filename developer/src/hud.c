@@ -148,8 +148,16 @@ static void ev_put(u32 fb, int x, int y, int w, const u32 *d)            /* LCD 
  *  - while it is on the scan-out nothing is judged, written or placed (g80_standby);
  *  - the column never draws over a foreign pixel (no leftover rules; one exception: the 4:3 frame line, LN_X below), and
  *    gives way (hide, block, move) only to pixels that stay COL_HOLD_MS in presented frames (col_soft); until then it is
- *    just not drawn into that frame. */
+ *    just not drawn into that frame.
+ * 22 Dec, later (owner videos, 120 fps: after power-on the EV/ISO readout showed for single frames only, about every 0.25 s
+ * or a multiple of it, for 5 s after the camera's date line had left; then steady). The same fault, in the chip: at every
+ * frame-begin swap it was judged against the standby buffer, which still held the start-up screen (the date line reaches
+ * into the readout's rows), gave way for 250 ms and was erased from the picture buffer at the present swap; when the 250 ms
+ * were over NOVA's task drew it again, for one frame. The chip (IS_MIR) now gets the first two rules of the column: mirrored
+ * at the frame-begin swap, nothing judged or written while the standby buffer is on the scan-out. It still gives way at once
+ * to a foreign pixel in a presented frame (no hold). */
 #define IS_COL(e) ((e)->id == HUD_ID_LEFT && (e)->slot == HUD_SLOT_CHIP)
+#define IS_MIR(e) (IS_COL(e) || (e)->id == HUD_ID_CHIP)
 #define COL_HOLD_MS 300u
 static volatile u32 g80_site, g80_inframe, g80_frame_t;
 void hud_swap_site(int begin) { g80_site = begin ? 1u : 0u; }
@@ -365,7 +373,7 @@ static int owner(hud_elem *e, u32 fb, int b, int x, int y, int w, int h)
     if (e->bunk[b] && e->bw[b] && e->bx[b] == x && e->by[b] == y && e->bw[b] == w && e->bh[b] == h) return OWN_OURS;
     if (e->bw[b] && e->bx[b] == x && e->by[b] == y && e->bw[b] == w && e->bh[b] == h && e->bhash[b] == hs) return OWN_OURS;
 #ifdef NOVA_G80
-    if ((((under_mark || dim_mark) && !e->under && !e->dimk) || IS_COL(e)) && w == e->w && h == e->h && only_ours(e, fb, x, y, w, h)) return OWN_OURS;
+    if (!e->lent && (((under_mark || dim_mark) && !e->under && !e->dimk) || IS_COL(e)) && w == e->w && h == e->h && only_ours(e, fb, x, y, w, h)) return OWN_OURS;
 #endif
     return OWN_NATIVE;
 }
@@ -456,10 +464,12 @@ static void under_in(hud_elem *e, u32 fb, int b, int show)
         int y = e->y + r; u32 *d = evf ? ev_get(fb, e->x, y, e->w) : (u32 *)(fb + (u32)y * OSD_STRIDE + (u32)e->x * 4); int ch = 0;
         if (!evf) DC_CLEAN_INV(d, (u32)e->w * 4);
         for (int i = 0; i < e->w; i++) {
-            u32 v = d[i]; if ((v & 255u) >= 16u && v != m && v != old) continue;   /* native or another element: it stays on top.
+            u32 v = d[i]; int dm = dim_mark && v == dim_mark;             /* 22 Dec: the darkening: a line pixel goes over it, a
+                                           transparent sprite pixel leaves it */
+            if ((v & 255u) >= 16u && v != m && v != old && !dm) continue;   /* native or another element: it stays on top.
                                            (Almost) transparent pixels count as empty: in the clean DISP view the camera leaves
                                            invisible words where its exposure row was (seen 18 Dec: gaps in the bottom line) */
-            u32 nv = s[r * e->w + i] ? m : 0; if (nv == v) continue;
+            u32 nv = s[r * e->w + i] ? m : 0; if (nv == v || (dm && !nv)) continue;
             int x = e->x + i, in = 0;
             for (int k = 0; k < nh; k++) if (x >= hx[k][0] && x < hx[k][2] && y >= hx[k][1] && y < hx[k][3]) { in = 1; break; }
             if (in && nv) continue;
@@ -541,8 +551,65 @@ static void compose_in(hud_elem *e, u32 fb, int b, u32 now)
     if (!any) e->bw[b] = 0;                                              /* fully transparent sprite: nothing of ours there */
 }
 
+#ifdef NOVA_G80
+/* 22 Dec 2026, later (owner photos: gaps in the darkening on the camera's slimmed recording screen). There the camera's GUI
+ * pass draws no darkening and NOVA drew its own as solid tiles: a tile gives way as a whole to a camera icon in its rect and
+ * to a NOVA readout next to it (behind), so whole tiles were missing around the tag column, the level gauge and the
+ * remaining time. Now NOVA does what the camera's pass does, with the same rectangles and the same OSD word (dim_mark): the
+ * word goes into every EMPTY pixel of the rectangles (alpha < 16, as under_in), nothing else is touched. Camera icons stay
+ * on top pixel-exact; NOVA's readouts treat the word as they do the camera's band (IS_MARK: free, kept where their sprite
+ * is transparent, put back on an erase through nat_bg), so nothing gives way to it.
+ * Cost (Smooth ISO must stay smooth): only in the swap hook (GUI task, IRQs on), never in NOVA's task with IRQs off. One
+ * read pass over the rectangles for each presented frame (the camera clears what it redraws); the standby buffer, which
+ * the camera does not draw in, four times a second (FILL_STBY_MS: should the camera repaint it after all, the darkening
+ * is back within that time). Off (n 0) in the camera's own mode: no cost at all. */
+#define FILL_STBY_MS 250u
+#define FILL_MAX 8
+static short fl_r[FILL_MAX][4], fl_or[FILL_MAX][4];                      /* LCD px {x0, y0, x1, y1}; the list before (to clear) */
+static int fl_n, fl_on; static u32 fl_w, fl_ow;
+static u8 fl_clr[2], fl_done[2]; static u32 fl_t[2];
+/* NOVA task: a fill is set and a buffer has not had it yet (no swap came since) */
+int hud_fill_pending(void) { return fl_n && !(fl_done[0] && fl_done[1]); }
+void hud_set_fill(short (*r)[4], int n, u32 word, int keep)              /* the caller holds hud_lock */
+{
+    if (n > FILL_MAX) n = FILL_MAX; if (!word || n < 0) n = 0;
+    int same = n == fl_n && (!n || word == fl_w);
+    for (int i = 0; same && i < n; i++) for (int j = 0; j < 4; j++) if (r[i][j] != fl_r[i][j]) same = 0;
+    if (same) return;
+    if (fl_n && !keep) { for (int i = 0; i < fl_n; i++) for (int j = 0; j < 4; j++) fl_or[i][j] = fl_r[i][j];
+        fl_on = fl_n; fl_ow = fl_w; fl_clr[0] = fl_clr[1] = 1; }
+    for (int i = 0; i < n; i++) for (int j = 0; j < 4; j++) fl_r[i][j] = r[i][j];
+    fl_n = n; fl_w = word; fl_done[0] = fl_done[1] = 0;
+}
+/* clear 0: word w into the empty pixels of the rects; 1: the pixels that hold w become empty */
+static void fill_pass(u32 fb, short (*r)[4], int n, u32 w, int clear)
+{
+    int W = evf ? 1024 : SCR_W, H = evf ? 768 : SCR_H;
+    for (int k = 0; k < n; k++) {
+        int X0 = EX(r[k][0]), Y0 = EY(r[k][1]), X1 = EX(r[k][2]), Y1 = EY(r[k][3]);
+        if (X0 < 0) X0 = 0; if (Y0 < 0) Y0 = 0; if (X1 > W) X1 = W; if (Y1 > H) Y1 = H;
+        if (X1 <= X0) continue;
+        u32 nx = (u32)(X1 - X0);
+        for (int y = Y0; y < Y1; y++) {
+            u32 *d = (u32 *)(fb + (u32)y * OSD_STRIDE) + X0; int ch = 0;
+            DC_CLEAN_INV(d, nx * 4);
+            if (clear) { for (u32 i = 0; i < nx; i++) if (d[i] == w) { d[i] = 0; ch = 1; } }
+            else for (u32 i = 0; i < nx; i++) { u32 v = d[i]; if ((v & 255u) < 16u && v != w) { d[i] = w; ch = 1; } }
+            if (ch) dcache_clean(d, nx * 4);
+        }
+    }
+}
+void hud_lend(hud_elem *e)
+{
+    if (!e || e->lent) return;                                           /* lent already (a menu frame after a menu frame) */
+    u32 irq; hud_lock(&irq); e->lent = 1; e->dirty = 1; hud_unlock(irq);
+}
+#endif
 static int any_shown(int b)
 {
+#ifdef NOVA_G80
+    if (fl_n || fl_clr[b]) return 1;
+#endif
     for (int i = 0; i < n_elem; i++) if (E[i].want || E[i].bw[b] || E[i].bw[b ^ 1]) return 1;
     return 0;
 }
@@ -576,12 +643,17 @@ void hud_swap_begin(u32 fb)
     for (int i = 0; i < n_elem; i++) {
         hud_elem *e = &E[i];
 #ifdef NOVA_G80
-        if (begin && IS_COL(e)) { col_mirror(e, fb, b); continue; }
-        if (e == spr_busy && !hide) { EVT(0); continue; }                /* its sprite is half drawn: this buffer keeps what it has (hidden: erased as ever) */
+        if (begin && IS_MIR(e)) { col_mirror(e, fb, b); continue; }
+        if ((e == spr_busy || e->lent) && !hide) { EVT(0); continue; }  /* its sprite is half drawn / lent out: this buffer keeps what it has (hidden: erased as ever) */
 #endif
         if (hide) { if (e->bw[b]) erase_in(e, fb, b); continue; }
         compose_in(e, fb, b, now);
     }
+#ifdef NOVA_G80
+    if (fl_clr[b]) { fl_clr[b] = 0; fill_pass(fb, fl_or, fl_on, fl_ow, 1); }
+    if (hide) fl_done[0] = fl_done[1] = 0;                               /* another screen: the camera repaints both buffers */
+    else if (fl_n && (!begin || !fl_done[b] || (u32)(now - fl_t[b]) >= FILL_STBY_MS)) { fill_pass(fb, fl_r, fl_n, fl_w, 0); fl_done[b] = 1; fl_t[b] = now; }
+#endif
     DSB();
     if (hide) ST.skipped_hidden++; else ST.composed++;
     ST.hook_us_last = (p_ticks() - t0) * 1000u;
@@ -632,7 +704,7 @@ static void task_write(hud_elem *e, u32 now)
     if ((p_peek32(SHADOW_D) & ~0x10000000u) != fb) { ST.front_mismatch++; return; }   /* scan-out is not where we think: write nothing */
     int b = bufidx(fb);
 #ifdef NOVA_G80
-    if (IS_COL(e) && g80_standby()) return;                              /* the standby buffer is shown: the present swap composes */
+    if (IS_MIR(e) && g80_standby()) return;                              /* the standby buffer is shown: the present swap composes */
 #endif
     int show = e->want && e->placed && !hidden_reason_now() && (int)(now - e->yield_until) >= 0 NOT_BEHIND(e);
     u32 s0 = swaps;
@@ -654,6 +726,7 @@ static void task_write(hud_elem *e, u32 now)
     }
     if (!show) return;
 #ifdef NOVA_G80
+    if (e->lent) return;                                                 /* no sprite to read: the buffer keeps what it has */
     if (e->dimk) { u32 irq; if (!task_lock(&irq)) return;              /* one go under the lock: a cut dim would dim twice */
         if (swaps == s0 && osd_front() == fb) dim_in(e, fb, b);
         lock_rel(); irq_restore(irq); return; }
@@ -862,7 +935,7 @@ static int g80_px_free(hud_elem *self, u32 fb, int x, int y, int w, int h)
             /* our own chip where it stands now also counts as free in a buffer whose bookkeeping says otherwise (a write
              * cut by a swap): seen on the camera as "no spot" -> chip hidden -> found again -> shown, i.e. flashing */
             if (self->want && i >= self->x && i < self->x + self->w && r >= self->y && r < self->y + self->h) {
-                if (!IS_COL(self)) continue;
+                if (!IS_COL(self) || self->lent) continue;
                 u32 sv = self->spr[0][(r - self->y) * self->w + (i - self->x)];
                 if (pv == over_bg(sv, nat_bg(i, r)) || (ln && ln_own(pv, sv))) continue;   /* the column: as the draw step (only_ours) */
             }
@@ -1060,7 +1133,7 @@ void hud_tick(u32 now)
     int st = hud_style();
 #ifdef NOVA_G80
     { int ev = (st & HUD_ST_LVF) != 0;                                  /* LCD <-> EVF: the camera repaints; our bookkeeping is void */
-      if (ev != evf) { u32 irq; hud_lock(&irq); evf = ev; for (int i = 0; i < n_elem; i++) { E[i].bw[0] = E[i].bw[1] = 0; E[i].bunk[0] = E[i].bunk[1] = 0; } hud_unlock(irq); } }
+      if (ev != evf) { u32 irq; hud_lock(&irq); evf = ev; for (int i = 0; i < n_elem; i++) { E[i].bw[0] = E[i].bw[1] = 0; E[i].bunk[0] = E[i].bunk[1] = 0; } fl_done[0] = fl_done[1] = 0; hud_unlock(irq); } }
 #endif
     if (st != cur_style) { cur_style = st; hud_layout(); }
 #ifdef NOVA_G80
@@ -1077,6 +1150,7 @@ void hud_tick(u32 now)
             e->draw(e, e->spr[k], e->w, e->h, e->user);
             DMB(); e->pub = k; e->seq++; DMB(); e->dirty = 0;
 #ifdef NOVA_G80
+            e->lent = 0; DMB();                                          /* a lent sprite is whole again (hud_lend) */
             spr_busy = 0; DMB();                                         /* complete (and in OSD words) again */
 #endif
         }

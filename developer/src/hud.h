@@ -81,11 +81,23 @@ struct hud_elem {
     u32 under;                            /* 18 Dec: != 0 = drawn UNDER everything: sprite pixels go only where the OSD is
                                              empty (or already this mark), every frame; camera icons and NOVA readouts stay
                                              on top pixel-exact. Value = the mark colour (HUD_UNDER_MARK) the sprite uses */
+    volatile u32 lent;                    /* 22 Dec: 1 = the sprite memory is lent out (hud_lend): the compositor reads no
+                                             sprite pixel and leaves what the OSD buffers hold, until hud_tick has redrawn it */
 #endif
 };
 #ifdef NOVA_G80
 int hud_disp_mode(void);
 #define HUD_ID_LEFT 6                     /* 19 Dec: a chip-slot element with this id is placed top left, not centred */
+#define HUD_ID_CHIP 1                     /* 22 Dec: the chip (start-up chip, messages, EV/ISO readout) */
+void hud_lend(hud_elem *e);               /* NOVA task: e's sprite memory is about to be used for something else. When this
+                                             returns no swap reads the sprite any more; its pixels stay on screen as they are.
+                                             The next hud_tick redraws the sprite (e is marked dirty) and ends the loan */
+/* own darkening (the camera's GUI pass draws none on its slimmed recording screen): up to 8 LCD-pixel rects {x0, y0, x1, y1}
+ * (end exclusive) are filled with the OSD word `word` wherever the OSD is empty, at every swap, so camera icons and NOVA's
+ * readouts stay on top pixel-exact. n 0 = off. keep 1 = the pixels already written stay (the camera draws the same now),
+ * 0 = they are cleared. The caller holds hud_lock. */
+void hud_set_fill(short (*r)[4], int n, u32 word, int keep);
+int hud_fill_pending(void);              /* 1 = a fill is set and no swap has written it into both buffers yet */
 void hud_set_dim_mark(u32 m);
 void hud_set_under_mark(u32 m);           /* 19 Dec: OSD word of the guide lines the camera's GUI pass draws for NOVA */
 #define HUD_UNDER_MARK(c) (((c) & 0xfefefe00u) | 0x000100fdu)   /* a colour no native/NOVA pixel is likely to have exactly */
