@@ -53,6 +53,10 @@ static void rec_blend(const u8 *a, const u8 *b, int pct, u8 *out)      /* out = 
 int n_user_looks; static look user_looks[MAX_USER_LOOKS]; static char user_names[MAX_USER_LOOKS][17]; static short user_sat[MAX_USER_LOOKS];
 #ifdef NOVA_G80
 static u8 user_look_no[MAX_USER_LOOKS];          /* the file number nn of LOOKnn.GXL (card keeper: written back under it) */
+#ifdef NOVA_G80
+int lut_show_avail = 1;                          /* 22 Dec (owner): Live LUT list "Show": 0 All, 1 Available (NOVA.CFG lut_show) */
+static int lut_pack_here;                        /* a:\NOVALUTS.BIN on this card: the built-in pack LUTs can load */
+#endif
 int look_tag_style = 1;                          /* 21 Dec (agreed): HUD style, 0 Nova (pills), 1 Native-like (left tag column LOOK / LUT / GATE / SYNC, ovl.c); default Native-like (NOVA.CFG look_tag) */
 #endif
 const look *look_get(int i) { return i <= n_looks ? &looks[i - 1] : &user_looks[i - 1 - n_looks]; }
@@ -759,8 +763,15 @@ static void luts_scan(void)                       /* names and groups of every L
 }
 /* b21 (D.24): only the card part (.GX3 files and \LUTS\*.cube) again: cheap (16 opens + one directory listing); run at
  * start, when the card comes back and when NOVA's menu opens. Keeps the selected card LUT only if its name is unchanged. */
+#ifdef NOVA_G80
+static int pack_count(void);
+int feat_lut_avail(int i) { return i >= n_pack_luts || lut_pack_here; }   /* pack LUTs listed from an earlier card need its file */
+#endif
 static void luts_scan_card(void)
 {
+#ifdef NOVA_G80
+    lut_pack_here = pack_count() > 0;
+#endif
     n_luts = n_pack_luts + N_VLOG_LUTS; if (n_luts > MAXLUT) n_luts = MAXLUT;
     cube_cache_reset();                                                  /* b24: converted again in the background */
     first_gx3 = n_luts;
@@ -1450,7 +1461,7 @@ extern int og_uv; void og_uv_changed(void);
 /* settings that are not fields of cfg: {key, variable, min, max, default} */
 #ifdef NOVA_G80
 extern int sg_menu_on, sg_glide, sg_aspeed, sg_ec_rev, sg_ecrange, sg_ec_wheel, og_area, ss_flk, sh_ang, sh_ai;
-#define G80_EXTRA_ITEMS(X) X(og_area, og_area, 0, 2, 0) X(og_tag, og_tag_mode, 0, 3, 2) X(og_tags, og_tag_off, 0, 1, 0) X(look_tag, look_tag_style, 0, 1, 1) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_aspeed, sg_aspeed, 0, 3, 0) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2) X(smooth_ecwheel, sg_ec_wheel, 0, 2, 0) X(sscan_wheel, ss_flk, 0, 2, 0) X(shutter_ang, sh_ang, 0, 1, 0) X(shutter_angle, sh_ai, 0, 5, 3)
+#define G80_EXTRA_ITEMS(X) X(og_area, og_area, 0, 2, 0) X(og_tag, og_tag_mode, 0, 3, 2) X(og_tags, og_tag_off, 0, 1, 0) X(look_tag, look_tag_style, 0, 1, 1) X(smooth_iso, sg_menu_on, 0, 2, 0) X(smooth_glide, sg_glide, 0, 5, 2) X(smooth_aspeed, sg_aspeed, 0, 3, 0) X(smooth_ecdir, sg_ec_rev, 0, 1, 0) X(smooth_ecmax, sg_ecrange, 0, 4, 2) X(smooth_ecwheel, sg_ec_wheel, 0, 2, 0) X(sscan_wheel, ss_flk, 0, 2, 0) X(shutter_ang, sh_ang, 0, 1, 0) X(shutter_angle, sh_ai, 0, 5, 3) X(lut_show, lut_show_avail, 0, 1, 1)
 #else
 #define G80_EXTRA_ITEMS(X)
 #endif
