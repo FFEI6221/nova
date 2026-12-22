@@ -41,11 +41,32 @@ So character coverage is not a blocker: every script the camera's menus use is t
   why they showed no fonts. Live check, camera set to Japanese: `g80_ram_dump.py --probe 0x520ed00 8` (control:
   0x51dcd00): expect "FDL Font", 0x530ecff == font index, bytes equal to osdover[0x228fd0:].
 
+## Glyphs through the camera's own engine (22 Dec, emulated)
+
+The firmware's DynaComware DigiType engine (GX80 1.2 postboot1) was run under unicorn and its outlines captured: all
+nine fonts produce glyphs (Latin, Cyrillic, kana, Japanese kanji @0x228fd0, Chinese, Korean, Arabic, Thai, Devanagari).
+The byte-level glyph encoding itself is still not reversed. Outlines: 1000 units/em, y up, lines + quadratic curves,
+unhinted, overlapping pieces (fill non-zero). Main UI font is byte-identical on GX80 1.2 and G80 1.6. Rendered at
+20/24/32 px on the PC, Japanese is clean and readable at 20 px; the Latin outline is lighter than Barlow (whether the
+camera adds weight when drawing is unknown: compare with a camera screenshot).
+
+| Function | GX80 1.2 | G80 1.6 (byte-matched, not run) |
+|---|---|---|
+| text -> OpenVG path | 0x938c68 | 0x92dc70 |
+| measure | 0x936008 | 0x92b010 |
+| set style | 0x933d80 | 0x928d88 |
+| create font | 0x935542 | 0x92a54a |
+| per-glyph outline builder | 0x95f9ce (caller 0x94746e) | 0x9650de |
+| path builder (theme2 ENTRY_PATH) | 0x95d144 | 0x93b3d4 |
+| path-mode font handle | [0x3c0532c] | [0x3c0532c] |
+
+The harness and a Python decoder that drives it (`fdl_emu.py`, `fdl_decode.py`, `render.py`) were kept outside the
+repo (session scratchpad, 22 Dec); bring them in when option 2 work starts.
+
 ## Open before option 2 ("native font rendering") is real
 
-1. **Glyph decoding**: reverse the FDL glyph format from the firmware's own path builder (`orig_path`, GX80 1.2
-   0x95d144; G80 address not mapped yet), or run that function in an emulator and capture the outlines it hands to
-   `vgAppendPathData` (`FW_VG_APPEND`). Either is several days of work.
+1. **Glyph decoding**: works by running the camera's engine (above). On the camera NOVA would call the engine directly
+   (G80 addresses above, not yet run) or rasterize the captured outlines itself; a static decoder is optional.
 2. **Run-time location**: traced (see above); confirm once with the live probe on a camera set to Japanese.
 3. **Sharpness at HUD sizes** and **first-draw cost** (Smooth ISO stutter lesson): measure once glyphs decode.
 4. **Look**: replacing Barlow is a design decision (owner's call), possibly only for non-Latin languages.
