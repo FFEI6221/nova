@@ -40,6 +40,9 @@ So character coverage is not a blocker: every script the camera's menus use is t
 - **Live-confirmed 22 Dec** (owner's G80 1.6, camera language Japanese, service USB, read-only): "FDL Font" at
   0x520ed00; first 4096 bytes identical to osdover[0x228fd0:] (Chinese/Korean fonts: <250 matching bytes); cache byte
   0x530ecff = 1. Changing the camera language needed no reboot (font_load runs on the change).
+  Then switched to English (no reboot): the Japanese font stays in the buffer untouched (all 4864 bytes read from
+  0x520ed00 still equal osdover[0x228fd0:]); only the cache byte changed, 1 -> 0 (= no language font). The camera does
+  not clear the buffer. Not yet seen: the buffer after a cold boot in a Latin language.
 - Earlier live dumps (0x1d00000-0x2100000, 0x2100000-0x3400000, 0x3a00000-0x3e00000) never covered 0x520ed00: that is
   why they showed no fonts. Live check, camera set to Japanese: `g80_ram_dump.py --probe 0x520ed00 8` (control:
   0x51dcd00): expect "FDL Font", 0x530ecff == font index, bytes equal to osdover[0x228fd0:].
@@ -70,7 +73,7 @@ repo (session scratchpad, 22 Dec); bring them in when option 2 work starts.
 
 1. **Glyph decoding**: works by running the camera's engine (above). On the camera NOVA would call the engine directly
    (G80 addresses above, not yet run) or rasterize the captured outlines itself; a static decoder is optional.
-2. **Run-time location**: traced and live-confirmed (see above). Still to check: what the slot holds after switching back to a Latin language.
+2. **Run-time location**: traced and live-confirmed (see above). Still to check: the slot after a cold boot in a Latin language.
 3. **Sharpness at HUD sizes** and **first-draw cost** (Smooth ISO stutter lesson): measure once glyphs decode.
 4. **Look**: replacing Barlow is a design decision (owner's call), possibly only for non-Latin languages.
 
