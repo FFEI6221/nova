@@ -111,7 +111,6 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 | Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | **No visible effect** (14 Dec). Suspect: the G80 Photo Style tables hold more styles (Cinelike built in) |
 | Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
 | Auto level control off | Record a clip with loud then quiet sound; on = the quiet part stays quiet (no pumping) | not yet |
-| Exposure offset adjust (Min. shutter speed hidden 22 Dec; ISO Auto max. works) | Set a value and check the camera follows it | Fix built 22 Dec, see Roadmap. Was **not working** (14 Dec): the patches are written (read live) but the camera does not follow them. Also said "v1.2 only" once (worked after a power cycle). Next: find which G80 code reads the Auto ISO table |
 | Live LUT long-list scrolling | Taken from upstream PR #33, model-independent. Put more LUTs on the card than fit on one screen; scroll to the last one | not yet |
 | Screenshot | Test builds only; not in the normal build | — |
 
@@ -200,7 +199,6 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 |---|---|---|
 | Card keeper edge tests | Card pulled during a copy (must retry); write-locked card (fails cleanly); Keep NOVA then swap to a blank card; a target card that already has LUT01.GX3 keeps it; exFAT card (> 32 GB) folder create | 20 min test |
 | Untested rows | Auto level control off (test: 1 kHz tone file ALCTEST.WAV through the mic input, Zoom F3 line out), Live LUT scrolling (30 LUTs on the card) | camera tests |
-| Exposure offset adjust (fix built, d0617ef) | 22 Dec: no effect in P / Multi. Diagnostic build: the EC hook gets metering code 5 there, not 0-2, so no bias was applied. Fix: codes >= 3 map from the camera's Metering Mode (cfg+0x1e: 0 spot, 1 multi, 2 centre). Test build de847779 (out/eo2) awaits a photo test (tripod, Multi 0 vs +6, compare EXIF). Three temporary "Check:" rows on the page come out after the test | photo test, then 15 min |
 | Clean-view guide lag | Going into clean view, the frame guide / darkening take ~1 s to catch up. Owner 22 Dec: acceptable for now | later |
 
 **Done since 1.0.11, 22 Dec (not released)**
@@ -211,6 +209,7 @@ Agreed with the owner; order is a proposal. Estimates are coding time plus one c
 | Own LUT kept through Keep NOVA + Format | Camera-tested 22 Dec: LUT01.GX3 (COOL) byte-identical after the format, 10 cubes kept |
 | False colour (NOVA Fn action) | Camera-tested 22 Dec: works |
 | Min. shutter speed hidden on the G80 (d0617ef) | Owner 22 Dec: the camera has its own Min. Shtr Speed; NOVA's row is hidden and its value forced to 0 on the G80 |
+| Exposure offset adjust (d0617ef + this) | 22 Dec: the EC hook gets metering code 5 in P / Multi, not 0-2, so no offset was applied. Codes >= 3 now map from the camera's Metering Mode (cfg+0x1e: 0 spot, 1 multi, 2 centre). Camera-tested 22 Dec (de847779): Multi +6 took Bv 973 -> 717 (exactly 1 EV); photo 1/60 -> 1/40 at ISO 3200 (dim scene, at the Auto ISO ceiling, so 0.6 EV got through), JPEG mean 70 -> 96. Test rows removed; the page keeps Camera metering and Offset in use |
 
 The "Soon" table below lists the larger ports (camera menu theme, settings save / restore, native ISO display).
 

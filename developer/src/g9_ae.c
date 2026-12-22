@@ -75,7 +75,7 @@ static void g9_ae_ec_hook(u8 *out, i16 *bv, u32 ec, u32 cfg)
 #ifdef NOVA_G80
     g_diag.calls++;
     if (lv) {
-        g_diag.lv++; g_diag.code = out[0]; g_diag.set = ((const u8 *)cfg)[30]; g_diag.ec = (u8)ec;   /* cfg+0x1e: Metering Mode */
+        g_diag.lv++; g_diag.code = m;   /* metering row used (after the setting map) */ g_diag.set = ((const u8 *)cfg)[30]; g_diag.ec = (u8)ec;   /* cfg+0x1e: Metering Mode */
         g_diag.bias = m < 3 ? g_bias[m] : 0; g_diag.bv_in = in; g_diag.bv_out = *bv;
     }
 #endif
