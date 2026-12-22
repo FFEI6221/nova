@@ -255,8 +255,13 @@ static const char *inf_eo_now(item *it)
     return b;
 }
 #endif
+#ifdef NOVA_G80
+#define EO_HELP "Added to the metered exposure in multi metering (+ = brighter): photos and video in P / A / S, the live view shows it. Exposure compensation still adds on top"
+#else
+#define EO_HELP "Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top"
+#endif
 static item it_eo[] = {
- {"Multi metering", IT_INT, FL_EXP, IC_EXPOSURE, &cfg.g9_eo_multi, 0,0, -6,6,1,"/6 EV", g9p_ae_changed, 0, "Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top", 0},
+ {"Multi metering", IT_INT, FL_EXP, IC_EXPOSURE, &cfg.g9_eo_multi, 0,0, -6,6,1,"/6 EV", g9p_ae_changed, 0, EO_HELP, 0},
  {"Centre weighted", IT_INT, FL_EXP, IC_EXPOSURE, &cfg.g9_eo_centre, 0,0, -6,6,1,"/6 EV", g9p_ae_changed, 0, "Offset for centre-weighted metering", 0},
  {"Spot", IT_INT, FL_EXP, IC_EXPOSURE, &cfg.g9_eo_spot, 0,0, -6,6,1,"/6 EV", g9p_ae_changed, 0, "Offset for spot metering", 0},
 #ifdef NOVA_G80

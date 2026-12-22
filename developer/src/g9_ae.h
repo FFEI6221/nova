@@ -34,4 +34,5 @@ typedef struct {
                                  (1 multi, 2 centre, 0 spot), EC index (15 = 0 EV); on: the hook is installed now */
 } g9_ae_diag;
 void g9_ae_get_diag(g9_ae_diag *d);
+int  g9_ae_expo_tag(char *p);             /* EXPO row text ("+1/3 EV"); 0 none, 1 acting, 2 hollow (M) */
 #endif

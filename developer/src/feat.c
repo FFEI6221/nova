@@ -1297,12 +1297,13 @@ static void chip_alpha(int w, int h, int a)               /* fade: scale the alp
 void feat_draw_tag(int x, int y, int w, int h, const char *t, int hollow);
 void feat_draw_tags(int w, const char *b, int hol)
 {
-    static const char *const tg[5] = { "LOOK", "LUT", "GATE", "SYNC", "ANGL" };   /* hol bit 4: the SYNC row shows a shutter angle */
-    int tw = 0, y = 2; for (int r = 0; r < 5; r++) { int a = g_text_w(&F_SM, tg[r]); if (a > tw) tw = a; } tw += 12;
-    for (int r = 0; r < 4 && *b; r++) {
+    static const char *const tg[6] = { "LOOK", "LUT", "GATE", "SYNC", "ANGL", "EXPO" };   /* hol bit 4: the SYNC row shows a shutter angle;
+                                                                                        row 4 EXPO, hollow = bit 5 (22 Dec) */
+    int tw = 0, y = 2; for (int r = 0; r < 6; r++) { int a = g_text_w(&F_SM, tg[r]); if (a > tw) tw = a; } tw += 12;
+    for (int r = 0; r < 5 && *b; r++) {
         char nm[64]; int n = 0; while (*b && *b != '\x01') { if (n < 63) nm[n++] = *b; b++; } nm[n] = 0; if (*b) b++;
         if (!n) continue;
-        feat_draw_tag(0, y, tw, 20, tg[r == 3 && (hol & 16) ? 4 : r], (hol >> r) & 1);
+        feat_draw_tag(0, y, tw, 20, tg[r == 4 ? 5 : r == 3 && (hol & 16) ? 4 : r], r == 4 ? (hol >> 5) & 1 : (hol >> r) & 1);
         for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) if (dx || dy) g_textb_fit(&F_MD, tw + 6 + dx, y + 17 + dy, nm, RGB(8, 8, 8), 0, w - tw - 8);
         g_textb_fit(&F_MD, tw + 6, y + 17, nm, RGB(245, 245, 245), 0, w - tw - 8); y += 24;
     }

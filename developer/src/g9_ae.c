@@ -40,6 +40,44 @@ static u16 g_tramp[4];                     /* displaced push/mov + b.w 0x130908 
  * Written in parts: kept out of the v1.2 address rewrite. */
 #define LV_RET    ((0x155e8u << 4) | 0x5u)       /* return address of the live-view call (thumb bit set) */
 static g9_ae_diag g_diag;
+/* 22 Dec 2026 (agreed with the owner: the live view shows the offset, and it applies to video). The hook above shifts only
+ * the stills Bv (0x1e0c60c): the live-view solver 0x29c5e2 takes the smoothed metered Bv 0x1e0c60a and never passes
+ * 0x154eec. The camera's own EC reaches the live view and movie exposure through 0x29a89c (EC index -> EV*256), called
+ * from four places in the per-frame AE task (block+8 = sl, 3 in movie modes; 1 / 2 = no EC, e.g. M):
+ *   0x29b22c  sl 0:  negative part, -3..0 EV, metering target 0x1e0c6cc (taken back out of the stills Bv at 0x29b37a)
+ *   0x29b23e  sl 3:  movie, capped at block+0x8e (+3 EV): the real movie exposure
+ *   0x29e866  r4 0:  positive part, 0..+3 EV, display gain 0x1e0c698 (live view only)
+ *   0x29e8a0  r4 3:  movie, what exceeds the cap as gain
+ * Each BL is pointed at ev_stub, which adds the offset of the camera's Metering Mode to the firmware's answer. Static
+ * analysis (fable, 22 Dec); camera test pending. */
+#include "gx80_state.h"
+#define EC_EV     ((0x29a89u << 4) | 0xcu)       /* s32 ec_ev(u32 idx): EV*256 */
+static const u32 ev_site[4] = { ((0x29b22u << 4) | 0xcu), ((0x29b23u << 4) | 0xeu), ((0x29e86u << 4) | 0x6u), ((0x29e8au << 4) | 0x0u) };
+static u8 ev_orig[4][4];
+static int g_ev;                                  /* the four BLs point at ev_stub */
+static i32 ev_stub(u32 idx)
+{
+    i32 v = ((i32 (*)(u32))(EC_EV | 1u))(idx);
+    int s = st_metering_raw();                    /* 1 multi, 2 centre, 0 spot */
+    int m = s == 1 ? 2 : s == 2 ? 1 : s == 0 ? 0 : 3;
+    return m < 3 ? v + g_bias[m] : v;
+}
+/* the EXPO row of the tag column (agreed 22 Dec): the offset of the camera's Metering Mode as "+1/3 EV" into p.
+ * 0 = no row (offset 0 or the hook not in), 1 = acting, 2 = hollow: set but M / Creative Video M (no auto exposure;
+ * Smooth ISO runs only there and meters itself) */
+int g9_ae_expo_tag(char *p)
+{
+    static const char *const fr[7] = { "", "1/6", "1/3", "1/2", "2/3", "5/6", "1" };
+    int s = st_metering_raw(), m = s == 1 ? 2 : s == 2 ? 1 : s == 0 ? 0 : 3, q;
+    p[0] = 0;
+    if (!g_hook || m > 2 || !g_bias[m]) return 0;
+    q = g_bias[m] * 3 / 128; if (q > 6) q = 6; if (q < -6) q = -6;
+    if (!q) return 0;
+    *p++ = q > 0 ? '+' : '-';
+    { const char *f = fr[q < 0 ? -q : q]; while (*f) *p++ = *f++; }
+    *p++ = ' '; *p++ = 'E'; *p++ = 'V'; *p = 0;
+    return st_mode() == ST_MODE_M ? 2 : 1;
+}
 void g9_ae_get_diag(g9_ae_diag *d) { *d = g_diag; d->on = (u8)(g_hook != 0); }
 #endif
 
@@ -127,6 +165,9 @@ int g9_ae_init(void)
 
 void g9_ae_remove(void)
 {
+#ifdef NOVA_G80
+    if (g_ev) { u32 i; for (i = 0; i < 4; i++) p_code_patch(ev_site[i], ev_orig[i], 4); g_ev = 0; }
+#endif
     if (g_hook) { p_code_patch(C_ECAPP, o_ecapp, 4); g_hook = 0; }   /* unhook first; tramp stays valid for a racing caller */
     g_bias[0] = g_bias[1] = g_bias[2] = 0;
     if (!g_on) return;
@@ -160,6 +201,14 @@ int g9_ae_apply(const g9_ae_cfg *c)
         if (enc_b(C_ECAPP, (u32)&g9_ae_ec_hook, 0, b)) { g_bias[0] = g_bias[1] = g_bias[2] = 0; return G9P_ERR_STATE; }
         p_code_patch(C_ECAPP, b, 4);
         g_hook = 1;
+#ifdef NOVA_G80
+        {   /* live view + movie: only when all four sites still hold BL 0x29a89c */
+            u32 k; int ok = 1;
+            for (k = 0; k < 4 && ok; k++) { if (enc_b(ev_site[k], EC_EV, 1, ev_orig[k]) || !same(ev_site[k], ev_orig[k], 4)) ok = 0; }
+            if (ok) { for (k = 0; k < 4; k++) { if (enc_b(ev_site[k], (u32)&ev_stub, 1, b)) break; p_code_patch(ev_site[k], b, 4); }
+                      if (k < 4) { while (k--) p_code_patch(ev_site[k], ev_orig[k], 4); } else g_ev = 1; }
+        }
+#endif
     }
     if (!c->minss_photo && !c->iso_lo_photo && !c->iso_hi_photo && !c->iso_hi_video) return 0;
     tv = c->minss_photo ? g9_ae_minss_tv(c->minss_photo) : 0x600;
