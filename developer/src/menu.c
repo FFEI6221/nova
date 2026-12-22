@@ -233,7 +233,7 @@ void menu_ask(item *it) { if (!g_open || !it) return; confirm = it; conf_focus =
 #endif
 void menu_open(void)
 {
-    if (s9_enabled && !s9_ret && !force_classic) { s9_open(); return; }   /* S9: the S9-style menu replaces this one */
+    if (s9_on() && !s9_ret && !force_classic) { s9_open(); return; }   /* S9: the S9-style menu replaces this one */
     g_open = 1; opened_at = now; picker = confirm = 0; adj = 0; compact = 0; tc.down = 0;
     sheet.x = sheet.v = 0; enter(0); home_spin.x = -Q16(1) / 4;
 }

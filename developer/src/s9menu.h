@@ -52,3 +52,12 @@ int  s9_state(void);                   /* focus | overlay << 4 | tab << 8 | sub 
 void s9_mymenu_add_key(u16 key);
 int s9_test_find(const char *label); int s9_test_find_nat(int item); int s9_test_force_state(int item, int st); int s9_test_label(char *b); int s9_test_value(char *b); int s9_test_misc(int what);
 #endif
+
+/* 22 Dec 2026: the S9 menu draws with its own Noto glyphs (no CJK / Vietnamese): while a camera-font-only language is
+ * loaded (G80: ja, zhs, zht, ko, vi = LANGS[20..]), Menu style S9 acts as NOVA (the camera keeps its own MENU) */
+#ifdef NOVA_G80
+int i18n_lang(void);
+#define s9_on() (s9_enabled && i18n_lang() < 20)
+#else
+#define s9_on() (s9_enabled)
+#endif

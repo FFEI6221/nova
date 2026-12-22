@@ -282,15 +282,15 @@ void key_after(u32 *ks)
      * camera's (the firmware never sees the press); not during a hand-over to a firmware screen (MENU/SET is its SET) */
     /* build 3: when the open combo is "Hold MENU", MENU is decided on release instead: short = S9 menu, held = NOVA's own
      * (M-Film) menu as before (0x80000001); with another combo key a MENU press opens the S9 menu at once */
-    if (s9_enabled && ck != K_MENU && !s9_native_active() && (raw & ~prev_raw & K_MENU)) { int app = st_ui_app();
+    if (s9_on() && ck != K_MENU && !s9_native_active() && (raw & ~prev_raw & K_MENU)) { int app = st_ui_app();
         if (app == 1) { S.open = 1; q_push(0x80000000u); wait_release = 1; prev_raw = raw; ks[0] = 0; ks[1] = 0; return; } }
     /* hold the combo key to open; a short press is replayed to the camera afterwards */
     if (raw & ck) {
         if (!combo_fired) { hold_scans++; ks[0] &= ~ck; ks[1] &= ~ck;
-            if (hold_scans >= HOLD_SCANS) { combo_fired = 1; hold_scans = 0; S.open = 1; q_push(s9_enabled && ck == K_MENU ? 0x80000001u : 0x80000000u); wait_release = 1; ks[0] = 0; ks[1] = 0; } }   /* S9: held MENU = NOVA's own menu */
+            if (hold_scans >= HOLD_SCANS) { combo_fired = 1; hold_scans = 0; S.open = 1; q_push(s9_on() && ck == K_MENU ? 0x80000001u : 0x80000000u); wait_release = 1; ks[0] = 0; ks[1] = 0; } }   /* S9: held MENU = NOVA's own menu */
         else { ks[0] &= ~ck; ks[1] &= ~ck; }
     } else {
-        if (hold_scans && !combo_fired && s9_enabled && ck == K_MENU && !s9_native_active() && st_ui_app() == 1) { hold_scans = 0; S.open = 1; q_push(0x80000000u); prev_raw = raw; return; }   /* S9: short MENU on the recording screen = S9 menu */
+        if (hold_scans && !combo_fired && s9_on() && ck == K_MENU && !s9_native_active() && st_ui_app() == 1) { hold_scans = 0; S.open = 1; q_push(0x80000000u); prev_raw = raw; return; }   /* S9: short MENU on the recording screen = S9 menu */
         if (hold_scans && !combo_fired) { replay_bits = ck; replay_scans = 8; }
         hold_scans = 0; combo_fired = 0;
     }
