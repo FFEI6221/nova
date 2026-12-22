@@ -148,11 +148,11 @@ Risks before the camera test:
   16 KiB chunks, 30.4 MB/s at 256 KiB.
 - **Recovery.** A freeze is RAM-only: battery pull. Pull the SD card to boot stock.
 
-## Roadmap (20 Dec 2026, after 1.0.10-g80-beta; updated 21 Dec)
+## Roadmap (20 Dec 2026, after 1.0.10-g80-beta; updated 22 Dec)
 
 Agreed with the owner; order is a proposal. Estimates are coding time plus one camera test.
 
-**Done since 1.0.10 (21 Dec, not released yet)**
+**Done since 1.0.10, released in 1.0.11-g80-beta (21 Dec)**
 
 | Item | State |
 |---|---|
