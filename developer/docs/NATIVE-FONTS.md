@@ -113,3 +113,20 @@ Conclusion: option 1 is not a workable route for Japanese on the G80; option 2 i
 
 Earlier plan (22 Dec, superseded by the measurement above): Japanese via the existing system, katakana plus a small kanji set in a NOVALANG.BIN block
 ("option 1"). The main UI font proves the camera itself writes Japanese menus with full kana.
+
+## On-camera proof (22 Dec 2026, G80 1.6, natfont.c, test build only)
+
+AF/AE on NOVA Home (NATFONT_TEST=1) builds four rows through the firmware's own mode-1 handle `[0x3c052ec]` under its
+font lock `[0x3bed0]` (sem take 0x312b8 / give 0x2fb3a), with the vgAppendPathData wrapper 0x93bd90 pointed at NOVA's
+hook for the length of the job (path argument 0: the engine's own scratch path, nothing created or destroyed).
+NOVA rasterises the edges itself (8 sub-rows, exact horizontal coverage, non-zero).
+
+| run | result |
+|---|---|
+| a0205af | all rows built (rc 0, 400 glyph appends, 0 forwarded, 2243 edges), but upside down: **the live engine gives y DOWN** (the unicorn run gave y up) |
+| d3d1a09 | correct: Latin, Cyrillic, Greek, kana clean; Barlow F_ROW shows `?` for the Cyrillic/Greek row in this build |
+
+Timings (camera, 26 px): outline capture 29 ms for 32 strings (< 1 ms per string); raster per frame for the
+4 rows 23/30 ms (typical/max) scanning all edges per sub-row, 12/19 ms with per-row active edges. Too slow to
+rasterise every frame for a full menu: production needs a glyph cache (rasterise once per code and size, blit after),
+held in the memory Barlow frees.
