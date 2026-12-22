@@ -344,7 +344,7 @@ static int nf_text16(const font *f, int x, int ytop, const char *s, u32 c, int t
 /* one pass over the HUD set (queues what is missing, up to the ring); 1 = all cached */
 static int nf_prewarm(void)
 {
-    static const char ascii[] = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\xc2\xb7\xc3\x97";
+    static const char ascii[] = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\xc2\xb7\xc3\x97\xe2\x80\xa6\xe2\x80\x93\xe2\x80\x99\xc2\xb0";   /* + · × … – ’ ° (fit ellipsis, ranges, units) */
     int ok = 1, sh = nf_shrink, hv = nf_heavy; nf_warming = 1;            /* a caller may be mid-draw with its own weight / size */
     ok &= nf_text16(&F_SM, 0, 0, ascii, 0, 0, 0) >= 0;                  /* first: the start-up chip, toasts, help */
     ok &= nf_text16(&F_EVS, 0, 0, "+-.0123456789", 0, 0, 0) >= 0;
