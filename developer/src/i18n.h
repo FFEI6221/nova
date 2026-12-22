@@ -13,3 +13,4 @@ int  i18n_lang(void);                    /* LANGS index in RAM (1 = English) */
 int  i18n_wanted(void);
 u32  i18n_generation(void);              /* changes whenever the language changes (caches of drawn text) */
 const char *i18n_lang_name(int i); int i18n_nlangs(void);
+int  i18n_block(u8 *hdr52, const void **blk, u32 *len);   /* G80 card keeper: the loaded language as a 1-language file; 0 = none */

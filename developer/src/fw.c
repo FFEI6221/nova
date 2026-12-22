@@ -414,6 +414,8 @@ int p_keeper_cleanup(void)                        /* a write stopped by a busy c
     fs_close(&kk_f); kk_open = 0; p_file_remove(kk_path); return 1;
 }
 int p_keeper_write(const char *path, const void *src, u32 len) { if (kk_begin(path)) return -1; return kk_end(kk_put(src, len) == 0, path); }
+int p_keeper_write2(const char *path, const void *a, u32 an, const void *b, u32 bn)   /* a header and a body (feat.c keeper_lang) */
+{ if (kk_begin(path)) return -1; return kk_end(kk_put(a, an) == 0 && kk_put(b, bn) == 0, path); }
 int p_keeper_nova(void)                           /* a:\NOVAG80.BIN from RAM: 0 ok, -2 image changed since start, -1 write failed */
 {
     if (!kk_img_h0 || kk_img_hash() != kk_img_h0) return -2;

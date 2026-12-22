@@ -100,7 +100,28 @@ static u8 *arena(u32 *len) { *len = sizeof sim_arena; return sim_arena; }
 static void arena_done(u32 size) { (void)size; }
 #endif
 static u32 rd32(const u8 *p) { return (u32)p[0] | (u32)p[1] << 8 | (u32)p[2] << 16 | (u32)p[3] << 24; }
-static void unload(void) { nents = 0; ents = 0; pool = 0; for (int i = 0; i < I18N_NFONTS; i++) packs[i].n = 0; loaded = 1; gen_no++; }
+#if defined(__arm__) && defined(NOVA_G80)
+static u32 blk_n, blk_h;                                /* the loaded block's size and FNV-1a (i18n_block: still intact?) */
+static u32 blk_fnv(const u8 *p, u32 n) { u32 h = 0x811c9dc5u; while (n--) h = (h ^ *p++) * 0x01000193u; return h; }
+/* card keeper (22 Dec 2026): the language in RAM as a one-language NOVALANG.BIN for a card NOVA fills by itself. Header =
+ * 'NLNG' v1, 1 entry (code, offset 52, size, native name); body = the block exactly as read. 0 = English or not intact. */
+int i18n_block(u8 *hdr52, const void **blk, u32 *len)
+{
+    volatile u32 *t = (volatile u32 *)(G80_LANG_HI - 8); const u8 *A = (const u8 *)G80_LANG_LO;
+    if (loaded <= 1 || !blk_n || t[0] != G80_LANG_TAG || t[1] != blk_n || blk_fnv(A, blk_n) != blk_h) return 0;
+    for (int i = 0; i < 52; i++) hdr52[i] = 0;
+    hdr52[0] = 'N'; hdr52[1] = 'L'; hdr52[2] = 'N'; hdr52[3] = 'G'; hdr52[4] = 1; hdr52[6] = 1;
+    const char *c = LANGS[loaded].code, *nm = LANGS[loaded].name; hdr52[8] = (u8)c[0]; hdr52[9] = (u8)c[1];
+    hdr52[12] = 52; for (int k = 0; k < 4; k++) hdr52[16 + k] = (u8)(blk_n >> (8 * k));
+    for (int k = 0; k < 31 && nm[k]; k++) hdr52[20 + k] = (u8)nm[k];
+    *blk = A; *len = blk_n; return 1;
+}
+#define BLK_NOTE(n) (blk_n = (n), blk_h = (n) ? blk_fnv((const u8 *)G80_LANG_LO, (n)) : 0)
+#else
+#define BLK_NOTE(n) ((void)0)
+int i18n_block(u8 *hdr52, const void **blk, u32 *len) { (void)hdr52; (void)blk; (void)len; return 0; }
+#endif
+static void unload(void) { BLK_NOTE(0); nents = 0; ents = 0; pool = 0; for (int i = 0; i < I18N_NFONTS; i++) packs[i].n = 0; loaded = 1; gen_no++; }
 static int load(int li)                                 /* 0 = ok; English needs nothing */
 {
     unload(); if (li <= 1) return 0;
@@ -124,6 +145,7 @@ static int load(int li)                                 /* 0 = ok; English needs
         }
     }
     if (A && al) arena_done(wrote);          /* G80: the arena's tail back to 0xFF */
+    if (!r) BLK_NOTE(wrote);
     p_fclose(); i18n_stats[3] = al;
     if (r) i18n_stats[1]++; else i18n_stats[0]++;
     gen_no++; return r;

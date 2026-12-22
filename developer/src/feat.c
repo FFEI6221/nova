@@ -1564,6 +1564,7 @@ static void luts_rescan_all(void)
  * that record: the variant that was on), the Live LUT under its list name (NOVA.CFG's lutname finds it). Built-in V-Log
  * tables need no record; a Live LUT on base V-Log L (its table is composed with the lift) is not copied. */
 int p_keeper_nova(void); int p_keeper_loader(void); int p_keeper_write(const char *path, const void *src, u32 len);
+int p_keeper_write2(const char *path, const void *a, u32 an, const void *b, u32 bn);
 int p_card_has(const char *path); void p_keeper_init(void); int p_keeper_cleanup(void);
 int p_keeper_prep_begin(void); int p_keeper_prep_add(const char *path, int user); int p_keeper_prep_end(void);
 int p_keeper_prepared(void); int p_keeper_prepared_ok(void); int p_keeper_write_prepared(int *lost);
@@ -1658,6 +1659,12 @@ static int keeper_live_gx3(void)                 /* 1 written, 0 nothing to do, 
     base_store(dst + 3, kk_live.base);           /* the base goes with the new file name (NOVA.CFG lutbase.LUTnn.GX3) */
     return 1;
 }
+static void keeper_lang(void)                    /* 22 Dec: the language in RAM, if the card has no NOVALANG.BIN (option 1) */
+{
+    u8 h[52]; const void *b; u32 n;
+    if (p_card_has("a:\\NOVALANG.BIN") || !i18n_block(h, &b, &n)) return;
+    p_keeper_write2("a:\\NOVALANG.BIN", h, 52, b, n);
+}
 static void keeper_looks(void)                   /* the looks from the card (all in memory) back as a:\LOOKnn.GXL, the same files */
 {
     char path[24]; u8 b[64];
@@ -1734,6 +1741,7 @@ static void keeper_tick(int open)
                                                     (kept, or an interrupted update) stays */
         keeper_live_gx3();                       /* the Live LUT, a card LUT whose file is not on the card: as LUTnn.GX3 */
         keeper_looks();                          /* 21 Dec (owner): the looks, all in memory anyway */
+        keeper_lang();                           /* 22 Dec: the language in use, as a 1-language NOVALANG.BIN */
         cfg_write_now(); r = p_keeper_loader(); }  /* pack and settings: NOVA starts without them too */
     if (r == -3) return;
     if (r == 0) { kk_card = KC_CURRENT; kk_rescan = 1; }   /* the list follows the card's new pack (greyed films) */
