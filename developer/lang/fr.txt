@@ -2385,3 +2385,104 @@ i.Dynamic Range
 
 Card Format
 = Formater
+
+# 22 Dec 2026: remaining help lines and labels. Machine translation, marked "=?": review by a native speaker welcome.
+
+Auto save + reload
+=? Enreg. auto + recharger
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Enregistre les réglages de l'appareil dans ce fichier quand ils changent (jamais pendant l'enregistrement) et les charge au démarrage de NOVA
+
+restore default
+=? rétablir par défaut
+
+Foto
+=? Photo
+
+Personal.
+=? Personnel
+
+Mio menu
+=? Mon menu
+
+Add/Delete Info.
+=? Ajout/Suppr. info.
+
+Blinking Highlights
+=? Hautes lumières
+
+Burst Shot Setting
+=? Réglage rafale
+
+Card/File
+=? Carte/Fichier
+
+File Number Reset
+=? Réinit. num. fichier
+
+Firmware Version
+=? Version firmware
+
+Flash Setting
+=? Réglage du flash
+
+HDMI Connection
+=? Connexion HDMI
+
+ISO Sensitivity (photo)
+=? Sensibilité ISO (photo)
+
+Lens / Others
+=? Objectif / Autres
+
+Live Cropping
+=? Recadrage en direct
+
+Monitor / Display
+=? Écran / Affichage
+
+Monitor / Display (Photo)
+=? Écran / Affichage (Photo)
+
+Monitor / Display (Video)
+=? Écran / Affichage (Vidéo)
+
+Monitor Backlight
+=? Rétroéclairage écran
+
+Monitor Frame Rate
+=? Fréq. images écran
+
+Monitor Settings
+=? Réglages écran
+
+Photo Grid Line
+=? Grille de réf. photo
+
+Picture Mode in Rec.
+=? Mode image en enr.
+
+Picture Quality
+=? Qualité d'image
+
+Pinpoint AF Setting
+=? Réglage AF ponctuel
+
+Power Save Mode
+=? Mode économie
+
+Q.MENU Settings
+=? Réglages Q.MENU
+
+Rating
+=? Classement
+
+Save to Custom Mode
+=? Mém. mode personnalisé
+
+Time Zone
+=? Fuseau horaire
+
+Viewfinder Settings
+=? Réglages viseur

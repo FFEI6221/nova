@@ -2385,3 +2385,101 @@ i.Dynamic Range
 
 Card Format
 = Formato
+
+# 22 Dec 2026: remaining help lines and labels. Machine translation, marked "=?": review by a native speaker welcome.
+
+Auto save + reload
+=? Guardado auto + recarga
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Guarda los ajustes de la cámara en este archivo cuando cambian (nunca durante la grabación) y los carga al iniciar NOVA
+
+restore default
+=? restablecer predeterminado
+
+Personal.
+=? Personalizar
+
+Mio menu
+=? Mi menú
+
+Add/Delete Info.
+=? Añadir/Borrar info.
+
+Blinking Highlights
+=? Altas luces
+
+Burst Shot Setting
+=? Ajuste de ráfaga
+
+Card/File
+=? Tarjeta/Archivo
+
+File Number Reset
+=? Reinic. n.º archivo
+
+Firmware Version
+=? Versión de firmware
+
+Flash Setting
+=? Ajuste de flash
+
+HDMI Connection
+=? Conexión HDMI
+
+ISO Sensitivity (photo)
+=? Sensibilidad ISO (foto)
+
+Lens / Others
+=? Objetivo / Otros
+
+Live Cropping
+=? Recorte en directo
+
+Monitor / Display
+=? Monitor / Pantalla
+
+Monitor / Display (Photo)
+=? Monitor / Pantalla (Foto)
+
+Monitor / Display (Video)
+=? Monitor / Pantalla (Vídeo)
+
+Monitor Backlight
+=? Retroilum. monitor
+
+Monitor Frame Rate
+=? Vel. fotogramas monitor
+
+Monitor Settings
+=? Ajustes del monitor
+
+Photo Grid Line
+=? Línea de guía (foto)
+
+Picture Mode in Rec.
+=? Modo imagen en grab.
+
+Picture Quality
+=? Calidad de imagen
+
+Pinpoint AF Setting
+=? Ajuste AF de punto
+
+Power Save Mode
+=? Modo de ahorro
+
+Q.MENU Settings
+=? Ajustes de Q.MENU
+
+Rating
+=? Clasificación
+
+Save to Custom Mode
+=? Guardar modo personaliz.
+
+Time Zone
+=? Zona horaria
+
+Viewfinder Settings
+=? Ajustes del visor

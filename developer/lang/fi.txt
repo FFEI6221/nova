@@ -4,7 +4,7 @@
 # back to English. Build: python3 gen/mklang.py (writes out/NOVALANG.BIN).
 @code fi
 @name Suomi
-@status partial
+@status needs-review
 
 NOVA settings reset
 = NOVAn asetukset palautettu
@@ -1505,3 +1505,878 @@ i.Dynamic Range
 
 Card Format
 = Alusta
+
+# 22 Dec 2026: remaining help lines and labels. Machine translation, marked "=?": review by a native speaker welcome.
+
+The camera's own curve for the selected Photo Style.
+=? Kameran oma käyrä valitulle kuvatyylille.
+
+No NOVALUTS.BIN
+=? NOVALUTS.BIN puuttuu
+
+Tone curve and colour response, set SET to switch on or off
+=? Sävykäyrä ja värivaste, SET kytkee päälle tai pois
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+=? LOOKnn.GXL-tiedostot kortilta (tools/mklook.py)
+
+SET loads it into the camera's 9x9x9 colour table
+=? SET lataa sen kameran 9x9x9-väritaulukkoon
+
+Applied live to the viewfinder, photos and video
+=? Käytetään heti etsimeen, kuviin ja videoon
+
+S-curve around middle grey
+=? S-käyrä keskiharmaan ympärillä
+
+Open or deepen the dark tones
+=? Avaa tai syvennä tummia sävyjä
+
+Brighten or hold back the bright tones
+=? Kirkasta tai hillitse vaaleita sävyjä
+
+Overall brightness without moving black or white
+=? Kokonaiskirkkaus mustaa tai valkoista siirtämättä
+
+Raise the darkest output (matte look, video pedestal)
+=? Nosta tumminta tasoa (matta ilme, videon pedestal)
+
+Lower the brightest output
+=? Laske kirkkainta tasoa
+
+bar = saturation, number = hue
+=? palkki = kylläisyys, numero = sävy
+
+Rotates this colour band (units to be calibrated)
+=? Kääntää tätä värialuetta (yksiköt kalibroimatta)
+
+Saturation of this colour band only
+=? Vain tämän värialueen kylläisyys
+
+Skin tones live here
+=? Ihon sävyt ovat täällä
+
+Foliage
+=? Kasvillisuus
+
+Skies
+=? Taivaat
+
+Shift each band towards its neighbours
+=? Siirrä kutakin aluetta kohti naapureitaan
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Vain JPEG-kuvat (RAW koskematon), kameran Karkea mustavalko -raevaiheen kautta; tyyppi Lumix korvaa sen tuloksen NOVAn Lumix-rakeella. Kokeile ensin yksittäiskuvia: pitkät sarjat voivat ohittaa sen; Exif voi näyttää Karkea mustavalko
+
+Photo Styles
+=? Kuvatyylit
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+=? Laiteohjelmiston piilotetut tyylit 8 ja 9 kameran omaan valikkoon
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+=? Kameran L.Mustavalko saa Panasonicin L.Mustavalko D -käyrän; nimi pysyy L.Mustavalko
+
+Film stocks (3D LUT films), cinema and camera looks
+=? Filmit (3D-LUT-filmit), elokuva- ja kameralookit
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+=? 3D-LUT kameran omassa värivaiheessa: filmit, väärät värit
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+=? Filmi: sekoittaa 3D-LUTin neutraalista (0) täyteen filmiin (100). Muut lookit: kameran käyrästä lookiin
+
+Other scans of the same stock in the film LUT collection
+=? Saman filmin muut skannaukset filmi-LUT-kokoelmassa
+
+Film WB
+=? Filmin VT
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+=? Käytä kunkin filmin ominaista valkotasapainon siirtoa (lämpö / sävy) ennen LUTia, jottei AWB kumoa sitä
+
+WB warmth
+=? VT lämpö
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+=? Meripihka (+) tai sininen (-) valkotasapainon siirto ennen filmi-LUTia. Esikatselu (DISP.) säätää livenä
+
+WB tint
+=? VT sävy
+
+Green (+) or magenta (-) white balance shift before the film LUT
+=? Vihreä (+) tai magenta (-) valkotasapainon siirto ennen filmi-LUTia
+
+Contrast, shadows, highlights and levels on any style
+=? Kontrasti, varjot, kirkkaat sävyt ja tasot mille tahansa tyylille
+
+Saturation and hue for eight colour bands
+=? Kylläisyys ja sävy kahdeksalle värialueelle
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix: Panasonicin raetehoste NOVAn laskemana (hieno keskisävyjen rae, vain luma), lisää ~0.7-1.1 s per JPEG (arvio). Sarjat ja alle 1.5 s välein otetut kuvat saavat Karkean. Ei vielä kokeiltu kamerassa
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? Ei filmirae: vähemmän kohinanpoistoa, enemmän yksityiskohtia, joten kennon oma kohina näkyy (voimakkaampi suurella ISO:lla). Hienovarainen LCD:llä: arvioi tiedostosta
+
+Also apply the look's colour response, not only its tone
+=? Käytä myös lookin värivastetta, ei vain sävyä
+
+Write tone and saturation into every frame (image-engine hook)
+=? Kirjoita sävy ja kylläisyys jokaiseen ruutuun (kuvamoottorin koukku)
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? Luova video -tila: suljin 1/taajuus poistaa näyttöjen ja valojen raidat; kamera näyttää yhä oman Tv-arvonsa
+
+Patches the limit check in RAM; reverts at power cycle
+=? Muuttaa rajatarkistuksen RAM-muistissa; palautuu virran katkaisussa
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? Piilotetut kooderitilat (MP4). Tallentaa hyvin; leikkeet toistuvat tietokoneella, ei kamerassa. Palauta Kameran valikko ennen virran katkaisua
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? 4K-tilat ml. 4K 24p ja open gate: kooderin tavoite nostettu; vaatii V60+-kortin. Kokeellinen: voi pysäyttää tai estää tallennuksen (aseta silloin Kamera tai irrota akku). Kamera joka käynnistyksessä
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+=? Kuvan laatu 4K 24p + Kuvasuhde 4:3: 3328x2496 24p koko kennon korkeudelta (rajaus 1.11). Ei 4K-kuvan kanssa
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+=? Aseta ensin Kuvan laatu 4K 24p. 24.00p rajaus tai 23.98/24.00p täysi leveys (Kuvasuhde 16:9). Ei Open gaten / Piilotetun laadun kanssa
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? Vain koko kennon open gate: vaihtaa kennon värivaiheen violettiin unenomaiseen lookiin
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+=? 0.1 Hz:n askelin. Esikatselu (DISP.) ja käännä valitsinta säätääksesi kuvaa katsellen
+
+Fixed microphone gain: no pumping, but watch for clipping
+=? Kiinteä mikrofonin vahvistus: ei pumppausta, mutta varo leikkautumista
+
+Cinema and social-format frame lines over live view
+=? Elokuva- ja somemuotojen kehysviivat live-näkymän päällä
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+=? Tummentaa kuvasuhdekehyksen rajaaman alueen. Kameran tietojen päälle osuvat ruudut jättävät aukon
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+=? Kameran oma valotuksen korjaus toimii M:ssä (hyödyllinen Auto-ISO:n kanssa)
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? Auto seuraa kameran kieltä. Käännökset tulevat kortin NOVALANG.BIN-tiedostosta; ilman sitä NOVA on englanniksi
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+=? Lumix S9: lyhyt MENU-painallus avaa yhden S9-tyylisen valikon kameran asetuksille ja NOVAlle; MENU pohjassa avaa yhä tämän NOVA-valikon
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+=? Ohjenäppäimet S9-valikon alareunassa (pois = tarkka S9-rivien väli)
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+=? Keltainen kuten S9:n ohjekirjan kuvissa (oletus) tai oikean S9-näytön meripihka
+
+A short press keeps its normal camera function
+=? Lyhyt painallus säilyttää normaalin kameratoiminnon
+
+Shows the active look while shooting
+=? Näyttää käytössä olevan lookin kuvattaessa
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? Näyttää, että NOVA käynnistyy ja milloin se on valmis, katoaa sitten itsestään: merkki näytöllä ja / tai kameran merkkivalo
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+=? Oletuksena päällä: napauta riviä, vedä vierittääksesi, pyyhkäise vasemmasta reunasta takaisin. Pois: NOVAn valikot ohittavat napautukset (paneeli ei silti välity kameralle valikon ollessa auki)
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+=? Muotoilee kameran omat valikot uusien Lumix-runkojen tapaan; jokainen taso lisää yhden osan
+
+As on recent Lumix bodies
+=? Kuten uusissa Lumix-rungoissa
+
+Save the screen overlay to the card as a BMP
+=? Tallenna näytön peittokuva kortille BMP-tiedostona
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+=? Tallennetaan automaattisesti kortin NOVA.CFG-tiedostoon (pian muutoksen jälkeen, kun valikko on suljettu) ja luetaan käynnistyksessä
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+=? Kaikki NOVAn asetukset oletuksiin ja pois päältä; poistaa NOVA.CFG:n
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+=? Lähettää kameran kuvan USB:n kautta PC:n GX80 Webcam -sovellukseen
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+=? Lisää kameran HDMI-näyttötiedot verkkokameran kuvaan. Kokeellinen: voi pysäyttää lähetyksen muutaman sekunnin jälkeen. Ilman HUDia on vakaa tila
+
+Runs from the SD card, in RAM only. Battery out = gone.
+=? Toimii SD-kortilta, vain RAM-muistissa. Akku pois = poissa.
+
+Releases counted by the camera since it was made
+=? Kameran laskemat laukaisut valmistuksesta lähtien
+
+firmware bytes differ (v1.2 only)
+=? laiteohjelmiston tavut eroavat (vain v1.2)
+
+not possible now
+=? ei mahdollista nyt
+
+invalid combination
+=? virheellinen yhdistelmä
+
+card error
+=? korttivirhe
+
+no valid file
+=? ei kelvollista tiedostoa
+
+file from another camera / firmware
+=? tiedosto toisesta kamerasta / laiteohjelmistosta
+
+file length wrong
+=? väärä tiedoston pituus
+
+file damaged (CRC)
+=? tiedosto vioittunut (CRC)
+
+a value out of range
+=? arvo alueen ulkopuolella
+
+leave the C mode first
+=? poistu ensin C-tilasta
+
+check failed, rolled back
+=? tarkistus epäonnistui, palautettu
+
+Auto ISO: camera defaults (all bytes restored)
+=? Auto-ISO: kameran oletukset (kaikki tavut palautettu)
+
+Auto ISO: 
+=? Auto-ISO: 
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+=? Auto-ISO-rajat asetettu (kameran ISO-raja-asetus oltava Pois)
+
+Night mode: 
+=? Yötila: 
+
+Night mode: monitor + LVF
+=? Yötila: näyttö + LVF
+
+Night mode: monitor
+=? Yötila: näyttö
+
+Night mode: LVF
+=? Yötila: LVF
+
+NOVA Fn: Fn hook site differs
+=? NOVA Fn: Fn-koukun kohta eroaa
+
+NOVA Fn: that button is already used by NOVA
+=? NOVA Fn: NOVA käyttää jo tätä painiketta
+
+NOVA Fn: that button holds no camera function
+=? NOVA Fn: painikkeella ei ole kameratoimintoa
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+=? NOVA Fn käytössä (virran katkaisuun asti; kameran Fn-asetukset ennallaan)
+
+NOVA Fn: no button assigned
+=? NOVA Fn: painiketta ei määritetty
+
+Saved, not applied: change a row
+=? Tallennettu, ei käytössä: muuta riviä
+
+, operation lock ON
+=? , käyttölukitus PÄÄLLÄ
+
+Camera Fn settings stay as
+=? Kameran Fn-asetukset pysyvät
+
+they are; the button is back
+=? ennallaan; painike palaa
+
+at power-off or when Off.
+=? virran katkaisussa tai Pois-tilassa.
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+=? Lisätään mitattuun valotukseen monialuemittauksessa (+ = kirkkaampi); valotuksen korjaus lisätään vielä päälle
+
+Offset for centre-weighted metering
+=? Siirto keskustaa painottavalle mittaukselle
+
+Offset for spot metering
+=? Siirto pistemittaukselle
+
+Per metering mode, like newer Lumix cameras
+=? Mittaustavoittain, kuten uudemmissa Lumix-kameroissa
+
+Rear monitor: live view and camera info shown in red
+=? Takanäyttö: live-näkymä ja kameran tiedot punaisena
+
+Red brightness 1 (dim) .. 5 (full)
+=? Punaisen kirkkaus 1 (himmeä) .. 5 (täysi)
+
+Viewfinder in red (switches with the eye sensor by itself)
+=? Etsin punaisena (vaihtuu itsestään silmäsensorin mukaan)
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+=? Päällä: koko kuva punaisena kirkkautena (sininen ja vihreä näkyvät). Pois: vain punainen kanava
+
+Also as an Fn function (NOVA Fn)
+=? Myös Fn-toimintona (NOVA Fn)
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+=? Suurennuskerroin suurennuksen ollessa auki; kameran MF-apuarvo palaa, kun se suljetaan
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+=? Vaihto: painallus avaa, seuraava sulkee. Pito: auki niin kauan kuin painettuna (vain Fn1 / Fn2)
+
+Full screen or picture-in-picture
+=? Koko näyttö tai kuva kuvassa
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? Testaamaton: avaa suurennuksen AFS:ssä ilman puolipainallusta. Pidä pois ensimmäisissä testeissä
+
+Works in MF, or AFS with AF+MF on while AF is locked
+=? Toimii MF:ssä tai AFS:ssä, kun AF+MF on päällä ja AF lukittu
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+=? Kameran Fn-painike, joka suorittaa toiminnon A (ei NOVAn avaava)
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+=? Mitä painike tekee. Avaa NOVA = NOVA-valikko (S9-tyyli: sen NOVA-välilehti)
+
+A second button with its own function
+=? Toinen painike omalla toiminnollaan
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+=? Määritykset säilytetään NOVA.CFG:ssä; kameran asetuksiin ei kirjoiteta mitään
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+=? Pois (oletus): tämän sivun toiminnot asennetaan vasta, kun muutat jotakin niiden riveistä. Päällä: joka käynnistyksessä
+
+What the Operation lock function blocks; press the same Fn again to unlock
+=? Mitä Käyttölukitus estää; paina samaa Fn:ää uudelleen avataksesi
+
+Both dials and the dial press
+=? Molemmat valitsimet ja valitsimen painallus
+
+Allow the one-press WB and Photo Style functions during video recording
+=? Salli yhden painalluksen VT- ja kuvatyylitoiminnot videotallennuksen aikana
+
+Which camera Fn button runs which NOVA function
+=? Mikä kameran Fn-painike suorittaa minkin NOVA-toiminnon
+
+Saved 
+=? Tallennettu 
+
+Save failed: 
+=? Tallennus epäonnistui: 
+
+File: 
+=? Tiedosto: 
+
+File cleared
+=? Tiedosto tyhjennetty
+
+Delete failed: 
+=? Poisto epäonnistui: 
+
+Also save the custom-mode slots
+=? Tallenna myös omien tilojen paikat
+
+Auto save + reload
+=? Autom. tallennus + lataus
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Tallentaa kameran asetukset tähän tiedostoon niiden muuttuessa (ei koskaan tallennuksen aikana) ja lataa ne NOVAn käynnistyessä
+
+Reads the camera's settings (no change to the camera) and writes the file
+=? Lukee kameran asetukset (kameraa ei muuteta) ja kirjoittaa tiedoston
+
+Validates CRC, camera model, firmware and every value, without changing anything
+=? Tarkistaa CRC:n, kameramallin, laiteohjelmiston ja jokaisen arvon muuttamatta mitään
+
+Overwrites the file with an invalid header
+=? Korvaa tiedoston virheellisellä otsakkeella
+
+Result of the last action
+=? Viimeisimmän toiminnon tulos
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+=? Kuvausasetukset + kuvatyylirivit; ei koskaan kalibrointia, aluetta tai laskureita
+
+Fn: not possible in this mode
+=? Fn: ei mahdollista tässä tilassa
+
+Fn: refused
+=? Fn: hylätty
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+=? P / A -kuva Auto-ISO:lla: pisin suljinaika ennen ISO:n nousua (AUTO = kamera: 1/60, 1/f yli 60 mm). Kameran ISO-raja-asetus oltava Pois
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+=? Auto-ISO:n alaraja: pienin ISO, jota Auto-ISO käyttää kuville (kamera: 200; 100/125/160 = laajennettu matala ISO)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+=? Auto-ISO:n yläraja: suurin ISO kuville (kamera: 3200). Kameran ISO-raja-asetus oltava Pois, muuten se ohittaa tämän
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+=? Auto-ISO:n yläraja videolle (Luova video) (siirtää myös i.ISO-ylärajaa). Ei videon alarajaa: ei turvallisesti siirrettävissä
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+=? Mittaustavoittain, 1/6 EV:n askelin enintään +-1 EV, valotuksen korjauksen lisäksi
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+=? Suurentaa AF-alueen Fn-painalluksella (MF, tai AFS + AF+MF AF lukittuna). Määritä kohdassa Käyttöliittymä > NOVA Fn
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+=? Näyttö ja etsin punaisena, jotta silmät pysyvät pimeään tottuneina; erikseen näytölle ja LVF:lle
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+=? Aseta NOVA-toiminto (yhden painalluksen VT / tyyli, AF-suurennus, yötila, avaa NOVA ...) kameran Fn-painikkeelle
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+=? Kameran asetukset kortin tiedostoon (NOVACSnn.BIN) ja sen tarkistus
+
+Recording limits, hidden bitrates, audio
+=? Tallennusrajat, piilotetut bittinopeudet, ääni
+
+Exposure in M, Auto ISO, AF point scope
+=? Valotus M:ssä, Auto-ISO, AF-pisteen suurennus
+
+Frame guides and safe area
+=? Kuvasuhdekehykset ja turva-alue
+
+How NOVA looks, opens and behaves
+=? NOVAn ulkoasu, avaaminen ja toiminta
+
+Settings file, USB webcam, camera settings
+=? Asetustiedosto, USB-verkkokamera, kameran asetukset
+
+Version, firmware and this camera
+=? Versio, laiteohjelmisto ja tämä kamera
+
+Strength, tone and colour on top of the film
+=? Voimakkuus, sävy ja väri filmin päälle
+
+Formula
+=? Kaava
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+=? 0% = vain pohja (kameran tyyli tai pelkkä V-Log L), 100% = koko LUT
+
+Not available yet: still being researched
+=? Ei vielä käytettävissä: tutkitaan yhä
+
+restore default
+=? palauta oletus
+
+Base V-Log L: the LUT gets V-Log input
+=? Pohja V-Log L: LUT saa V-Log-syötteen
+
+Base camera style: on top of the Photo Style
+=? Pohja kameran tyyli: kuvatyylin päälle
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+=? Sisäiset LUTit ovat Rec.709-LUTeja: pohja kameran tyyli
+
+Film unloaded: camera style
+=? Filmi poistettu: kameran tyyli
+
+ to 
+=?  .. 
+
+ loaded
+=?  ladattu
+
+ films on the shelf
+=?  filmiä hyllyssä
+
+Off  ·  
+=? Pois  ·  
+
+ LUTs
+=?  LUTia
+
+Tap to load a film
+=? Lataa filmi napauttamalla
+
+BUILT-IN: CAMERA STYLE
+=? SISÄINEN: KAMERAN TYYLI
+
+Switch the 3D LUT stage off: the camera's own colour
+=? Kytke 3D-LUT-vaihe pois: kameran omat värit
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+=? V-Log L: NOVA asettaa V-Log L -käyrän ja syöttää LUTille V-Logia, kuten Lumixin reaaliaikaiset LUTit
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+=? Napauta ladataksesi kameran 9x9x9-väritaulukkoon, napauta uudelleen kytkeäksesi pois
+
+READING THE CARD…
+=? LUETAAN KORTTIA…
+
+Pack
+=? Paketti
+
+No film: the camera's own Photo Style
+=? Ei filmiä: kameran oma kuvatyyli
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+=? PYYHKÄISY: FILMIT  ·  YLÖS / ALAS: HYLLYT
+
+none: black and white
+=? ei mitään: mustavalkoinen
+
+CHART  ·  FROM ITS LUT
+=? KAAVIO  ·  SEN LUTISTA
+
+3D LUT "
+=? 3D-LUT "
+
+ variants in Fine-tune
+=?  muunnelmaa Hienosäädössä
+
+NOVA look "
+=? NOVA-look "
+
+"  ·  ‹ › previous / next film
+=? "  ·  ‹ › edellinen / seuraava filmi
+
+No film: whatever Photo Style the camera is set to
+=? Ei filmiä: kameraan asetettu kuvatyyli
+
+This cannot be undone.
+=? Tätä ei voi kumota.
+
+<  >  STEP   ·   SET  DONE
+=? <  >  ASKEL   ·   SET  VALMIS
+
+Foto
+=? Kuva
+
+Personal.
+=? Oma
+
+Mio menu
+=? Oma valikko
+
+Not available yet
+=? Ei vielä käytettävissä
+
+This item cannot be registered
+=? Tätä kohdetta ei voi lisätä
+
+My Menu is full (23 items)
+=? Oma valikko on täynnä (23 kohdetta)
+
+Nothing to sort
+=? Ei lajiteltavaa
+
+My Menu is empty
+=? Oma valikko on tyhjä
+
+Delete this menu item?
+=? Poistetaanko tämä valikon kohde?
+
+Delete all My Menu items?
+=? Poistetaanko kaikki Oman valikon kohteet?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+=? Filmit ja lookit hyllyssä:\nlataa yksi ja hienosäädä se
+
+Apply a 3D LUT in the camera's\nown colour stage
+=? Käytä 3D-LUTia kameran\nomassa värivaiheessa
+
+No menu registered
+=? Valikkoa ei lisätty
+
+No items
+=? Ei kohteita
+
+Look file from the card
+=? Look-tiedosto kortilta
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+=? Filmi-LUTia ei löydy: kopioi build-2 NOVALUTS.BIN kortille
+
+V-Log L base for the Live LUT
+=? V-Log L -pohja Live LUTille
+
+Tone tuner applied
+=? Sävysäädin käytössä
+
+Camera style restored
+=? Kameran tyyli palautettu
+
+Grain: firmware bytes differ, left off
+=? Rae: laiteohjelmiston tavut eroavat, jätetty pois
+
+Lumix grain: firmware bytes differ, Rough grain used
+=? Lumix-rae: laiteohjelmiston tavut eroavat, käytetään Karkeaa raetta
+
+Limit check not as expected: left alone
+=? Rajatarkistus ei odotetunlainen: jätetty ennalleen
+
+29:59 limit removed (takes effect at next recording)
+=? 29:59-raja poistettu (voimassa seuraavasta tallennuksesta)
+
+29:59 limit restored
+=? 29:59-raja palautettu
+
+firmware bytes differ: not applied
+=? laiteohjelmiston tavut eroavat: ei käytetty
+
+not while recording
+=? ei tallennuksen aikana
+
+needs Rec Format MP4
+=? vaatii Tallennusformaatti MP4
+
+leave 4K Photo drive mode first
+=? poistu ensin 4K-kuvan kuvaustavasta
+
+set the camera's Aspect Ratio to 4:3 first
+=? aseta ensin kameran Kuvasuhde 4:3:ksi
+
+set Rec Quality 4K 24p first
+=? aseta ensin Kuvan laatu 4K 24p
+
+switch 4K 24p off first
+=? kytke ensin 4K 24p pois
+
+Open gate 4:3 24.00p on: re-enter movie mode
+=? Open gate 4:3 24.00p päällä: palaa videotilaan uudelleen
+
+Open gate 4:3 23.98p on: re-enter movie mode
+=? Open gate 4:3 23.98p päällä: palaa videotilaan uudelleen
+
+4K 24.00p set: re-enter movie mode
+=? 4K 24.00p asetettu: palaa videotilaan uudelleen
+
+4K 23.98p full width set: re-enter movie mode
+=? 4K 23.98p täysi leveys asetettu: palaa videotilaan uudelleen
+
+4K 24.00p full width set: re-enter movie mode
+=? 4K 24.00p täysi leveys asetettu: palaa videotilaan uudelleen
+
+Hidden quality: switch 4K 24p off first
+=? Piilotettu laatu: kytke ensin 4K 24p pois
+
+Quality override needs Rec Format = MP4
+=? Laadun ohitus vaatii Tallennusformaatti = MP4
+
+Hidden quality: camera quality checks not as expected, not applied
+=? Piilotettu laatu: kameran laatutarkistukset eivät odotetunlaiset, ei käytetty
+
+Hidden quality selected (camera setter)
+=? Piilotettu laatu valittu (kameran asetin)
+
+Hidden quality: camera UI task not reachable
+=? Piilotettu laatu: kameran UI-tehtävää ei tavoiteta
+
+Camera quality restored
+=? Kameran laatu palautettu
+
+Exposure compensation in M: on (dial click as in P/A/S)
+=? Valotuksen korjaus M:ssä: päällä (valitsimen naksahdus kuten P/A/S)
+
+Exposure compensation in M: off
+=? Valotuksen korjaus M:ssä: pois
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+=? Synchro Scan toimii Luova video -tilassa (M tai S): käännä ensin tilanvalitsin
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+=? Synchro Scan: aseta Luovan videon valotustilaksi S tai M
+
+Synchro Scan: frequency out of range
+=? Synchro Scan: taajuus alueen ulkopuolella
+
+Synchro Scan on (Creative Video)
+=? Synchro Scan päällä (Luova video)
+
+USB webcam stopping
+=? USB-verkkokamera pysähtyy
+
+USB webcam is stopping
+=? USB-verkkokamera on pysähtymässä
+
+USB webcam: busy state
+=? USB-verkkokamera: varattu
+
+USB webcam: Wi-Fi live view is running
+=? USB-verkkokamera: Wi-Fi-live-näkymä on käynnissä
+
+USB webcam: firmware callbacks differ, not started
+=? USB-verkkokamera: laiteohjelmiston kutsut eroavat, ei käynnistetty
+
+USB webcam: no live-view capture (recording mode needed)
+=? USB-verkkokamera: ei live-näkymän kaappausta (tarvitaan kuvaustila)
+
+USB webcam: only in plain live view, not recording
+=? USB-verkkokamera: vain pelkässä live-näkymässä, ei tallennettaessa
+
+USB webcam: configuration refused
+=? USB-verkkokamera: määritys hylätty
+
+USB webcam on
+=? USB-verkkokamera päällä
+
+Running  
+=? Käynnissä  
+
+ frames
+=?  ruutua
+
+Stopping
+=? Pysähtyy
+
+Off  (error 
+=? Pois  (virhe 
+
+Auto level control on
+=? Automaattinen tasonsäätö päällä
+
+Could not read that LUT (file missing or not a 3D .cube)
+=? LUTia ei voitu lukea (tiedosto puuttuu tai ei ole 3D .cube)
+
+Image-engine hook site not as expected: live features off
+=? Kuvamoottorin koukun kohta ei odotetunlainen: live-toiminnot pois
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+=? Teemaa ei käytetty (THEME2UI.BIN / THEMEDCW.BIN puuttuu tai laiteohjelmisto eroaa)
+
+Camera theme on: open a camera menu to see it
+=? Kameran teema päällä: avaa kameran valikko nähdäksesi sen
+
+Cinelike D / V added to Photo Style (names not available)
+=? Cinelike D / V lisätty kuvatyyliin (nimet eivät saatavilla)
+
+Cinelike D / V added to Photo Style
+=? Cinelike D / V lisätty kuvatyyliin
+
+Photo Style menu back to stock
+=? Kuvatyylivalikko palautettu alkuperäiseksi
+
+Touch hook site not as expected
+=? Kosketuskoukun kohta ei odotetunlainen
+
+ +tone
+=?  +sävy
+
+Screenshot failed
+=? Kuvakaappaus epäonnistui
+
+Settings will be saved when the menu closes
+=? Asetukset tallennetaan, kun valikko suljetaan
+
+Not loaded yet
+=? Ei vielä ladattu
+
+Saving after the menu closes
+=? Tallennetaan valikon sulkeuduttua
+
+NOVA settings reset; NOVA.CFG removed
+=? NOVAn asetukset palautettu; NOVA.CFG poistettu
+
+: not restored (camera not set for it)
+=? : ei palautettu (kameraa ei asetettu sille)
+
+NOVA.CFG damaged: defaults used
+=? NOVA.CFG vioittunut: käytetään oletuksia
+
+Open gate off: Rec Quality was changed
+=? Open gate pois: Kuvan laatua muutettiin
+
+24.00p file marked playable: 
+=? 24.00p-tiedosto merkitty toistettavaksi: 
+
+24.00p playback mark FAILED: 
+=? 24.00p-toistomerkintä EPÄONNISTUI: 
+
+Open gate off: 4K Photo selected (shares the sensor window)
+=? Open gate pois: 4K-kuva valittu (jakaa kennoikkunan)
+
+NOVA skipped one start (safety)
+=? NOVA ohitti käynnistyksen (turva)
+
+Add/Delete Info.
+=? Lisää/poista tiedot
+
+Blinking Highlights
+=? Vilkkuvat ylivalotukset
+
+Burst Shot Setting
+=? Sarjakuvausasetus
+
+Card/File
+=? Kortti/tiedosto
+
+File Number Reset
+=? Tiedostonumeron nollaus
+
+Firmware Version
+=? Laiteohjelmistoversio
+
+Flash Setting
+=? Salaman asetus
+
+HDMI Connection
+=? HDMI-liitäntä
+
+ISO Sensitivity (photo)
+=? ISO-herkkyys (kuva)
+
+Lens / Others
+=? Objektiivi / muut
+
+Live Cropping
+=? Live-rajaus
+
+Monitor / Display
+=? Monitori / näyttö
+
+Monitor / Display (Photo)
+=? Monitori / näyttö (kuva)
+
+Monitor / Display (Video)
+=? Monitori / näyttö (video)
+
+Monitor Backlight
+=? Näytön taustavalo
+
+Monitor Frame Rate
+=? Näytön kuvataajuus
+
+Monitor Settings
+=? Näytön asetukset
+
+Photo Grid Line
+=? Kuvan apuviivat
+
+Picture Mode in Rec.
+=? Kuvatila tallennettaessa
+
+Picture Quality
+=? Kuvanlaatu
+
+Pinpoint AF Setting
+=? Pinpoint AF -asetus
+
+Power Save Mode
+=? Virransäästötila
+
+Q.MENU Settings
+=? Q.MENU-asetukset
+
+Rating
+=? Luokitus
+
+Save to Custom Mode
+=? Tallenna omaan tilaan
+
+Time Zone
+=? Aikavyöhyke
+
+Viewfinder Settings
+=? Etsimen asetukset

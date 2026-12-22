@@ -4,7 +4,7 @@
 # back to English. Build: python3 gen/mklang.py (writes out/NOVALANG.BIN).
 @code nl
 @name Nederlands
-@status partial
+@status needs-review
 
 NOVA settings reset
 = NOVA-instellingen teruggezet
@@ -1505,3 +1505,872 @@ i.Dynamic Range
 
 Card Format
 = Formatteren
+
+# 22 Dec 2026: remaining help lines and labels. Machine translation, marked "=?": review by a native speaker welcome.
+
+The camera's own curve for the selected Photo Style.
+=? De eigen curve van de camera voor de gekozen Fotostijl.
+
+No NOVALUTS.BIN
+=? Geen NOVALUTS.BIN
+
+Tone curve and colour response, set SET to switch on or off
+=? Toonkromme en kleurrespons, SET schakelt aan of uit
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+=? LOOKnn.GXL-bestanden van de kaart (tools/mklook.py)
+
+SET loads it into the camera's 9x9x9 colour table
+=? SET laadt hem in de 9x9x9-kleurentabel van de camera
+
+Applied live to the viewfinder, photos and video
+=? Direct toegepast op zoeker, foto's en video
+
+S-curve around middle grey
+=? S-curve rond middengrijs
+
+Open or deepen the dark tones
+=? Donkere tonen openen of verdiepen
+
+Brighten or hold back the bright tones
+=? Lichte tonen ophalen of terughouden
+
+Overall brightness without moving black or white
+=? Algemene helderheid zonder zwart of wit te verschuiven
+
+Raise the darkest output (matte look, video pedestal)
+=? Donkerste uitvoer verhogen (matte look, videosokkel)
+
+Lower the brightest output
+=? Lichtste uitvoer verlagen
+
+bar = saturation, number = hue
+=? balk = verzadiging, getal = tint
+
+Rotates this colour band (units to be calibrated)
+=? Draait deze kleurband (eenheden nog te kalibreren)
+
+Saturation of this colour band only
+=? Verzadiging van alleen deze kleurband
+
+Skin tones live here
+=? Hier zitten de huidtinten
+
+Foliage
+=? Gebladerte
+
+Skies
+=? Luchten
+
+Shift each band towards its neighbours
+=? Elke band naar zijn buren verschuiven
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Alleen JPEG-foto's (RAW onaangetast), via de korrelstap Ruw zwart-wit van de camera; type Lumix vervangt de uitvoer door de Lumix-korrel van NOVA. Probeer eerst losse opnamen: lange series kunnen het verliezen; Exif kan Ruw zwart-wit vermelden
+
+Photo Styles
+=? Fotostijlen
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+=? De verborgen stijlen 8 en 9 van de firmware in het eigen menu van de camera
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+=? De L.Zwart-wit van de camera krijgt de L.Zwart-wit D-curve van Panasonic; de naam blijft L.Zwart-wit
+
+Film stocks (3D LUT films), cinema and camera looks
+=? Filmrollen (3D-LUT-films), cinema- en cameralooks
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+=? 3D-LUT in de eigen kleurstap van de camera: filmrollen, valse kleuren
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+=? Film: mengt de 3D-LUT van neutraal (0) tot volle film (100). Andere looks: cameracurve tot look
+
+Other scans of the same stock in the film LUT collection
+=? Andere scans van dezelfde film in de film-LUT-collectie
+
+Film WB
+=? Film-WB
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+=? De kenmerkende witbalansverschuiving van elke film (warmte / tint) vóór de LUT toepassen, zodat Auto WB die niet opheft
+
+WB warmth
+=? WB-warmte
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+=? Amber (+) of blauw (-) verschuiving van de witbalans vóór de film-LUT. Voorbeeld (DISP.) om live af te stemmen
+
+WB tint
+=? WB-tint
+
+Green (+) or magenta (-) white balance shift before the film LUT
+=? Groen (+) of magenta (-) verschuiving van de witbalans vóór de film-LUT
+
+Contrast, shadows, highlights and levels on any style
+=? Contrast, schaduwen, hoge lichten en niveaus op elke stijl
+
+Saturation and hue for eight colour bands
+=? Verzadiging en tint voor acht kleurbanden
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix: Korreleffect van Panasonic, berekend door NOVA (fijne korrel in de middentonen, alleen luma), kost ~0,7-1,1 s per JPEG (schatting). Series en opnamen minder dan 1,5 s na elkaar krijgen Grof. Nog niet op de camera getest
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? Geen filmkorrel: minder ruisonderdrukking, meer detail, zodat de eigen ruis van de sensor zichtbaar wordt (sterker bij hoge ISO). Subtiel op het LCD: beoordeel het in het bestand
+
+Also apply the look's colour response, not only its tone
+=? Ook de kleurrespons van de look toepassen, niet alleen de toon
+
+Write tone and saturation into every frame (image-engine hook)
+=? Toon en verzadiging in elk beeld schrijven (image-engine-hook)
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? Creatieve video-modus: sluiter 1/frequentie tegen banden van schermen en lampen; de camera blijft zijn Tv tonen
+
+Patches the limit check in RAM; reverts at power cycle
+=? Past de limietcontrole in het RAM aan; hersteld na uit- en aanzetten
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? Verborgen encodermodi (MP4). Opnemen werkt; clips spelen af op een computer, niet in de camera. Zet terug op Cameramenu vóór het uitschakelen
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? 4K-modi incl. 4K 24p en open gate: encoderdoel verhoogd; vraagt een V60+-kaart. Experimenteel: kan opname stoppen of blokkeren (zet dan Camera, of haal de accu eruit). Camera bij elke start
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+=? Opn. kwaliteit 4K 24p + Aspectratio 4:3: 3328x2496 24p over de volle sensorhoogte (crop 1.11). Niet met 4K-foto
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+=? Zet eerst Opn. kwaliteit 4K 24p. 24.00p uitsnede, of 23.98/24.00p volle breedte (Aspectratio 16:9). Niet met Open gate / Verborgen kwaliteit
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? Alleen open gate over de hele sensor: verwisselt de kleurfase van de sensor voor een paarse droomlook
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+=? Stappen van 0.1 Hz. Voorbeeld (DISP.) en draai aan het wiel om af te stemmen terwijl je het beeld ziet
+
+Fixed microphone gain: no pumping, but watch for clipping
+=? Vaste microfoonversterking: geen pompen, maar let op oversturing
+
+Cinema and social-format frame lines over live view
+=? Kaderlijnen voor cinema- en socialmediaformaten over live view
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+=? Maakt het gebied donker dat het kader wegsnijdt. Vlakken die camera-info zouden bedekken laten daar een opening
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+=? Laat de eigen belichtingscorrectie van de camera werken in M (handig met Auto-ISO)
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? Auto volgt de taal van de camera. Vertalingen komen uit NOVALANG.BIN op de kaart; zonder dat bestand blijft NOVA Engels
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+=? Lumix S9: kort op MENU drukken opent één menu in S9-stijl voor camera-instellingen en NOVA; MENU ingedrukt houden opent nog steeds dit NOVA-menu
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+=? Softkeys onder in het S9-menu (uit = exacte rijafstand van de S9)
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+=? Geel zoals in de S9-handleiding (standaard) of het amber van het echte S9-scherm
+
+A short press keeps its normal camera function
+=? Kort drukken houdt de normale camerafunctie
+
+Shows the active look while shooting
+=? Toont de actieve look tijdens het fotograferen
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? Toont dat NOVA start en wanneer het klaar is, en verdwijnt dan vanzelf: een label op het scherm en / of het lampje van de camera
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+=? Standaard aan: tik op een rij, sleep om te scrollen, veeg vanaf de linkerrand om terug te gaan. Uit: de menu's van NOVA negeren tikken (het scherm bereikt de camera nooit zolang een menu open is)
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+=? Geeft de eigen menu's van de camera de stijl van recente Lumix-camera's; elk niveau voegt één deel toe
+
+As on recent Lumix bodies
+=? Zoals op recente Lumix-camera's
+
+Save the screen overlay to the card as a BMP
+=? De schermoverlay als BMP op de kaart opslaan
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+=? Automatisch opgeslagen in NOVA.CFG op de kaart (kort na een wijziging, zodra het menu dicht is) en bij het starten gelezen
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+=? Elke NOVA-instelling terug naar standaard en uitgeschakeld; wist NOVA.CFG
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+=? Streamt het camerabeeld via USB naar de GX80 Webcam-app op de pc
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+=? Voegt de HDMI-scherminfo van de camera toe aan het webcambeeld. Experimenteel: kan de stream na enkele seconden stoppen. Zonder HUD is de stabiele modus
+
+Runs from the SD card, in RAM only. Battery out = gone.
+=? Draait vanaf de SD-kaart, alleen in het RAM. Accu eruit = weg.
+
+Releases counted by the camera since it was made
+=? Ontspanningen die de camera sinds de productie heeft geteld
+
+firmware bytes differ (v1.2 only)
+=? firmwarebytes wijken af (alleen v1.2)
+
+not possible now
+=? nu niet mogelijk
+
+invalid combination
+=? ongeldige combinatie
+
+card error
+=? kaartfout
+
+no valid file
+=? geen geldig bestand
+
+file from another camera / firmware
+=? bestand van een andere camera / firmware
+
+file length wrong
+=? bestandslengte onjuist
+
+file damaged (CRC)
+=? bestand beschadigd (CRC)
+
+a value out of range
+=? een waarde buiten bereik
+
+leave the C mode first
+=? verlaat eerst de C-modus
+
+check failed, rolled back
+=? controle mislukt, teruggedraaid
+
+Auto ISO: camera defaults (all bytes restored)
+=? Auto-ISO: camerastandaard (alle bytes hersteld)
+
+Auto ISO: 
+=? Auto-ISO: 
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+=? Auto-ISO-limieten gezet (ISO-limiet instellen van de camera moet UIT staan)
+
+Night mode: 
+=? Nachtmodus: 
+
+Night mode: monitor + LVF
+=? Nachtmodus: monitor + LVF
+
+Night mode: monitor
+=? Nachtmodus: monitor
+
+Night mode: LVF
+=? Nachtmodus: LVF
+
+NOVA Fn: Fn hook site differs
+=? NOVA Fn: Fn-hookplek wijkt af
+
+NOVA Fn: that button is already used by NOVA
+=? NOVA Fn: die knop wordt al door NOVA gebruikt
+
+NOVA Fn: that button holds no camera function
+=? NOVA Fn: die knop heeft geen camerafunctie
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+=? NOVA Fn actief (tot uitschakelen; Fn-instellingen van camera ongewijzigd)
+
+NOVA Fn: no button assigned
+=? NOVA Fn: geen knop toegewezen
+
+Saved, not applied: change a row
+=? Opgeslagen, niet toegepast: wijzig een rij
+
+, operation lock ON
+=? , bedieningsvergrendeling AAN
+
+Camera Fn settings stay as
+=? Fn-instellingen van de camera
+
+they are; the button is back
+=? blijven zoals ze zijn; de knop
+
+at power-off or when Off.
+=? is terug bij uitzetten of Uit.
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+=? Opgeteld bij de gemeten belichting bij multimeting (+ = lichter); belichtingscorrectie komt er nog bovenop
+
+Offset for centre-weighted metering
+=? Correctie voor centrumgerichte meting
+
+Offset for spot metering
+=? Correctie voor spotmeting
+
+Per metering mode, like newer Lumix cameras
+=? Per meetfunctie, zoals nieuwere Lumix-camera's
+
+Rear monitor: live view and camera info shown in red
+=? Monitor achter: live view en camera-info in rood
+
+Red brightness 1 (dim) .. 5 (full)
+=? Helderheid rood 1 (zwak) .. 5 (vol)
+
+Viewfinder in red (switches with the eye sensor by itself)
+=? Zoeker in rood (wisselt vanzelf mee met de oogsensor)
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+=? Aan: het hele beeld als rode helderheid (blauw en groen blijven zichtbaar). Uit: alleen het rode kanaal
+
+Also as an Fn function (NOVA Fn)
+=? Ook als Fn-functie (NOVA Fn)
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+=? Vergroting zolang de scope open is; de MF-hulpwaarde van de camera komt terug bij sluiten
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+=? Wisselen: drukken opent, volgende druk sluit. Ingedrukt houden: open zolang ingedrukt (alleen op Fn1 / Fn2)
+
+Full screen or picture-in-picture
+=? Volledig scherm of beeld-in-beeld
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? Niet getest: opent de scope in AFS zonder half indrukken. Laat uit voor de eerste tests
+
+Works in MF, or AFS with AF+MF on while AF is locked
+=? Werkt in MF, of in AFS met AF+MF aan terwijl AF vergrendeld is
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+=? Fn-knop van de camera die functie A uitvoert (niet die NOVA opent)
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+=? Wat die knop doet. NOVA openen = het NOVA-menu (S9-stijl: het NOVA-tabblad)
+
+A second button with its own function
+=? Een tweede knop met een eigen functie
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+=? Toewijzingen staan in NOVA.CFG; er wordt niets naar camera-instellingen geschreven
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+=? Uit (standaard): de functies van deze pagina worden pas geïnstalleerd als je een van hun rijen wijzigt. Aan: bij elke start
+
+What the Operation lock function blocks; press the same Fn again to unlock
+=? Wat de functie Bedieningsvergrendeling blokkeert; druk opnieuw op dezelfde Fn om te ontgrendelen
+
+Both dials and the dial press
+=? Beide draaiknoppen en het indrukken ervan
+
+Allow the one-press WB and Photo Style functions during video recording
+=? De one-press WB- en Fotostijl-functies toestaan tijdens video-opname
+
+Which camera Fn button runs which NOVA function
+=? Welke Fn-knop van de camera welke NOVA-functie uitvoert
+
+Saved 
+=? Opgeslagen 
+
+Save failed: 
+=? Opslaan mislukt: 
+
+File: 
+=? Bestand: 
+
+File cleared
+=? Bestand gewist
+
+Delete failed: 
+=? Wissen mislukt: 
+
+Also save the custom-mode slots
+=? Ook de geheugens van de voorkeuzemodi opslaan
+
+Auto save + reload
+=? Automatisch opslaan + laden
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Slaat de camera-instellingen op in dit bestand als ze wijzigen (nooit tijdens opname) en laadt ze als NOVA start
+
+Reads the camera's settings (no change to the camera) and writes the file
+=? Leest de instellingen van de camera (de camera verandert niet) en schrijft het bestand
+
+Validates CRC, camera model, firmware and every value, without changing anything
+=? Controleert CRC, cameramodel, firmware en elke waarde, zonder iets te wijzigen
+
+Overwrites the file with an invalid header
+=? Overschrijft het bestand met een ongeldige header
+
+Result of the last action
+=? Resultaat van de laatste actie
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+=? Opname-instellingen + Fotostijl-rijen; nooit kalibratie, regio of tellers
+
+Fn: not possible in this mode
+=? Fn: niet mogelijk in deze modus
+
+Fn: refused
+=? Fn: geweigerd
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+=? P / A foto met Auto-ISO: langzaamste sluitertijd voordat ISO stijgt (AUTO = camera: 1/60, 1/f boven 60 mm). ISO-limiet instellen van de camera moet UIT staan
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+=? Auto-ISO ondergrens: laagste ISO die Auto-ISO voor foto's gebruikt (camera: 200; 100/125/160 = uitgebreide lage ISO)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+=? Auto-ISO bovengrens: hoogste ISO voor foto's (camera: 3200). ISO-limiet instellen van de camera moet UIT staan, anders gaat die voor
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+=? Auto-ISO bovengrens voor video (Creatieve video) (verplaatst ook het i.ISO-plafond). Geen video-ondergrens: niet veilig over te zetten
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+=? Per meetfunctie, stappen van 1/6 EV tot +-1 EV, bovenop de belichtingscorrectie
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+=? Vergroot het AF-gebied bij een Fn-druk (MF, of AFS + AF+MF met AF vergrendeld). Wijs toe in Interface > NOVA Fn
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+=? Monitor en zoeker in rood om je ogen aan het donker gewend te houden; apart voor monitor en LVF
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+=? Een NOVA-functie (one-press WB / stijl, AF-puntvergroting, nachtmodus, NOVA openen ...) op een Fn-knop van de camera
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+=? Camera-instellingen naar een bestand op de kaart (NOVACSnn.BIN) en controleren
+
+Recording limits, hidden bitrates, audio
+=? Opnamelimieten, verborgen bitrates, audio
+
+Exposure in M, Auto ISO, AF point scope
+=? Belichting in M, Auto-ISO, AF-puntvergroting
+
+Frame guides and safe area
+=? Kaderhulplijnen en veilige zone
+
+How NOVA looks, opens and behaves
+=? Hoe NOVA eruitziet, opent en zich gedraagt
+
+Settings file, USB webcam, camera settings
+=? Instellingenbestand, USB-webcam, camera-instellingen
+
+Version, firmware and this camera
+=? Versie, firmware en deze camera
+
+Strength, tone and colour on top of the film
+=? Sterkte, toon en kleur bovenop de film
+
+Formula
+=? Formule
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+=? 0% = alleen de basis (camerastijl, of kale V-Log L), 100% = de volle LUT
+
+Not available yet: still being researched
+=? Nog niet beschikbaar: wordt nog onderzocht
+
+restore default
+=? standaard herstellen
+
+Base V-Log L: the LUT gets V-Log input
+=? Basis V-Log L: de LUT krijgt V-Log-invoer
+
+Base camera style: on top of the Photo Style
+=? Basis camerastijl: bovenop de Fotostijl
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+=? Ingebouwde LUT's zijn Rec.709-LUT's: basis camerastijl
+
+Film unloaded: camera style
+=? Film verwijderd: camerastijl
+
+ to 
+=?  tot 
+
+ loaded
+=?  geladen
+
+ films on the shelf
+=?  films op de plank
+
+Off  ·  
+=? Uit  ·  
+
+ LUTs
+=?  LUT's
+
+Tap to load a film
+=? Tik om een film te laden
+
+BUILT-IN: CAMERA STYLE
+=? INGEBOUWD: CAMERASTIJL
+
+Switch the 3D LUT stage off: the camera's own colour
+=? 3D-LUT-stap uitschakelen: de eigen kleuren van de camera
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+=? V-Log L: NOVA zet de V-Log L-curve en voedt de LUT met V-Log, zoals de Lumix Realtime-LUT's
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+=? Tik om hem in de 9x9x9-kleurentabel van de camera te laden, tik nogmaals om uit te schakelen
+
+READING THE CARD…
+=? KAART WORDT GELEZEN…
+
+Pack
+=? Pakket
+
+No film: the camera's own Photo Style
+=? Geen film: de eigen Fotostijl van de camera
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+=? VEGEN: FILMS  ·  OMHOOG / OMLAAG: PLANKEN
+
+none: black and white
+=? geen: zwart-wit
+
+CHART  ·  FROM ITS LUT
+=? KAART  ·  UIT ZIJN LUT
+
+3D LUT "
+=? 3D-LUT "
+
+ variants in Fine-tune
+=?  varianten in Fijnregeling
+
+NOVA look "
+=? NOVA-look "
+
+"  ·  ‹ › previous / next film
+=? "  ·  ‹ › vorige / volgende film
+
+No film: whatever Photo Style the camera is set to
+=? Geen film: welke Fotostijl de camera ook heeft
+
+This cannot be undone.
+=? Kan niet ongedaan worden gemaakt.
+
+<  >  STEP   ·   SET  DONE
+=? <  >  STAP   ·   SET  KLAAR
+
+Personal.
+=? Voorkeuze
+
+Mio menu
+=? Mijn menu
+
+Not available yet
+=? Nog niet beschikbaar
+
+This item cannot be registered
+=? Dit item kan niet worden toegevoegd
+
+My Menu is full (23 items)
+=? Mijn menu is vol (23 items)
+
+Nothing to sort
+=? Niets te sorteren
+
+My Menu is empty
+=? Mijn menu is leeg
+
+Delete this menu item?
+=? Dit menu-item wissen?
+
+Delete all My Menu items?
+=? Alle items van Mijn menu wissen?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+=? Filmrollen en looks op een plank:\nlaad er een en regel hem fijn
+
+Apply a 3D LUT in the camera's\nown colour stage
+=? Een 3D-LUT toepassen in de eigen\nkleurstap van de camera
+
+No menu registered
+=? Geen menu toegevoegd
+
+No items
+=? Geen items
+
+Look file from the card
+=? Lookbestand van de kaart
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+=? Film-LUT niet gevonden: kopieer de build-2 NOVALUTS.BIN naar de kaart
+
+V-Log L base for the Live LUT
+=? V-Log L-basis voor de Live LUT
+
+Tone tuner applied
+=? Toonregeling toegepast
+
+Camera style restored
+=? Camerastijl hersteld
+
+Grain: firmware bytes differ, left off
+=? Korrel: firmwarebytes wijken af, uit gelaten
+
+Lumix grain: firmware bytes differ, Rough grain used
+=? Lumix-korrel: firmwarebytes wijken af, Grove korrel gebruikt
+
+Limit check not as expected: left alone
+=? Limietcontrole niet zoals verwacht: ongemoeid gelaten
+
+29:59 limit removed (takes effect at next recording)
+=? 29:59-limiet opgeheven (geldt vanaf de volgende opname)
+
+29:59 limit restored
+=? 29:59-limiet hersteld
+
+firmware bytes differ: not applied
+=? firmwarebytes wijken af: niet toegepast
+
+not while recording
+=? niet tijdens opname
+
+needs Rec Format MP4
+=? vraagt Opname-indeling MP4
+
+leave 4K Photo drive mode first
+=? verlaat eerst de 4K-foto-transportmodus
+
+set the camera's Aspect Ratio to 4:3 first
+=? zet eerst de Aspectratio van de camera op 4:3
+
+set Rec Quality 4K 24p first
+=? zet eerst Opn. kwaliteit 4K 24p
+
+switch 4K 24p off first
+=? zet eerst 4K 24p uit
+
+Open gate 4:3 24.00p on: re-enter movie mode
+=? Open gate 4:3 24.00p aan: ga opnieuw naar videomodus
+
+Open gate 4:3 23.98p on: re-enter movie mode
+=? Open gate 4:3 23.98p aan: ga opnieuw naar videomodus
+
+4K 24.00p set: re-enter movie mode
+=? 4K 24.00p ingesteld: ga opnieuw naar videomodus
+
+4K 23.98p full width set: re-enter movie mode
+=? 4K 23.98p volle breedte ingesteld: ga opnieuw naar videomodus
+
+4K 24.00p full width set: re-enter movie mode
+=? 4K 24.00p volle breedte ingesteld: ga opnieuw naar videomodus
+
+Hidden quality: switch 4K 24p off first
+=? Verborgen kwaliteit: zet eerst 4K 24p uit
+
+Quality override needs Rec Format = MP4
+=? Kwaliteit overschrijven vraagt Opname-indeling = MP4
+
+Hidden quality: camera quality checks not as expected, not applied
+=? Verborgen kwaliteit: kwaliteitscontroles van de camera niet zoals verwacht, niet toegepast
+
+Hidden quality selected (camera setter)
+=? Verborgen kwaliteit gekozen (camera-setter)
+
+Hidden quality: camera UI task not reachable
+=? Verborgen kwaliteit: UI-taak van de camera niet bereikbaar
+
+Camera quality restored
+=? Camerakwaliteit hersteld
+
+Exposure compensation in M: on (dial click as in P/A/S)
+=? Belichtingscorrectie in M: aan (wielklik zoals in P/A/S)
+
+Exposure compensation in M: off
+=? Belichtingscorrectie in M: uit
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+=? Synchro Scan werkt in de modus Creatieve video (M of S): zet eerst de modusknop
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+=? Synchro Scan: zet de belichtingsstand van Creatieve video op S of M
+
+Synchro Scan: frequency out of range
+=? Synchro Scan: frequentie buiten bereik
+
+Synchro Scan on (Creative Video)
+=? Synchro Scan aan (Creatieve video)
+
+USB webcam stopping
+=? USB-webcam stopt
+
+USB webcam is stopping
+=? USB-webcam is aan het stoppen
+
+USB webcam: busy state
+=? USB-webcam: bezet
+
+USB webcam: Wi-Fi live view is running
+=? USB-webcam: Wi-Fi live view is actief
+
+USB webcam: firmware callbacks differ, not started
+=? USB-webcam: firmware-callbacks wijken af, niet gestart
+
+USB webcam: no live-view capture (recording mode needed)
+=? USB-webcam: geen live-view-opname (opnamemodus nodig)
+
+USB webcam: only in plain live view, not recording
+=? USB-webcam: alleen in gewone live view, niet tijdens opname
+
+USB webcam: configuration refused
+=? USB-webcam: configuratie geweigerd
+
+USB webcam on
+=? USB-webcam aan
+
+Running  
+=? Actief  
+
+ frames
+=?  beelden
+
+Stopping
+=? Stoppen
+
+Off  (error 
+=? Uit  (fout 
+
+Auto level control on
+=? Automatische niveauregeling aan
+
+Could not read that LUT (file missing or not a 3D .cube)
+=? Kon die LUT niet lezen (bestand ontbreekt of geen 3D .cube)
+
+Image-engine hook site not as expected: live features off
+=? Hookplek image-engine niet zoals verwacht: live functies uit
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+=? Thema niet toegepast (THEME2UI.BIN / THEMEDCW.BIN ontbreekt of firmware wijkt af)
+
+Camera theme on: open a camera menu to see it
+=? Camerathema aan: open een cameramenu om het te zien
+
+Cinelike D / V added to Photo Style (names not available)
+=? Cinelike D / V toegevoegd aan Fotostijl (namen niet beschikbaar)
+
+Cinelike D / V added to Photo Style
+=? Cinelike D / V toegevoegd aan Fotostijl
+
+Photo Style menu back to stock
+=? Fotostijl-menu terug naar origineel
+
+Touch hook site not as expected
+=? Hookplek aanraking niet zoals verwacht
+
+ +tone
+=?  +toon
+
+Screenshot failed
+=? Schermafbeelding mislukt
+
+Settings will be saved when the menu closes
+=? Instellingen worden opgeslagen als het menu sluit
+
+Not loaded yet
+=? Nog niet geladen
+
+Saving after the menu closes
+=? Opslaan nadat het menu sluit
+
+NOVA settings reset; NOVA.CFG removed
+=? NOVA-instellingen teruggezet; NOVA.CFG verwijderd
+
+: not restored (camera not set for it)
+=? : niet hersteld (camera er niet voor ingesteld)
+
+NOVA.CFG damaged: defaults used
+=? NOVA.CFG beschadigd: standaard gebruikt
+
+Open gate off: Rec Quality was changed
+=? Open gate uit: Opn. kwaliteit is gewijzigd
+
+24.00p file marked playable: 
+=? 24.00p-bestand als afspeelbaar gemarkeerd: 
+
+24.00p playback mark FAILED: 
+=? 24.00p-afspeelmarkering MISLUKT: 
+
+Open gate off: 4K Photo selected (shares the sensor window)
+=? Open gate uit: 4K-foto gekozen (deelt het sensorvenster)
+
+NOVA skipped one start (safety)
+=? NOVA sloeg één start over (veiligheid)
+
+Add/Delete Info.
+=? Info toev./wissen
+
+Blinking Highlights
+=? Knipperende hoge lichten
+
+Burst Shot Setting
+=? Burstinstellingen
+
+Card/File
+=? Kaart/bestand
+
+File Number Reset
+=? Bestandsnr. resetten
+
+Firmware Version
+=? Firmwareversie
+
+Flash Setting
+=? Flitserinstellingen
+
+HDMI Connection
+=? HDMI-aansluiting
+
+ISO Sensitivity (photo)
+=? ISO-gevoeligheid (foto)
+
+Lens / Others
+=? Lens / Overige
+
+Live Cropping
+=? Live bijsnijden
+
+Monitor / Display (Photo)
+=? Monitor / Display (foto)
+
+Monitor / Display (Video)
+=? Monitor / Display (video)
+
+Monitor Backlight
+=? Monitorhelderheid
+
+Monitor Frame Rate
+=? Beeldfrequentie monitor
+
+Monitor Settings
+=? Monitorinstellingen
+
+Photo Grid Line
+=? Rasterlijn foto
+
+Picture Mode in Rec.
+=? Fotomodus bij opn.
+
+Picture Quality
+=? Beeldkwaliteit
+
+Pinpoint AF Setting
+=? Pinpoint-AF-instelling
+
+Power Save Mode
+=? Energiebesparing
+
+Q.MENU Settings
+=? Q.MENU-instellingen
+
+Rating
+=? Waardering
+
+Save to Custom Mode
+=? Opslaan in voorkeuze
+
+Time Zone
+=? Tijdzone
+
+Viewfinder Settings
+=? Zoekerinstellingen

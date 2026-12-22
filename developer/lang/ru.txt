@@ -4,7 +4,7 @@
 # back to English. Build: python3 gen/mklang.py (writes out/NOVALANG.BIN).
 @code ru
 @name Русский
-@status partial
+@status needs-review
 
 NOVA settings reset
 = Настройки NOVA сброшены
@@ -1505,3 +1505,875 @@ i.Dynamic Range
 
 Card Format
 = Форматир.
+
+# 22 Dec 2026: remaining help lines and labels. Machine translation, marked "=?": review by a native speaker welcome.
+
+The camera's own curve for the selected Photo Style.
+=? Собственная кривая камеры для выбранного Фото стиля.
+
+No NOVALUTS.BIN
+=? Нет NOVALUTS.BIN
+
+Tone curve and colour response, set SET to switch on or off
+=? Тоновая кривая и цветопередача, SET включает или выключает
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+=? Файлы LOOKnn.GXL с карты (tools/mklook.py)
+
+SET loads it into the camera's 9x9x9 colour table
+=? SET загружает его в цветовую таблицу 9x9x9 камеры
+
+Applied live to the viewfinder, photos and video
+=? Применяется сразу к видоискателю, фото и видео
+
+S-curve around middle grey
+=? S-кривая вокруг среднего серого
+
+Open or deepen the dark tones
+=? Открыть или углубить тёмные тона
+
+Brighten or hold back the bright tones
+=? Осветлить или сдержать светлые тона
+
+Overall brightness without moving black or white
+=? Общая яркость без сдвига чёрного и белого
+
+Raise the darkest output (matte look, video pedestal)
+=? Поднять самый тёмный уровень (матовый вид, пьедестал видео)
+
+Lower the brightest output
+=? Опустить самый светлый уровень
+
+bar = saturation, number = hue
+=? полоса = насыщенность, число = оттенок
+
+Rotates this colour band (units to be calibrated)
+=? Поворачивает эту полосу цвета (единицы не откалиброваны)
+
+Saturation of this colour band only
+=? Насыщенность только этой полосы цвета
+
+Skin tones live here
+=? Здесь тона кожи
+
+Foliage
+=? Листва
+
+Skies
+=? Небо
+
+Shift each band towards its neighbours
+=? Сдвиг каждой полосы к соседним
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Только JPEG (RAW не трогается), через этап зерна Грубый монохром камеры; тип Lumix заменяет его вывод зерном Lumix от NOVA. Сначала пробуйте одиночные кадры: длинные серии могут его пропустить; в Exif может быть Грубый монохром
+
+Photo Styles
+=? Фото стили
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+=? Скрытые стили 8 и 9 прошивки в меню камеры
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+=? L.Монохром камеры получает кривую L.Монохром D от Panasonic; имя остаётся L.Монохром
+
+Film stocks (3D LUT films), cinema and camera looks
+=? Плёнки (3D LUT), кино- и камерные образы
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+=? 3D LUT в цветовом этапе камеры: плёнки, ложные цвета
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+=? Плёнка: смешивает 3D LUT от нейтрали (0) до полной плёнки (100). Другие образы: от кривой камеры к образу
+
+Other scans of the same stock in the film LUT collection
+=? Другие сканы той же плёнки в коллекции LUT плёнок
+
+Film WB
+=? ББ плёнки
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+=? Сдвиг ББ каждой плёнки (теплота / оттенок) до LUT, чтобы авто ББ его не отменил
+
+WB warmth
+=? Теплота ББ
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+=? Сдвиг ББ к янтарному (+) или синему (-) до LUT плёнки. Просмотр (DISP.) для живой настройки
+
+WB tint
+=? Оттенок ББ
+
+Green (+) or magenta (-) white balance shift before the film LUT
+=? Сдвиг ББ к зелёному (+) или пурпурному (-) до LUT плёнки
+
+Contrast, shadows, highlights and levels on any style
+=? Контраст, тени, света и уровни для любого стиля
+
+Saturation and hue for eight colour bands
+=? Насыщенность и оттенок для восьми полос цвета
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix: эффект зерна Panasonic, рассчитанный NOVA (мелкое зерно в полутонах, только яркость), +~0.7-1.1 с на JPEG (оценка). Серии и кадры чаще 1.5 с получают Грубое. На камере ещё не проверено
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? Не плёночное зерно: меньше шумоподавления, больше деталей, виден шум сенсора (сильнее при высоком ISO). На ЖКД едва заметно: оценивайте по файлу
+
+Also apply the look's colour response, not only its tone
+=? Применять и цветопередачу образа, а не только тон
+
+Write tone and saturation into every frame (image-engine hook)
+=? Писать тон и насыщенность в каждый кадр (хук движка изображения)
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? Творч. видео: выдержка 1/частота убирает полосы от экранов и света; камера по-прежнему показывает свою Tv
+
+Patches the limit check in RAM; reverts at power cycle
+=? Правит проверку лимита в RAM; сброс при выключении
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? Скрытые режимы кодера (MP4). Запись в порядке; клипы играют на компьютере, не в камере. Перед выключением верните Меню камеры
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? Режимы 4K вкл. 4K 24p и open gate: цель кодера повышена; нужна карта V60+. Эксперимент: запись может остановиться или блокироваться (тогда Камера или выньте батарею). При каждом старте Камера
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+=? Кач-во зап. 4K 24p + Формат 4:3: 3328x2496 24p с полной высоты сенсора (кроп 1.11). Не с 4K фото
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+=? Сначала Кач-во зап. 4K 24p. 24.00p кроп или 23.98/24.00p полная ширина (Формат 16:9). Не с Open gate / Скрытым качеством
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? Только open gate с полного сенсора: меняет цветовую фазу сенсора, лиловый сказочный вид
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+=? Шаг 0.1 Hz. Просмотр (DISP.) и диск: настройка, глядя на картинку
+
+Fixed microphone gain: no pumping, but watch for clipping
+=? Фиксированное усиление микрофона: без пульсаций, но следите за перегрузкой
+
+Cinema and social-format frame lines over live view
+=? Линии кадра для кино и соцсетей поверх live view
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+=? Затемняет область, отсекаемую рамкой кадрирования. Где плитки закрыли бы инфо камеры, остаётся просвет
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+=? Включает экспокоррекцию камеры в M (полезно с Авто-ISO)
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? Авто следует языку камеры. Переводы берутся из NOVALANG.BIN на карте; без него NOVA на английском
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+=? Lumix S9: короткое нажатие MENU открывает одно меню в стиле S9 для камеры и NOVA; удержание MENU по-прежнему открывает это меню NOVA
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+=? Экранные кнопки внизу меню S9 (выкл = точный шаг строк S9)
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+=? Жёлтый, как в руководстве S9 (по умолч.), или янтарный, как на реальном экране S9
+
+A short press keeps its normal camera function
+=? Короткое нажатие сохраняет обычную функцию камеры
+
+Shows the active look while shooting
+=? Показывает активный образ при съёмке
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? Показывает запуск NOVA и готовность, затем исчезает сам: значок на экране и / или лампа камеры
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+=? Вкл по умолч.: касание строки, прокрутка перетаскиванием, свайп от левого края назад. Выкл: меню NOVA игнорируют касания (панель не доходит до камеры, пока меню открыто)
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+=? Оформляет меню камеры как у новых Lumix; каждый уровень добавляет одну часть
+
+As on recent Lumix bodies
+=? Как у новых камер Lumix
+
+Save the screen overlay to the card as a BMP
+=? Сохранить наложение экрана на карту как BMP
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+=? Сохраняются в NOVA.CFG на карте автоматически (вскоре после изменения, когда меню закрыто) и читаются при запуске
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+=? Все настройки NOVA по умолчанию и выключены; удаляет NOVA.CFG
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+=? Передаёт картинку камеры по USB в приложение GX80 Webcam на ПК
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+=? Добавляет экранную инфо HDMI камеры к картинке веб-камеры. Эксперимент: поток может остановиться через несколько секунд. Без HUD стабильно
+
+Runs from the SD card, in RAM only. Battery out = gone.
+=? Работает с SD-карты, только в RAM. Без батареи = исчезает.
+
+Releases counted by the camera since it was made
+=? Спуски, подсчитанные камерой с момента выпуска
+
+firmware bytes differ (v1.2 only)
+=? байты прошивки отличаются (только v1.2)
+
+not possible now
+=? сейчас невозможно
+
+invalid combination
+=? недопустимое сочетание
+
+card error
+=? ошибка карты
+
+no valid file
+=? нет допустимого файла
+
+file from another camera / firmware
+=? файл с другой камеры / прошивки
+
+file length wrong
+=? неверная длина файла
+
+file damaged (CRC)
+=? файл повреждён (CRC)
+
+a value out of range
+=? значение вне диапазона
+
+leave the C mode first
+=? сначала выйдите из режима C
+
+check failed, rolled back
+=? проверка не прошла, откат
+
+Auto ISO: camera defaults (all bytes restored)
+=? Авто-ISO: по умолч. камеры (все байты восстановлены)
+
+Auto ISO: 
+=? Авто-ISO: 
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+=? Лимиты Авто-ISO заданы (лимит ISO камеры должен быть Выкл)
+
+Night mode: 
+=? Ночной режим: 
+
+Night mode: monitor + LVF
+=? Ночной режим: монитор + LVF
+
+Night mode: monitor
+=? Ночной режим: монитор
+
+Night mode: LVF
+=? Ночной режим: LVF
+
+NOVA Fn: Fn hook site differs
+=? NOVA Fn: место хука Fn отличается
+
+NOVA Fn: that button is already used by NOVA
+=? NOVA Fn: эта кнопка уже занята NOVA
+
+NOVA Fn: that button holds no camera function
+=? NOVA Fn: у кнопки нет функции камеры
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+=? NOVA Fn активна (до выключения; настройки Fn камеры не изменены)
+
+NOVA Fn: no button assigned
+=? NOVA Fn: кнопка не назначена
+
+Saved, not applied: change a row
+=? Сохранено, не применено: измените строку
+
+, operation lock ON
+=? , блокировка управления ВКЛ
+
+Camera Fn settings stay as
+=? Настройки Fn камеры
+
+they are; the button is back
+=? не меняются; кнопка вернётся
+
+at power-off or when Off.
+=? при выключении или в Выкл.
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+=? Добавляется к замеру в многозонном режиме (+ = светлее); экспокоррекция добавляется сверху
+
+Offset for centre-weighted metering
+=? Смещение для центровзвешенного замера
+
+Offset for spot metering
+=? Смещение для точечного замера
+
+Per metering mode, like newer Lumix cameras
+=? Для каждого режима замера, как у новых Lumix
+
+Rear monitor: live view and camera info shown in red
+=? Задний монитор: live view и инфо камеры в красном
+
+Red brightness 1 (dim) .. 5 (full)
+=? Яркость красного 1 (тускло) .. 5 (полная)
+
+Viewfinder in red (switches with the eye sensor by itself)
+=? Видоискатель в красном (сам переключается сенсором глаза)
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+=? Вкл: вся картинка как яркость красного (синий и зелёный видны). Выкл: только красный канал
+
+Also as an Fn function (NOVA Fn)
+=? Также как функция Fn (NOVA Fn)
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+=? Увеличение, пока лупа открыта; значение Помощь MF камеры вернётся при закрытии
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+=? Переключение: нажатие открывает, следующее закрывает. Удержание: открыто, пока держите (только Fn1 / Fn2)
+
+Full screen or picture-in-picture
+=? Весь экран или картинка в картинке
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? Не проверено: открывает лупу в AFS без полунажатия. Для первых тестов выкл
+
+Works in MF, or AFS with AF+MF on while AF is locked
+=? Работает в MF или в AFS с AF+MF при блокировке AF
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+=? Кнопка Fn камеры для функции A (не та, что открывает NOVA)
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+=? Что делает кнопка. Открыть NOVA = меню NOVA (стиль S9: вкладка NOVA)
+
+A second button with its own function
+=? Вторая кнопка со своей функцией
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+=? Назначения хранятся в NOVA.CFG; в настройки камеры ничего не пишется
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+=? Выкл (по умолч.): функции страницы ставятся, только когда меняете их строку. Вкл: при каждом запуске
+
+What the Operation lock function blocks; press the same Fn again to unlock
+=? Что блокирует Блокировка управления; та же Fn снова снимает блокировку
+
+Both dials and the dial press
+=? Оба диска и нажатие диска
+
+Allow the one-press WB and Photo Style functions during video recording
+=? Разрешить ББ и Фото стиль одним нажатием при записи видео
+
+Which camera Fn button runs which NOVA function
+=? Какая кнопка Fn камеры запускает какую функцию NOVA
+
+Saved 
+=? Сохранено 
+
+Save failed: 
+=? Ошибка сохранения: 
+
+File: 
+=? Файл: 
+
+File cleared
+=? Файл очищен
+
+Delete failed: 
+=? Ошибка удаления: 
+
+Also save the custom-mode slots
+=? Также сохранить ячейки пользов. режимов
+
+Auto save + reload
+=? Автосохр. + загрузка
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Сохраняет настройки камеры в этот файл при изменении (не во время записи) и загружает их при запуске NOVA
+
+Reads the camera's settings (no change to the camera) and writes the file
+=? Читает настройки камеры (без изменений в камере) и пишет файл
+
+Validates CRC, camera model, firmware and every value, without changing anything
+=? Проверяет CRC, модель, прошивку и каждое значение, ничего не меняя
+
+Overwrites the file with an invalid header
+=? Перезаписывает файл неверным заголовком
+
+Result of the last action
+=? Результат последнего действия
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+=? Настройки съёмки + строки Фото стиля; без калибровки, региона и счётчиков
+
+Fn: not possible in this mode
+=? Fn: невозможно в этом режиме
+
+Fn: refused
+=? Fn: отказано
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+=? Фото P / A с Авто-ISO: самая длинная выдержка до роста ISO (AUTO = камера: 1/60, 1/f выше 60 mm). Лимит ISO камеры должен быть Выкл
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+=? Нижний лимит Авто-ISO: наименьшее ISO для фото (камера: 200; 100/125/160 = расширенное низкое ISO)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+=? Верхний лимит Авто-ISO: наибольшее ISO для фото (камера: 3200). Лимит ISO камеры должен быть Выкл, иначе он важнее
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+=? Верхний лимит Авто-ISO для видео (Творч. видео) (сдвигает и потолок i.ISO). Нижнего лимита для видео нет: небезопасно переносить
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+=? Для каждого режима замера, шаг 1/6 EV до +-1 EV, сверх экспокоррекции
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+=? Увеличивает зону AF по нажатию Fn (MF или AFS + AF+MF с блок. AF). Назначьте в Интерфейс > NOVA Fn
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+=? Монитор и видоискатель в красном для темновой адаптации глаз; отдельно для монитора и LVF
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+=? Функция NOVA (ББ / стиль одним нажатием, лупа AF, ночной режим, открыть NOVA ...) на кнопку Fn камеры
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+=? Настройки камеры в файл на карте (NOVACSnn.BIN) и его проверка
+
+Recording limits, hidden bitrates, audio
+=? Лимиты записи, скрытые битрейты, звук
+
+Exposure in M, Auto ISO, AF point scope
+=? Экспозиция в M, Авто-ISO, лупа точки AF
+
+Frame guides and safe area
+=? Рамки кадрирования и безопасная зона
+
+How NOVA looks, opens and behaves
+=? Вид, открытие и поведение NOVA
+
+Settings file, USB webcam, camera settings
+=? Файл настроек, USB-веб-камера, настройки камеры
+
+Version, firmware and this camera
+=? Версия, прошивка и эта камера
+
+Strength, tone and colour on top of the film
+=? Интенсивность, тон и цвет поверх плёнки
+
+Formula
+=? Формула
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+=? 0% = только база (стиль камеры или чистый V-Log L), 100% = полный LUT
+
+Not available yet: still being researched
+=? Пока недоступно: ещё изучается
+
+restore default
+=? вернуть умолчание
+
+Base V-Log L: the LUT gets V-Log input
+=? База V-Log L: LUT получает вход V-Log
+
+Base camera style: on top of the Photo Style
+=? База стиль камеры: поверх Фото стиля
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+=? Встроенные LUT для Rec.709: база стиль камеры
+
+Film unloaded: camera style
+=? Плёнка снята: стиль камеры
+
+ to 
+=?  до 
+
+ loaded
+=?  загружена
+
+ films on the shelf
+=?  плёнок на полке
+
+Off  ·  
+=? Выкл  ·  
+
+ LUTs
+=?  LUT
+
+Tap to load a film
+=? Коснитесь, чтобы загрузить плёнку
+
+BUILT-IN: CAMERA STYLE
+=? ВСТРОЕННЫЙ: СТИЛЬ КАМЕРЫ
+
+Switch the 3D LUT stage off: the camera's own colour
+=? Отключить этап 3D LUT: цвета камеры
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+=? V-Log L: NOVA ставит кривую V-Log L и подаёт в LUT V-Log, как LUT в реальном времени Lumix
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+=? Коснитесь, чтобы загрузить в цветовую таблицу 9x9x9 камеры, ещё раз, чтобы выключить
+
+READING THE CARD…
+=? ЧТЕНИЕ КАРТЫ…
+
+Pack
+=? Пакет
+
+No film: the camera's own Photo Style
+=? Без плёнки: Фото стиль камеры
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+=? СВАЙП: ПЛЁНКИ  ·  ВВЕРХ / ВНИЗ: ПОЛКИ
+
+none: black and white
+=? нет: чёрно-белая
+
+CHART  ·  FROM ITS LUT
+=? ГРАФИК  ·  ИЗ ЕЁ LUT
+
+ variants in Fine-tune
+=?  вариантов в Тонкой настройке
+
+NOVA look "
+=? Образ NOVA "
+
+"  ·  ‹ › previous / next film
+=? "  ·  ‹ › пред. / след. плёнка
+
+No film: whatever Photo Style the camera is set to
+=? Без плёнки: любой Фото стиль, заданный в камере
+
+This cannot be undone.
+=? Это нельзя отменить.
+
+<  >  STEP   ·   SET  DONE
+=? <  >  ШАГ   ·   SET  ГОТОВО
+
+Foto
+=? Фото
+
+Personal.
+=? Пользов.
+
+Mio menu
+=? Моё меню
+
+Not available yet
+=? Пока недоступно
+
+This item cannot be registered
+=? Этот пункт нельзя добавить
+
+My Menu is full (23 items)
+=? Моё меню заполнено (23 пункта)
+
+Nothing to sort
+=? Нечего сортировать
+
+My Menu is empty
+=? Моё меню пусто
+
+Delete this menu item?
+=? Удалить этот пункт меню?
+
+Delete all My Menu items?
+=? Удалить все пункты Моего меню?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+=? Плёнки и образы на полке:\nзагрузите и настройте
+
+Apply a 3D LUT in the camera's\nown colour stage
+=? Применить 3D LUT в цветовом\nэтапе камеры
+
+No menu registered
+=? Меню не добавлены
+
+No items
+=? Нет пунктов
+
+Look file from the card
+=? Файл образа с карты
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+=? LUT плёнки не найден: скопируйте NOVALUTS.BIN build-2 на карту
+
+V-Log L base for the Live LUT
+=? База V-Log L для Live LUT
+
+Tone tuner applied
+=? Настройка тонов применена
+
+Camera style restored
+=? Стиль камеры восстановлен
+
+Grain: firmware bytes differ, left off
+=? Зерно: байты прошивки отличаются, выкл
+
+Lumix grain: firmware bytes differ, Rough grain used
+=? Зерно Lumix: байты прошивки отличаются, взято Грубое
+
+Limit check not as expected: left alone
+=? Проверка лимита не как ожидалось: не тронута
+
+29:59 limit removed (takes effect at next recording)
+=? Лимит 29:59 снят (со следующей записи)
+
+29:59 limit restored
+=? Лимит 29:59 восстановлен
+
+firmware bytes differ: not applied
+=? байты прошивки отличаются: не применено
+
+not while recording
+=? не во время записи
+
+needs Rec Format MP4
+=? нужен Формат записи MP4
+
+leave 4K Photo drive mode first
+=? сначала выйдите из режима 4K фото
+
+set the camera's Aspect Ratio to 4:3 first
+=? сначала задайте Формат 4:3 в камере
+
+set Rec Quality 4K 24p first
+=? сначала задайте Кач-во зап. 4K 24p
+
+switch 4K 24p off first
+=? сначала выключите 4K 24p
+
+Open gate 4:3 24.00p on: re-enter movie mode
+=? Open gate 4:3 24.00p вкл: перезайдите в режим видео
+
+Open gate 4:3 23.98p on: re-enter movie mode
+=? Open gate 4:3 23.98p вкл: перезайдите в режим видео
+
+4K 24.00p set: re-enter movie mode
+=? 4K 24.00p задан: перезайдите в режим видео
+
+4K 23.98p full width set: re-enter movie mode
+=? 4K 23.98p полная ширина: перезайдите в режим видео
+
+4K 24.00p full width set: re-enter movie mode
+=? 4K 24.00p полная ширина: перезайдите в режим видео
+
+Hidden quality: switch 4K 24p off first
+=? Скрытое качество: сначала выключите 4K 24p
+
+Quality override needs Rec Format = MP4
+=? Замене качества нужен Формат записи = MP4
+
+Hidden quality: camera quality checks not as expected, not applied
+=? Скрытое качество: проверки качества камеры не как ожидалось, не применено
+
+Hidden quality selected (camera setter)
+=? Скрытое качество выбрано (через камеру)
+
+Hidden quality: camera UI task not reachable
+=? Скрытое качество: задача UI камеры недоступна
+
+Camera quality restored
+=? Качество камеры восстановлено
+
+Exposure compensation in M: on (dial click as in P/A/S)
+=? Экспокоррекция в M: вкл (щелчок диска как в P/A/S)
+
+Exposure compensation in M: off
+=? Экспокоррекция в M: выкл
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+=? Synchro Scan работает в Творч. видео (M или S): сначала поверните диск режимов
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+=? Synchro Scan: задайте режим экспозиции Творч. видео S или M
+
+Synchro Scan: frequency out of range
+=? Synchro Scan: частота вне диапазона
+
+Synchro Scan on (Creative Video)
+=? Synchro Scan вкл (Творч. видео)
+
+USB webcam stopping
+=? USB-веб-камера останавливается
+
+USB webcam is stopping
+=? USB-веб-камера останавливается
+
+USB webcam: busy state
+=? USB-веб-камера: занята
+
+USB webcam: Wi-Fi live view is running
+=? USB-веб-камера: работает live view по Wi-Fi
+
+USB webcam: firmware callbacks differ, not started
+=? USB-веб-камера: колбэки прошивки отличаются, не запущена
+
+USB webcam: no live-view capture (recording mode needed)
+=? USB-веб-камера: нет захвата live view (нужен режим съёмки)
+
+USB webcam: only in plain live view, not recording
+=? USB-веб-камера: только в обычном live view, не при записи
+
+USB webcam: configuration refused
+=? USB-веб-камера: конфигурация отклонена
+
+USB webcam on
+=? USB-веб-камера вкл
+
+Running  
+=? Работает  
+
+ frames
+=?  кадров
+
+Stopping
+=? Остановка
+
+Off  (error 
+=? Выкл  (ошибка 
+
+Auto level control on
+=? Авторегулировка уровня вкл.
+
+Could not read that LUT (file missing or not a 3D .cube)
+=? Не удалось прочитать LUT (нет файла или не 3D .cube)
+
+Image-engine hook site not as expected: live features off
+=? Место хука движка изображения не как ожидалось: живые функции выкл
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+=? Тема не применена (нет THEME2UI.BIN / THEMEDCW.BIN или другая прошивка)
+
+Camera theme on: open a camera menu to see it
+=? Тема камеры вкл: откройте меню камеры
+
+Cinelike D / V added to Photo Style (names not available)
+=? Cinelike D / V добавлены в Фото стиль (без названий)
+
+Cinelike D / V added to Photo Style
+=? Cinelike D / V добавлены в Фото стиль
+
+Photo Style menu back to stock
+=? Меню Фото стиль: исходное
+
+Touch hook site not as expected
+=? Место хука касаний не как ожидалось
+
+ +tone
+=?  +тон
+
+Screenshot failed
+=? Ошибка снимка экрана
+
+Settings will be saved when the menu closes
+=? Настройки сохранятся при закрытии меню
+
+Not loaded yet
+=? Ещё не загружено
+
+Saving after the menu closes
+=? Сохранение после закрытия меню
+
+NOVA settings reset; NOVA.CFG removed
+=? Настройки NOVA сброшены; NOVA.CFG удалён
+
+: not restored (camera not set for it)
+=? : не восстановлено (камера не настроена)
+
+NOVA.CFG damaged: defaults used
+=? NOVA.CFG повреждён: по умолчанию
+
+Open gate off: Rec Quality was changed
+=? Open gate выкл: Кач-во зап. изменено
+
+24.00p file marked playable: 
+=? Файл 24.00p помечен воспроизводимым: 
+
+24.00p playback mark FAILED: 
+=? Пометка воспроизв. 24.00p НЕ УДАЛАСЬ: 
+
+Open gate off: 4K Photo selected (shares the sensor window)
+=? Open gate выкл: выбрано 4K фото (общее окно сенсора)
+
+NOVA skipped one start (safety)
+=? NOVA пропустила один запуск (защита)
+
+Add/Delete Info.
+=? Доб./удал. инфо
+
+Blinking Highlights
+=? Мигающие блики
+
+Burst Shot Setting
+=? Настр. серийной съёмки
+
+Card/File
+=? Карта/файл
+
+File Number Reset
+=? Сброс нумерации
+
+Firmware Version
+=? Версия прошивки
+
+Flash Setting
+=? Настр. вспышки
+
+HDMI Connection
+=? Подключение HDMI
+
+ISO Sensitivity (photo)
+=? Чувств. ISO (фото)
+
+Lens / Others
+=? Объектив / прочее
+
+Live Cropping
+=? Живое кадрирование
+
+Monitor / Display
+=? Монитор / Дисплей
+
+Monitor / Display (Photo)
+=? Монитор / Дисплей (фото)
+
+Monitor / Display (Video)
+=? Монитор / Дисплей (видео)
+
+Monitor Backlight
+=? Подсветка монитора
+
+Monitor Frame Rate
+=? Частота кадр. монитора
+
+Monitor Settings
+=? Настройки монитора
+
+Photo Grid Line
+=? Контр. линии фото
+
+Picture Mode in Rec.
+=? Режим фото при записи
+
+Picture Quality
+=? Качество изображения
+
+Pinpoint AF Setting
+=? Настр. точечного АФ
+
+Power Save Mode
+=? Энергосбережение
+
+Q.MENU Settings
+=? Настройки Q.MENU
+
+Rating
+=? Рейтинг
+
+Save to Custom Mode
+=? Сохр. в польз. режим
+
+Time Zone
+=? Часовой пояс
+
+Viewfinder Settings
+=? Настройки видоискателя

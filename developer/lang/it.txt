@@ -2464,3 +2464,14 @@ NOVA + files copied
 
 NOVA copied
 =? NOVA copiato
+
+# 22 Dec 2026: remaining help lines and labels. Machine translation, marked "=?": review by a native speaker welcome.
+
+Auto save + reload
+=? Salva auto + ricarica
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Salva le impostazioni della fotocamera in questo file quando cambiano (mai durante la registrazione) e le carica all'avvio di NOVA
+
+restore default
+=? ripristina predefinito

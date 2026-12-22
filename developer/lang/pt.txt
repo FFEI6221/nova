@@ -4,7 +4,7 @@
 # back to English. Build: python3 gen/mklang.py (writes out/NOVALANG.BIN).
 @code pt
 @name Português
-@status partial
+@status needs-review
 
 NOVA settings reset
 = Definições do NOVA repostas
@@ -1505,3 +1505,875 @@ i.Dynamic Range
 
 Card Format
 = Formatar
+
+# 22 Dec 2026: remaining help lines and labels. Machine translation, marked "=?": review by a native speaker welcome.
+
+The camera's own curve for the selected Photo Style.
+=? A curva da própria câmara para o Estilo foto escolhido.
+
+No NOVALUTS.BIN
+=? Sem NOVALUTS.BIN
+
+Tone curve and colour response, set SET to switch on or off
+=? Curva de tons e resposta de cor, SET para ligar ou desligar
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+=? Ficheiros LOOKnn.GXL do cartão (tools/mklook.py)
+
+SET loads it into the camera's 9x9x9 colour table
+=? SET carrega-o na tabela de cores 9x9x9 da câmara
+
+Applied live to the viewfinder, photos and video
+=? Aplicado ao vivo no visor, nas fotos e no vídeo
+
+S-curve around middle grey
+=? Curva S em torno do cinzento médio
+
+Open or deepen the dark tones
+=? Abrir ou aprofundar os tons escuros
+
+Brighten or hold back the bright tones
+=? Clarear ou conter os tons claros
+
+Overall brightness without moving black or white
+=? Brilho geral sem mexer no preto nem no branco
+
+Raise the darkest output (matte look, video pedestal)
+=? Subir a saída mais escura (visual mate, pedestal de vídeo)
+
+Lower the brightest output
+=? Baixar a saída mais clara
+
+bar = saturation, number = hue
+=? barra = saturação, número = matiz
+
+Rotates this colour band (units to be calibrated)
+=? Roda esta banda de cor (unidades a calibrar)
+
+Saturation of this colour band only
+=? Saturação só desta banda de cor
+
+Skin tones live here
+=? Aqui ficam os tons de pele
+
+Foliage
+=? Vegetação
+
+Skies
+=? Céus
+
+Shift each band towards its neighbours
+=? Desloca cada banda para as vizinhas
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+=? Só fotos JPEG (RAW intactas), através da etapa de grão Monocromático áspero da câmara; o tipo Lumix substitui a sua saída pelo grão Lumix do NOVA. Experimente primeiro fotos simples: rajadas longas podem perdê-lo; o Exif pode indicar Monocromático áspero
+
+Photo Styles
+=? Estilos foto
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+=? Os estilos ocultos 8 e 9 do firmware no menu da própria câmara
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+=? O L.Monocromático da câmara recebe a curva L.Monocromático D da Panasonic; o nome continua L.Monocromático
+
+Film stocks (3D LUT films), cinema and camera looks
+=? Películas (filmes LUT 3D), looks de cinema e de câmara
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+=? LUT 3D na etapa de cor da própria câmara: películas, falsa cor
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+=? Filme: mistura a LUT 3D entre neutro (0) e filme completo (100). Outros looks: da curva da câmara ao look
+
+Other scans of the same stock in the film LUT collection
+=? Outras digitalizações da mesma película na coleção de LUT de filmes
+
+Film WB
+=? EB do filme
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+=? Aplica o desvio de equilíbrio de brancos típico de cada filme (calor / tom) antes da LUT, para que o AWB não o anule
+
+WB warmth
+=? Calor do EB
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+=? Desvio de EB âmbar (+) ou azul (-) antes da LUT do filme. Pré-visualizar (DISP.) para ajustar ao vivo
+
+WB tint
+=? Tom do EB
+
+Green (+) or magenta (-) white balance shift before the film LUT
+=? Desvio de EB verde (+) ou magenta (-) antes da LUT do filme
+
+Contrast, shadows, highlights and levels on any style
+=? Contraste, sombras, altas luzes e níveis em qualquer estilo
+
+Saturation and hue for eight colour bands
+=? Saturação e matiz para oito bandas de cor
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+=? Lumix: o Efeito de grão da Panasonic calculado pelo NOVA (fino, nos tons médios, só luminância), acrescenta ~0,7-1,1 s por JPEG (estimativa). Rajadas e fotos com menos de 1,5 s de intervalo recebem Áspero. Ainda não testado na câmara
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+=? Não é grão de filme: menos redução de ruído, mais detalhe, mostrando o ruído do próprio sensor (mais forte com ISO alta). Subtil no LCD: avalie no ficheiro
+
+Also apply the look's colour response, not only its tone
+=? Aplicar também a resposta de cor do look, não só os tons
+
+Write tone and saturation into every frame (image-engine hook)
+=? Escreve tons e saturação em cada fotograma (gancho do motor de imagem)
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+=? Modo Vídeo criativo: obturador 1/frequência para eliminar bandas de ecrãs e luzes; a câmara continua a mostrar a sua Tv
+
+Patches the limit check in RAM; reverts at power cycle
+=? Altera a verificação de limite na RAM; reverte ao desligar
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+=? Modos de codificação ocultos (MP4). Grava bem; os clips reproduzem-se no computador, não na câmara. Volte a Menu da câmara antes de desligar
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+=? Modos 4K incl. 4K 24p e open gate: meta do codificador aumentada; exige cartão V60+. Experimental: pode parar ou bloquear a gravação (então escolha Câmara ou retire a bateria). Câmara a cada arranque
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+=? Qualidade de gravação 4K 24p + Formato 4:3: 3328x2496 24p com a altura total do sensor (recorte 1.11). Não com Foto 4K
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+=? Defina primeiro Qualidade de gravação 4K 24p. 24.00p recorte, ou 23.98/24.00p largura total (Formato 16:9). Não com Open gate / Qualidade oculta
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+=? Só open gate de sensor completo: troca a fase de cor do sensor para um visual de sonho roxo
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+=? Passos de 0,1 Hz. Pré-visualizar (DISP.) e rodar o seletor para ajustar enquanto vê a imagem
+
+Fixed microphone gain: no pumping, but watch for clipping
+=? Ganho fixo do microfone: sem bombeamento, mas atenção à saturação
+
+Cinema and social-format frame lines over live view
+=? Linhas de cinema e redes sociais sobre a imagem ao vivo
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+=? Escurece a zona que a moldura de enquadramento corta. Blocos que tapariam informação da câmara deixam aí um espaço
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+=? Permite a compensação de exposição da própria câmara em M (útil com ISO auto)
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+=? Auto segue a língua da câmara. As traduções vêm do NOVALANG.BIN no cartão; sem ele o NOVA fica em inglês
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+=? Lumix S9: um toque curto em MENU abre um menu estilo S9 para definições da câmara e NOVA; manter MENU abre ainda este menu NOVA
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+=? Teclas virtuais no fundo do menu S9 (desl. = espaçamento exato do S9)
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+=? Amarelo como nas ilustrações do manual da S9 (predefinição) ou o âmbar do ecrã real da S9
+
+A short press keeps its normal camera function
+=? Um toque curto mantém a função normal da câmara
+
+Shows the active look while shooting
+=? Mostra o look ativo durante a captação
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+=? Mostra que o NOVA está a arrancar e quando está pronto, depois desaparece sozinho: uma etiqueta no ecrã e / ou a lâmpada da câmara
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+=? Ligado por predefinição: toque numa linha, arraste para deslocar, deslize da margem esquerda para voltar. Desl.: os menus do NOVA ignoram toques (o painel nunca chega à câmara com um menu aberto)
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+=? Redesenha os menus da própria câmara como nas Lumix recentes; cada nível acrescenta uma parte
+
+As on recent Lumix bodies
+=? Como nas Lumix recentes
+
+Save the screen overlay to the card as a BMP
+=? Guardar a sobreposição do ecrã no cartão como BMP
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+=? Guardado automaticamente em NOVA.CFG no cartão (pouco depois de uma alteração, com o menu fechado) e lido ao arrancar
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+=? Todas as definições do NOVA voltam à predefinição e desligadas; apaga NOVA.CFG
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+=? Transmite a imagem da câmara por USB para a app GX80 Webcam no PC
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+=? Junta a informação HDMI da câmara à imagem da webcam. Experimental: pode parar a transmissão após alguns segundos. Sem HUD é o modo estável
+
+Runs from the SD card, in RAM only. Battery out = gone.
+=? Funciona a partir do cartão SD, só em RAM. Sem bateria = desaparece.
+
+Releases counted by the camera since it was made
+=? Disparos contados pela câmara desde o fabrico
+
+firmware bytes differ (v1.2 only)
+=? bytes do firmware diferentes (só v1.2)
+
+not possible now
+=? agora não é possível
+
+invalid combination
+=? combinação inválida
+
+card error
+=? erro do cartão
+
+no valid file
+=? nenhum ficheiro válido
+
+file from another camera / firmware
+=? ficheiro de outra câmara / firmware
+
+file length wrong
+=? tamanho do ficheiro errado
+
+file damaged (CRC)
+=? ficheiro danificado (CRC)
+
+a value out of range
+=? um valor fora do intervalo
+
+leave the C mode first
+=? saia primeiro do modo C
+
+check failed, rolled back
+=? verificação falhou, revertido
+
+Auto ISO: camera defaults (all bytes restored)
+=? ISO auto: predefinições da câmara (todos os bytes repostos)
+
+Auto ISO: 
+=? ISO auto: 
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+=? Limites ISO auto definidos (Def. limite ISO da câmara: DESL.)
+
+Night mode: 
+=? Modo noturno: 
+
+Night mode: monitor + LVF
+=? Modo noturno: monitor + LVF
+
+Night mode: monitor
+=? Modo noturno: monitor
+
+Night mode: LVF
+=? Modo noturno: LVF
+
+NOVA Fn: Fn hook site differs
+=? NOVA Fn: ponto de gancho Fn diferente
+
+NOVA Fn: that button is already used by NOVA
+=? NOVA Fn: esse botão já é usado pelo NOVA
+
+NOVA Fn: that button holds no camera function
+=? NOVA Fn: esse botão não tem função da câmara
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+=? NOVA Fn ativo (até desligar; definições Fn da câmara inalteradas)
+
+NOVA Fn: no button assigned
+=? NOVA Fn: nenhum botão atribuído
+
+Saved, not applied: change a row
+=? Guardado, não aplicado: altere uma linha
+
+, operation lock ON
+=? , bloqueio de comandos LIG.
+
+Camera Fn settings stay as
+=? As definições Fn da câmara
+
+they are; the button is back
+=? ficam como estão; o botão volta
+
+at power-off or when Off.
+=? ao desligar ou com Desl.
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+=? Somado à exposição medida em medição multi (+ = mais claro); a compensação de exposição soma-se por cima
+
+Offset for centre-weighted metering
+=? Correção para medição centrada
+
+Offset for spot metering
+=? Correção para medição pontual
+
+Per metering mode, like newer Lumix cameras
+=? Por modo de medição, como nas Lumix mais recentes
+
+Rear monitor: live view and camera info shown in red
+=? Monitor traseiro: imagem ao vivo e informação da câmara a vermelho
+
+Red brightness 1 (dim) .. 5 (full)
+=? Brilho do vermelho 1 (fraco) .. 5 (total)
+
+Viewfinder in red (switches with the eye sensor by itself)
+=? Visor a vermelho (alterna sozinho com o sensor de olho)
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+=? Lig.: toda a imagem como brilho vermelho (azul e verde continuam visíveis). Desl.: só o canal vermelho
+
+Also as an Fn function (NOVA Fn)
+=? Também como função Fn (NOVA Fn)
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+=? Ampliação com a lupa aberta; o valor de Assist. MF da câmara volta ao fechar
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+=? Alternar: um toque abre, o seguinte fecha. Manter: aberta enquanto premido (só em Fn1 / Fn2)
+
+Full screen or picture-in-picture
+=? Ecrã completo ou imagem na imagem
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+=? Não testado: abre a lupa em AFS sem premir até meio. Deixe desl. nos primeiros testes
+
+Works in MF, or AFS with AF+MF on while AF is locked
+=? Funciona em MF, ou em AFS com AF+MF ligado e o AF bloqueado
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+=? Botão Fn da câmara que executa a função A (não o que abre o NOVA)
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+=? O que esse botão faz. Abrir o NOVA = o menu NOVA (estilo S9: o separador NOVA)
+
+A second button with its own function
+=? Um segundo botão com a sua própria função
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+=? As atribuições ficam em NOVA.CFG; nada é escrito nas definições da câmara
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+=? Desl. (predefinição): as funções desta página só são instaladas quando altera uma das suas linhas. Lig.: a cada arranque
+
+What the Operation lock function blocks; press the same Fn again to unlock
+=? O que a função Bloqueio de comandos bloqueia; prima o mesmo Fn para desbloquear
+
+Both dials and the dial press
+=? Os dois seletores e o premir do seletor
+
+Allow the one-press WB and Photo Style functions during video recording
+=? Permitir as funções de EB e Estilo foto de um toque durante a gravação de vídeo
+
+Which camera Fn button runs which NOVA function
+=? Que botão Fn da câmara executa que função NOVA
+
+Saved 
+=? Guardado 
+
+Save failed: 
+=? Falha ao guardar: 
+
+File: 
+=? Ficheiro: 
+
+File cleared
+=? Ficheiro limpo
+
+Delete failed: 
+=? Falha ao apagar: 
+
+Also save the custom-mode slots
+=? Guardar também as memórias C
+
+Auto save + reload
+=? Guardar auto + recarregar
+
+Saves the camera settings to this file when they change (never while recording) and loads them when NOVA starts
+=? Guarda as definições da câmara neste ficheiro quando mudam (nunca durante a gravação) e carrega-as quando o NOVA arranca
+
+Reads the camera's settings (no change to the camera) and writes the file
+=? Lê as definições da câmara (sem alterar a câmara) e escreve o ficheiro
+
+Validates CRC, camera model, firmware and every value, without changing anything
+=? Valida CRC, modelo da câmara, firmware e cada valor, sem alterar nada
+
+Overwrites the file with an invalid header
+=? Substitui o ficheiro por um cabeçalho inválido
+
+Result of the last action
+=? Resultado da última ação
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+=? Definições de captação + linhas do Estilo foto; nunca calibração, região ou contadores
+
+Fn: not possible in this mode
+=? Fn: não é possível neste modo
+
+Fn: refused
+=? Fn: recusado
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+=? Foto P / A com ISO auto: velocidade mais lenta antes de a ISO subir (AUTO = câmara: 1/60, 1/f acima de 60 mm). Def. limite ISO da câmara tem de estar DESL.
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+=? Limite inferior ISO auto: ISO mais baixa que o ISO auto usa em fotos (câmara: 200; 100/125/160 = ISO baixa alargada)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+=? Limite superior ISO auto: ISO mais alta em fotos (câmara: 3200). Def. limite ISO da câmara tem de estar DESL., senão sobrepõe-se a este
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+=? Limite superior ISO auto para vídeo (Vídeo criativo) (também move o teto de i.ISO). Sem limite inferior de vídeo: não é portável com segurança
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+=? Por modo de medição, passos de 1/6 EV até +-1 EV, somados à compensação de exposição
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+=? Amplia a área AF ao premir um Fn (MF, ou AFS + AF+MF com AF bloqueado). Atribua-o em Interface > NOVA Fn
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+=? Monitor e visor a vermelho para manter os olhos adaptados ao escuro; separado para monitor e LVF
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+=? Pôr uma função NOVA (EB / estilo de um toque, lupa AF, modo noturno, abrir o NOVA ...) num botão Fn da câmara
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+=? Definições da câmara para um ficheiro no cartão (NOVACSnn.BIN) e verificá-lo
+
+Recording limits, hidden bitrates, audio
+=? Limites de gravação, taxas de bits ocultas, áudio
+
+Exposure in M, Auto ISO, AF point scope
+=? Exposição em M, ISO auto, lupa do ponto AF
+
+Frame guides and safe area
+=? Molduras e área segura
+
+How NOVA looks, opens and behaves
+=? Aspeto, abertura e comportamento do NOVA
+
+Settings file, USB webcam, camera settings
+=? Ficheiro de definições, webcam USB, definições da câmara
+
+Version, firmware and this camera
+=? Versão, firmware e esta câmara
+
+Strength, tone and colour on top of the film
+=? Intensidade, tons e cor por cima do filme
+
+Formula
+=? Fórmula
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+=? 0% = só a base (estilo da câmara, ou V-Log L simples), 100% = a LUT completa
+
+Not available yet: still being researched
+=? Ainda não disponível: em investigação
+
+restore default
+=? repor predefinição
+
+Base V-Log L: the LUT gets V-Log input
+=? Base V-Log L: a LUT recebe entrada V-Log
+
+Base camera style: on top of the Photo Style
+=? Base estilo da câmara: por cima do Estilo foto
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+=? As LUT integradas são LUT Rec.709: base estilo da câmara
+
+Film unloaded: camera style
+=? Filme retirado: estilo da câmara
+
+ to 
+=?  para 
+
+ loaded
+=?  carregado
+
+ films on the shelf
+=?  filmes na prateleira
+
+Off  ·  
+=? Desl.  ·  
+
+ LUTs
+=?  LUT
+
+Tap to load a film
+=? Toque para carregar um filme
+
+BUILT-IN: CAMERA STYLE
+=? INTEGRADA: ESTILO DA CÂMARA
+
+Switch the 3D LUT stage off: the camera's own colour
+=? Desligar a etapa LUT 3D: as cores da própria câmara
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+=? V-Log L: o NOVA define a curva V-Log L e dá à LUT entrada V-Log, como as LUT em tempo real da Lumix
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+=? Toque para a carregar na tabela de cores 9x9x9 da câmara, toque de novo para a desligar
+
+READING THE CARD…
+=? A LER O CARTÃO…
+
+Pack
+=? Pacote
+
+No film: the camera's own Photo Style
+=? Sem filme: o Estilo foto da própria câmara
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+=? DESLIZAR: FILMES  ·  CIMA / BAIXO: PRATELEIRAS
+
+none: black and white
+=? nenhum: preto e branco
+
+CHART  ·  FROM ITS LUT
+=? GRÁFICO  ·  DA SUA LUT
+
+3D LUT "
+=? LUT 3D "
+
+ variants in Fine-tune
+=?  variantes em Ajuste fino
+
+NOVA look "
+=? Look NOVA "
+
+"  ·  ‹ › previous / next film
+=? "  ·  ‹ › filme anterior / seguinte
+
+No film: whatever Photo Style the camera is set to
+=? Sem filme: o Estilo foto que estiver definido na câmara
+
+This cannot be undone.
+=? Isto não pode ser anulado.
+
+<  >  STEP   ·   SET  DONE
+=? <  >  PASSO   ·   SET  CONCLUIR
+
+Personal.
+=? Utilizad.
+
+Mio menu
+=? Meu menu
+
+Not available yet
+=? Ainda não disponível
+
+This item cannot be registered
+=? Este item não pode ser registado
+
+My Menu is full (23 items)
+=? O Meu menu está cheio (23 itens)
+
+Nothing to sort
+=? Nada para ordenar
+
+My Menu is empty
+=? O Meu menu está vazio
+
+Delete this menu item?
+=? Apagar este item do menu?
+
+Delete all My Menu items?
+=? Apagar todos os itens do Meu menu?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+=? Películas e looks numa prateleira:\ncarregue um e afine-o
+
+Apply a 3D LUT in the camera's\nown colour stage
+=? Aplicar uma LUT 3D na etapa de\ncor da própria câmara
+
+No menu registered
+=? Nenhum menu registado
+
+No items
+=? Sem itens
+
+Look file from the card
+=? Ficheiro de look do cartão
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+=? LUT do filme não encontrada: copie o NOVALUTS.BIN build-2 para o cartão
+
+V-Log L base for the Live LUT
+=? Base V-Log L para a Live LUT
+
+Tone tuner applied
+=? Ajuste de tons aplicado
+
+Camera style restored
+=? Estilo da câmara reposto
+
+Grain: firmware bytes differ, left off
+=? Grão: bytes do firmware diferentes, deixado desl.
+
+Lumix grain: firmware bytes differ, Rough grain used
+=? Grão Lumix: bytes do firmware diferentes, usado grão Áspero
+
+Limit check not as expected: left alone
+=? Verificação de limite inesperada: não alterada
+
+29:59 limit removed (takes effect at next recording)
+=? Limite de 29:59 removido (efetivo na próxima gravação)
+
+29:59 limit restored
+=? Limite de 29:59 reposto
+
+firmware bytes differ: not applied
+=? bytes do firmware diferentes: não aplicado
+
+not while recording
+=? não durante a gravação
+
+needs Rec Format MP4
+=? exige Formato de gravação MP4
+
+leave 4K Photo drive mode first
+=? saia primeiro do modo de disparo Foto 4K
+
+set the camera's Aspect Ratio to 4:3 first
+=? defina primeiro o Formato da câmara para 4:3
+
+set Rec Quality 4K 24p first
+=? defina antes Qual. grav. 4K 24p
+
+switch 4K 24p off first
+=? desligue primeiro 4K 24p
+
+Open gate 4:3 24.00p on: re-enter movie mode
+=? Open gate 4:3 24.00p lig.: reentre no modo de vídeo
+
+Open gate 4:3 23.98p on: re-enter movie mode
+=? Open gate 4:3 23.98p lig.: reentre no modo de vídeo
+
+4K 24.00p set: re-enter movie mode
+=? 4K 24.00p definido: reentre no modo de vídeo
+
+4K 23.98p full width set: re-enter movie mode
+=? 4K 23.98p largura total definido: reentre no modo de vídeo
+
+4K 24.00p full width set: re-enter movie mode
+=? 4K 24.00p largura total definido: reentre no modo de vídeo
+
+Hidden quality: switch 4K 24p off first
+=? Qualidade oculta: desligue primeiro 4K 24p
+
+Quality override needs Rec Format = MP4
+=? A qualidade forçada exige Formato de gravação = MP4
+
+Hidden quality: camera quality checks not as expected, not applied
+=? Qualidade oculta: verificações de qualidade da câmara inesperadas, não aplicado
+
+Hidden quality selected (camera setter)
+=? Qualidade oculta selecionada (setter da câmara)
+
+Hidden quality: camera UI task not reachable
+=? Qualidade oculta: tarefa de UI da câmara inacessível
+
+Camera quality restored
+=? Qualidade da câmara reposta
+
+Exposure compensation in M: on (dial click as in P/A/S)
+=? Compensação de exposição em M: lig. (clique do seletor como em P/A/S)
+
+Exposure compensation in M: off
+=? Compensação de exposição em M: desl.
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+=? Synchro Scan funciona no modo Vídeo criativo (M ou S): rode primeiro o seletor de modo
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+=? Synchro Scan: defina o modo de exposição de Vídeo criativo para S ou M
+
+Synchro Scan: frequency out of range
+=? Synchro Scan: frequência fora do intervalo
+
+Synchro Scan on (Creative Video)
+=? Synchro Scan lig. (Vídeo criativo)
+
+USB webcam stopping
+=? Webcam USB a parar
+
+USB webcam is stopping
+=? A webcam USB está a parar
+
+USB webcam: busy state
+=? Webcam USB: estado ocupado
+
+USB webcam: Wi-Fi live view is running
+=? Webcam USB: imagem ao vivo Wi-Fi ativa
+
+USB webcam: firmware callbacks differ, not started
+=? Webcam USB: callbacks do firmware diferentes, não iniciada
+
+USB webcam: no live-view capture (recording mode needed)
+=? Webcam USB: sem captura da imagem ao vivo (precisa do modo de gravação)
+
+USB webcam: only in plain live view, not recording
+=? Webcam USB: só com imagem ao vivo simples, sem gravar
+
+USB webcam: configuration refused
+=? Webcam USB: configuração recusada
+
+USB webcam on
+=? Webcam USB lig.
+
+Running  
+=? A funcionar  
+
+ frames
+=?  fotogramas
+
+Stopping
+=? A parar
+
+Off  (error 
+=? Desl.  (erro 
+
+Auto level control on
+=? Controlo automático de nível lig.
+
+Could not read that LUT (file missing or not a 3D .cube)
+=? Não foi possível ler essa LUT (ficheiro em falta ou não é .cube 3D)
+
+Image-engine hook site not as expected: live features off
+=? Ponto de gancho do motor de imagem inesperado: funções ao vivo desl.
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+=? Tema não aplicado (THEME2UI.BIN / THEMEDCW.BIN em falta ou firmware diferente)
+
+Camera theme on: open a camera menu to see it
+=? Tema da câmara lig.: abra um menu da câmara para o ver
+
+Cinelike D / V added to Photo Style (names not available)
+=? Cinelike D / V acrescentados ao Estilo foto (nomes indisponíveis)
+
+Cinelike D / V added to Photo Style
+=? Cinelike D / V acrescentados ao Estilo foto
+
+Photo Style menu back to stock
+=? Menu Estilo foto reposto de origem
+
+Touch hook site not as expected
+=? Ponto de gancho tátil inesperado
+
+ +tone
+=?  +tons
+
+Screenshot failed
+=? Falha na captura de ecrã
+
+Settings will be saved when the menu closes
+=? As definições serão guardadas ao fechar o menu
+
+Not loaded yet
+=? Ainda não carregado
+
+Saving after the menu closes
+=? A guardar depois de fechar o menu
+
+NOVA settings reset; NOVA.CFG removed
+=? Definições do NOVA repostas; NOVA.CFG removido
+
+: not restored (camera not set for it)
+=? : não reposto (câmara não definida para isso)
+
+NOVA.CFG damaged: defaults used
+=? NOVA.CFG danificado: usadas predefinições
+
+Open gate off: Rec Quality was changed
+=? Open gate desl.: Qualidade de gravação alterada
+
+24.00p file marked playable: 
+=? Ficheiro 24.00p marcado reproduzível: 
+
+24.00p playback mark FAILED: 
+=? Marca de reprodução 24.00p FALHOU: 
+
+Open gate off: 4K Photo selected (shares the sensor window)
+=? Open gate desl.: Foto 4K selecionada (partilha a janela do sensor)
+
+NOVA skipped one start (safety)
+=? NOVA saltou um arranque (segurança)
+
+Add/Delete Info.
+=? Adic./Apagar info.
+
+Blinking Highlights
+=? Altas luzes intermit.
+
+Burst Shot Setting
+=? Def. disparo contínuo
+
+Card/File
+=? Cartão/ficheiro
+
+File Number Reset
+=? Reiniciar n.º ficheiro
+
+Firmware Version
+=? Versão do firmware
+
+Flash Setting
+=? Definição do flash
+
+HDMI Connection
+=? Ligação HDMI
+
+ISO Sensitivity (photo)
+=? Sensibilidade ISO (foto)
+
+Lens / Others
+=? Objetiva / outros
+
+Live Cropping
+=? Recorte ao vivo
+
+Monitor / Display
+=? Monitor / ecrã
+
+Monitor / Display (Photo)
+=? Monitor / ecrã (foto)
+
+Monitor / Display (Video)
+=? Monitor / ecrã (vídeo)
+
+Monitor Backlight
+=? Luz de fundo do monitor
+
+Monitor Frame Rate
+=? Cadência do monitor
+
+Monitor Settings
+=? Definições do monitor
+
+Photo Grid Line
+=? Linha guia (foto)
+
+Picture Mode in Rec.
+=? Modo imagem em grav.
+
+Picture Quality
+=? Qualidade de imagem
+
+Pinpoint AF Setting
+=? Def. AF pontual
+
+Power Save Mode
+=? Modo poupança energia
+
+Q.MENU Settings
+=? Definições Q.MENU
+
+Rating
+=? Classificação
+
+Save to Custom Mode
+=? Guardar Modo person.
+
+Time Zone
+=? Fuso horário
+
+Viewfinder Settings
+=? Definições do visor
