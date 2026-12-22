@@ -1340,6 +1340,22 @@ static int ev_digits(const font *f, int x, int ctop, int cap, const char *s, int
     return tw;
 }
 #endif
+#ifdef NOVA_G80
+/* the ISO as the camera draws its own: the last two digits smaller on the same baseline (camera font only) */
+static int iso_digits(int x, int ctop, const char *s, int draw)
+{
+#if defined(NOVA_G80) && NATFONT_TEST
+    extern int nf_shrink; int n = 0; while (s[n]) n++;
+    if (n >= 3) {
+        char hd[8]; int i; for (i = 0; i < n - 2 && i < 7; i++) hd[i] = s[i]; hd[i] = 0;
+        int w = ev_digits(&F_EVS, x, ctop, 27, hd, draw);
+        nf_shrink = 72; w += ev_digits(&F_EVS, x + w, ctop, 27, s + n - 2, draw); nf_shrink = 0;
+        return w;
+    }
+#endif
+    return ev_digits(&F_EVS, x, ctop, 27, s, draw);
+}
+#endif
 void feat_draw_chip(int w, int h, const char *b, int kind)
 {
     g_clear(0); g_clip(0, 0, w, h);
@@ -1351,7 +1367,7 @@ void feat_draw_chip(int w, int h, const char *b, int kind)
         g_noclip(); return;
     }
     if (k == 9) {                                          /* 19 Dec: clean view, ISO out of reach: the ISO alone, blinking */
-        if (!((kind >> 8) & 1)) { int iw = ev_digits(&F_EVS, 0, 0, 27, b, 0); ev_digits(&F_EVS, (w - iw) / 2, 2, 27, b, 1); }
+        if (!((kind >> 8) & 1)) { int iw = iso_digits(0, 0, b, 0); iso_digits((w - iw) / 2, 2, b, 1); }
         g_noclip(); return;
     }
     if (k == 8) {                                          /* EV numerals + tag, then the exact ISO + AUTO / MAN tag (mock-up F) */
@@ -1360,11 +1376,12 @@ void feat_draw_chip(int w, int h, const char *b, int kind)
         while (*p && *p != ' ' && j < 7) iso[j++] = *p++; iso[j] = 0; if (*p) p++;
         const char *mt = *p == 'M' ? "MAN" : "AUTO";
         /* fixed fields, numerals right-aligned, tags at the field's right end: nothing moves when a value changes (user 17 Dec) */
-        int xe = 4 + ev_digits(&F_EVS, 0, 0, 27, "-5.0", 0), xi = xe + 18 + ev_digits(&F_EVS, 0, 0, 27, "6400", 0);
-        int ew = ev_digits(&F_EVS, 0, 0, 27, ev, 0), iw = ev_digits(&F_EVS, 0, 0, 27, iso, 0);
+        int em = ev_digits(&F_EVS, 0, 0, 27, "-5.0", 0), ep = ev_digits(&F_EVS, 0, 0, 27, "+5.0", 0);   /* camera font: '+' is wider than '-' (22 Dec, '+' cut) */
+        int xe = 4 + (ep > em ? ep : em), xi = xe + 18 + iso_digits(0, 0, "6400", 0);
+        int ew = ev_digits(&F_EVS, 0, 0, 27, ev, 0), iw = iso_digits(0, 0, iso, 0);
         int t1 = g_text_w(&F_SM, "EV") + 12, t2 = g_text_w(&F_SM, mt) + 12;
         ev_digits(&F_EVS, xe - ew, 14, 27, ev, 1); feat_draw_tag(xe + 4 - t1, 0, t1, 17, "EV", 0);
-        if (!((kind >> 8) & 1)) ev_digits(&F_EVS, xi - iw, 14, 27, iso, 1);
+        if (!((kind >> 8) & 1)) iso_digits(xi - iw, 14, iso, 1);
         feat_draw_tag(xi + 4 - t2, 0, t2, 17, mt, 0);
         g_noclip(); return;
     }

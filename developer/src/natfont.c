@@ -49,6 +49,7 @@ typedef struct { u32 key; glyph g; } nf_ent;
 #define NF_DATA  ((const u8 *)(NF_C_LO + 16 + 16 * NF_NENT + 8 * NF_MAXE))
 #define NF_DCAP  (NF_C_END - (NF_C_LO + 16 + 16 * NF_NENT + 8 * NF_MAXE))
 
+int nf_shrink = 0;                      /* 22 Dec: % of the size, 0 = off (feat.c: the ISO's last two digits small, as the camera's own) */
 int nf_heavy = 0;                       /* 22 Dec: HUD tags (feat.c) draw heavier, as the camera's own ISO label: key bit 9 of size/bold */
 int nf_on = 0;                          /* Home AF/AE toggles (test phase; starts off: 22 Dec first cache build left NOVA's UI blank) */
 static int nf_state;                    /* 0 not checked, 1 ready, <0 refused (region in use) */
@@ -348,6 +349,7 @@ static int nf_text16(const font *f, int x, int ytop, const char *s, u32 c, int t
     if (NF_H->full && !nf_busy) nf_reset();
     int sb = nf_slot(f); if (sb < 0) return -1;
     if (sb == 0) { nf_kick(); return -1; }                   /* baseline not measured yet */
+    if (nf_shrink) { int sz = (sb >> 1) * nf_shrink / 100; if (sz < 6) sz = 6; sb = (sb & 1) | sz << 1; }
     if (nf_heavy) sb |= 512;
     const char *p = s; int ok = 1;
     while (*p) {
