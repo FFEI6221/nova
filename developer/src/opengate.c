@@ -577,7 +577,11 @@ int og_tag_off;                                           /* 21 Dec (agreed): Op
 /* 21 Dec (agreed): the GATE row of the tag column, both HUD styles: "4:3  ·  2.3K", "4:3  ·  CROP 1.1×", "4:3  ·  PAUSED" */
 void og_ctext(const og_info_t *o, char *b)
 {
+#ifdef NOVA_G80
+    char *p = put(b, o->asp == 2 ? "3:2 " : "4:3 ");       /* 22 Dec (owner): no dot, the column stays narrower */
+#else
     char *p = put(b, o->asp == 2 ? "3:2" : "4:3"); p = put(p, "  ·  ");
+#endif
     if (o->set < 0) { put(p, "PAUSED"); return; }
     if (o->used == 2) { put(p, "2.3K"); return; }
     int c = o->sw ? (45920 + o->sw / 2) / o->sw : 10; p = put(p, "CROP "); p = num(p, c / 10); *p++ = '.'; p = num(p, c % 10); put(p, "×");

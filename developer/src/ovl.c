@@ -249,13 +249,17 @@ static const u16 ISO_TAB[][2] = { {200,0x10e2},{250,0x1124},{320,0x1126},{400,0x
     {8000,0x1421},{10000,0x141e},{12800,0x1420},{16000,0x1738},{20000,0x1739},{25600,0x173b} };
 static void iso_tick(u32 now)
 {
-    static u32 last_t; int iso, ec, lim; u32 id = 0;
+    static u32 last_t; static int ck = -1; int iso, ec, lim; u32 id = 0;
     if (iso_hooked == 1 && cfg.hud && sg_hud(&iso, &ec, &lim)) {
-        int n = (int)(sizeof ISO_TAB / sizeof ISO_TAB[0]), k = 0;
-        while (k + 1 < n && iso * iso > (int)ISO_TAB[k][0] * (int)ISO_TAB[k + 1][0]) k++;   /* geometric midpoints */
-        id = ISO_TAB[k][1];
-    }
-    if (id != nova_iso_id && (int)(now - last_t) >= 150) { nova_iso_id = id; last_t = now;
+        int n = (int)(sizeof ISO_TAB / sizeof ISO_TAB[0]), k = 0; u32 q = (u32)iso * (u32)iso;
+        while (k + 1 < n && q > (u32)ISO_TAB[k][0] * ISO_TAB[k + 1][0]) k++;   /* geometric midpoints */
+        /* 22 Dec (owner video: readout flashing): an ISO sitting on a midpoint flipped the icon, and so repainted, every
+         * 150 ms. Hysteresis: the shown step changes only 1/12 stop past the midpoint (q vs midpoint^2 * 1.12) */
+        if (ck >= 0 && ck < n && (k == ck + 1 || k == ck - 1)) { u32 m = k > ck ? (u32)ISO_TAB[ck][0] * ISO_TAB[k][0] : (u32)ISO_TAB[k][0] * ISO_TAB[ck][0];
+            if (k > ck ? q / 28u * 25u <= m : q / 25u * 28u >= m) k = ck; }
+        ck = k; id = ISO_TAB[k][1];
+    } else ck = -1;
+    if (id != nova_iso_id && (int)(now - last_t) >= 300) { nova_iso_id = id; last_t = now;
         if (!menu_is_open()) p_ui_call(NGA(0x1f6, 0x7e6) | 1u, 0xff, 0, 0, 0); }
 }
 #endif
@@ -523,7 +527,7 @@ void ovl_tick(u32 now)
         int n = nat_n;
         if (nat_own) { if (nat_calls != wd_calls) { nat_own = 0; wd_try = 0; g_key = d_key = s_key = -2; } }
         else if (wd_chk && now - wd_chk < 0x80000000u) { wd_chk = 0; if (nat_calls == wd_calls) { nat_own = 1; g_key = d_key = s_key = -2; } }
-        else if (nat_hooked == 1 && n > 0 && nat_rgba && !menu_is_open() && !hud_hidden_reason() && now - wd_t >= 500u) { wd_t = now;
+        else if (nat_hooked == 1 && n > 0 && nat_rgba && p_recording() && !menu_is_open() && !hud_hidden_reason() && now - wd_t >= 500u) { wd_t = now;   /* the slimmed screen is a recording thing: standby never repaints for this */
             int vt = nat_r[0][1] - nat_r[0][0] > nat_r[0][3] - nat_r[0][2], a = nat_r[0][vt ? 2 : 0] * 2, b0 = nat_r[0][vt ? 0 : 2] * 2, w = (nat_r[0][vt ? 1 : 3] - nat_r[0][vt ? 0 : 2]) * 2, seen = 0;
             for (int k = 1; k <= 3; k++) { int p = b0 + w * k / 4; if ((vt ? hud_peek(a, p) : hud_peek(p, a)) == nat_rgba) seen = 1; }
             if (seen) wd_try = 0;
