@@ -5,6 +5,43 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 [Semantic Versioning](https://semver.org/). Each release lists the archive's SHA-256 and the
 loader API level it requires.
 
+## [1.0.12-g80-beta] - 2026-12-22
+
+Lumix G80 / G85 / G81 / G8 (firmware 1.6). Beta.
+
+Archive: `NOVA-1.0.12-g80-beta.zip`, SHA-256 `680b43dab311db0056f674eaaf5ca44f0e97fc523f195463221c587b0dca909a`, loader API level `1`
+
+### Added
+- **Camera font for all NOVA text.** Menus, live-view tags and the EV/ISO readout use the camera's own font instead of
+  Barlow. The build is about 88 KB smaller.
+- **Japanese, Chinese (Simplified, Traditional), Korean, Vietnamese.** Need Language = Auto (camera), with the camera
+  set to that language. Machine-assisted drafts using the camera's own menu terms; need review by native speakers.
+- **Svenska, Dansk, Norsk, Čeština, Magyar, Română, Türkçe, Українська, Ελληνικά.** Machine-assisted, need review.
+- **Exposure offset in live view and video.** The offset now also applies there; the EXPO tag in the left column shows
+  when it acts. A saved offset applies from power-on.
+- **Camera ISO icon shows the real ISO** while Smooth ISO runs.
+- **Card keeper copies the language file.** A card NOVA fills by itself gets the language in use as NOVALANG.BIN.
+- **Show Available / All** in the Live LUT list and the film shelf.
+- **Lumix G8** (Japanese model of the G80) accepted by the installer.
+
+### Fixed
+- **Exposure offset had no effect in P with Multi metering.** It now follows the camera's Metering Mode.
+- **EVF:** frame guide, darkening and safe area were drawn too small.
+- **Frame guides disappeared** when the camera slimmed its recording screen.
+- **After power-on,** the EV/ISO readout and the tag column flickered, and the guide lines had gaps.
+- **Submenus** showed one dark frame when opening.
+
+### Changed
+- **Min. shutter speed removed on the G80.** Use the camera's own Min. Shtr Speed.
+- **ISO Auto max. (video)** ends at 6400.
+
+### Known issues
+- **Lumix G8** is not tested on a real G8.
+- **Menu style S9 is not available in Japanese, Chinese, Korean and Vietnamese.** The NOVA menu opens instead.
+- **Thai, Arabic, Persian and Hindi** are not supported. With these camera languages NOVA stays in English.
+- **Film canister lettering** is not translated.
+- The other known issues of 1.0.11 still apply.
+
 ## [1.0.11-g80-beta] - 2026-12-21
 
 Lumix G80 / G85 (firmware 1.6). Beta.
