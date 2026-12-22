@@ -86,15 +86,7 @@ typedef struct { item *it; const page *pg; short idx; } vrow;
 static vrow vr[MAXR]; static int nvr; static const char *v_title, *v_sub; static spring knob[MAXR]; static u32 help_t0;
 static item hdr_items[4];
 /* LUT browser rows */
-enum { LR_OFF, LR_STRENGTH, LR_MODE, LR_HEADER, LR_LUT, LR_BASE, LR_SHOW };
-#ifdef NOVA_G80
-extern int lut_show_avail; int feat_lut_avail(int i);
-#define LUT_VIS(i) (!lut_show_avail || feat_lut_avail(i))   /* 22 Dec (owner): "Show: Available" hides pack LUTs whose file is not on this card */
-#define LR_SHOW_ON 1
-#else
-#define LUT_VIS(i) 1
-#define LR_SHOW_ON 0                         /* GX80: no Show row (no room); the tests below fold away with their strings */
-#endif
+enum { LR_OFF, LR_STRENGTH, LR_MODE, LR_HEADER, LR_LUT, LR_BASE };
 static unsigned char lr_kind[MAXR]; static short lr_val[MAXR]; static int nlr; static item *lut_mode_item;
 /* shelf */
 static int sh_list[160], sh_n, sh_group, sh_target, sh_group_at[SH_COUNT], sh_nudge, sh_loading; static u32 sh_load_t0;
@@ -283,13 +275,10 @@ static void build_lut(void)
     nlr = 0; lut_mode_item = 0;
     if (looks_tab >= 0) { const page *p = g_tabs[looks_tab]; for (int i = 0; i < p->n; i++) if (p->items[i].type == IT_CHOICE && s_has(p->items[i].label, "LUT")) lut_mode_item = &p->items[i]; }
     lr_kind[nlr] = LR_OFF; nlr++; lr_kind[nlr] = LR_STRENGTH; nlr++; lr_kind[nlr] = LR_BASE; nlr++; if (lut_mode_item) { lr_kind[nlr] = LR_MODE; nlr++; }
-#ifdef NOVA_G80
-    lr_kind[nlr] = LR_SHOW; nlr++;
-#endif
     for (int k = 0; k < N_LUT_GROUPS; k++) {                     /* "On the card" first (Lumix: card LUTs are V-Log LUTs), then "Built-in" */
         int g = k == 0 ? N_LUT_GROUPS - 1 : k - 1, first = 1;
         if (k == 1) { lr_kind[nlr] = LR_HEADER; lr_val[nlr] = -2; nlr++; }
-        for (int i = 0; i < n_luts && nlr < MAXR - 1; i++) if (lut_group[i] == g && LUT_VIS(i)) { if (first) { lr_kind[nlr] = LR_HEADER; lr_val[nlr] = (short)g; nlr++; first = 0; } lr_kind[nlr] = LR_LUT; lr_val[nlr] = (short)i; nlr++; }
+        for (int i = 0; i < n_luts && nlr < MAXR - 1; i++) if (lut_group[i] == g) { if (first) { lr_kind[nlr] = LR_HEADER; lr_val[nlr] = (short)g; nlr++; first = 0; } lr_kind[nlr] = LR_LUT; lr_val[nlr] = (short)i; nlr++; }
     }
     for (int i = 0; i < nlr; i++) L.h[i] = lr_kind[i] == LR_HEADER ? HDR_H : lr_kind[i] == LR_LUT ? LROW_H : ROW_H;
     list_layout(nlr, P_X, P_W, LIST_Y, LIST_H);
@@ -306,12 +295,23 @@ static int list_ok(int i)
 /* the shelves */
 static int film_cmp(int a, int b);
 static int shelf_of(int f) { if (f > n_looks) return SH_CARD; if (f == 0) return SH_LUMIX; return can_spec(f)->shelf; }
+#ifdef NOVA_G80
+/* 22 Dec (owner): Show Available / All on the film shelf. Available hides films that cannot load from the card in the
+ * camera (a LUT film whose LUT is not in this card's NOVALUTS.BIN, e.g. after a copy without Keep NOVA). AF/AE LOCK or
+ * the SHOW pill toggles it; NOVA.CFG film_show. Counts per shelf are taken when the shelf opens or the setting flips. */
+extern int film_show_avail; int feat_film_avail(int lk);
+#define SH_VIS(f) (!film_show_avail || feat_film_avail(f))
+static short sh_cnt[SH_COUNT];
+static void shelf_count(void) { for (int g = 0; g < SH_COUNT; g++) sh_cnt[g] = 0; for (int f = 1; f <= look_count(); f++) if (SH_VIS(f)) sh_cnt[shelf_of(f)]++; }
+#else
+#define SH_VIS(f) 1
+#endif
 static int shelf_fill(int g, int want)
 {
     int at = 0; sh_group = g; sh_n = 0;
-    if (g == SH_RECENT) { for (int i = 0; i < nrecent; i++) { if (recent[i] == want) at = sh_n; sh_list[sh_n++] = recent[i]; } return at; }
+    if (g == SH_RECENT) { for (int i = 0; i < nrecent; i++) if (SH_VIS(recent[i])) { if (recent[i] == want) at = sh_n; sh_list[sh_n++] = recent[i]; } return at; }
     if (g == SH_LUMIX) { if (want == 0) at = 0; sh_list[sh_n++] = 0; }
-    for (int f = 1; f <= look_count() && sh_n < 160; f++) if (shelf_of(f) == g) sh_list[sh_n++] = f;
+    for (int f = 1; f <= look_count() && sh_n < 160; f++) if (shelf_of(f) == g && SH_VIS(f)) sh_list[sh_n++] = f;
     for (int i = 1; i < sh_n; i++) { int v = sh_list[i], j = i; while (j > 0 && film_cmp(sh_list[j - 1], v) > 0) { sh_list[j] = sh_list[j - 1]; j--; } sh_list[j] = v; }
     for (int i = 0; i < sh_n; i++) if (sh_list[i] == want) at = i;
     return at;
@@ -328,7 +328,12 @@ static int film_cmp(int a, int b)                 /* shelf order: brand as M-Fil
     const char *p = x->stock, *q = y->stock; while (*p && *p == *q) p++, q++; if (*p != *q) return (u8)*p - (u8)*q;
     return a - b;
 }
+#ifdef NOVA_G80
+static int shelf_visible(int g) { if (g == SH_LUMIX) return 1; if (g == SH_RECENT) { if (!nrecent) return 0; if (!film_show_avail) return 1; for (int i = 0; i < nrecent; i++) if (SH_VIS(recent[i])) return 1; return 0; }
+                                  return sh_cnt[g] > 0; }
+#else
 static int shelf_visible(int g) { if (g == SH_RECENT) return nrecent > 0; if (g == SH_CARD) return look_count() > n_looks; return 1; }
+#endif
 static void chips_layout(void)
 {
     static const char *lab[3] = { "ISO", "PROCESS", "TYPE" }; const char *wide[3] = { "3200", "ECN-2", "Formula" }; int total = 0;
@@ -338,8 +343,14 @@ static void chips_layout(void)
 static void shelf_enter(void)
 {
     int f = cfg.look; if (f < 0 || f > look_count()) f = 0;
+#ifdef NOVA_G80
+    shelf_count(); if (!SH_VIS(f)) f = 0;
+    sh_target = shelf_visible(SH_RECENT) ? shelf_fill(SH_RECENT, f) : 0;
+    if (!shelf_visible(SH_RECENT) || sh_list[sh_target] != f) { int g = f || shelf_visible(SH_RECENT) ? shelf_of(f) : SH_COLOUR; if (!shelf_visible(g)) g = SH_LUMIX; sh_target = shelf_fill(g, f); }
+#else
     sh_target = nrecent ? shelf_fill(SH_RECENT, f) : 0;
     if (!nrecent || sh_list[sh_target] != f) sh_target = shelf_fill(f || nrecent ? shelf_of(f) : SH_COLOUR, f);
+#endif
     sh_pos.x = (sh_target << 16) - Q16(6) / 10; sh_pos.v = 0; sh_drop.x = sh_drop.v = 0; sh_nudge = 0; sh_loading = 0; chips_layout();
 }
 static void shelf_switch(int dir)
@@ -351,7 +362,7 @@ static void shelf_switch(int dir)
     sh_pos.x = sh_target << 16; sh_pos.v = 0; sh_drop.x = Q16(1); sh_drop.v = 0; sh_drop_dir = dir;
 }
 #ifdef NOVA_G80
-static int film_na(int f) { return f > 0 && feat_film_lut_index(f, 0) == -2; }   /* 20 Dec: its LUT is not in this card's pack (card keeper copy) */
+static int film_na(int f) { return f > 0 && !feat_film_avail(f); }   /* 20 Dec: its LUT is not in this card's pack (card keeper copy); 22 Dec: or no pack on this card */
 #define NA_MSG "Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN"
 #else
 #define film_na(f) 0
@@ -490,10 +501,6 @@ static void lut_activate(int r, int dx)
     case LR_BASE: if (cfg.lut > 0 && feat_lut_is_card(cfg.lut - 1)) { feat_lut_set_base(cfg.lut - 1, !feat_lut_base(cfg.lut - 1)); lp_idx = -2; menu_toast(feat_lut_base(cfg.lut - 1) ? "Base V-Log L: the LUT gets V-Log input" : "Base camera style: on top of the Photo Style", 1600); }
                   else menu_toast("Built-in LUTs are Rec.709 LUTs: base camera style", 1600); break;
     case LR_LUT: lut_set(cfg.lut == lr_val[r] + 1 ? -1 : lr_val[r]); break;
-#ifdef NOVA_G80
-    case LR_SHOW: lut_show_avail = !lut_show_avail; build_lut(); if (L.sel >= L.n) L.sel = 0;
-                  menu_toast(lut_show_avail ? "Only LUTs that can load from this card" : "Every LUT NOVA knows", 1400); break;
-#endif
     }
 }
 /* ---------------------------------------------------------------- keys */
@@ -513,7 +520,7 @@ static void key_lut(u32 k)
     if (k & K_DOWN || k & K_DIAL) list_move(1, 1);
     if (k & (K_LEFT | K_RIGHT)) {
         int d = k & K_LEFT ? -1 : 1;
-        if (lr_kind[r] == LR_STRENGTH || lr_kind[r] == LR_MODE || lr_kind[r] == LR_BASE || (LR_SHOW_ON && lr_kind[r] == LR_SHOW)) lut_activate(r, d);
+        if (lr_kind[r] == LR_STRENGTH || lr_kind[r] == LR_MODE || lr_kind[r] == LR_BASE) lut_activate(r, d);
         else { int i = r + d; while (i >= 0 && i < nlr && lr_kind[i] != LR_HEADER) i += d; if (i >= 0 && i < nlr) { L.sel = i; list_move(1, 0); } else if (d < 0) { L.sel = 1; list_move(-1, 0); } }
     }
     if (k & K_MENU) lut_activate(r, 0);
@@ -526,6 +533,16 @@ static void shelf_load(void)
     if (film_na(f)) { load_film(f); return; }   /* the toast only */
     load_film(f); sh_loading = 1; sh_load_t0 = now; sh_pos.x = sh_target << 16; sh_pos.v = 0;
 }
+#ifdef NOVA_G80
+static void shelf_show_toggle(void)
+{
+    film_show_avail = !film_show_avail; sh_drop.x = Q16(1); sh_drop.v = 0; sh_drop_dir = 1;
+    int keep = sh_n ? sh_list[sh_target] : 0, g = sh_group; shelf_count();
+    if (!shelf_visible(g)) g = SH_LUMIX;
+    sh_target = shelf_fill(g, SH_VIS(keep) ? keep : -1); sh_pos.x = sh_target << 16; sh_pos.v = 0;
+    menu_toast(film_show_avail ? "Films: only those this card can load" : "Films: all, also those not on this card", 1500);
+}
+#endif
 static void key_shelf(u32 k)
 {
     if (sh_loading) return;
@@ -534,7 +551,12 @@ static void key_shelf(u32 k)
     if (k & K_UP) shelf_switch(-1);
     if (k & K_DOWN) shelf_switch(1);
     if (k & K_MENU) shelf_load();
+#ifdef NOVA_G80
+    if (k & K_AFAE) { shelf_show_toggle(); return; }
+    if (k & K_PLAY) { if (sh_n) { dt_film = sh_list[sh_target]; push(SC_DETAIL, -1, 0); } }
+#else
     if (k & (K_PLAY | K_AFAE)) { if (sh_n) { dt_film = sh_list[sh_target]; push(SC_DETAIL, -1, 0); } }
+#endif
 }
 static void detail_step(int d)
 {
@@ -682,7 +704,7 @@ static void lut_preview_tick(void)
  * (momentum, rubber band), horizontal on a number row scrubs the value, from the left edge goes back, elsewhere on a section
  * page switches section; a release off the target cancels. Steppers repeat while held (380 ms, then faster). */
 #define HT(t, i) ((t) << 12 | ((i) & 0xfff))
-enum { T_ROW = 1, T_TILE, T_CARD, T_FT, T_OPT, T_OK, T_CANCEL, T_DONE, T_SCRIM, T_MINUS, T_PLUS, T_SLIDE, T_SHTAB, T_CAN, T_INFO, T_DTBTN, T_DTNAV, T_PEEK };
+enum { T_ROW = 1, T_TILE, T_CARD, T_FT, T_OPT, T_OK, T_CANCEL, T_DONE, T_SCRIM, T_MINUS, T_PLUS, T_SLIDE, T_SHTAB, T_CAN, T_INFO, T_DTBTN, T_DTNAV, T_PEEK, T_SHOW };
 static int section_page(void) { const frame *f = &stk[sp]; return f->scr == SC_PAGE && !f->pg && f->sect >= 0 && f->sect < nsects && !s9_ret; }
 static int section_next(int d) { for (int i = stk[sp].sect + d; i >= 0 && i < nsects; i += d) if (sects[i].kind == SK_PAGES) return i; return -1; }
 static void section_step(int d)
@@ -713,7 +735,7 @@ static void fire(int id, int x, int y)
     case T_ROW:
         if (s == SC_PAGE && i < nvr) { item *it = vr[i].it; L.sel = i; help_t0 = now; activate(it, x); }
         else if (s == SC_LUT && i < nlr) { L.sel = i; help_t0 = now;
-            if (lr_kind[i] == LR_STRENGTH) open_adjust(&lut_op_item); else if (lr_kind[i] == LR_MODE && lut_mode_item) open_picker(lut_mode_item); else lut_activate(i, lr_kind[i] == LR_BASE || (LR_SHOW_ON && lr_kind[i] == LR_SHOW) ? 1 : 0); }
+            if (lr_kind[i] == LR_STRENGTH) open_adjust(&lut_op_item); else if (lr_kind[i] == LR_MODE && lut_mode_item) open_picker(lut_mode_item); else lut_activate(i, lr_kind[i] == LR_BASE ? 1 : 0); }
         break;
     case T_TILE: L.sel = i; home_ft = 0; open_section(i); break;
     case T_CARD: L.sel = 0; home_ft = 0; open_section(0); break;
@@ -723,6 +745,9 @@ static void fire(int id, int x, int y)
     case T_CANCEL: confirm = 0; picker = 0; pick_pend = -1; break;
     case T_DONE: case T_SCRIM: if (t == T_SCRIM && i) break; adj = 0; picker = 0; confirm = 0; pick_pend = -1; break;
     case T_MINUS: case T_PLUS: if (adj) { int st = adj->step ? adj->step : 1; set_int(adj, *adj->val + (t == T_PLUS ? 1 : -1) * st * rep_mult); } break;
+#ifdef NOVA_G80
+    case T_SHOW: shelf_show_toggle(); break;
+#endif
     case T_SHTAB: if (i != sh_group && shelf_visible(i)) { int g = 0; while (sh_group != i && g++ < SH_COUNT) shelf_switch(i > sh_group ? 1 : -1); } break;
     case T_CAN: if (!sh_loading) { int d = i - 8; if (!d) shelf_load(); else sh_target = clampi(sh_target + d, 0, sh_n - 1); } break;
     case T_INFO: if (sh_n && !sh_loading) { dt_film = sh_list[sh_target]; push(SC_DETAIL, -1, 0); } break;
@@ -1118,7 +1143,7 @@ static void lrow(int i, int y, int sel)
     int h = L.h[i], rx = P_X + P_W - 18, lx = P_X + 20, cy = y + h / 2; char b[48], c[24];
     u32 lc = sel ? C_TEXT : ui_gray(205);
     switch (lr_kind[i]) {
-    case LR_HEADER: { int g = lr_val[i], n = 0; for (int k = 0; k < n_luts; k++) if (LUT_VIS(k)) n += g == -2 ? lut_group[k] != N_LUT_GROUPS - 1 : lut_group[k] == g; header_row(g == -2 ? "Built-in" : g == N_LUT_GROUPS - 1 ? "On the card" : LUT_GROUP[g], y, g == -2 ? n : g == N_LUT_GROUPS - 1 ? n : 0); return; }
+    case LR_HEADER: { int g = lr_val[i], n = 0; for (int k = 0; k < n_luts; k++) n += g == -2 ? lut_group[k] != N_LUT_GROUPS - 1 : lut_group[k] == g; header_row(g == -2 ? "Built-in" : g == N_LUT_GROUPS - 1 ? "On the card" : LUT_GROUP[g], y, g == -2 ? n : g == N_LUT_GROUPS - 1 ? n : 0); return; }
     case LR_BASE: { int card = cfg.lut > 0 && feat_lut_is_card(cfg.lut - 1); const char *v = card ? (feat_lut_base(cfg.lut - 1) ? "V-Log L" : "Camera style") : "Rec.709";
         g_textb(&F_ROW, lx, cy - 2, "Input base", lc, 0); g_textb(&F_XS, lx, cy + 22, card ? "OF THE ACTIVE CARD LUT" : "BUILT-IN: CAMERA STYLE", C_TEXT3, 24);
         if (card) value_pill(rx, cy, v, sel); else g_textb_r(&F_MDB, rx, cy + 7, v, C_TEXT3, 0); break; }
@@ -1132,11 +1157,6 @@ static void lrow(int i, int y, int sel)
     case LR_MODE: { const item *it = lut_mode_item; value_text(it, b); int w = g_textb_w(&F_MDB, b, 0);
         label_fit(lx, cy + 8, it->label, lc, rx - w - 50 - lx);
         g_textb_r(&F_MDB, rx - 20, cy + 7, b, sel ? C_ACCENT : C_TEXT2, 0); chev(rx - 4, cy, sel ? C_ACCENT : C_TEXT3); break; }
-#ifdef NOVA_G80
-    case LR_SHOW: { const char *v = lut_show_avail ? "Available" : "All";
-        g_textb(&F_ROW, lx, cy - 2, "Show", lc, 0); g_textb(&F_XS, lx, cy + 22, lut_show_avail ? "LUTS THIS CARD CAN LOAD" : "ALSO BUILT-IN LUTS NOT ON THIS CARD", C_TEXT3, 24);
-        value_pill(rx, cy, v, sel); break; }
-#endif
     case LR_LUT: { int k = lr_val[i], on = cfg.lut == k + 1;
         label_fit(lx, cy - 2, lut_name[k], on ? C_ACCENT : lc, rx - (on ? 80 : 20) - lx);
         upper(b, lut_src(k), sizeof b); s_cat(b, feat_lut_base(k) ? "  ·  V-LOG" : "  ·  709"); g_textb(&F_XS, lx, cy + 22, b, C_TEXT3, 24);
@@ -1159,7 +1179,7 @@ static void preview_lut(void)
     g_rframe(x0 - 1, wy - 1, ww + 2, 24, 2, 1, ui_gray(60));
     int k = L.n ? lr_kind[L.sel] : 0;
     const char *h = k == LR_OFF ? "Switch the 3D LUT stage off: the camera's own colour" : k == LR_STRENGTH ? "0% = the base only (camera style, or plain V-Log L), 100% = the full LUT" : k == LR_BASE ? "V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs"
-                  : k == LR_MODE ? (lut_mode_item->help ? lut_mode_item->help : "") : LR_SHOW_ON && k == LR_SHOW ? "Available: only LUTs this card can load (the built-in pack needs NOVALUTS.BIN on the card). All: every LUT NOVA has listed" : "Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off";
+                  : k == LR_MODE ? (lut_mode_item->help ? lut_mode_item->help : "") : "Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off";
     int lines = (PV_Y + PV_H - 40 - (wy + 44)) / 21; if (lines > 0) ui_wrap(&F_SM, h, PV_X + 14, wy + 50, PV_W - 28, 21, C_TEXT2, 1, lines > 5 ? 5 : lines);
     if (lp_want != lp_idx) g_textb_c(&F_XS, cx, PV_Y + PV_H - 14, "READING THE CARD…", C_TEXT3, 32);
     else { b[0] = 0; s_cat(b, tr("OPACITY ")); char t[8]; fmt_int(t, ui_lut_strength); s_cat(b, t); s_cat(b, "%"); g_textb_c(&F_XS, cx, PV_Y + PV_H - 14, lp_ok ? b : "LUT PREVIEW", C_TEXT3, 40); }
@@ -1194,6 +1214,14 @@ static void draw_static(int alpha)
         g_rrect(chip_x[i], CHIPS_Y, chip_w[i], 26, 13, ALPHA(ex ? ui_gray(24) : ui_gray(17), alpha));
         g_rframe(chip_x[i], CHIPS_Y, chip_w[i], 26, 13, 1, ALPHA(ex ? C_ACCENT2 : ui_gray(46), alpha));
         g_textb(&F_XS, chip_x[i] + 12, CHIPS_Y + 18, lab[i], ALPHA(C_TEXT3, alpha), 24); }
+#ifdef NOVA_G80
+    {   /* the SHOW pill, right of the chips: state + AF/AE LOCK (touch: tap it) */
+        const char *v = film_show_avail ? "AVAILABLE" : "ALL"; int w = g_textb_w(&F_XS, "SHOW", 24) + g_textb_w(&F_XS, v, 24) + 30, x = SCR_W - 18 - w;
+        g_rrect(x, CHIPS_Y, w, 26, 13, ALPHA(ui_gray(17), alpha)); g_rframe(x, CHIPS_Y, w, 26, 13, 1, ALPHA(film_show_avail ? C_ACCENT : ui_gray(46), alpha));
+        g_textb(&F_XS, x + 12, CHIPS_Y + 18, "SHOW", ALPHA(C_TEXT3, alpha), 24);
+        g_textb(&F_XS, x + 18 + g_textb_w(&F_XS, "SHOW", 24), CHIPS_Y + 18, v, ALPHA(film_show_avail ? C_ACCENT : C_TEXT2, alpha), 24);
+        if (alpha == 255) ui_hit(x - 6, CHIPS_Y - 10, w + 12, 46, HT(T_SHOW, 0), 0); }
+#endif
     int n = sh_n, step = n > 40 ? 8 : 12, x0 = 360 - n * step / 2;
     for (int i = 0; i < n; i++) g_disc((x0 + i * step + step / 2) * 256, DOTS_Y * 256, 2 * 256, ALPHA(ui_gray(60), alpha));
 }
@@ -1439,7 +1467,7 @@ static const char *test_label(int i)
     switch (stk[sp].scr) {
     case SC_HOME: return sects[i].title;
     case SC_PAGE: return vr[i].it->type == IT_HEADER ? 0 : vr[i].it->label;
-    case SC_LUT: return lr_kind[i] == LR_OFF ? "Off" : lr_kind[i] == LR_STRENGTH ? "Opacity" : lr_kind[i] == LR_BASE ? "Input base" : LR_SHOW_ON && lr_kind[i] == LR_SHOW ? "Show" : lr_kind[i] == LR_LUT ? lut_name[lr_val[i]] : 0;
+    case SC_LUT: return lr_kind[i] == LR_OFF ? "Off" : lr_kind[i] == LR_STRENGTH ? "Opacity" : lr_kind[i] == LR_BASE ? "Input base" : lr_kind[i] == LR_LUT ? lut_name[lr_val[i]] : 0;
     default: return 0;
     }
 }
