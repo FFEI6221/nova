@@ -13,5 +13,6 @@ SECTIONS { . = NOVA_BASE;
   ASSERT(_end <= 0x910000, "NOVA overlaps the PC tools' scratch area at 0x910000")
   ASSERT(_end <= 0x90a800, "NOVA overlaps the warm-restart journal at 0x90a800 (src/unhook.h)")
   .far 0x7dd300 (NOLOAD) : { __far_start = .; *(.far) . = ALIGN(4); __far_end = .; }
+  .g80hi 0xd10000 (NOLOAD) : { *(.g80hi) }   /* G80 only (ovl.c spr_chip, g80_payload.ld): empty on the GX80 */
   ASSERT(__far_end <= 0x800000, "FAR region overlaps the SD monitor at 0x800000")
   /DISCARD/ : { *(.ARM.exidx*) *(.ARM.attributes) *(.comment) *(.note*) } }

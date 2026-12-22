@@ -69,7 +69,7 @@ static const char LANG_PATH[] = "a:\\NOVALANG.BIN";
  * write itself is still 0xFFFFFFFF, else English. The last 8 bytes say how much NOVA wrote ('NLAR', size): a warm restart
  * (postboot1 not reloaded) finds its own block there. Addresses as shifts: mkg80 leaves them alone. */
 #define G80_LANG_LO  (0xcec4u << 8)
-#define G80_LANG_HI  (0xd2u << 16)
+#define G80_LANG_HI  (0xd1u << 16)                     /* 22 Dec: 0xd10000.. is g80_payload.ld .g80hi (ovl.c sprites) */
 #define G80_LANG_TAG 0x52414c4eu                       /* "NLAR" */
 static u8 *arena(u32 *len)
 {

@@ -25,6 +25,11 @@ SECTIONS { . = 0x822000;
    * postboot1 at 0x920000 (stage 1 only reads 0x822000..0x920000) */
   .g80keep 0x91f800 (NOLOAD) : { __g80keep_start = .; *(.g80keep) . = ALIGN(4); __g80keep_end = .; }
   ASSERT(__g80keep_end <= 0x920000, "G80: .g80keep overlaps postboot1 at 0x920000")
+  /* 22 Dec 2026: the top 64 KiB of the postboot1 0xFF tail (src/i18n.c: the language arena ends below it, 142 KiB, the largest
+   * block ru 95 KB): live-view sprites that need no zeroing (ovl.c spr_chip, cleared in setup). Camera never writes there:
+   * KP probe (fw.c KP_PB1T0..1), normal use */
+  .g80hi 0xd10000 (NOLOAD) : { __g80hi_start = .; *(.g80hi) . = ALIGN(4); __g80hi_end = .; }
+  ASSERT(__g80hi_end <= 0xd1fff8, "G80: .g80hi past the postboot1 window (postboot2 at 0xd20000)")
   .far __g80keep_end (NOLOAD) : { __far_start = .; *(.far) . = ALIGN(4); __far_end = .; }
   ASSERT(__far_end == __far_start, "G80: no FAR region (GX80's 0x7dd300.. is G80 program data)")
   /DISCARD/ : { *(.ARM.exidx*) *(.ARM.attributes) *(.comment) *(.note*) } }

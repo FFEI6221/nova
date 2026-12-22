@@ -41,7 +41,7 @@ u32 *nova_band(u32 *len);                  /* fw.c: the raw band buffer (138 KiB
 #define EV_H 44
 #define EV_X 324
 #define EV_Y 376
-static u32 spr_chip[EV_W * EV_H] __attribute__((aligned(64)));   /* >= MSG_W * MSG_H */
+static u32 spr_chip[EV_W * EV_H] __attribute__((aligned(64), section(".g80hi")));   /* >= MSG_W * MSG_H; 22 Dec: outside the image (NOLOAD, 0xFF at start: cleared in setup) */
 /* 21 Dec: the Hz tag's and the SET tag's sprites live in the band buffer's tail (after the tag column, 130,560 B), lent like
  * the Open gate tags': ovl_band_claim hides them, the next tick redraws them */
 /* 18 Dec 2026, mock-up C: with NOVA's Smooth ISO the camera's own ISO is the user's setting, not the real ISO (that is
@@ -219,6 +219,9 @@ static void setup(void)
 {
 #ifdef NOVA_G80
     nat_hook();
+#endif
+#ifdef NOVA_G80
+    p_memset(spr_chip, 0, sizeof spr_chip);
 #endif
     e_chip = hud_add(1, HUD_SLOT_CHIP, CHIP_W, CHIP_H, spr_chip, 0, d_chip, 0);
 #ifdef NOVA_G80
