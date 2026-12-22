@@ -178,7 +178,7 @@ int i18n_wanted(void)
     int cam = nm_language();
 #ifdef LANG_JA
     extern int natfont_lfont(void);
-    { int lf = cam == 0 ? 1 : cam == 6 ? 2 : cam == 7 ? 3 : cam == 14 ? 4 : 0;     /* camera language -> its font (font_load) */
+    { int lf = cam == 0 ? 1 : cam == 6 ? 2 : cam == 7 ? 3 : cam == 13 || cam == 14 ? 4 : 0;   /* camera language -> its font (font_load); Korean is byte 13 (owner's G80, 22 Dec: 14 stayed English), the string tables have it at 14: the loaded font decides (Thai loads font 6) */
       if (lf) return natfont_lfont() == lf ? LANG_JA + lf - 1 : 1; }
     if (cam == 25) return LANG_JA + 4;
 #endif
