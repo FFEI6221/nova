@@ -531,6 +531,9 @@ static int ss_submode_ok(void) { u8 m = p_peek8(SS_CAP); return (m == 0x11 || m 
 /* port13 G80: the rewritten D_MODE word reads 0x12 in Creative Video M (hardware, 12 Dec 2026), not 0x0d, and no byte
  * of S2 holds 0x0d there: Creative Video is taken from the capability record instead (byte 2 = 1, read 0x10112 in CV M) */
 static int ss_is_cv(void) { return p_peek8(SS_CAP + 2) == 1; }
+/* 22 Dec (owner: EXPO hollow in Creative Video P): D_MODE reads 0x12 in every Creative Video mode on the G80, so manual
+ * is taken from the record's exposure mode there (byte 0, 0x12 = M) */
+int expo_cv_manual(void) { return ss_is_cv() ? (p_peek8(SS_CAP) == 0x12 ? 1 : 0) : -1; }   /* -1 = not Creative Video */
 #else
 static int ss_is_cv(void) { return p_peek8(D_MODE) == 0x0d; }
 #endif

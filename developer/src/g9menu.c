@@ -111,7 +111,16 @@ static int ae_apply(void)
     ae_on = 1; st("Auto ISO limits set (camera ISO Limit Set must be OFF)", 0); return 0;
 #endif
 }
-void g9p_ae_changed(item *it) { (void)it; ae_apply(); menu_toast(status, 1800); }
+void g9p_ae_changed(item *it)
+{
+    int r = ae_apply();
+#ifdef NOVA_G80
+    /* 22 Dec (owner): an Exposure offset row showed the Auto ISO toast. Its value is in the row and the EXPO tag: no toast
+     * unless it failed */
+    if (it && (it->val == &cfg.g9_eo_multi || it->val == &cfg.g9_eo_centre || it->val == &cfg.g9_eo_spot) && r >= 0) return;
+#endif
+    (void)it; (void)r; menu_toast(status, 1800);
+}
 
 /* ------------------------------------------------------------------ 3: night mode */
 static int night_apply(void)

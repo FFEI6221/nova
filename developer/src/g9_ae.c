@@ -76,7 +76,8 @@ int g9_ae_expo_tag(char *p)
     *p++ = q > 0 ? '+' : '-';
     { const char *f = fr[q < 0 ? -q : q]; while (*f) *p++ = *f++; }
     *p++ = ' '; *p++ = 'E'; *p++ = 'V'; *p = 0;
-    return st_mode() == ST_MODE_M ? 2 : 1;
+    { extern int expo_cv_manual(void); int cv = expo_cv_manual();
+      return (cv < 0 ? st_mode() == ST_MODE_M : cv) ? 2 : 1; }
 }
 void g9_ae_get_diag(g9_ae_diag *d) { *d = g_diag; d->on = (u8)(g_hook != 0); }
 #endif
