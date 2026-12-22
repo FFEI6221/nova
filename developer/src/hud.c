@@ -424,7 +424,8 @@ static void dim_in(hud_elem *e, u32 fb, int b)     /* hook, or the task with the
 static int hi_end;                                                       /* elements [0, hi_end) hold every id < 20 */
 static int behind(const hud_elem *e)
 {
-    if (e->id < HUD_LOW_ID) return 0;
+    if (e->id < HUD_LOW_ID || e->under) return 0;                    /* 22 Dec: an under piece leaves holes pixel-wise (under_in);
+                                           hidden whole it cut the bottom line beside the EV/ISO readout */
     for (int i = 0; i < hi_end; i++) { const hud_elem *f = &E[i];
         if (f->id >= HUD_LOW_ID || !f->want || !f->placed) continue;
         if (e->x < f->x + f->w && f->x < e->x + e->w && e->y < f->y + f->h && f->y < e->y + e->h) return 1; }

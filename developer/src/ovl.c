@@ -72,7 +72,7 @@ extern int look_tag_style; void feat_note(const char *m, u32 ms); int feat_tag_r
 #define EVT_DIAG 0                           /* 21 Dec diag (hud.c EVT_DIAG must be 1 too): readout flashes, see hud.c spr_busy */
 #endif
 static u32 col_claims; extern volatile u32 g80_dg_fail, g80_dg_ret;
-static hud_elem *e_col; static char col_txt[160]; static int col_hol, col_rows = -1, col_w;
+static hud_elem *e_col; static char col_txt[160]; static int col_hol, col_rows = -1, col_w; static int col_once; static u32 col_t;
 static void d_col(hud_elem *e, u32 *px, int w, int h, void *u);
 /* 19 Dec: the ISO alone at the bottom (clean view, ISO out of reach) */
 #define ISO_W 100
@@ -461,7 +461,7 @@ int ovl_refused(void) { return refused; }
  * (p_scratch: the background .cube converter, one file a loop after power-on; LUT loads; the card keeper) took the column
  * off the screen for as long as it worked, and the next tick put it back. Now the column is lent out instead (hud_lend):
  * what is on screen stays, the compositor reads no sprite pixel meanwhile, and the next tick redraws the sprite. */
-void ovl_band_claim(void) { if (e_col && e_col->want) { col_claims++; hud_lend(e_col); }
+void ovl_band_claim(void) { if (e_col) { col_claims++; if (e_col->want) hud_lend(e_col); }
                             if (e_ist) { if (e_ist->want) hud_show_sync(e_ist, 0); hud_invalidate(e_ist); ist_on = -1; } }
 #else
 void ovl_band_claim(void) {}                /* slim: no element borrows the band buffer any more */
@@ -687,7 +687,14 @@ void ovl_tick(u32 now)
           if (!same || rows != col_rows || cw != col_w) { u32 irq;
               for (int i = 0; i < 160; i++) { col_txt[i] = c[i]; if (!c[i]) break; } col_hol = hol;
               if (rows != col_rows || cw != col_w) { hud_lock(&irq); e_col->h = rows ? rows * 24 : 24; if (cw) e_col->w = cw; e_col->placed = 0; e_col->seq++; hud_unlock(irq); }
-              col_rows = rows; col_w = cw; if (rows) hud_invalidate(e_col); hud_show(e_col, rows != 0); if (rows) hud_layout(); }
+              col_rows = rows; col_w = cw; if (rows) hud_invalidate(e_col); if (col_once) hud_show(e_col, rows != 0); if (rows) hud_layout(); col_t = now; }
+          /* 22 Dec 2026 (owner videos: the column blinked about four times while the camera started; lending it to the band
+           * users did not cure it). At power-on its rows fill in one by one (LOOK, LUT after the scan, GATE) and the band
+           * buffer is busy with the .cube cache: every change took it off and placed it again. It now first shows once its
+           * text, size and the band buffer have been quiet for 0.8 s; from then on as before. */
+          if (!col_once) { static u32 cl0; if (col_claims != cl0) { cl0 = col_claims; col_t = now; }
+              if (rows && (u32)(now - col_t) >= 800u) { col_once = 1; hud_invalidate(e_col); hud_show(e_col, 1); hud_layout(); }
+              else if (e_col->want) hud_show(e_col, 0); }
           e_col->info = !(gate && amb); } }
 #endif
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
