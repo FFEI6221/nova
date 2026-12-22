@@ -71,5 +71,16 @@ repo (session scratchpad, 22 Dec); bring them in when option 2 work starts.
 3. **Sharpness at HUD sizes** and **first-draw cost** (Smooth ISO stutter lesson): measure once glyphs decode.
 4. **Look**: replacing Barlow is a design decision (owner's call), possibly only for non-Latin languages.
 
-Short term (agreed 22 Dec): Japanese via the existing system, katakana plus a small kanji set in a NOVALANG.BIN block
+## Option 1 measured (22 Dec): Japanese as a NOVALANG.BIN glyph pack
+
+Draft ja.txt (831/925 strings, 376 kanji, 56 hiragana, 73 katakana), Noto Sans JP (OFL) at Barlow's sizes, block sizes
+as mklang.py builds them, G80 limit 146,424 B:
+all 6 fonts 652 KiB; F_ROW only 151.6 KiB; F_ROW + F_SM 221 KiB; F_SM only 114 KB; F_MD only 135 KB;
+kanji used <=2 times dropped (234 left): all fonts 471 KB, F_ROW only 117.5 KiB (fits), F_ROW + F_SM 165 KiB.
+Text + tables alone are 43 KB. CJK glyph cost per font: F_XS 110 B, F_SM 139, F_MD 180, F_ROW 218, F_LG 245, F_S9L 330.
+Only a single font size (with trimmed kanji) fits, and i18n.c has no fallback for fonts without a pack (only F_XL->F_LG,
+F_MDB->F_MD): the other text would draw nothing. ru is 94,588 B in the current build (the "74 KB" figure is stale).
+Conclusion: option 1 is not a workable route for Japanese on the G80; option 2 is.
+
+Earlier plan (22 Dec, superseded by the measurement above): Japanese via the existing system, katakana plus a small kanji set in a NOVALANG.BIN block
 ("option 1"). The main UI font proves the camera itself writes Japanese menus with full kana.
