@@ -69,11 +69,21 @@ static const char LANG_PATH[] = "a:\\NOVALANG.BIN";
  * write itself is still 0xFFFFFFFF, else English. The last 8 bytes say how much NOVA wrote ('NLAR', size): a warm restart
  * (postboot1 not reloaded) finds its own block there. Addresses as shifts: mkg80 leaves them alone. */
 #define G80_LANG_LO  (0xcec4u << 8)
+#if NATFONT_TEST
+#define G80_LANG_HI  (0xd040u << 8)                    /* 22 Dec: 0xd04000..0xd10000 is the camera-font glyph cache (natfont.c);
+                                                          ru, the largest block (94,588 B), still fits the 97,272 B left */
+#define G80_LANG_OLDTAG ((0xd1u << 16) - 8)            /* where the tag sat before: a warm restart from an older build */
+#else
 #define G80_LANG_HI  (0xd1u << 16)                     /* 22 Dec: 0xd10000.. is g80_payload.ld .g80hi (ovl.c sprites) */
+#endif
 #define G80_LANG_TAG 0x52414c4eu                       /* "NLAR" */
 static u8 *arena(u32 *len)
 {
     volatile u32 *t = (volatile u32 *)(G80_LANG_HI - 8);
+#ifdef G80_LANG_OLDTAG
+    { volatile u32 *o = (volatile u32 *)G80_LANG_OLDTAG;   /* an older build's block (tag at the old top): wipe the old arena whole, load afresh */
+      if (o[0] == G80_LANG_TAG) { for (u32 a = G80_LANG_LO; a < G80_LANG_OLDTAG; a += 4) *(volatile u32 *)a = 0xffffffffu; o[0] = o[1] = 0xffffffffu; } }   /* same rule as natfont.c nf_ready */
+#endif
     u32 cap = G80_LANG_HI - 8 - G80_LANG_LO, ours = t[0] == G80_LANG_TAG && t[1] <= cap, used = ours ? t[1] : 0;
     if (!ours && (t[0] != 0xffffffffu || t[1] != 0xffffffffu)) { *len = 0; return 0; }
     for (u32 a = G80_LANG_LO + ((used + 3) & ~3u); a < G80_LANG_HI - 8; a += 4)

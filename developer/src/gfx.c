@@ -154,10 +154,16 @@ static void glyph_draw(const glyph *g, const u8 *blob, int x, int ytop, u32 c)
         }
     }
 }
+#if defined(NOVA_G80) && NATFONT_TEST
+#include "natfont.c"
+#endif
 static int text16(const font *f, int x, int ytop, const char *s, u32 c, int track, int draw)
 {
     int pen = x * 16, prev = -1, any = 0;
     if (draw && (ytop >= cy1 + 6 || ytop + f->height + 4 <= cy0)) draw = 0;      /* line outside this band: only measure (marks may rise ~6 px) */
+#if defined(NOVA_G80) && NATFONT_TEST
+    { int w = nf_text16(f, x, ytop, s, c, track, draw); if (w >= 0) return w; }   /* the camera's own font (natfont.c) */
+#endif
     while (*s) {
         unsigned cp = next_cp(&s); const u8 *blob = asset_blob; const glyph *g, *mk = 0; glyph mg; int gi = find(f, cp);
         if (gi < 0) {
