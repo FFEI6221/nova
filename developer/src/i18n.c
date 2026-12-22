@@ -69,16 +69,19 @@ static const char LANG_PATH[] = "a:\\NOVALANG.BIN";
  * write itself is still 0xFFFFFFFF, else English. The last 8 bytes say how much NOVA wrote ('NLAR', size): a warm restart
  * (postboot1 not reloaded) finds its own block there. Addresses as shifts: mkg80 leaves them alone. */
 #define G80_LANG_LO  (0xcec4u << 8)
-#define G80_LANG_HI  (0xd040u << 8)                    /* 22 Dec: 0xd04000..0xd10000 is the camera-font glyph cache (natfont.c);
-                                                          ru, the largest block (94,588 B), still fits the 97,272 B left */
+#define G80_LANG_HI  (0xd0u << 16)                     /* 22 Dec: 0xd00000..0xd10000 is the camera-font glyph cache (natfont.c);
+                                                          G80 blocks carry no font data but F_SM / F_S9L (gen/mklang.py --g80):
+                                                          the largest, el (66,784 B), fits the 80,888 B */
 #define G80_LANG_OLDTAG ((0xd1u << 16) - 8)            /* where the tag sat before (1.0.11 and older): a warm restart from an older build */
+#define G80_LANG_OLDTAG2 ((0xd040u << 8) - 8)          /* 22 Dec camera-font test builds */
 #define G80_LANG_TAG 0x52414c4eu                       /* "NLAR" */
 static u8 *arena(u32 *len)
 {
     volatile u32 *t = (volatile u32 *)(G80_LANG_HI - 8);
 #ifdef G80_LANG_OLDTAG
-    { volatile u32 *o = (volatile u32 *)G80_LANG_OLDTAG;   /* an older build's block (tag at the old top): wipe the old arena whole, load afresh */
-      if (o[0] == G80_LANG_TAG) { for (u32 a = G80_LANG_LO; a < G80_LANG_OLDTAG; a += 4) *(volatile u32 *)a = 0xffffffffu; o[0] = o[1] = 0xffffffffu; } }   /* same rule as natfont.c nf_ready */
+    for (int k = 0; k < 2; k++) { volatile u32 *o = (volatile u32 *)(k ? G80_LANG_OLDTAG2 : G80_LANG_OLDTAG);   /* an older build's block (tag at an
+                                                          old top): wipe the old arena whole, load afresh (same rule as natfont.c nf_ready) */
+      if (o[0] == G80_LANG_TAG) { for (u32 a = G80_LANG_LO; a < G80_LANG_OLDTAG + 8; a += 4) *(volatile u32 *)a = 0xffffffffu; } }
 #endif
     u32 cap = G80_LANG_HI - 8 - G80_LANG_LO, ours = t[0] == G80_LANG_TAG && t[1] <= cap, used = ours ? t[1] : 0;
     if (!ours && (t[0] != 0xffffffffu || t[1] != 0xffffffffu)) { *len = 0; return 0; }
@@ -170,6 +173,9 @@ void i18n_init(void) { want_last = -1; i18n_tick(); }
  * draw a name, e.g. Cyrillic while a Latin language is loaded, the English name is shown) ---- */
 static int can_draw(const char *s)
 {
+#ifdef NOVA_G80
+    extern int natfont_can(const char *s); return natfont_can(s);    /* 22 Dec: the camera's own font draws every language */
+#endif
     while (*s) { const u8 *p = (const u8 *)s; unsigned c = *p++;
         if (c >= 0xe0) { c = ((c & 15) << 12) | ((p[0] & 63) << 6) | (p[1] & 63); p += 2; } else if (c >= 0xc0) { c = ((c & 31) << 6) | (p[0] & 63); p += 1; }
         s = (const char *)p; if (c < 0x180) continue;

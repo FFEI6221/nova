@@ -1,8 +1,9 @@
 /* natfont.c — G80 1.6: NOVA's text in the camera's own font, through a glyph cache (on by default since 22 Dec 2026).
  * Included by gfx.c (text16 asks nf_text16 first; -1 = not cached yet: gfx.c draws F_SM, the one Barlow size the G80 build
  * still carries, see gen/mkassets_g80.py). See docs/NATIVE-FONTS.md.
- * Pre-stored as soon as the engine is measured (nf_warm): what the live-view HUD can show for the first time while
- * recording, when no letter is fetched (EV/ISO numerals, tag words, names in F_MD and F_SM). Everything else on demand.
+ * Pre-stored as soon as the engine is measured (nf_warm): ASCII in F_SM (start-up chip), what the live-view HUD can show
+ * for the first time while recording, when no letter is fetched (EV/ISO numerals, tag words, names in F_MD), and ASCII in
+ * F_ROW / F_LG (a menu page's first open). Everything else on demand.
  *
  * Glyphs come from the firmware's own DigiType engine (mode-1 handle [0x3c052ec], the one its text path builder uses):
  * one job in the camera's UI task (p_ui_call) takes the firmware's font lock, points the vgAppendPathData wrapper
@@ -13,7 +14,7 @@
  * letter costs what a built-in one costs. Only letters the main UI font maps are asked for (its character map, read in
  * RAM), so the engine never reaches for the language font slot.
  *
- * Cache: 0xd04000..0xd0fff0 (the top 48 KB of the former language arena, i18n.c; KP probe: untouched by the firmware).
+ * Cache: 0xd00000..0xd10000 (the top 64 KB of the former language arena, i18n.c; KP probe: untouched by the firmware).
  * Key = code point + camera pixel size + bold. Full -> emptied by the NOVA task and refilled on demand. */
 
 #define NF_SEM_PTR    0x0003bed0u   /* font lock id (literal of the path builder 0x93b434)                 */
@@ -30,11 +31,13 @@
 #define NF_ENG_HI     0x0092e400u
 #define NF_FONT       0x00a9a600u   /* main UI font, resident (postboot1 0x17a600)                        */
 
-#define NF_C_LO    (0xd040u << 8)   /* cache region (shifts: mkg80 leaves them alone)                      */
-#define NF_C_END   (0xd0fffu << 4)  /* 0xd0fff0: the last 8 bytes held the old arena's tag                 */
-#define NF_OLD_TAG ((0xd1u << 16) - 8)
+#define NF_C_LO    (0xd0u << 16)    /* cache region (shifts: mkg80 leaves them alone)                      */
+#define NF_C_END   (0xd1u << 16)
+#define NF_OLD_TAG ((0xd1u << 16) - 8)   /* language tags of older builds (i18n.c), and the 22 Dec test builds' cache */
+#define NF_OLD_TAG2 ((0xd040u << 8) - 8)
+#define NF_OLD_C   (0xd040u << 8)
 #define NF_MAGIC   0x3143464eu      /* "NFC1" */
-#define NF_NENT    768              /* index entries (16 B), <= 75 % used                                  */
+#define NF_NENT    1024             /* index entries (16 B), <= 75 % used (hash: 10 bits)                  */
 #define NF_MAXE    640              /* edge scratch for one letter (8 B each)                              */
 #define NF_QN      64               /* request ring                                                        */
 #define NF_PER_JOB 40               /* letters per UI-task job                                             */
@@ -86,9 +89,10 @@ static void nf_reset(void)
 static int nf_ready(void)
 {
     if (nf_state) return nf_state > 0;
-    if (p_peek32(NF_OLD_TAG) == 0x52414c4eu) {             /* an older build's language block (tag at the old top): wipe the old
-                                                                arena whole; i18n.c arena() follows the same rule, whichever runs first */
-        for (u32 a = 0xcec4u << 8; a < NF_OLD_TAG + 8; a += 4) *(volatile u32 *)a = 0xffffffffu;
+    if (p_peek32(NF_OLD_TAG) == 0x52414c4eu || p_peek32(NF_OLD_TAG2) == 0x52414c4eu || p_peek32(NF_OLD_C) == NF_MAGIC) {
+        /* an older build's language block or cache (warm restart): wipe the old arena whole; i18n.c arena() follows the
+           same rule, whichever runs first */
+        for (u32 a = 0xcec4u << 8; a < NF_C_END; a += 4) *(volatile u32 *)a = 0xffffffffu;
     }
     int ok = NF_H->magic == NF_MAGIC;
     if (!ok) { ok = 1; for (u32 a = NF_C_LO; a < NF_C_END; a += 4) if (*(volatile u32 *)a != 0xffffffffu) { ok = 0; break; } }
@@ -352,13 +356,21 @@ static int nf_prewarm(void)
 {
     static const char ascii[] = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\xc2\xb7\xc3\x97";
     int ok = 1, sh = nf_shrink, hv = nf_heavy; nf_warming = 1;            /* a caller may be mid-draw with its own weight / size */
+    ok &= nf_text16(&F_SM, 0, 0, ascii, 0, 0, 0) >= 0;                  /* first: the start-up chip, toasts, help */
     ok &= nf_text16(&F_EVS, 0, 0, "+-.0123456789", 0, 0, 0) >= 0;
     nf_shrink = 72; ok &= nf_text16(&F_EVS, 0, 0, "0123456789", 0, 0, 0) >= 0; nf_shrink = 0;
     nf_heavy = 1; ok &= nf_text16(&F_SM, 0, 0, "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", 0, 0, 0) >= 0; nf_heavy = 0;
     ok &= nf_text16(&F_MD, 0, 0, ascii, 0, 0, 0) >= 0;
-    ok &= nf_text16(&F_SM, 0, 0, ascii, 0, 0, 0) >= 0;
+    ok &= nf_text16(&F_ROW, 0, 0, ascii, 0, 0, 0) >= 0;                 /* menu rows and titles: no flash on a page's first open */
+    ok &= nf_text16(&F_LG, 0, 0, ascii, 0, 0, 0) >= 0;
     nf_shrink = sh; nf_heavy = hv; nf_warming = 0;
     return ok;
+}
+/* i18n.c: a language's native name in the Language row (else its English name) */
+int natfont_can(const char *s)
+{
+    while (*s) { unsigned c = next_cp(&s); if (c >= 0x80 && !nf_has(c)) return 0; }
+    return 1;
 }
 int nf_stripped(const font *f) { return f == &F_XS || f == &F_MD || f == &F_BODY || f == &F_MDB || f == &F_BOLD || f == &F_LG || f == &F_TITLE || f == &F_ROW || f == &F_XL; }
 /* width in px, or -1: draw with the built-in font (a letter not cached yet is requested; it shows from a later frame on) */

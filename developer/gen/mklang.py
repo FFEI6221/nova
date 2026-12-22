@@ -12,7 +12,10 @@ File layout (little endian): 'NLNG' u16 version 1, u16 count, count x {code[4], 
 block: 'LBLK', u32 nstr, u32 npacks (8), u32 text bytes, nstr x {u32 id, u32 offset} sorted by id (id = FNV-1a of the
 English UTF-8), texts (0-terminated, padded to 4), then per font of fontlib.TEXT_FONTS + F_S9L: u32 n, u32 blob bytes,
 u16 cp[n] (sorted, padded to 4), glyph[n] (gfx glyph struct, 12 bytes), blob (4-bit RLE, padded to 4).
-usage: python3 gen/mklang.py [out/NOVALANG.BIN]"""
+usage: python3 gen/mklang.py [out/NOVALANG.BIN]
+       python3 gen/mklang.py --g80 [out/NOVALANG_G80.BIN]   22 Dec 2026: the G80 draws text in the camera's own font
+       (src/natfont.c, which has every letter of every language here): packs only for F_SM (the fallback while a letter is
+       not cached yet) and F_S9L (the S9 menu draws its own way). Ship it on G80 cards as NOVALANG.BIN."""
 import os, sys, struct, json
 HERE = os.path.dirname(os.path.abspath(__file__)); MOD = os.path.abspath(HERE + '/..'); sys.path.insert(0, HERE)
 import fontlib
@@ -45,7 +48,8 @@ def english():
     return out
 def pad4(b): return b + b'\0' * ((-len(b)) % 4)
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(MOD, 'out', 'NOVALANG.BIN')
+    g80 = '--g80' in sys.argv; args = [a for a in sys.argv[1:] if a != '--g80']
+    out = args[0] if args else os.path.join(MOD, 'out', 'NOVALANG_G80.BIN' if g80 else 'NOVALANG.BIN')
     res = json.load(open(os.path.join(HERE, 'resident.json'), encoding='utf-8'))        # written by mkassets.py
     EN = english(); ens = set(EN); blocks = []
     fonts = [(n, 'barlow', f, sz) for n, f, sz in fontlib.TEXT_FONTS] + [('F_S9L', 's9', fontlib.S9L, 0)]
@@ -63,6 +67,7 @@ def main():
         packs = bytearray(); chars = set(''.join(tr.values())) - {'\n'}; extra = {}
         for name, kind, f, sz in fonts:
             need = sorted(c for c in chars if ord(c) >= 0x100 and c not in res[name])
+            if g80 and name not in ('F_SM', 'F_S9L'): need = []   # 22 Dec: the camera font draws these on the G80
             if name == 'F_MDB': need = []   # rc1: semi-bold 20 px falls back to the F_MD pack (i18n.c): -7 KB for ru, which
                                             # no longer fit the release payload's free RAM (arena 57 KB below the journal)
             if name == 'F_XL': need = []    # b25: the 50 px font only draws film names, "Loaded" and value numbers (never a translated
