@@ -13,9 +13,11 @@
  * exact horizontal coverage, non-zero) into the same 4-bit RLE records gfx.c draws for its own fonts, so drawing a cached
  * letter costs what a built-in one costs. Only letters the main UI font maps are asked for (its character map, read in
  * RAM), so the engine never reaches for the language font slot.
- * Japanese (22 Dec): when the camera's own language is Japanese, its Japanese font (kanji) sits in the 1 MB language buffer
- * (0x520ed00, cache byte 0x530ecff = 1). Letters the main font lacks then go through a second handle NOVA creates once (main
- * font + that font as fallback, as the engine's create call allows), under the same lock in the same job.
+ * Japanese, Chinese, Korean (22 Dec): with the camera set to one of them, its language font sits in the 1 MB buffer 0x520ed00
+ * (cache byte 0x530ecff: 1 Japanese, 2 Simplified, 3 Traditional Chinese, 4 Korean). font_load creates the firmware's handles
+ * with that font as fallback, so letters the main font lacks are asked of the same handle. Should it give no outline, the job
+ * makes a handle of its own with the fallback and destroys it before it lets the lock go (nothing of NOVA's outlives a job:
+ * the camera re-creates its handles and reloads the buffer on a language change).
  *
  * Cache: 96 KB of NOVA's own .bss (nf_mem: the room the Barlow menu fonts left, gen/mkassets_g80.py).
  * Key = code point + camera pixel size + bold. Full -> emptied by the NOVA task and refilled on demand. */
@@ -36,9 +38,10 @@
 #define NF_FONT_LEN   0x00059a7bu   /* its length (the engine's own font record)                         */
 #define NF_CREATE     0x0092a54au   /* (engine, {font,len}*, 1, fallback {font,len}* or 0, 0) -> handle    */
 #define NF_CREATE_W   0x5fffe92du
-#define NF_JA         (0x520edu << 8)                 /* language font buffer (shifts: mkg80 rewrites address-like hex)  */
-#define NF_JA_LEN     (0x7d13u << 4 | 0xeu)           /* Japanese font length (osdover 0x228fd0)                         */
-#define NF_JA_IDX     ((0x530ecu << 8) | 0xffu)        /* the buffer's last byte: resident language font, 1 = Japanese    */
+#define NF_DESTROY    0x0092a696u   /* (handle), as font_load 0x94118e uses it                            */
+#define NF_DESTROY_W  0x41f0e92du
+#define NF_LF         (0x520edu << 8)                 /* language font buffer (shifts: mkg80 rewrites address-like hex)  */
+#define NF_LF_IDX     ((0x530ecu << 8) | 0xffu)        /* the buffer's last byte: resident language font (font_load)      */
 
 #define NF_MEMSZ   (96 * 1024)
 #define NF_MAGIC   0x3143464eu      /* "NFC1" */
@@ -203,16 +206,21 @@ static int nf_in(u32 font, int n, u32 cp)
         if (cp < a) hi = k; else if (cp > b) lo = k + 1; else return 1; }
     return 0;
 }
-static int nf_nmain = -1, nf_nja = -1;
+static int nf_nmain = -1, nf_nl = -1, nf_nl_for;
 static int nf_has_main(u32 cp) { if (nf_nmain < 0) nf_nmain = nf_count(NF_FONT); return nf_in(NF_FONT, nf_nmain, cp); }
-/* the camera's Japanese font is resident (camera language Japanese, or Japanese since the last language change) */
-static int nf_hja_fail;                 /* the engine refused NOVA's Japanese handle: English instead of blank lines */
-int natfont_ja(void)
+/* the language font in the camera's buffer: 1 Japanese, 2 / 3 Chinese, 4 Korean, 0 none (Thai, Arabic, Hindi: not drawn) */
+int natfont_lfont(void)
 {
-    return !nf_hja_fail && p_peek8(NF_JA_IDX) == 1 && p_peek32(NF_JA) == 0x204c4446u && p_peek32(NF_JA + 4) == 0x746e6f46u;   /* "FDL Font" */
+    u32 i = p_peek8(NF_LF_IDX);
+    return i >= 1 && i <= 4 && p_peek32(NF_LF) == 0x204c4446u && p_peek32(NF_LF + 4) == 0x746e6f46u ? (int)i : 0;   /* "FDL Font" */
 }
-static int nf_has_ja(u32 cp) { if (!natfont_ja()) return 0; if (nf_nja < 0) nf_nja = nf_count(NF_JA); return nf_in(NF_JA, nf_nja, cp); }
-static int nf_has(u32 cp) { return nf_has_main(cp) || nf_has_ja(cp); }
+static int nf_has_l(u32 cp)
+{
+    int i = natfont_lfont(); if (!i) return 0;
+    if (nf_nl_for != i) { nf_nl = nf_count(NF_LF); nf_nl_for = i; }
+    return nf_in(NF_LF, nf_nl, cp);
+}
+static int nf_has(u32 cp) { return nf_has_main(cp) || nf_has_l(cp); }
 
 typedef u32 (*nf_f3)(u32, u32, u32);
 typedef u32 (*nf_f5)(u32, u32, u32, u32, u32);
@@ -292,18 +300,19 @@ static int nf_outline(u32 h, u16 cp, int size)
     return mx - nf_lsb16 * size / 1000;
 }
 
-/* UI task, font lock held: the handle with the Japanese fallback, created once (engine heap, never freed: one per boot) */
-static u32 nf_hja;
-static const u32 nf_jlist[4] = { NF_FONT, NF_FONT_LEN, NF_JA, NF_JA_LEN };
-static u32 nf_ja_handle(int *styled)
+/* UI task, font lock held: a handle with the language font as fallback, for this job only (the firmware's did not give one) */
+static u32 nf_lflen(int i) { return i == 1 ? (0x7d13u << 4 | 0xeu) : i == 2 ? (0xfdaeu << 4 | 4u) : i == 3 ? (0xc334u << 4 | 0xfu) : (0x3923u << 4); }
+static u32 nf_lflist[4];
+static volatile u32 nf_own;             /* jobs that needed their own handle (diagnostics) */
+static u32 nf_own_handle(u32 *hl)
 {
-    if (!nf_hja && !nf_hja_fail) {
-        u32 eng = p_peek32(NF_HANDLE_PTR - 8);
-        if (!eng || p_peek32(NF_CREATE) != NF_CREATE_W) nf_hja_fail = 1;
-        else { nf_hja = ((nf_f5)(NF_CREATE | 1))(eng, (u32)nf_jlist, 1, (u32)&nf_jlist[2], 0); if (!nf_hja) nf_hja_fail = 1; }
-    }
-    if (nf_hja && !*styled) { nf_styles(nf_hja); *styled = 1; }
-    return nf_hja;
+    if (*hl) return *hl == 1 ? 0 : *hl;
+    u32 eng = p_peek32(NF_HANDLE_PTR - 8); int i = natfont_lfont(); *hl = 1;
+    if (!eng || !i || p_peek32(NF_CREATE) != NF_CREATE_W || p_peek32(NF_DESTROY) != NF_DESTROY_W) return 0;
+    nf_lflist[0] = NF_FONT; nf_lflist[1] = NF_FONT_LEN; nf_lflist[2] = NF_LF; nf_lflist[3] = nf_lflen(i);
+    u32 h = ((nf_f5)(NF_CREATE | 1))(eng, (u32)nf_lflist, 1, (u32)&nf_lflist[2], 0);
+    if (!h) return 0;
+    nf_styles(h); *hl = h; nf_own++; return h;
 }
 
 /* UI task (queued by p_ui_call) */
@@ -327,17 +336,18 @@ static u32 nf_job(u32 a0, u32 a1, u32 a2, u32 a3)
             if (a < lo) lo = a; if (b < lo) lo = b; if (a > hi) hi = a; if (b > hi) hi = b; if (q->x0 < lx) lx = q->x0; if (q->x1 < lx) lx = q->x1; }
         if (c_ne && hi > lo) { nf_cap16 = hi - lo; nf_lsb16 = lx; nf_base16 = hi; } else nf_err = -5;
     }
-    int jstyled = 0;
+    u32 hl = 0;                                                /* own language handle: 0 not tried, 1 refused */
     for (int n = 0; n < NF_PER_JOB && nf_base16 && nf_qt != nf_qh && !NF_H->full; n++) {
         u32 key = nf_q[nf_qt % NF_QN];
         nf_ent *e = nf_find(key, 0);
         if (e && e->g.off == NF_PEND) {
-            u32 cp = key & NF_CPMASK, sb = key >> 21, size = (sb >> 1) & 255, bold = sb & 1; glyph g; u32 hh = h;
-            if (!nf_has_main(cp)) hh = nf_has_ja(cp) ? nf_ja_handle(&jstyled) : 0;
-            if (!hh) { e->g.w = 0; e->g.adv16 = 0; e->g.off = NF_MISS; }
+            u32 cp = key & NF_CPMASK, sb = key >> 21, size = (sb >> 1) & 255, bold = sb & 1; glyph g;
+            int lf = !nf_has_main(cp);
+            if (lf && !nf_has_l(cp)) { e->g.w = 0; e->g.adv16 = 0; e->g.off = NF_MISS; }
             else {
                 int bold256 = sb >> 9 ? (int)size * 256 / 14 : bold ? (int)size * 256 / 28 : 0;
-                int adv = nf_outline(hh, (u16)cp, (int)size);
+                int adv = nf_outline(h, (u16)cp, (int)size);
+                if (lf && (adv < 0 || !c_ne)) { u32 ho = nf_own_handle(&hl); adv = ho ? nf_outline(ho, (u16)cp, (int)size) : -1; }   /* CJK: never empty */
                 if (adv < 0 || adv > 0xfff0) { e->g.w = 0; e->g.adv16 = 0; e->g.off = NF_MISS; nf_qt++; continue; }
                 if (nf_raster(&g, bold256) < 0) { NF_H->full = 1; break; }
                 g.adv16 = (u16)(adv + bold256 / 16);
@@ -348,6 +358,7 @@ static u32 nf_job(u32 a0, u32 a1, u32 a2, u32 a3)
         }
         nf_qt++;
     }
+    if (hl > 1) ((nf_f3)(NF_DESTROY | 1))(hl, 0, 0);
     nf_cap = 0;
     p_code_patch(NF_APPEND, (const u8 *)&stock, 4);
     p_call(NF_SEM_GIVE | 1, sem, 0, 0, 0);

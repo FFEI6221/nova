@@ -20,6 +20,7 @@ import os, sys, struct, json
 HERE = os.path.dirname(os.path.abspath(__file__)); MOD = os.path.abspath(HERE + '/..'); sys.path.insert(0, HERE)
 import fontlib
 LANGS = ['it', 'de', 'fr', 'es', 'pt', 'nl', 'sv', 'da', 'nb', 'fi', 'pl', 'cs', 'hu', 'ro', 'tr', 'ru', 'uk', 'el']
+G80_ONLY = ['ja', 'zhs', 'zht', 'ko', 'vi']   # 22 Dec: camera's own Japanese / Chinese / Korean fonts, Vietnamese in its main font
 def fnv(b):
     h = 0x811c9dc5
     for c in b: h = ((h ^ c) * 0x01000193) & 0xffffffff
@@ -53,7 +54,7 @@ def main():
     res = json.load(open(os.path.join(HERE, 'resident.json'), encoding='utf-8'))        # written by mkassets.py
     EN = english(); ens = set(EN); blocks = []
     fonts = [(n, 'barlow', f, sz) for n, f, sz in fontlib.TEXT_FONTS] + [('F_S9L', 's9', fontlib.S9L, 0)]
-    for code in LANGS + (['ja'] if g80 else []):     # 22 Dec: Japanese only on the G80 (camera's own kanji font, natfont.c)
+    for code in LANGS + (G80_ONLY if g80 else []):     # 22 Dec: drawn only by the G80's camera font (natfont.c)
         p = os.path.join(MOD, 'lang', code + '.txt')
         if not os.path.exists(p): continue
         meta, tr, unsure = parse(p)
@@ -67,7 +68,7 @@ def main():
         packs = bytearray(); chars = set(''.join(tr.values())) - {'\n'}; extra = {}
         for name, kind, f, sz in fonts:
             need = sorted(c for c in chars if ord(c) >= 0x100 and c not in res[name])
-            if g80 and (name not in ('F_SM', 'F_S9L') or code == 'ja'): need = []   # 22 Dec: the camera font draws these on the G80
+            if g80 and (name not in ('F_SM', 'F_S9L') or code in G80_ONLY): need = []   # 22 Dec: the camera font draws these on the G80
             if name == 'F_MDB': need = []   # rc1: semi-bold 20 px falls back to the F_MD pack (i18n.c): -7 KB for ru, which
                                             # no longer fit the release payload's free RAM (arena 57 KB below the journal)
             if name == 'F_XL': need = []    # b25: the 50 px font only draws film names, "Loaded" and value numbers (never a translated

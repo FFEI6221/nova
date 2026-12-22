@@ -23,10 +23,11 @@ static const lang_t LANGS[] = { {"", "Auto (camera)", "Auto (camera)"}, {"en", "
     {"ru", "\xd0\xa0\xd1\x83\xd1\x81\xd1\x81\xd0\xba\xd0\xb8\xd0\xb9", "Russian"}, {"uk", "\xd0\xa3\xd0\xba\xd1\x80\xd0\xb0\xd1\x97\xd0\xbd\xd1\x81\xd1\x8c\xd0\xba\xd0\xb0", "Ukrainian"},
     {"el", "\xce\x95\xce\xbb\xce\xbb\xce\xb7\xce\xbd\xce\xb9\xce\xba\xce\xac", "Greek"}
 #ifdef NOVA_G80
-    /* 22 Dec: only through Auto, and only while the camera's own Japanese font is loaded (natfont.c draws the kanji with it);
-     * past NOVA_LANG_MAX, so the Language row never offers it by hand */
-    , {"ja", "\xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e", "Japanese"}
-#define LANG_JA 20
+    /* 22 Dec: only through Auto (past NOVA_LANG_MAX: the Language row never offers them by hand). Japanese, Chinese and
+     * Korean only while the camera's own font for it is loaded (natfont.c draws with it); Vietnamese is in the main font */
+    , {"ja", "\xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e", "Japanese"}, {"zhs", "\xe7\xae\x80\xe4\xbd\x93\xe4\xb8\xad\xe6\x96\x87", "Chinese (Simplified)"}, {"zht", "\xe7\xb9\x81\xe9\xab\x94\xe4\xb8\xad\xe6\x96\x87", "Chinese (Traditional)"},
+    {"ko", "\xed\x95\x9c\xea\xb5\xad\xec\x96\xb4", "Korean"}, {"vi", "Ti\xe1\xba\xbfng Vi\xe1\xbb\x87t", "Vietnamese"}
+#define LANG_JA 20                                     /* + 1 zhs, 2 zht, 3 ko, 4 vi */
 #endif
     };
 #define NL (int)(sizeof LANGS / sizeof LANGS[0])
@@ -171,8 +172,10 @@ int i18n_wanted(void)
     int l = cfg.lang; if (l > 0 && l <= NOVA_LANG_MAX && l < NL) return l;
     int cam = nm_language();
 #ifdef LANG_JA
-    extern int natfont_ja(void);
-    if (cam == 0) return natfont_ja() ? LANG_JA : 1;
+    extern int natfont_lfont(void);
+    { int lf = cam == 0 ? 1 : cam == 6 ? 2 : cam == 7 ? 3 : cam == 14 ? 4 : 0;     /* camera language -> its font (font_load) */
+      if (lf) return natfont_lfont() == lf ? LANG_JA + lf - 1 : 1; }
+    if (cam == 25) return LANG_JA + 4;
 #endif
     return cam >= 0 && cam < 28 ? CAM[cam] : 1;
 }   /* the camera language byte 0x3c64e70 (natmenu.c) */
