@@ -10,10 +10,10 @@ static const char *const HIDE[] = {                                        /* co
     "4K 24p full width",                                                      /* 19 Dec: not needed; native G80 4K 24p already has the 30p field of view (measured, G80-STATUS) */
     "Min. shutter speed",                                                     /* owner 22 Dec: the G80 has its own Min. Shtr Speed (Rec menu); NOVA's table patch was ignored */
     "Auto level control off",                                                 /* owner 22 Dec: the G80 has its own Mic Level Adj. / Limiter (F3 tone test: NOVA's byte changed nothing) */
+    "Camera menu theme",                                                      /* owner 23 Dec: hidden; its 120 KiB image pool has no free RAM home on the G80 (pool built at 16 bytes, mkg80.py) */
     "Ultraviolet",                                                            /* owner 18 Dec: novelty look, hidden on the G80 */                                          /* the G80 has Cinelike D / V built in; NOVA's pointer rewrite range covers G80 firmware data */
 };
 static const char *const SOON[] = {                                        /* portable, not ported yet: greyed, "Not available yet" */
-    "Camera menu theme",                                                      /* theme2 tables / layout sites not ported yet */
     "Save / restore camera settings",                                         /* settings block layout (saved to flash) not mapped */
     "Check file", "Delete file",                                              /* act on the saved settings file: need Save / restore first */
 };

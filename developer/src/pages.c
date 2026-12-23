@@ -474,7 +474,17 @@ static const char *inf_fw(item *it) { (void)it; return "G80 port + loader v6"; }
 #else
 static const char *inf_fw(item *it) { (void)it; return "1.2 + loader v6"; }
 #endif
+#ifdef NOVA_G80
+u32 p_nova_ver(void);                                /* fw.c: NOVA_G80_VER from nova_ver.h, (major << 16) | (minor << 8) | patch */
+static const char *inf_ver(item *it)                 /* 23 Dec 2026: the installed release, e.g. "1.0.12-g80 beta" */
+{
+    (void)it; static char b[24]; u32 v = p_nova_ver(); char *e = b; b[0] = 0;
+    e += fmt_int(e, (int)(v >> 16)); e = s_cat(e, "."); e += fmt_int(e, (int)(v >> 8 & 0xff)); e = s_cat(e, ".");
+    e += fmt_int(e, (int)(v & 0xff)); s_cat(e, "-g80 beta"); return b;
+}
+#else
 static const char *inf_ver(item *it) { (void)it; return NOVA_VERSION; }
+#endif
 static item it_about[] = {
  {"NOVA", IT_INFO, 0, IC_AUTO_AWESOME, 0, 0,0, 0,0,0,0, 0, 0, "Runs from the SD card, in RAM only. Battery out = gone.", inf_ver},
  {"Firmware", IT_INFO, 0, IC_MEMORY, 0, 0,0, 0,0,0,0, 0, 0, 0, inf_fw},
