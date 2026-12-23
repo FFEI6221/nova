@@ -660,3 +660,62 @@ class TestMissingPackage(FlowBase):
             with self.assertRaises(InstallerError) as cm:
                 flow.build_missing(P13, "key")
         self.assertIn("download the complete installer", str(cm.exception))
+
+
+class TestBackupExistingCheck(FlowBase):
+    """backup() must not skip when only the .bin.json sidecar exists without a complete .bin file."""
+
+    @staticmethod
+    def _valid_cal() -> bytes:
+        buf = bytearray(49152)
+        for i in range(0, 49152, 256):
+            buf[i] = (i // 256) & 0xFF
+        ident = b"Panasonic".ljust(32, b"\x00") + b"DMC-G85".ljust(16, b"\x00")
+        buf[0xBD40:0xBD40 + len(ident)] = ident
+        return bytes(buf)
+
+    def _run_backup(self, work: Path):
+        ui = quiet_ui([])
+        cal = self._valid_cal()
+
+        class StubCam:
+            def open(self): pass
+            def close(self): pass
+            def read(self, addr, n): return cal[:n]
+
+        runner = RecordingRunner(ui, dry_run=False, rc=0)
+        flow = Flow(T, ui, StubCam(), runner, dry_run=False)
+        flow.serial = "TESTCAM"
+        with mock.patch.dict(os.environ, {"GX80_BACKUPDIR": str(work)}):
+            flow.backup(P12)
+        return ui, runner, work / "TESTCAM"
+
+    def test_skips_when_bin_and_sidecar_both_valid(self):
+        work = fresh("backup-exists-ok")
+        bdir = work / "TESTCAM"
+        bdir.mkdir(parents=True)
+        (bdir / "eep_area20.bin").write_bytes(self._valid_cal())
+        (bdir / "eep_area20.bin.json").write_text('{"bytes": 49152}\n')
+        ui, runner, _ = self._run_backup(work)
+        self.assertIn("already exists", ui.out.getvalue())
+        self.assertEqual(runner.history, [])
+
+    def test_does_not_skip_when_bin_is_missing(self):
+        work = fresh("backup-missing-bin")
+        bdir = work / "TESTCAM"
+        bdir.mkdir(parents=True)
+        (bdir / "eep_area20.bin.json").write_text('{"bytes": 49152}\n')
+        ui, _, out = self._run_backup(work)
+        self.assertNotIn("already exists", ui.out.getvalue())
+        self.assertTrue((out / "eep_area20.bin").is_file())
+        self.assertEqual((out / "eep_area20.bin").stat().st_size, 49152)
+
+    def test_does_not_skip_when_bin_is_truncated(self):
+        work = fresh("backup-truncated-bin")
+        bdir = work / "TESTCAM"
+        bdir.mkdir(parents=True)
+        (bdir / "eep_area20.bin").write_bytes(b"\x00" * 100)
+        (bdir / "eep_area20.bin.json").write_text('{"bytes": 49152}\n')
+        ui, _, out = self._run_backup(work)
+        self.assertNotIn("already exists", ui.out.getvalue())
+        self.assertEqual((out / "eep_area20.bin").stat().st_size, 49152)

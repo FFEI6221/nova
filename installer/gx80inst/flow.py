@@ -650,7 +650,8 @@ class Flow:
             self._working("Saving a safety copy…", "(demo) Nothing is read from the camera.")
             time.sleep(1.2)
             return
-        if out.with_suffix(".bin.json").is_file():
+        expected_len = (prof.get("calibration_ram") or {}).get("len", 49152) if prof else 49152
+        if out.is_file() and out.stat().st_size == expected_len and out.with_suffix(".bin.json").is_file():
             self.ui.say("A copy of this camera's calibration already exists.")
             return
         self.ui.say("This reads (does not change) the camera's factory calibration and saves it on this computer. "
