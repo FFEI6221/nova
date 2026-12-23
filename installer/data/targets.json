@@ -1099,14 +1099,14 @@
    "ram_key": {
     "tool": "g80_pubkey_patch",
     "mode": "normal-mode-update-prompt",
-    "key_addr": "0x0069e1ce",
+    "key_addr": "0x0069e24e",
     "block": "key",
     "official_key_sha256": "364afa9f8a083f2f84afbad68e62b53b96d5e30d67d757ca6979b5ce16f97bc6",
     "key_offsets": [
-     "0x1ce",
-     "0x2ce"
+     "0x24e",
+     "0x34e"
     ],
-    "note": "G80 keeps the update-verify pubkey at one of two RAM offsets depending on boot layout: 0x1ce (snapshot) or 0x2ce (post-reboot/update-prompt, see developer notes). official_key_sha256 is the sha256 of the 64-byte official P-256 pubkey; the apply step locates it at whichever of key_offsets holds it and writes the project key exactly there. key_addr is the legacy fixed offset (snapshot layout), kept for reference."
+    "note": "Factory firmware 1.61 shifts the update-verify pubkey by +0x80 relative to 1.60 (from 0x1ce/0x2ce to 0x24e/0x34e in the 0x69e000 RAM block; live 1.61 capture confirmed the 64-byte official P-256 pubkey at 0x34e). official_key_sha256 is unchanged; the apply step locates it at whichever of key_offsets holds it and writes the project key there."
    },
    "header_bump": [
     {
@@ -1255,17 +1255,17 @@
    },
    "runtime_key_reverts": true,
    "blocks": {
-    "_comment": "SHA-256 of 1 KiB RAM blocks (service addr = 0x80000000 + linked). G80 differs from GX80: the pubkey RAM patch is transient (applied at the update prompt), so at runtime key is ALWAYS official. State is read from the HOOK block: official=stock, loader=NOVA installed (runtime_key_reverts). Captured 14 Dec 2026 from the developer's camera (NOVA installed): hook.loader/ldr.loader/version.official read live; hook.official reverse-derived from the known 4-byte loader branch (0x2c9c4c fff781fc<->75f5d8f9), exact because the install touches only those 4 bytes in this block; key.official / key.custom (corrected 21 Dec 2026): the file-aligned official block (program image at RAM 0x69e000, key at 0x2ce) and the same block with the NOVA pubkey spliced in; the earlier 'official' value was in fact the spliced one. Whole-block key hashes are for the simulator only: the bytes around the key are volatile at run time, so the real G80 install locates and verifies the 64 key bytes (ram_key.official_key_sha256, key_offsets). ldr.official (stock) not yet captured (needs a stock camera) and not required: classify keys on hook.",
+    "_comment": "SHA-256 of 1 KiB RAM blocks for factory firmware 1.61 (captured live from a stock 1.61 DMC-G85 and cross-checked against the 1.61 program dump). version.official (0xa0000) and hook.official (0x2c9c00) are stock 1.61 blocks; hook.loader and ldr.loader remain 1.60 values because flashing installs the 1.60-based firmware. key.official / key.custom are simulator-only hashes of the 0x69e000 1 KiB block with the pubkey at offset 0x34e (+0x80 from 1.60's 0x2ce).",
     "key": {
      "addr": "0x69e000",
      "len": 1024,
-     "official": "04cb0ce92fce9dfc8bd18af21b809c6206b2333314b60800154d1b236315fce6",
-     "custom": "d149f52c2febee9bcc2c9025dcd2de2db5c7c560c0985d2c2245dfd94436e430"
+     "official": "6390b9748431be8f44966956f78cd40be41a78e21fa45cd2d0b90fc5589436c4",
+     "custom": "917f3c942911214a19ca4d00980c74390ec259392ffd5b872affbef84e8fe2d4"
     },
     "hook": {
      "addr": "0x2c9c00",
      "len": 1024,
-     "official": "fb9319136c555741ba945f8a5a99d8258f32163ad0a3e95324101e1cb50a3c29",
+     "official": "a26d46825a17aaa7078f6d29c88bcfc66ecfd14d7dd2cf1b8bec5f97f83a775c",
      "loader": "005eae82f760525023dc3acb34be2fae11091389096796561ea035a78b65d666"
     },
     "ldr": {
@@ -1276,7 +1276,7 @@
     "version": {
      "addr": "0xa0000",
      "len": 1024,
-     "official": "6596a49023d15a39c8cf770fd8f702d8f4d225425c8f3f89052b4e9e2fb70df5"
+     "official": "906fa9aead9fcb44d6822b9bb6566b9f5985cdc6efa38c4fffc923f74a6688a9"
     }
    },
    "card_name": "G80__V16.bin",
@@ -1303,7 +1303,7 @@
    },
    "restore_package": "identical",
    "experimental": true,
-   "experimental_note": "EXPERIMENTAL. Factory firmware 1.61 ships on some 2025 bodies and Panasonic never published it. This installs the 1.60-based NOVA, which changes the camera from 1.61 to 1.60. The final boot loader, the storage chip and the postboot modules are confirmed identical to 1.60, but the two earliest boot stages (loader1/loader2) cannot be read and are unverified. If they differ in a way that matters the camera may not start, and that cannot be undone by removing the card. No 1.61 body has been flashed yet. Off by default; turn on the 1.61 checkbox only if you accept this risk.",
+   "experimental_note": "EXPERIMENTAL. Factory firmware 1.61 ships on some 2025 bodies and Panasonic never published it. This installs the 1.60-based NOVA, which changes the camera from 1.61 to 1.60. The final boot loader (loader3) and the storage chip are confirmed identical to 1.60 (postboot1/2/5 differ slightly from 1.60 and are replaced together with program by the full 1.60 package), but the two earliest boot stages (loader1/loader2) cannot be read and are unverified. If they differ in a way that matters the camera may not start, and that cannot be undone by removing the card. No 1.61 body has been flashed yet. Off by default; turn on the 1.61 checkbox only if you accept this risk.",
    "nova_firmware": "G80 1.6"
   }
  ]

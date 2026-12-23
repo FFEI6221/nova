@@ -17,10 +17,11 @@ PROFS = (P12, P13)
 
 class TestTargetData(unittest.TestCase):
     def test_both_versions_supported(self):
-        self.assertEqual(sorted(f["id"] for f in T.data["firmware"]), ["g80-v1.6", "v1.2", "v1.3"])
+        self.assertEqual(sorted(f["id"] for f in T.data["firmware"]), ["g80-v1.6", "g80-v1.61", "v1.2", "v1.3"])
         self.assertEqual(T.profile(0x0120)["id"], "v1.2")
         self.assertEqual(T.profile(0x0130)["id"], "v1.3")
         self.assertEqual(T.profile(0x0160)["id"], "g80-v1.6")
+        self.assertEqual(T.profile(0x0161)["id"], "g80-v1.61")
 
     def test_bad_data_rejected(self):
         bad = json.loads(paths.targets_file().read_text())
@@ -353,6 +354,21 @@ class TestG80(unittest.TestCase):
         d = decide(T, FakeCamera(T, "version=0x0199").facts())
         self.assertIn("DMC-GX80", d.reasons[0])
         self.assertIn("DMC-G80", d.reasons[0])
+
+    def test_v161_uses_distinct_stock_hashes_and_shifted_key_offsets(self):
+        p16 = T.profile(0x0160)
+        p161 = T.profile(0x0161)
+        self.assertTrue(p161.get("experimental"))
+        for blk in ("version", "hook", "key"):
+            self.assertNotEqual(p161["blocks"][blk]["official"], p16["blocks"][blk]["official"], blk)
+        self.assertEqual(p161["ram_key"]["key_offsets"], ["0x24e", "0x34e"])
+        self.assertEqual(p161["ram_key"]["key_addr"], "0x0069e24e")
+        # Refused by default; accepted once allow_experimental is enabled
+        d_off = decide(T, FakeCamera(T, "stock,fw=g80-v1.61").facts(), allow_experimental=False)
+        self.assertFalse(d_off.supported)
+        d_on = decide(T, FakeCamera(T, "stock,fw=g80-v1.61").facts(), allow_experimental=True)
+        self.assertTrue(d_on.supported, d_on.reasons)
+        self.assertEqual(d_on.state, "stock")
 
 
 if __name__ == "__main__":
