@@ -9,7 +9,7 @@ loader API level it requires.
 
 Lumix G80 / G85 / G81 / G8 (firmware 1.6; and factory firmware 1.61, experimental). Alpha.
 
-Archive: `NOVA-1.0.13-g80-alpha.zip`, SHA-256 `<filled in at packaging>`, loader API level `1`
+Archive: `NOVA-1.0.13-g80-alpha.zip`, SHA-256 `fdda57141b62053e594012476cc59fe2850c0e1c508b8ec2926f2c32718357d7`, loader API level `1`
 
 ### Experimental
 - **Firmware 1.61 install support.** Some 2025 G80 / G85 bodies leave the factory on firmware 1.61, which
