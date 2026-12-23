@@ -19,6 +19,8 @@ All translations are drafts that use the camera's own wording where possible. Co
 [Help translate](#help-translate).
 
 When the camera is set to a language NOVA does not have (for example Japanese or Chinese), NOVA uses English.
+On the G80 / G85 / G81 / G8, NOVA also shows Japanese, Chinese (simplified and traditional), Korean and Vietnamese,
+drawn with the camera's own font, when Language is **Auto** and the camera is set to one of them.
 Swedish, Danish, Norwegian, Czech, Hungarian, Romanian, Turkish, Ukrainian and Greek can be displayed but have not
 been translated yet.
 

@@ -6,11 +6,12 @@
   </picture>
 </p>
 
-<h3 align="center">Film looks, Real-Time LUTs and cinema video for the Lumix GX80 / GX85 / GX7 Mark II</h3>
+<h3 align="center">Film looks, Real-Time LUTs and cinema video for the Lumix GX80 / GX85 / GX7 Mark II and G80 / G85 / G81 / G8</h3>
 
 <p align="center">
   <img alt="Cameras: DMC-GX80, GX85, GX7 Mark II" src="https://img.shields.io/badge/cameras-GX80%20%7C%20GX85%20%7C%20GX7%20Mk%20II-FEB518?style=flat-square">
-  <img alt="Firmware 1.2 and 1.3" src="https://img.shields.io/badge/firmware-1.2%20%C2%B7%201.3-555?style=flat-square">
+  <img alt="Cameras: DMC-G80, G85, G81, G8 (beta)" src="https://img.shields.io/badge/beta-G80%20%7C%20G85%20%7C%20G81%20%7C%20G8-FEB518?style=flat-square">
+  <img alt="Firmware: GX80 1.2 and 1.3, G80 1.6" src="https://img.shields.io/badge/firmware-GX80%201.2%20%C2%B7%201.3%20%7C%20G80%201.6-555?style=flat-square">
   <img alt="Status: pre-release" src="https://img.shields.io/badge/status-pre--release-orange?style=flat-square">
   <img alt="Licence: MIT + Commons Clause (not for sale)" src="https://img.shields.io/badge/licence-MIT%20%2B%20Commons%20Clause-blue?style=flat-square">
 </p>
@@ -18,6 +19,7 @@
 <p align="center">
   <a href="#getting-started"><b>Get started</b></a> ·
   <a href="docs/features.md"><b>All features</b></a> ·
+  <a href="docs/cameras.md"><b>Cameras</b></a> ·
   <a href="docs/installation-first-time.md"><b>First-time install</b></a> ·
   <a href="docs/webcam.md"><b>Webcam</b></a> ·
   <a href="docs/troubleshooting.md"><b>Help</b></a> ·
@@ -26,7 +28,8 @@
 
 ---
 
-**NOVA is a free add-on for the Panasonic Lumix DMC-GX80** (also sold as GX85 and GX7 Mark II). It lives on your SD
+**NOVA is a free add-on for the Panasonic Lumix DMC-GX80** (also sold as GX85 and GX7 Mark II) **and, in beta, the
+DMC-G80** (also sold as G85, G81 and G8). It lives on your SD
 card: when the card is in the camera, NOVA starts together with the camera and adds new menus, film simulations,
 LUTs and video modes. **Take the card out and you have a completely normal camera again.** NOVA never writes anything
 into the camera's own memory.
@@ -36,6 +39,16 @@ into the camera's own memory.
 > in an emulator, in the PC simulator, and fully on my own **Lumix GX80 (region EG)** running firmware **1.2 and 1.3**
 > (including the Windows and Linux installers, Remove NOVA, all camera features, and the 1080p USB webcam). Read
 > [Safety and limitations](#safety-and-limitations) before you use it.
+
+## Supported cameras
+
+| Family | Bodies | Firmware | Status | Start here |
+|---|---|---|---|---|
+| GX80 | DMC-GX80, GX85, GX7 Mark II | 1.2, 1.3 | Pre-release | [First-time installation](docs/installation-first-time.md) |
+| G80 | DMC-G80, G85, G81, G8 | 1.6 | Beta | [G80 / G85 / G81 beta guide](docs/beta-g80.md) |
+
+Most features work on both families. Some exist on only one, because the cameras differ inside or a feature has not
+been ported yet: **[features per camera](docs/cameras.md)**.
 
 > [!NOTE]
 > **Lumix G80 / G85 / G81 / G8 (firmware 1.6):** the G80 build lives on this fork. Download it from
@@ -149,7 +162,7 @@ In plain words:
    software.
 3. **NOVA only changes things in RAM**, the memory that is cleared when the camera is switched off. Nothing NOVA does
    is stored inside the camera. Your NOVA settings live in a small text file on the card.
-4. **No card, no NOVA.** Without the file, the camera simply starts as a normal GX80.
+4. **No card, no NOVA.** Without the file, the camera simply starts as a normal camera.
 
 NOVA also protects itself: if a start ever goes wrong, the next start skips NOVA automatically, and you can always
 skip it by holding **DISP.** while switching on.
@@ -166,7 +179,7 @@ Panasonic's firmware file, and is done only once per camera. Nothing else to ins
 > **USB connection & region unlock (strongly recommended):** On a stock camera, Panasonic hides the USB service
 > interface (`04da:2370`) on normal boots. To connect the camera to the installer (or to **NOVA Webcam**), you must
 > either start it in **temporary service mode** (mode dial on **P**, hold **PLAYBACK + AF/AE LOCK + RIGHT** while
-> switching on) **or** perform the one-time **[region unlock](docs/region-unlock.md)**. Doing the region unlock once is
+> switching on; on the G80 family **DISP. + AF/AE LOCK + RIGHT**, drive mode on Single) **or** perform the one-time **[region unlock](docs/region-unlock.md)**. Doing the region unlock once is
 > **strongly recommended**: it keeps `04da:2370` enabled on every normal start (simplifying installation, troubleshooting
 > and plug-and-play NOVA Webcam use) and unlocks 30p/60p on PAL bodies for 30 fps webcam streaming.
 
@@ -227,7 +240,8 @@ Please read this – it is short.
   tested; use a fast card and check your clips before an important shoot.
 - **Firmware version matters.** NOVA is made for firmware **1.2** and **1.3** (one card works for both; each build
   refuses to run on a version it was not made for). I have fully tested both firmware 1.2 and 1.3 on my **Lumix GX80
-  (region EG)**.
+  (region EG)**. The G80 family needs firmware **1.6**; the G80 build is in beta (see
+  [features per camera](docs/cameras.md)).
 - **macOS is only partly tested.** I have tested the installer and NOVA Webcam on Windows and Linux with my GX80. A
   tester ran the installer engine's read-only camera check from the command line on an Apple Silicon Mac with a G85:
   service mode and the read-only checks work there. The Mac app itself has not been run with a camera yet.

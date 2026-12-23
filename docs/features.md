@@ -3,7 +3,8 @@
 [Home](../README.md) · [First-time installation](installation-first-time.md) · [Using NOVA](using-nova.md) · **Features** · [Webcam](webcam.md) · [Languages](languages.md) · [Troubleshooting](troubleshooting.md)
 
 All screenshots come from NOVA's PC simulator, which runs the same menu code as the camera. All features listed below
-have been tested on my **Lumix GX80 (region EG)** running firmware **1.2 and 1.3**.
+have been tested on my **Lumix GX80 (region EG)** running firmware **1.2 and 1.3**. Which of them work on the
+G80 / G85 / G81 / G8, and which features only those cameras have: [features per camera](cameras.md).
 
 ---
 

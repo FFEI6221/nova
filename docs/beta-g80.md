@@ -113,8 +113,8 @@ See [troubleshooting](troubleshooting.md). The most common ones:
 
 ## What works on the G80
 
-The [G80 status page](../developer/docs/G80-STATUS.md) keeps the up-to-date list: what is confirmed on a real
-camera, what still needs testing, and what is not possible on the G80. Menu rows that still need testing carry an
-UNTESTED tag; please report what you find.
+[Features per camera](cameras.md) lists what works on the G80 family and how it differs from the GX80. Menu rows
+that are not available yet are greyed out; please report what you find. The engineering detail is on the
+[G80 status page](../developer/docs/G80-STATUS.md).
 
 **Open gate** (4:3 and 3:2, from 1.0.8): see the [open gate guide](g80-open-gate.md).

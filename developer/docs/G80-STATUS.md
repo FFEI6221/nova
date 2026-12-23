@@ -1,13 +1,13 @@
 # G80 port: feature status
 
-Last updated: 2026-12-22. Latest release: `v1.0.9-g80-beta` (Smooth ISO stutter with a frame guide fixed; 1.0.8: open gate 4:3 menu, in-camera playback, EVF scaling, EC wheel, clean-view readout, verified frame guide / safe area). Branch `port/signature-resolver`. Published at `github.com/mockery903/nova`. Open gate guide: https://mockery903.github.io/nova/g80-open-gate.html
+Last updated: 2026-12-23. Latest release: `v1.0.12-g80-beta`; user-facing per-model list: [docs/cameras.md](../../docs/cameras.md). Earlier: 1.0.9 (Smooth ISO stutter with a frame guide fixed; 1.0.8: open gate 4:3 menu, in-camera playback, EVF scaling, EC wheel, clean-view readout, verified frame guide / safe area). Branch `port/signature-resolver`. Published at `github.com/mockery903/nova`. Open gate guide: https://mockery903.github.io/nova/g80-open-gate.html
 
 ## Summary
 
 | Status | Rows |
 |---|---|
 | Done | 31 features |
-| Untested | 7 menu rows, plus False colour and Live LUT long-list scrolling |
+| Untested | Screenshot (test builds only) |
 | Soon | 8 menu rows |
 | Not possible | 1 row, plus 2 behaviours (see below) |
 
@@ -101,6 +101,7 @@ The menu tags come from `developer/src/model_ui.c`. When a feature's status chan
 | EVF scaling | Verified 19 Dec. The NOVA menu and live-view elements (tag, frame, readouts, guides) fill the 1024x768 EVF surface like the monitor. A few labels still sit slightly off the camera's icons. |
 | EC wheel (Off / Rear / Front) | Verified 19 Dec. Default Off. With Smooth ISO the chosen wheel is exposure comp (1/3 EV a click); shutter (rear) or aperture (front) holds. Also used by Synchro Scan. Menu rows renamed EC wheel direction / range. |
 | Clean view readout | Verified 19 Dec. In DISP info-off, NOVA's EV / ISO and Hz tag show while you change a value and until the ISO glide settles; at the Auto ISO limit the ISO alone blinks at the bottom. |
+| Look colour, Texture (video / live), Hue per colour, ISO Auto max. (video), Exposure offset adjust | Verified 22 Dec (removed from `UNTESTED[]` in `model_ui.c`). |
 | Frame guide, Safe area (native pass) | Verified 19 Dec. Drawn by the camera's GUI pass under its own icons, no gaps. Safe area sits inside the frame guide when one is on (16:9 + 9:16: inside the 16:9). Replaces the 14 Dec "gaps" result below. |
 
 ## Untested (ported, needs a camera test)
@@ -109,8 +110,6 @@ Test each row on the G80. When it works, move it from `UNTESTED[]` in `model_ui.
 
 | Row | How to test | Result (14 Dec) |
 |---|---|---|
-| Look colour | Load a film; toggle Look colour on and off: on = the film's colours, off = tone only | **No visible effect** (14 Dec). Suspect: the G80 Photo Style tables hold more styles (Cinelike built in) |
-| Texture (video / live) | High ISO (6400), record 2 clips: Texture off and on; compare on a PC (on = more detail and noise) | not yet |
 | Screenshot | Test builds only; not in the normal build | — |
 
 ### USB webcam port notes (15 Dec, now Done)
