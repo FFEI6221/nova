@@ -1,7 +1,7 @@
 /* opengate.h: G80 open gate state for the tag, toasts and menu diagram (opengate.c) */
 #pragma once
 #ifdef NOVA_G80
-enum { OGW_OK = 0, OGW_REC, OGW_4KPHOTO, OGW_COMBO, OGW_OFF };    /* og_info why: ok, Rec Quality / Format, 4K Photo, combination */
+enum { OGW_OK = 0, OGW_REC, OGW_4KPHOTO, OGW_COMBO, OGW_OFF, OGW_ESTAB };    /* og_info why: ok, Rec Quality / Format, 4K Photo, combination, off, E-Stabilization */
 typedef struct { int set, why, asp, area, used, fps, x2, sw, sh, fw, fh; } og_info_t;
 extern int og_area;                                       /* Image Area: 0 Auto, 1 Crop, 2 Full Sensor */
 int og_info(int asp, int area, og_info_t *o);             /* asp < 0: the live settings */

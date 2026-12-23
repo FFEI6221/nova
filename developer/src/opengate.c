@@ -139,6 +139,12 @@ int fmt_int(char *d, int v);
 #define G80_S         0x01f600c8u
 #define G80_QUALITY   (G80_S + 0x276u)                    /* Rec Quality: 0x2d 4K 24p, 0x28 4K 30p, 0x29 4K 25p (MP4) */
 #define G80_FORMAT    (G80_S + 0x1f8u)                    /* Rec Format: 5 = MP4 */
+/* 23 Dec (issue #63, owner-confirmed on the G80): E-Stabilization (Video) ON + open gate freezes live view (NOVA menu
+ * alive, power switch dead, battery pull). The warp stage gets the 4:3 frame. Open gate pauses while it is on.
+ * Setting found by service-USB diff of the settings working copy 0x40000 (off / on / off, changed live in the menu,
+ * the copy followed without a restart): 0x40098 bit 0x08 is CLEAR while E-Stabilization is on (0x1a -> 0x12 -> 0x1a);
+ * 0x400f7 moved with it (0x1c -> 0x0f -> 0x1c, meaning unknown, not used). */
+#define G80_ESTAB_ON() ((p_peek8(GA(0x40,0x098)) & 0x08u) == 0)
 typedef struct { u32 a, o, v; } og_w;                     /* a = address | size << 24 */
 enum { V_REC = 0xfffff000u, V_LV, V_MODE, V_FPS, V_F100, V_DRV, V_CLS, V_ASP, V_ENC, V_MK };   /* V_MK + k: marker k */   /* filled from the set at apply */
 static const og_w P_K24[] = {                             /* Rec Quality 4K 24p (qid 0x2d) */
@@ -414,6 +420,7 @@ static int og_pick_q(int asp, int area, u32 q, int *w)
     *w = OGW_REC;
     if (p_peek8(G80_FORMAT) != 5) return -1;
     if (p_peek8(GA(0x20bd,0x43c)) != 0) { *w = OGW_4KPHOTO; return -1; }
+    if (G80_ESTAB_ON()) { *w = OGW_ESTAB; return -1; }
     int c = -1, f = -1;
     for (u32 i = 0; i < NS; i++) if (OGS[i].q == q) { *w = OGW_COMBO; if (OGS[i].asp == asp) { if (OGS[i].area == 1) c = (int)i; else f = (int)i; } }
     int r = area == 1 ? c : area == 2 ? f : c >= 0 ? c : f;
@@ -544,6 +551,7 @@ int og_text(const og_info_t *o, char *l1, char *l2, int u)
     if (o->set < 0) {
         p = put(p, dot); put(p, "PAUSED");
         if (o->why == OGW_4KPHOTO) { p = put(l2, "4K Photo on"); p = put(p, dot); put(p, "open gate paused"); }
+        else if (o->why == OGW_ESTAB) put(l2, "set E-Stabilization (Video) off");
         else if (o->why == OGW_REC) put(l2, o->asp == 2 ? "set Rec Quality 4K 30p (MP4)" : "set Rec Quality 4K 24p / 25p / 30p (MP4)");
         else if (o->asp == 2) { p = put(l2, "3:2: Crop 30p only"); p = put(p, dot);   /* 30p with Full Sensor: Image Area; 24p / 25p: Rec Quality */
             put(p, p_peek8(G80_QUALITY) == 0x28 ? "set Image Area Crop or Auto" : "set Rec Quality 4K 30p"); }
@@ -591,6 +599,7 @@ void og_hint(const og_info_t *o, char *b)
 {
     b[0] = 0; if (o->set >= 0 || o->why == OGW_OFF) return;
     if (o->why == OGW_4KPHOTO) put(b, "Open gate: 4K Photo is on");
+    else if (o->why == OGW_ESTAB) put(b, "Open gate: set E-Stab. off");
     else if (o->why == OGW_REC) put(b, o->asp == 2 ? "Open gate: set 4K 30p" : "Open gate: set 4K 24/25/30p");
     else if (o->asp == 2) put(b, p_peek8(G80_QUALITY) == 0x28 ? "Open gate 3:2: set Crop/Auto" : "Open gate 3:2: set 4K 30p");
     else put(b, "Open gate Crop: 24p only");
