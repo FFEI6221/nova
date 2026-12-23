@@ -5,6 +5,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 [Semantic Versioning](https://semver.org/). Each release lists the archive's SHA-256 and the
 loader API level it requires.
 
+## [1.0.13-g80-alpha] - 2026-12-23
+
+Lumix G80 / G85 / G81 / G8 (firmware 1.6; and factory firmware 1.61, experimental). Alpha.
+
+Archive: `NOVA-1.0.13-g80-alpha.zip`, SHA-256 `<filled in at packaging>`, loader API level `1`
+
+### Experimental
+- **Firmware 1.61 install support.** Some 2025 G80 / G85 bodies leave the factory on firmware 1.61, which
+  Panasonic never published as a download. The installer can now install on them, behind an off-by-default
+  "My camera is on factory firmware 1.61 (experimental)" checkbox on the welcome screen, followed by a
+  separate risk screen. 1.61 is 1.60 recompiled (only a per-region Wi-Fi password and a settings-copy
+  change); installing NOVA puts the 1.60-based firmware on the body, so the camera ends up on 1.60. This has
+  not been done on any 1.61 body yet, and unlike every step so far it cannot be undone by removing the card:
+  if the two earliest boot stages differ in a way that matters the camera may not start. For firmware 1.6,
+  leave the checkbox off; nothing changes.
+
+### Fixed
+- **Open gate pauses while E-Stabilization (Video) is on.** With E-Stabilization the open-gate recording
+  modes froze; NOVA now pauses open gate and says so, instead of locking up.
+- **About shows the installed NOVA version.** The Camera menu theme placeholder row is hidden.
+
+The card payload is otherwise unchanged from 1.0.12.
+
 ## [1.0.12-g80-beta] - 2026-12-22
 
 Lumix G80 / G85 / G81 / G8 (firmware 1.6). Beta.
