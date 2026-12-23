@@ -228,13 +228,19 @@ def supported_list(t) -> str:
     return "; ".join(f"{models} (firmware {', '.join(labels)})" for models, labels in groups.items())
 
 
-def decide(t: Targets, facts: CameraFacts) -> Decision:
+def decide(t: Targets, facts: CameraFacts, allow_experimental: bool = False) -> Decision:
     if facts.version_word is None:
         return Decision(False, "n/a", EXIT_REFUSED, ["The camera's firmware version could not be read."])
     prof = t.profile(facts.version_word)
     if prof is None:
         u = t.unsupported(facts.version_word)
         return Decision(False, "n/a", EXIT_REFUSED, [u["message"] if u else UNKNOWN_VERSION.format(v=facts.version_word, supported=supported_list(t))])
+    if prof.get("experimental") and not allow_experimental:
+        msg = prof.get("experimental_note",
+                       f"Firmware {prof['label']} is supported only as an experiment.")
+        return Decision(False, "n/a", EXIT_REFUSED,
+                        [msg + " It is turned off. To go ahead, switch on the 1.61 (experimental) checkbox."],
+                        profile=prof)
     d = Decision(True, "unknown", EXIT_OK, profile=prof)
     d.notes.append(f"firmware {prof['label']} (version word 0x{facts.version_word:04x})")
     model_problem = False

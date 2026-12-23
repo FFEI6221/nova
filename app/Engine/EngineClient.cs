@@ -40,12 +40,14 @@ public sealed class EngineClient : IDisposable
 
     /// <summary>How the engine is started. Order: GX80_ENGINE_CMD (development), the bundled engine next to the
     /// app, then the development tree (python + the installer folder).</summary>
-    public static (string file, List<string> args, string workDir) Locate(bool demo, string? nova, string? mode)
+    public static (string file, List<string> args, string workDir) Locate(bool demo, string? nova, string? mode,
+                                                                           bool allowExperimental = false)
     {
         var extra = new List<string> { "engine" };
         if (demo) extra.Add("--demo");
         if (!string.IsNullOrEmpty(mode)) { extra.Add("--mode"); extra.Add(mode!); }
         if (!string.IsNullOrEmpty(nova)) { extra.Add("--nova"); extra.Add(nova!); }
+        if (allowExperimental) extra.Add("--allow-experimental");
 
         var env = Environment.GetEnvironmentVariable("GX80_ENGINE_CMD");
         if (!string.IsNullOrWhiteSpace(env))
@@ -110,9 +112,9 @@ public sealed class EngineClient : IDisposable
         return Path.Combine(string.IsNullOrEmpty(xdg) ? Path.Combine(home, ".local", "share") : xdg, "nova-installer");
     }
 
-    public void Start(bool demo, string? nova = null, string? mode = null)
+    public void Start(bool demo, string? nova = null, string? mode = null, bool allowExperimental = false)
     {
-        var (file, args, wd) = Locate(demo, nova, mode);
+        var (file, args, wd) = Locate(demo, nova, mode, allowExperimental);
         var psi = new ProcessStartInfo(file)
         {
             WorkingDirectory = wd,

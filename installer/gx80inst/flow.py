@@ -72,9 +72,10 @@ class Flow:
     def __init__(self, t: Targets, ui, cam, runner, dry_run: bool = False, route: Optional[str] = None,
                  card: Optional[str] = None, nova_zip: Optional[str] = None, skip_backup: bool = False,
                  card_finder: Optional[Callable] = None, ram_key_fn: Optional[Callable] = None, demo: bool = False,
-                 mode: Optional[str] = None):
+                 mode: Optional[str] = None, allow_experimental: bool = False):
         self.t, self.ui, self.cam, self.runner = t, ui, cam, runner
         self.dry_run = dry_run
+        self.allow_experimental = allow_experimental   # the 1.61 (experimental) checkbox; off by default
         self.demo = demo          # simulated camera and card, real screens and questions (never writes)
         self.mode = mode          # None = ask; "install" or "uninstall" to force
         self.route_name = route
@@ -188,7 +189,7 @@ class Flow:
         self.last_facts = facts
         if facts.usb_strings.get("serial"):
             self.serial = "".join(c for c in facts.usb_strings["serial"] if c.isalnum()) or "camera"
-        d = decide(self.t, facts)
+        d = decide(self.t, facts, allow_experimental=self.allow_experimental)
         self.ui.log("facts: " + json.dumps({k: (v.hex() if isinstance(v, bytes) else v)
                                             for k, v in facts.__dict__.items()}, default=str))
         if not quiet:
@@ -493,11 +494,26 @@ class Flow:
             self.result_line = "NOT DONE: this camera cannot be used (see PROBLEM above). Nothing was changed."
             return d.exit_code
         prof = d.profile
+        if prof.get("experimental"):
+            note = prof.get("experimental_note", f"Firmware {prof['label']} is experimental.")
+            if self.dry_run:
+                self.ui.say("  [dry-run] would ask you to accept the experimental-firmware risk")
+            elif self._modern():
+                r = self.ui.screen(
+                    key="experimental-risk", icon="alert", style="danger",
+                    headline=f"{prof['label']}: unproven, could brick the camera",
+                    text=note, button="I accept this risk, continue", secondary="Cancel",
+                    checkbox="I understand no 1.61 camera has been flashed yet and this cannot be undone.")
+                if r != "primary":
+                    raise InstallerError("Stopped at your request. Nothing more was done.", EXIT_ABORTED)
+            else:
+                self.ui.box([note])
+                self.ui.require_word("RISK", "accept the experimental-firmware risk")
         if not self.nova_explicit:
             # Choose the bundled NOVA release that matches THIS camera's firmware, now that it is known, so the
             # final step copies NOVA onto the card itself instead of sending the user to the manual guide.
             from . import paths
-            self.nova_zip = paths.bundled_nova(prof["label"])
+            self.nova_zip = paths.bundled_nova(prof.get("nova_firmware", prof["label"]))
             if self.nova_zip is not None:
                 self.ui.say(f"NOVA release for firmware {prof['label']}: {self.nova_zip.name} "
                             "(the installer puts it on the card at the end).")

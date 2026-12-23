@@ -79,6 +79,13 @@
               <Button Classes="secondary" Content="Remove NOVA" Command="{Binding RemoveCommand}" />
               <Button Classes="secondary" Content="Try it with a simulated camera" Command="{Binding DemoCommand}" IsVisible="{Binding DevMode}" />
             </StackPanel>
+            <Border Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="16" Padding="22,18">
+              <StackPanel Spacing="8">
+                <CheckBox IsChecked="{Binding AllowExperimental}" Content="My camera is on factory firmware 1.61 (experimental)" FontWeight="SemiBold" />
+                <TextBlock Classes="muted" FontSize="13.5" TextWrapping="Wrap"
+                           Text="Leave this off for firmware 1.6. Only 2025 cameras that never ran 1.6 have 1.61. Installing on 1.61 is unproven: it has not been done on any 1.61 camera yet, and if it goes wrong the camera may not start and cannot be fixed by removing the card. The installer explains the risk and asks again before anything is written." />
+              </StackPanel>
+            </Border>
           </StackPanel>
         </ScrollViewer>
 

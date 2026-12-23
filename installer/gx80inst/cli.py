@@ -77,7 +77,8 @@ def cmd_env(t, ui, a) -> int:
 
 
 def cmd_check(t, ui, a) -> int:
-    flow = Flow(t, ui, make_camera(t, ui, a.simulate), ScriptRunner(ui, True))
+    flow = Flow(t, ui, make_camera(t, ui, a.simulate), ScriptRunner(ui, True),
+                allow_experimental=getattr(a, "allow_experimental", False))
     ui.say("Read-only check. Nothing is written to the camera.")
     d = flow.check()
     ui.result = ("OK: this camera can be used (" + d.summary() + ")." if d.supported
@@ -193,7 +194,8 @@ def cmd_install(t, ui, a) -> int:
                 "The camera is " + (f"SIMULATED ('{sim}')." if sim else "real, but only read.")])
     nz = explicit_nova(a)
     flow = Flow(t, ui, cam, ScriptRunner(ui, a.dry_run), dry_run=a.dry_run, route=a.route, card=a.card,
-                nova_zip=str(nz) if nz else None, skip_backup=a.skip_backup)
+                nova_zip=str(nz) if nz else None, skip_backup=a.skip_backup,
+                allow_experimental=getattr(a, "allow_experimental", False))
     run = flow.uninstall if getattr(a, "remove", False) else flow.install
     try:
         if a.dry_run:
@@ -258,10 +260,12 @@ def cmd_wizard(t, ui, a) -> int:
     if getattr(a, "demo", False):
         ui.box(["DEMO: simulated camera and card. Nothing is read from or written to any device."])
         flow = Flow(t, ui, FakeCamera(t, getattr(a, "simulate", None) or "stock"), ScriptRunner(ui, True),
-                    route=a.route, nova_zip=str(nz) if nz else None, demo=True, mode=getattr(a, "mode", None))
+                    route=a.route, nova_zip=str(nz) if nz else None, demo=True, mode=getattr(a, "mode", None),
+                    allow_experimental=getattr(a, "allow_experimental", False))
     else:
         flow = Flow(t, ui, RealCamera(t, ui), ScriptRunner(ui, False), route=a.route,
-                    nova_zip=str(nz) if nz else None, mode=getattr(a, "mode", None))
+                    nova_zip=str(nz) if nz else None, mode=getattr(a, "mode", None),
+                    allow_experimental=getattr(a, "allow_experimental", False))
     try:
         with Lock():
             code = flow.run_wizard()
@@ -312,11 +316,17 @@ def selftest(t, ui, quiet: bool = False) -> int:
             except InstallerError as e:
                 probs.append(f"Firmware {prof['label']} package '{n}': {e}")
     for scen, want in (("stock", 0), ("stock,fw=v1.3", 0), ("installed", 0), ("version=0x0110", 3),
-                       ("stock,area=0x001,model=DMC-GX85,retail", 0), ("modified", 1)):
+                       ("stock,area=0x001,model=DMC-GX85,retail", 0), ("modified", 1),
+                       ("stock,version=0x0161", 3)):   # experimental 1.61 is refused unless the checkbox is on
         from .targets import decide
         d = decide(t, FakeCamera(t, scen).facts())
         if d.exit_code != want:
             probs.append(f"internal decision check failed for simulated camera '{scen}'")
+    # ... and with the 1.61 checkbox on, the same camera gets past the experimental gate
+    from .targets import decide as _decide
+    d161 = _decide(t, FakeCamera(t, "stock,version=0x0161").facts(), allow_experimental=True)
+    if any("checkbox" in r for r in d161.reasons):
+        probs.append("internal decision check failed: 1.61 stayed blocked with the experimental option on")
     for d in (paths.log_dir(), state_dir(), paths.backup_dir()):
         try:
             d.mkdir(parents=True, exist_ok=True)
@@ -354,6 +364,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--demo", action="store_true", help="simulated camera and card (for trying the app; writes nothing)")
     s.add_argument("--simulate", metavar="SCENARIO", help="with --demo: start state of the simulated camera")
     s.add_argument("--mode", choices=("install", "uninstall"), help="skip the first question and do this")
+    s.add_argument("--allow-experimental", action="store_true",
+                   help="allow an experimental firmware target (the 1.61 checkbox); off by default")
     s.set_defaults(fn=cmd_engine_placeholder)
     s = sub.add_parser("wizard", help="guided installation, text version")
     s.add_argument("--route", help=argparse.SUPPRESS)
@@ -365,6 +377,8 @@ def build_parser() -> argparse.ArgumentParser:
     for name, fn in (("check", cmd_check), ("verify", cmd_verify)):
         s = sub.add_parser(name)
         s.add_argument("--simulate", metavar="SCENARIO", help="use a simulated camera (testing)")
+        s.add_argument("--allow-experimental", action="store_true",
+                       help="allow an experimental firmware target (the 1.61 checkbox); off by default")
         s.set_defaults(fn=fn)
     s = sub.add_parser("package", help="verify the firmware package; --rebuild = offline self-test")
     s.add_argument("--rebuild", action="store_true")
@@ -397,6 +411,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--route")
     s.add_argument("--card", help="card folder (otherwise asked when needed)")
     s.add_argument("--nova", help="NOVA release .zip for the final card step")
+    s.add_argument("--allow-experimental", action="store_true",
+                   help="allow an experimental firmware target (the 1.61 checkbox); off by default")
     s.add_argument("--skip-backup", action="store_true", help=argparse.SUPPRESS)
     s.set_defaults(fn=cmd_install)
     s = sub.add_parser("remove", help="remove NOVA: put Panasonic's own firmware back")

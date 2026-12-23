@@ -138,6 +138,10 @@ public sealed class MainViewModel : Observable
     private bool _lock;
     /// <summary>Developer aids (demo button, autopilot) are only on with GX80_DEV=1.</summary>
     public bool DevMode { get; } = Environment.GetEnvironmentVariable("GX80_DEV") == "1" || Environment.GetEnvironmentVariable("GX80_AUTOSTART") != null;
+    private bool _allowExperimental;
+    /// <summary>The 1.61 (experimental) checkbox on the welcome screen. Off by default; when on, the installer
+    /// is allowed to install on a factory-1.61 body (unproven, could brick — see the engine's risk screen).</summary>
+    public bool AllowExperimental { get => _allowExperimental; set => Set(ref _allowExperimental, value); }
     public event Func<string, Task<string?>>? PickFileRequested;
     public event Action? CloseRequested;
 
@@ -196,7 +200,7 @@ public sealed class MainViewModel : Observable
             var road = mode == "uninstall" ? new[] { "Connect", "Prepare card", "Remove", "Finish" }
                                            : new[] { "Connect", "Back up", "Update 1", "Update 2", "Finish" };
             SetPhases(road, -1);   // the road ahead, until the engine says otherwise
-            _engine.Start(demo, mode: mode);
+            _engine.Start(demo, mode: mode, allowExperimental: AllowExperimental);
         }
         catch (Exception e)
         {
