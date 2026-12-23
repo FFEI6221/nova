@@ -63,7 +63,9 @@ Status words:
 - **In progress**: someone is working on it now.
 - **Not possible**: does not work on the G80, or is not needed there. The menu row is hidden.
 
-The menu tags come from `developer/src/model_ui.c`. When a feature's status changes, update that table and this file together.
+The menu tags come from `developer/src/model_ui.c`. When a feature's status changes, update that table, this file and
+the user-facing per-model list [docs/cameras.md](../../docs/cameras.md) together. A new feature, a model-only feature or
+a new release also goes into docs/cameras.md.
 
 ## Done (verified on a G80)
 
