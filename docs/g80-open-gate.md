@@ -18,6 +18,9 @@ close-up compared with native 4K or native FHD.
 - **Full Sensor 2.3K** reads the whole sensor at half resolution and upscales it: the widest view, a little more
   detail than FHD. It is not true open gate (every pixel of the whole sensor), which the sensor cannot read in video.
 - Open gate needs Rec Quality 4K 24p / 25p / 30p (MP4). In FHD it pauses and the tag turns amber.
+- Open gate does not work with **E-Stabilization (Video)**: the camera's digital stabilizer is built for the 16:9
+  frame and stalls on the 4:3 one (live view freezes, battery pull). From the next release open gate pauses while
+  E-Stabilization is on; in 1.0.12 and earlier, switch it off yourself.
 - New open gate clips play back in the camera.
 
 How it was measured: 60-frame averages of a static tripod scene, aligned to native 4K, compared by SSIM. Details in
