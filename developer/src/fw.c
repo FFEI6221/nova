@@ -203,7 +203,7 @@ int p_screengrab(void)                       /* hud.h SCREEN_GRAB: 32-bit BMP of
 {
     extern u32 hud_grab_front(void); static u32 seq; static char name[20] = "a:\\NOVAG00.BMP"; static u8 row[720 * 4];
     u32 fb = hud_grab_front(); if (!fb) return -2;
-    seq++; name[7] = (char)('0' + (seq / 10) % 10); name[8] = (char)('0' + seq % 10);
+    seq++; name[8] = (char)('0' + (seq / 10) % 10); name[9] = (char)('0' + seq % 10);   /* NOVAGnn */
     fs_file f; if (fs_open(&f, name, 1, 1)) return -1;
     u8 h[54]; p_memset(h, 0, 54); h[0] = 'B'; h[1] = 'M'; u32 sz = 54 + 720 * 480 * 4;
     h[2] = (u8)sz; h[3] = (u8)(sz >> 8); h[4] = (u8)(sz >> 16); h[10] = 54; h[14] = 40; h[18] = 720 & 255; h[19] = 720 >> 8; h[22] = 480 & 255; h[23] = 480 >> 8; h[26] = 1; h[28] = 32;
