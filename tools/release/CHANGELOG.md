@@ -9,13 +9,13 @@ loader API level it requires.
 
 ### Changed
 
-- Picking *V-Log L V-Gamut* or *V-Log L lift* in the Live LUT list now loads the matching V-Log L film. Before, the
+- G80: picking *V-Log L V-Gamut* or *V-Log L lift* in the Live LUT list now loads the matching V-Log L film. Before, the
   table went on top of the Photo Style curve, which gave neither V-Log nor the Photo Style. When another film is
   loaded, NOVA asks first. Stepping through the LUTs with left and right skips these two entries.
 
 ### Fixed
 
-- Strength no longer weakens V-Log L. A V-Log L film always uses the full V-Log curve.
+- G80: Strength no longer weakens V-Log L. A V-Log L film always uses the full V-Log curve.
 - G80: the NOVA menu no longer flickers after switching from the viewfinder back to the rear screen. It now redraws
   at once for the new screen.
 

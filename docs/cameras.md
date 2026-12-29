@@ -50,6 +50,7 @@ What the words mean:
 | Film grain for photos, fine film grain (Grain type) | Yes | Not on this model (Rough grain only) |
 | Real-Time LUTs (Live LUT), own `.cube` files | Yes | Yes |
 | V-Log L | Yes | Yes |
+| V-Log L always at full strength; its Live LUT tables load the whole V-Log L film | Not on this model | Yes, not camera-tested yet |
 | Cinelike D and Cinelike V | Yes (added to Photo Style) | Camera has its own |
 | L.Monochrome D | Yes | Yes |
 | Tone tuner and colour mixer | Yes | Yes |
