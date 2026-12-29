@@ -311,6 +311,48 @@ def _nova_status_problems(card, nc) -> list[str]:
     return [] if rc == 0 else ["the NOVA files on the card do not match the release: " + " ".join(buf.getvalue().split())[:200]]
 
 
+def clean_macos_appledouble(card: Path, names=(), system=None, run=None, which=None) -> list[str]:
+    """Remove macOS AppleDouble '._*' sidecar files from the card root and clear extended attributes on
+    written entries. On FAT32 SD cards macOS writes a 4 KiB '._G85__V16.bin' sidecar (e.g. for
+    com.apple.provenance) that can sit ahead of the real firmware file in directory order and make Panasonic's
+    PLAYBACK update scanner skip the update. Root files only; never touches DCIM or other subdirectories."""
+    import platform
+    import shutil
+    import subprocess
+    if (system or platform.system()) != "Darwin":
+        return []
+    card = Path(card)
+    run = run or subprocess.run
+    which = which or shutil.which
+    nc = _nova_card()
+    xattr_targets: list[str] = []
+    for name in list(names) + [HOLD_DIR]:
+        p = nc.card_path_of(card, name)
+        if p is not None and p.exists():
+            xattr_targets.append(str(p))
+    if xattr_targets and which("xattr"):
+        try:
+            run(["xattr", "-c", *xattr_targets], capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            pass
+    removed: list[str] = []
+    try:
+        with os.scandir(card) as it:
+            entries = list(it)
+    except OSError:
+        return removed
+    for e in entries:
+        if e.name.startswith("._") and e.is_file(follow_symlinks=False):
+            try:
+                Path(e.path).unlink()
+                removed.append(e.name)
+            except OSError:
+                pass
+    if removed:
+        nc.fsync_dir(card)
+    return removed
+
+
 def settle_card(card, expected, ui, nova: bool = False, run=None, which=None, system=None) -> str:
     """Get everything onto the card for real, then eject it. Returns "ejected" or "synced".
 
@@ -319,7 +361,8 @@ def settle_card(card, expected, ui, nova: bool = False, run=None, which=None, sy
       * everything is flushed to the device (sync);
       * Linux: the card is unmounted, mounted again and the files are CHECKED again from what really is on it, then
         it is unmounted (the reader stays powered, so the card can be read again later). This is the only check that proves the data is on the card;
-      * macOS / Windows: flushed and ejected as far as the system allows (not yet tested there)."""
+      * macOS / Windows: flushed and ejected as far as the system allows (macOS also clears root AppleDouble
+        '._*' sidecars before ejecting)."""
     import platform
     import re
     import shutil
@@ -327,6 +370,9 @@ def settle_card(card, expected, ui, nova: bool = False, run=None, which=None, sy
     system = system or platform.system()
     run = run or subprocess.run
     which = which or shutil.which
+    if system == "Darwin":
+        clean_macos_appledouble(Path(card), [name for name, _ in expected],
+                                system=system, run=run, which=which)
     if hasattr(os, "sync"):
         os.sync()
 

@@ -509,6 +509,34 @@ class TestSettleCard(unittest.TestCase):
         self.assertEqual(self.settle(card, expected, run, system="Darwin"), "ejected")
         self.assertEqual(calls[0][:2], ["diskutil", "eject"])
 
+    def test_macos_cleans_root_appledouble_sidecars_before_eject(self):
+        card, _, _ = self.setup_card()
+        (card / "DCIM").mkdir()
+        (card / "DCIM" / "._keep_subdir.JPG").write_bytes(b"subdir")
+        (card / ".Spotlight-V100").mkdir()
+        (card / "G85__V16.bin").write_bytes(b"fw")
+        (card / "._G85__V16.bin").write_bytes(b"appledouble")
+        (card / "._GX80HOLD").write_bytes(b"appledouble")
+        expected = [("G85__V16.bin", hashlib.sha256(b"fw").hexdigest())]
+        calls = []
+        run = lambda cmd, **kw: (calls.append(cmd), self.R("", 0))[1]
+        self.assertEqual(self.settle(card, expected, run, system="Darwin"), "ejected")
+        self.assertFalse((card / "._G85__V16.bin").exists())
+        self.assertFalse((card / "._GX80HOLD").exists())
+        self.assertTrue((card / "G85__V16.bin").is_file())
+        self.assertTrue((card / "DCIM" / "._keep_subdir.JPG").is_file())
+        self.assertTrue((card / ".Spotlight-V100").is_dir())
+        self.assertEqual(calls[0][:2], ["xattr", "-c"])
+        self.assertIn(str(card / "G85__V16.bin"), calls[0])
+        self.assertEqual(calls[-1][:2], ["diskutil", "eject"])
+
+    def test_non_macos_leaves_dot_underscore_files_untouched(self):
+        card, _, _ = self.setup_card()
+        (card / "._G85__V16.bin").write_bytes(b"x")
+        removed = cardmod.clean_macos_appledouble(card, ["G85__V16.bin"], system="Linux")
+        self.assertEqual(removed, [])
+        self.assertTrue((card / "._G85__V16.bin").is_file())
+
     def test_verify_card_files_reports_each_problem_in_plain_words(self):
         card, post, expected = self.setup_card(leftover=True)
         probs = cardmod.verify_card_files(post, expected)

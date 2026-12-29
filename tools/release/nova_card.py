@@ -274,6 +274,39 @@ def fsync_dir(d: Path) -> None:
         os.close(fd)
 
 
+def clean_macos_appledouble(card: Path, written_paths=(), system=None, run=None, which=None) -> list[str]:
+    """On macOS, clear extended attributes on written card files and remove AppleDouble '._*' sidecar files
+    from the card root so FAT32 directory scans on the camera do not trip over them."""
+    import platform
+    import subprocess
+    if (system or platform.system()) != "Darwin":
+        return []
+    run = run or subprocess.run
+    which = which or shutil.which
+    targets = [str(p) for p in written_paths if Path(p).exists()]
+    if targets and which("xattr"):
+        try:
+            run(["xattr", "-c", *targets], capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            pass
+    removed: list[str] = []
+    try:
+        with os.scandir(card) as it:
+            entries = list(it)
+    except OSError:
+        return removed
+    for e in entries:
+        if e.name.startswith("._") and e.is_file(follow_symlinks=False):
+            try:
+                Path(e.path).unlink()
+                removed.append(e.name)
+            except OSError:
+                pass
+    if removed:
+        fsync_dir(card)
+    return removed
+
+
 def write_file(dst: Path, data: bytes) -> None:
     """Write `dst` so that it survives taking the card out: data flushed, then the rename flushed too. (Until
     2026-11-23 only the data was flushed: on a card taken out without ejecting, the last file could stay named
@@ -357,6 +390,7 @@ def cmd_install(a) -> int:
         write_file(mdst, rel.manifest_bytes)
         if sha256_file(mdst) != sha256_bytes(rel.manifest_bytes):
             raise NovaError(f"{MANIFEST_NAME} on the card does not match after copying", EXIT_WRITE)
+        clean_macos_appledouble(card, [dst for _, dst, _ in written] + [mdst])
     except OSError as e:
         raise NovaError(f"writing to the card failed: {e}\n  The card may now be partly updated. Fix the problem "
                         f"(card full? write-protect switch?) and run install again; your previous files are in "

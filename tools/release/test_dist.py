@@ -396,5 +396,31 @@ class TestMacosFixScript(unittest.TestCase):
                                    capture_output=True, check=True, timeout=5)
 
 
+class TestNovaCardMacosClean(unittest.TestCase):
+    def test_clean_macos_appledouble_removes_only_root_sidecars(self):
+        with tempfile.TemporaryDirectory() as td:
+            card = Path(td)
+            (card / "DCIM").mkdir()
+            (card / "DCIM" / "._keep.JPG").write_bytes(b"sub")
+            (card / "GX80LDR.BIN").write_bytes(b"ldr")
+            (card / "._GX80LDR.BIN").write_bytes(b"sidecar")
+            calls = []
+
+            class R:
+                returncode = 0
+                stdout = ""
+
+            removed = nc.clean_macos_appledouble(
+                card, [card / "GX80LDR.BIN"], system="Darwin",
+                run=lambda cmd, **kw: (calls.append(cmd), R())[1],
+                which=lambda n: "/usr/bin/" + n)
+            self.assertEqual(removed, ["._GX80LDR.BIN"])
+            self.assertFalse((card / "._GX80LDR.BIN").exists())
+            self.assertTrue((card / "GX80LDR.BIN").is_file())
+            self.assertTrue((card / "DCIM" / "._keep.JPG").is_file())
+            self.assertEqual(calls, [["xattr", "-c", str(card / "GX80LDR.BIN")]])
+            self.assertEqual(nc.clean_macos_appledouble(card, [card / "GX80LDR.BIN"], system="Linux"), [])
+
+
 if __name__ == "__main__":
     unittest.main()
