@@ -2711,3 +2711,13 @@ Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, v
 # 24 Dec 2026 (3): power-off line
 Camera OK. Shown because NOVA unlocked 30p / 60p.
 =? 카메라는 정상입니다. NOVA가 30p / 60p를 해제해서 표시됩니다.
+
+# 29 Dec 2026: V-Log L film from the Live LUT list
+Load the V-Log L film
+=? V-Log L 필름 불러오기
+
+V-Log L needs its own curve. This replaces the film that is loaded now.
+=? V-Log L에는 전용 커브가 필요합니다. 지금 불러온 필름을 대체합니다.
+
+V-Log L loaded: curve and colour
+=? V-Log L 불러옴: 커브와 색상

@@ -2704,3 +2704,13 @@ Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, v
 # 24 Dec 2026 (3): power-off line
 Camera OK. Shown because NOVA unlocked 30p / 60p.
 =? Kamera kunnossa. Näkyy, koska NOVA avasi 30p / 60p.
+
+# 29 Dec 2026: V-Log L film from the Live LUT list
+Load the V-Log L film
+=? Lataa V-Log L -filmi
+
+V-Log L needs its own curve. This replaces the film that is loaded now.
+=? V-Log L tarvitsee oman käyränsä. Korvaa nyt ladatun filmin.
+
+V-Log L loaded: curve and colour
+=? V-Log L ladattu: käyrä ja väri

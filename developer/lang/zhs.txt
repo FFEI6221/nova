@@ -2711,3 +2711,181 @@ Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, v
 # 24 Dec 2026 (3): power-off line
 Camera OK. Shown because NOVA unlocked 30p / 60p.
 =? 相机正常。因 NOVA 解锁了 30p / 60p 而显示。
+
+# 29 Dec 2026: V-Log L film from the Live LUT list
+Load the V-Log L film
+=? 加载 V-Log L 胶片
+
+V-Log L needs its own curve. This replaces the film that is loaded now.
+=? V-Log L 需要专用曲线。将替换当前加载的胶片。
+
+V-Log L loaded: curve and colour
+=? 已加载 V-Log L：曲线和色彩
+
+# 29 Dec 2026: S9 menu values (camera menu table)
+Multiple
+=? 多点
+
+Center Weighted
+=? 中央重点
+
+STANDARD
+=? 标准
+
+RAW+FINE
+=? RAW+精细
+
+RAW+STD.
+=? RAW+标准
+
+3D FINE
+=? 3D 精细
+
+3D STD.
+=? 3D 标准
+
+TELE CONV.
+=? 远摄转换
+
+10s / 3 pictures
+=? 10秒 / 3张
+
+MEMORY
+=? 存储
+
+EXTENDED
+=? 扩展
+
+Still
+=? 静态
+
+Baby 1
+=? 婴儿 1
+
+Baby 2
+=? 婴儿 2
+
+Pet
+=? 宠物
+
+MSHTR
+=? 机械快门
+
+ESHTR
+=? 电子快门
+
+20SEC
+=? 20秒
+
+40SEC
+=? 40秒
+
+FOCUS
+=? 对焦
+
+RELEASE
+=? 释放
+
+Remote
+=? 远程
+
+Destination
+=? 目的地
+
+Home
+=? 本地
+
+Outside
+=? 外侧
+
+Inside
+=? 内侧
+
+Grid 3x3
+=? 网格 3x3
+
+Grid diagonal
+=? 对角线网格
+
+Grid centre
+=? 中心网格
+
+Lens + AF area
+=? 镜头 + AF 区域
+
+Lens focus
+=? 镜头对焦
+
+AF area
+=? AF 区域
+
+Picture / Burst
+=? 照片 / 连拍
+
+Video / Clock
+=? 视频 / 时钟
+
+SHORT
+=? 短
+
+Favorite
+=? 收藏
+
+4K Burst
+=? 4K 连拍
+
+Scene
+=? 场景
+
+Group
+=? 组
+
+REPLACE
+=? 替换
+
+DELETE
+=? 删除
+
+FILE NAME
+=? 文件名
+
+DATE/TIME
+=? 日期 / 时间
+STD.
+=? 标准
+
+FINE
+=? 精细
+
+1SEC
+=? 1秒
+
+2SEC
+=? 2秒
+
+4SEC
+=? 4秒
+
+8SEC
+=? 8秒
+
+LONG
+=? 长
+
+HIGH
+=? 高
+
+MID
+=? 中
+
+LOW
+=? 低
+
+ZOOM
+=? 变焦
+
+SET
+=? 设置
+
+FULL
+=? 全部

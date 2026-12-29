@@ -8,7 +8,7 @@ needs no string-id constants and a changed English text simply falls back to Eng
 usage: python3 gen/mkstrings.py            (writes lang/en.txt and prints counts; fails on an id collision)"""
 import os, re, sys, collections
 MOD = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + '/..')
-SRC = ['pages.c', 'g9menu.c', 'g9menu.h', 'menu.c', 'ui.c', 's9menu.c', 'feat.c', 'fw.c', 'natmenu.c', 'lutgroups.h', 'grain.c']   # can.c: film brand art (trademarks), disp.c: asm
+SRC = ['pages.c', 'g9menu.c', 'g9menu.h', 'menu.c', 'ui.c', 's9menu.c', 'feat.c', 'fw.c', 'natmenu.c', 'lutgroups.h', 'grain.c', 'natmenu_table.inc']   # can.c: film brand art (trademarks), disp.c: asm
 SKIP_LINE = re.compile(r'#include|__attribute__|\.section|\.global|\.type|\.size|"\s*(bl|b|ldr|str|push|pop|mov|movs|cmp|beq|bne|adds|subs|bx|it|ite|dmb)\b|a:\\\\|0x[0-9a-f]{5,}.*"[A-Z]{4}"')
 LIT = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
 def cunescape(s):
@@ -34,7 +34,8 @@ def looks_like_text(s):
     if re.search(r'\.word|\b(ldr|movs|bx|dsb)\b|b\.w|^\w+:\n|^\d+: ', s): return False   # inline assembly
     if s in ('starting\n', 'ready\n', 'skipped\n', '0123456789ABCDEF'): return False      # NOVA.RUN markers, hex digits
     return True
-KEEP_TOKENS = {'OFF', 'ON', 'Off', 'On', 'starting', 'shadows', 'highlights', 'LED'}
+KEEP_TOKENS = {'OFF', 'ON', 'Off', 'On', 'starting', 'shadows', 'highlights', 'LED',
+               'FINE', 'STD.', '1SEC', '2SEC', '4SEC', '8SEC', 'LONG', 'HIGH', 'MID', 'LOW', 'ZOOM', 'SET', 'FULL'}   # S9 camera values (natmenu_table.inc)
 def fnv(b):
     h = 0x811c9dc5
     for c in b: h = ((h ^ c) * 0x01000193) & 0xffffffff
