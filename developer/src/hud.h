@@ -89,6 +89,9 @@ struct hud_elem {
 };
 #ifdef NOVA_G80
 int hud_disp_mode(void);
+/* 29 Dec 2026: developer card build only (README screenshots): 8 s after each NOVA menu close, the LCD OSD as it is
+ * presented (camera icons + NOVA's elements, with alpha) goes to a:\NOVAGnn.BMP (32-bit, 720 x 480). Never 1 in a release. */
+#define SCREEN_GRAB 0
 #define HUD_ID_LEFT 6                     /* 19 Dec: a chip-slot element with this id is placed top left, not centred */
 #define HUD_ID_CHIP 1                     /* 22 Dec: the chip (start-up chip, messages, EV/ISO readout) */
 void hud_lend(hud_elem *e);               /* NOVA task: e's sprite memory is about to be used for something else. When this

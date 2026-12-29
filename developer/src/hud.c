@@ -114,6 +114,9 @@ static int evf;
 static int EX(int x) { return evf ? (x * 64 + 44) / 45 : x; }
 static int EY(int y) { return evf ? (y * 8 + 4) / 5 : y; }
 static u32 *PX(u32 fb, int x, int y) { return (u32 *)(fb + (u32)EY(y) * OSD_STRIDE + (u32)EX(x) * 4); }
+#if SCREEN_GRAB
+u32 hud_grab_front(void) { return evf ? 0 : osd_front(); }               /* LCD only: the EVF surface is scaled */
+#endif
 static void ev_inv(u32 fb, int x, int y, int w) { DC_CLEAN_INV(PX(fb, x, y), (u32)(EX(x + w) - EX(x)) * 4); }   /* the sampled EVF row */
 static u32 evrow[SCR_W];                                                 /* gathered LCD row (writers hold the lock) */
 static u32 *ev_get(u32 fb, int x, int y, int w)

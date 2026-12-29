@@ -2399,6 +2399,11 @@ volatile u32 nova_step_max[8], nova_step_open[8];
 void step_max(int id, u32 t0) { extern int menu_is_open(void); u32 d = p_ticks() - t0; if (d > nova_step_max[id]) nova_step_max[id] = d; if (menu_is_open() && d > nova_step_open[id]) nova_step_open[id] = d; }
 void feat_tick(u32 now, int open)
 {
+#if SCREEN_GRAB && defined(NOVA_G80)
+    { static int gw; static u32 gt; extern int p_screengrab(void);           /* hud.h: 8 s after the menu closes */
+      if (gw && !open) gt = now ? now : 1; gw = open;
+      if (gt && !open && now - gt >= 8000u) { gt = 0; int n = p_screengrab(); char b[32]; b[0] = 0; fmt_int(s_cat(b, n > 0 ? "Screen grab " : "Screen grab failed "), n); feat_note(b, 2000); } }
+#endif
     g9p_tick(now, open);   /* G9P */
 #ifdef NOVA_G80
     g9_va_poll();          /* 24 Dec: every tick, the camera's saturation rewrites showed between slow ticks */
