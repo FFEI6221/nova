@@ -334,6 +334,14 @@ class FakeCamera:
     def simulate_flash(self, result_state: str):
         """What the camera would look like after a completed update and restart (RAM reloaded from flash)."""
         self.ram_key = False
+        target_label = self.prof.get("nova_firmware")
+        if target_label and target_label != self.prof["label"]:
+            nxt = next((p for p in self.t.data["firmware"] if p["label"] == target_label), None)
+            if nxt is not None:
+                self.prof = nxt
+                self.f.version_word = h(nxt["version_word"])
+                if "version" in nxt.get("blocks", {}) and "official" in nxt["blocks"]["version"]:
+                    self.f.blocks["version"] = nxt["blocks"]["version"]["official"]
         b = self.prof["blocks"]
         loader = result_state == "installed"
         # G80 reverts the pubkey at runtime: key is always official, state is read from the hook block.

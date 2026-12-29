@@ -1004,6 +1004,13 @@ class Flow:
             actions=["Leave the USB cable plugged in." if need_key else "Plug the USB cable back in.",
                      "Do not press PLAYBACK: the camera would offer the update again (if it does, choose No)."],
             button="The camera is on and connected"))
+        expected_label = prof.get("nova_firmware")
+        if expected_label and expected_label != prof["label"]:
+            got_label = d.profile["label"] if d.profile else "unknown"
+            if not d.supported or got_label != expected_label:
+                self.ui.say(f"STOP: expected firmware {expected_label} after update {i}, but the camera still "
+                            f"reports {got_label}. The update did not take effect.")
+                return self._stop(EXIT_VERIFY, "the camera is not as expected after the update")
         if not d.supported or not self._state_matches(prof, d.state, target):
             return self._stop(EXIT_VERIFY, "the camera is not as expected after the update")
         if target == "installed" and "test_payload" in prof and not d.loader_ok:

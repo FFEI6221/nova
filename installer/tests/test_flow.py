@@ -719,3 +719,40 @@ class TestBackupExistingCheck(FlowBase):
         ui, _, out = self._run_backup(work)
         self.assertNotIn("already exists", ui.out.getvalue())
         self.assertEqual((out / "eep_area20.bin").stat().st_size, 49152)
+
+
+class TestCrossVersionPostUpdateCheck(FlowBase):
+    """Cross-version targets (e.g. g80-v1.61 -> G80 1.6) must verify the camera's firmware version actually
+    changed after Update 1, instead of accepting an unchanged 1.61 stock reading as 'Update 1 checked: OK'."""
+
+    def _flash_v161_update1(self, cam: FakeCamera):
+        p161 = T.profile_by_id("g80-v1.61")
+        ui = quiet_ui(["", "y", "UPDATE", "ok", ""])
+        runner = RecordingRunner(ui, dry_run=False, rc=0)
+        flow = Flow(T, ui, cam, runner, dry_run=False, allow_experimental=True,
+                    ram_key_fn=lambda prof: 0)
+        with mock.patch.object(flow, "prepare_card", lambda prof, purpose: None):
+            return flow.flash(p161, "key", "stock", 1, 2), ui
+
+    def test_v161_update1_stops_when_camera_remains_on_161(self):
+        cam = FakeCamera(T, "stock,fw=g80-v1.61")
+        with self.assertRaises(InstallerError) as cm:
+            self._flash_v161_update1(cam)
+        self.assertEqual(cm.exception.code, EXIT_VERIFY)
+        self.assertIn("not as expected", str(cm.exception))
+
+    def test_v161_update1_passes_when_camera_transitions_to_160(self):
+        cam = FakeCamera(T, "stock,fw=g80-v1.61")
+        orig_facts = cam.facts
+        calls = [0]
+
+        def facts_transition():
+            calls[0] += 1
+            if calls[0] == 2:   # post-update check: camera actually flashed 1.60 and rebooted
+                cam.simulate_flash("keyed")
+            return orig_facts()
+
+        cam.facts = facts_transition
+        state, ui = self._flash_v161_update1(cam)
+        self.assertEqual(state, "keyed")
+        self.assertIn("Update 1 checked: OK.", ui.out.getvalue())
