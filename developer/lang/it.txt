@@ -364,9 +364,6 @@ Darkens the area the frame guide crops away. Tiles that would cover camera info 
 Safe area
 = Area di sicurezza
 
-Broadcast safe-area frame inside the picture (thirds and centre mark: use the camera's Guide Line / Center Marker)
-= Cornice dell'area di sicurezza broadcast nell'immagine (terzi e centro: usa Linee guida / Indicatore centro della fotocamera)
-
 Exposure comp. in M
 = Comp. esposizione in M
 
@@ -1705,9 +1702,6 @@ Tone
  +tone
 =  +tono
 
-No limit
-= Nessun limite
-
 starting
 = avvio
 
@@ -2183,14 +2177,8 @@ Switch the camera off and on to apply
 Open Gate
 =? Open Gate
 
-Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
-=? Video 4K più alto. 4:3 3328x2496 a 24p (Crop o Sensore pieno) e 25/30p (Sensore pieno). 3:2 3504x2336 a 30p (Crop). Frequenza da Qualità reg. 4K (MP4); il Formato della fotocamera è ignorato. I nuovi clip si riproducono anche in fotocamera
-
 Image Area
 =? Area immagine
-
-Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
-=? Crop: sovracampionato, dettaglio 4K (4:3 1,11x a 24p, 3:2 1,21x a 30p). Sensore pieno 2.3K: tutto il sensore, un pixel ogni 2, poco più dettaglio del FHD, ingrandito a 4K. Auto: Crop dove possibile, altrimenti Sensore pieno 2.3K. Nessun effetto con Open Gate off
 
 Open gate tag
 =? Etichetta Open Gate
@@ -2620,9 +2608,6 @@ PICK A LUT BELOW WITH SET
 
 MONITOR / LVF ONLY: SET = PICK
 = SOLO MONITOR / LVF: SET = SCELTA
-
-Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, view V-Log to 709). Tone and saturation only. SET, then SET on a LUT below; < > = off / on
-= Solo monitor / LVF: una seconda LUT sopra ciò che registri (es. registra in V-Log, guarda V-Log a 709). Solo tono e saturazione. SET, poi SET su una LUT sotto; < > = off / on
 
 AVAILABLE
 = DISPONIBILI

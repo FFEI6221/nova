@@ -364,9 +364,6 @@ Darkens the area the frame guide crops away. Tiles that would cover camera info 
 Safe area
 = Sicherer Bereich
 
-Broadcast safe-area frame inside the picture (thirds and centre mark: use the camera's Guide Line / Center Marker)
-= Rahmen des Broadcast-Sicherheitsbereichs im Bild (Drittel und Mitte: Gitterlinie / Zentralmarkierung der Kamera nutzen)
-
 Exposure comp. in M
 = Belichtungsausgl. in M
 
@@ -1705,9 +1702,6 @@ Tone
  +tone
 =  +Tonkurve
 
-No limit
-= Keine Grenze
-
 starting
 = startet
 
@@ -1898,14 +1892,8 @@ Switch the camera off and on to apply
 Open Gate
 =? Open Gate
 
-Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
-=? Höheres 4K-Video. 4:3 3328x2496 bei 24p (Crop oder voller Sensor) und 25/30p (voller Sensor). 3:2 3504x2336 bei 30p (Crop). Bildrate aus Aufn.-Qual. 4K (MP4); das Bildverhältnis der Kamera wird ignoriert. Neue Clips lassen sich auch in der Kamera abspielen
-
 Image Area
 =? Bildbereich
-
-Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
-=? Crop: überabgetastet, 4K-Details (4:3 1,11x bei 24p, 3:2 1,21x bei 30p). Voller Sensor 2.3K: der ganze Sensor, jedes 2. Pixel, etwas mehr Details als FHD, auf 4K hochskaliert. Auto: Crop wo möglich, sonst voller Sensor 2.3K. Keine Wirkung, solange Open Gate aus ist
 
 Open gate tag
 =? Open-Gate-Tag
@@ -2628,9 +2616,6 @@ PICK A LUT BELOW WITH SET
 
 MONITOR / LVF ONLY: SET = PICK
 = NUR MONITOR / LVF: SET = WAHL
-
-Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, view V-Log to 709). Tone and saturation only. SET, then SET on a LUT below; < > = off / on
-= Nur Monitor / LVF: eine zweite LUT über dem aufgenommenen Bild (z. B. V-Log aufnehmen, V-Log zu 709 ansehen). Nur Ton und Sättigung. SET, dann SET auf einer LUT unten; < > = aus / an
 
 AVAILABLE
 = VERFÜGBAR

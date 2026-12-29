@@ -390,14 +390,8 @@ Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the c
 Open Gate
 = オープンゲート
 
-Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
-=? 縦に広い4K動画。4:3 3328x2496は24p(クロップまたはフルセンサー)と25/30p(フルセンサー)。3:2 3504x2336は30p(クロップ)。フレームレートは画質設定の4K(MP4)で決まり、カメラの画像横縦比は無視されます。新しいクリップはカメラでも再生できます
-
 Image Area
 = 撮像エリア
-
-Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
-=? クロップ: オーバーサンプリングの4Kディテール(4:3は24pで1.11倍、3:2は30pで1.21倍)。フルセンサー2.3K: センサー全体を1画素おきに読み出し、FHDよりやや細かく、4Kに拡大します。オート: 可能ならクロップ、不可ならフルセンサー2.3K。オープンゲートがOFFのときは無効です
 
 Open gate tag
 = オープンゲートタグ
@@ -2655,9 +2649,6 @@ PICK A LUT BELOW WITH SET
 
 MONITOR / LVF ONLY: SET = PICK
 = モニター / LVFのみ: SET = 選択
-
-Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, view V-Log to 709). Tone and saturation only. SET, then SET on a LUT below; < > = off / on
-= モニター / LVFのみ: 記録する映像の上に2つ目のLUT(例: V-Logで記録し、V-Logから709で見る)。トーンと彩度のみ。SETを押し、下のLUTでSET。< > = OFF / ON
 
 16:9 full width (Image Area: 4:3 / 3:2 only)
 = 16:9全幅(撮像エリア: 4:3 / 3:2のみ)

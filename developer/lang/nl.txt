@@ -903,9 +903,6 @@ NOVA ready
 Tone
 = Toon
 
-No limit
-= Geen limiet
-
 starting
 = start
 
@@ -1009,14 +1006,8 @@ Switch the camera off and on to apply
 Open Gate
 =? Open Gate
 
-Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
-=? Hogere 4K-video. 4:3 3328x2496 bij 24p (Uitsnede of Hele sensor) en 25/30p (Hele sensor). 3:2 3504x2336 bij 30p (Uitsnede). Beeldfrequentie uit Opnamekwaliteit 4K (MP4); de beeldverhouding van de camera wordt genegeerd. Nieuwe clips spelen ook in de camera af
-
 Image Area
 =? Beeldgebied
-
-Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
-=? Uitsnede: oversampled, 4K-detail (4:3 1,11x bij 24p, 3:2 1,21x bij 30p). Hele sensor 2.3K: de hele sensor, elke 2e pixel, iets meer detail dan FHD, opgeschaald naar 4K. Auto: Uitsnede waar mogelijk, anders Hele sensor 2.3K. Geen effect als Open Gate uit staat
 
 Open gate tag
 =? Open gate-tag
@@ -2555,9 +2546,6 @@ PICK A LUT BELOW WITH SET
 
 MONITOR / LVF ONLY: SET = PICK
 =? ALLEEN MONITOR / LVF: SET = KIEZEN
-
-Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, view V-Log to 709). Tone and saturation only. SET, then SET on a LUT below; < > = off / on
-=? Alleen monitor / LVF: een tweede LUT bovenop wat je opneemt (bijv. opnemen in V-Log, kijken met V-Log naar 709). Alleen toon en verzadiging. SET, dan SET op een LUT hieronder; < > = uit / aan
 
 OPACITY 
 = DEKKING 

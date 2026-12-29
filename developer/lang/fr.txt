@@ -364,9 +364,6 @@ Darkens the area the frame guide crops away. Tiles that would cover camera info 
 Safe area
 = Zone de sécurité
 
-Broadcast safe-area frame inside the picture (thirds and centre mark: use the camera's Guide Line / Center Marker)
-= Cadre de zone de sécurité broadcast dans l'image (tiers et centre : utiliser Grille de réf. / Marqueur central de l'appareil)
-
 Exposure comp. in M
 = Comp. expo en M
 
@@ -1705,9 +1702,6 @@ Tone
  +tone
 =  +tons
 
-No limit
-= Sans limite
-
 starting
 = démarrage
 
@@ -1898,14 +1892,8 @@ Switch the camera off and on to apply
 Open Gate
 =? Open Gate
 
-Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
-=? Vidéo 4K plus haute. 4:3 3328x2496 en 24p (Recadrage ou Capteur entier) et 25/30p (Capteur entier). 3:2 3504x2336 en 30p (Recadrage). Cadence selon Qualité enr. 4K (MP4) ; le Format de l'appareil est ignoré. Les nouveaux clips se lisent aussi dans l'appareil
-
 Image Area
 =? Zone d'image
-
-Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
-=? Recadrage : suréchantillonné, détail 4K (4:3 1,11x en 24p, 3:2 1,21x en 30p). Capteur entier 2.3K : tout le capteur, un pixel sur 2, un peu plus de détail que le FHD, agrandi en 4K. Auto : Recadrage si possible, sinon Capteur entier 2.3K. Sans effet si Open Gate est désactivé
 
 Open gate tag
 =? Étiquette Open Gate
@@ -2631,9 +2619,6 @@ PICK A LUT BELOW WITH SET
 
 MONITOR / LVF ONLY: SET = PICK
 = ÉCRAN / LVF SEUL. : SET = CHOIX
-
-Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, view V-Log to 709). Tone and saturation only. SET, then SET on a LUT below; < > = off / on
-= Écran / LVF seulement : une seconde LUT par-dessus ce que vous enregistrez (ex. enregistrer en V-Log, voir V-Log vers 709). Tons et saturation seulement. SET, puis SET sur une LUT ci-dessous ; < > = non / oui
 
 AVAILABLE
 = DISPONIBLES

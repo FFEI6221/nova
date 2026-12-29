@@ -390,14 +390,8 @@ Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the c
 Open Gate
 =? Open Gate
 
-Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
-=? 更高的 4K 影片。4:3 3328x2496 於 24p（裁切或全感應器）及 25/30p（全感應器）。3:2 3504x2336 於 30p（裁切）。畫格速率取自錄影畫質 4K（MP4）；相機的寬高比設定會被忽略。新影片也可在相機上播放
-
 Image Area
 = 影像區域
-
-Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
-=? 裁切：超取樣，4K 細節（4:3 於 24p 為 1.11x，3:2 於 30p 為 1.21x）。全感應器 2.3K：整個感應器，每隔一個像素，細節略高於 FHD，放大至 4K。自動：可行時裁切，否則全感應器 2.3K。Open Gate 關閉時無效
 
 Open gate tag
 = Open Gate 標記
@@ -2655,9 +2649,6 @@ PICK A LUT BELOW WITH SET
 
 MONITOR / LVF ONLY: SET = PICK
 = 僅限顯示器 / LVF：SET = 選擇
-
-Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, view V-Log to 709). Tone and saturation only. SET, then SET on a LUT below; < > = off / on
-= 僅限顯示器 / LVF：在錄製畫面上疊加第二個 LUT（例如錄製 V-Log，以 V-Log 轉 709 觀看）。僅色調與飽和度。按 SET，再於下方 LUT 上按 SET；< > = 關閉 / 開啟
 
 16:9 full width (Image Area: 4:3 / 3:2 only)
 = 16:9 全寬（影像區域：僅 4:3 / 3:2）

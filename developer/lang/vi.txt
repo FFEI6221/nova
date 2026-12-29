@@ -390,14 +390,8 @@ Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the c
 Open Gate
 = Open Gate
 
-Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
-=? Video 4K cao hơn. 4:3 3328x2496 ở 24p (Crop hoặc Toàn cảm biến) và 25/30p (Toàn cảm biến). 3:2 3504x2336 ở 30p (Crop). Tốc độ k.hình theo Chất lượng Ghi 4K (MP4); Tỉ lệ khung hình của máy bị bỏ qua. Clip mới cũng phát được trên máy
-
 Image Area
 = Vùng ảnh
-
-Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
-=? Crop: lấy mẫu dư, chi tiết 4K (4:3 1.11x ở 24p, 3:2 1.21x ở 30p). Toàn cảm biến 2.3K: cả cảm biến, cách 1 điểm ảnh, chi tiết hơn FHD một chút, phóng lên 4K. Tự động: Crop khi có thể, nếu không Toàn cảm biến 2.3K. Không tác dụng khi Open Gate Tắt
 
 Open gate tag
 = Nhãn open gate
@@ -2655,9 +2649,6 @@ PICK A LUT BELOW WITH SET
 
 MONITOR / LVF ONLY: SET = PICK
 = CHỈ MÀN HÌNH / LVF: SET = CHỌN
-
-Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, view V-Log to 709). Tone and saturation only. SET, then SET on a LUT below; < > = off / on
-= Chỉ màn hình / LVF: LUT thứ hai lên trên hình đang ghi (vd. ghi V-Log, xem V-Log sang 709). Chỉ tông và độ bão hòa. SET, rồi SET trên một LUT bên dưới; < > = tắt / bật
 
 16:9 full width (Image Area: 4:3 / 3:2 only)
 = 16:9 toàn bề ngang (Vùng ảnh: chỉ 4:3 / 3:2)

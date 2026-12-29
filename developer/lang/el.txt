@@ -686,14 +686,8 @@ Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the c
 4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
 =? Λειτουργίες 4K με 4K 24p και open gate: αυξημένος στόχος κωδικοποιητή, θέλει κάρτα V60+. Πειραματικό: μπορεί να διακόψει ή να μπλοκάρει την εγγραφή (τότε Κάμερα ή βγάλτε την μπαταρία). Κάμερα σε κάθε εκκίνηση
 
-Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
-=? Ψηλότερο βίντεο 4K. 4:3 3328x2496 σε 24p (Περικοπή ή Πλήρης αισθητήρας) και 25/30p (Πλήρης αισθητήρας). 3:2 3504x2336 σε 30p (Περικοπή). Ρυθμός καρέ από Ποιότητ. λήψης 4K (MP4), η Αναλ. πλευρών της κάμερας αγνοείται. Τα νέα κλιπ παίζουν και στην κάμερα
-
 Image Area
 =? Περιοχή εικόνας
-
-Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
-=? Περικοπή: υπερδειγματοληψία, λεπτομέρεια 4K (4:3 1.11x σε 24p, 3:2 1.21x σε 30p). Πλήρης αισθητήρας 2.3K: όλος ο αισθητήρας, κάθε 2ο pixel, λίγο πιο λεπτομερές από FHD, κλιμάκωση σε 4K. Αυτόματα: Περικοπή όπου γίνεται, αλλιώς Πλήρης αισθητήρας 2.3K. Χωρίς επίδραση με Open Gate σε Off
 
 Open gate tag
 =? Ετικέτα open gate
@@ -2525,9 +2519,6 @@ PICK A LUT BELOW WITH SET
 
 MONITOR / LVF ONLY: SET = PICK
 =? ΜΟΝΟ ΟΘΟΝΗ / LVF: SET = ΕΠΙΛΟΓΗ
-
-Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, view V-Log to 709). Tone and saturation only. SET, then SET on a LUT below; < > = off / on
-=? Μόνο οθόνη / LVF: δεύτερο LUT πάνω από ό,τι εγγράφετε (π.χ. εγγραφή V-Log, προβολή V-Log σε 709). Μόνο τόνος και κορεσμός. SET, μετά SET σε ένα LUT παρακάτω. < > = off / on
 
 OPACITY 
 =? ΑΔΙΑΦΑΝΕΙΑ 

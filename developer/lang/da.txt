@@ -683,14 +683,8 @@ Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the c
 4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
 =? 4K-tilstande inkl. 4K 24p og open gate: højere encoder-mål; kræver et V60+-kort. Eksperimentel: kan stoppe eller blokere optagelse (sæt så Kamera, eller tag batteriet ud). Kamera ved hver start
 
-Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
-=? Højere 4K-video. 4:3 3328x2496 ved 24p (Beskæring eller Hel sensor) og 25/30p (Hel sensor). 3:2 3504x2336 ved 30p (Beskæring). Billedfrekvens fra Optage kval. 4K (MP4); kameraets Billedformat ignoreres. Nye klip afspilles også i kameraet
-
 Image Area
 =? Billedområde
-
-Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
-=? Beskæring: oversamplet, 4K-detalje (4:3 1,11x ved 24p, 3:2 1,21x ved 30p). Hel sensor 2.3K: hele sensoren, hver 2. pixel, lidt mere detalje end FHD, opskaleret til 4K. Auto: Beskæring hvor muligt, ellers Hel sensor 2.3K. Ingen effekt når Open Gate er Off
 
 Open gate tag
 =? Open gate-tag
@@ -2510,9 +2504,6 @@ PICK A LUT BELOW WITH SET
 
 MONITOR / LVF ONLY: SET = PICK
 =? KUN SKÆRM / LVF: SET = VÆLG
-
-Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, view V-Log to 709). Tone and saturation only. SET, then SET on a LUT below; < > = off / on
-=? Kun skærm / LVF: en anden LUT oven på det, du optager (f.eks. optag V-Log, se V-Log til 709). Kun tone og mætning. SET, derefter SET på en LUT nedenfor; < > = fra / til
 
 OPACITY 
 =? OPACITET 

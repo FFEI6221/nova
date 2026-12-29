@@ -689,14 +689,8 @@ Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the c
 4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
 =? Moduri 4K incl. 4K 24p şi open gate: ţintă encoder mărită; necesită card V60+. Experimental: poate opri sau bloca înregistrarea (atunci setaţi Cameră sau scoateţi bateria). Cameră la fiecare pornire
 
-Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
-=? Video 4K mai înalt. 4:3 3328x2496 la 24p (Decupat sau Senzor complet) şi 25/30p (Senzor complet). 3:2 3504x2336 la 30p (Decupat). Cadenţa din Calitate Înreg 4K (MP4); Raportul aspect al camerei e ignorat. Clipurile noi rulează şi în cameră
-
 Image Area
 =? Zonă imagine
-
-Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
-=? Decupat: supraeşantionat, detaliu 4K (4:3 1.11x la 24p, 3:2 1.21x la 30p). Senzor complet 2.3K: tot senzorul, fiecare al 2-lea pixel, puţin mai mult detaliu decât FHD, scalat la 4K. Auto: Decupat unde se poate, altfel Senzor complet 2.3K. Fără efect cât Open Gate e Oprit
 
 Open gate tag
 =? Etichetă open gate
@@ -2513,9 +2507,6 @@ PICK A LUT BELOW WITH SET
 
 MONITOR / LVF ONLY: SET = PICK
 =? DOAR MONITOR / LVF: SET = ALEGE
-
-Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, view V-Log to 709). Tone and saturation only. SET, then SET on a LUT below; < > = off / on
-=? Doar monitor / LVF: un al doilea LUT peste ce înregistraţi (ex. înregistraţi V-Log, vedeţi V-Log spre 709). Doar ton şi saturaţie. SET, apoi SET pe un LUT de mai jos; < > = oprit / pornit
 
 OPACITY 
 =? OPACITATE 

@@ -689,14 +689,8 @@ Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the c
 4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
 =? Režimy 4K vč. 4K 24p a open gate: zvýšený cíl enkodéru; vyžaduje kartu V60+. Experimentální: může zastavit nebo blokovat záznam (pak nastavte Fotoaparát, nebo vyjměte baterii). Fotoaparát při každém startu
 
-Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
-=? Vyšší 4K video. 4:3 3328x2496 při 24p (Výřez nebo Celý snímač) a 25/30p (Celý snímač). 3:2 3504x2336 při 30p (Výřez). Snímková frekvence z Kvalita zázn. 4K (MP4); Poměr stran fotoaparátu se ignoruje. Nové klipy se přehrají i ve fotoaparátu
-
 Image Area
 =? Oblast obrazu
-
-Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
-=? Výřez: převzorkováno, detail 4K (4:3 1,11x při 24p, 3:2 1,21x při 30p). Celý snímač 2.3K: celý snímač, každý 2. pixel, o něco víc detailu než FHD, zvětšeno na 4K. Auto: Výřez kde to jde, jinak Celý snímač 2.3K. Bez účinku, je-li Open Gate vyp.
 
 Open gate tag
 =? Štítek open gate
@@ -2519,9 +2513,6 @@ PICK A LUT BELOW WITH SET
 
 MONITOR / LVF ONLY: SET = PICK
 =? JEN MONITOR / LVF: SET = VÝBĚR
-
-Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, view V-Log to 709). Tone and saturation only. SET, then SET on a LUT below; < > = off / on
-=? Jen monitor / LVF: druhá LUT přes to, co nahráváte (např. nahrávat V-Log, sledovat V-Log na 709). Jen tóny a sytost. SET, pak SET na LUT níže; < > = vyp. / zap.
 
 OPACITY 
 =? KRYTÍ 

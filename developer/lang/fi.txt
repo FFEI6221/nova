@@ -903,9 +903,6 @@ NOVA ready
 Tone
 = Sävy
 
-No limit
-= Ei rajaa
-
 starting
 = käynnistyy
 
@@ -1009,14 +1006,8 @@ Switch the camera off and on to apply
 Open Gate
 =? Open Gate
 
-Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
-=? Korkeampi 4K-video. 4:3 3328x2496 24p:llä (Rajaus tai Koko kenno) ja 25/30p:llä (Koko kenno). 3:2 3504x2336 30p:llä (Rajaus). Kuvataajuus Tallennuslaadun 4K (MP4) mukaan; kameran Kuvasuhde-asetus ohitetaan. Uudet leikkeet toistuvat myös kamerassa
-
 Image Area
 =? Kuva-ala
-
-Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
-=? Rajaus: ylinäytteistetty, 4K-tarkkuus (4:3 1.11x 24p:llä, 3:2 1.21x 30p:llä). Koko kenno 2.3K: koko kenno, joka 2. pikseli, hieman tarkempi kuin FHD, skaalattu 4K:ksi. Auto: Rajaus kun mahdollista, muuten Koko kenno 2.3K. Ei vaikutusta, kun Open Gate on Pois
 
 Open gate tag
 =? Open gate -tagi
@@ -2561,9 +2552,6 @@ PICK A LUT BELOW WITH SET
 
 MONITOR / LVF ONLY: SET = PICK
 =? VAIN NÄYTTÖ / LVF: SET = VALITSE
-
-Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, view V-Log to 709). Tone and saturation only. SET, then SET on a LUT below; < > = off / on
-=? Vain näyttö / LVF: toinen LUT tallennettavan kuvan päällä (esim. tallenna V-Log, katso V-Log–709). Vain sävy ja värikylläisyys. SET, sitten SET alla olevalla LUTilla; < > = pois / päällä
 
 OPACITY 
 = PEITTÄVYYS 

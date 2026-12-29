@@ -390,14 +390,8 @@ Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the c
 Open Gate
 = 오픈 게이트
 
-Taller 4K video. 4:3 3328x2496 at 24p (Crop or Full Sensor) and 25/30p (Full Sensor). 3:2 3504x2336 at 30p (Crop). Frame rate from Rec Quality 4K (MP4); the camera's Aspect Ratio setting is ignored. New clips also play back in camera
-=? 더 높은 4K 동영상. 4:3 3328x2496 24p (크롭 또는 풀 센서), 25/30p (풀 센서). 3:2 3504x2336 30p (크롭). 프레임 레이트는 화질 4K (MP4)를 따름. 카메라의 화면비율 설정은 무시됨. 새 클립은 카메라에서도 재생
-
 Image Area
 = 이미지 영역
-
-Crop: oversampled, 4K detail (4:3 1.11x at 24p, 3:2 1.21x at 30p). Full Sensor 2.3K: the whole sensor, every 2nd pixel, a little more detail than FHD, upscaled to 4K. Auto: Crop where possible, else Full Sensor 2.3K. No effect while Open Gate is Off
-=? 크롭: 오버샘플링, 4K 디테일 (4:3 24p 1.11x, 3:2 30p 1.21x). 풀 센서 2.3K: 센서 전체, 2픽셀마다 1개, FHD보다 조금 더 높은 디테일, 4K로 업스케일. 자동: 가능하면 크롭, 아니면 풀 센서 2.3K. 오픈 게이트가 꺼짐이면 효과 없음
 
 Open gate tag
 = 오픈 게이트 태그
@@ -2655,9 +2649,6 @@ PICK A LUT BELOW WITH SET
 
 MONITOR / LVF ONLY: SET = PICK
 = 모니터 / LVF 전용: SET = 선택
-
-Monitor / LVF only: a second LUT on top of what you record (e.g. record V-Log, view V-Log to 709). Tone and saturation only. SET, then SET on a LUT below; < > = off / on
-= 모니터 / LVF 전용: 녹화 영상 위에 두 번째 LUT (예: V-Log로 녹화, V-Log-709로 보기). 톤과 채도만. SET 후 아래 LUT에서 SET; < > = 꺼짐 / 켜짐
 
 16:9 full width (Image Area: 4:3 / 3:2 only)
 = 16:9 전체 폭 (이미지 영역: 4:3 / 3:2 전용)
