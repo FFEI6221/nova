@@ -96,6 +96,20 @@ and exposure pages have their own rows:
   </tr>
 </table>
 
+While you film, a column of tags at the left shows what NOVA is doing. The screens below are real camera screen grabs.
+The picture behind them is a still, prepared the way the camera shows it:
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/screens/g80/hud-film.png" alt="Live view with LOOK Portrait 400, GATE 4:3 2.3K and RACK tags"><br><sub><b>Tags</b>: film, open gate, rack focus</sub></td>
+    <td width="33%"><img src="docs/images/screens/g80/hud-vlog-smooth-iso.png" alt="Flat V-Log L live view with LOOK, LUT, GATE and RACK tags and the Smooth ISO readout"><br><sub><b>V-Log L</b> with the Smooth ISO readout</sub></td>
+    <td width="33%"><img src="docs/images/screens/g80/hud-view-assist.png" alt="V-Log L shown through View Assist with a VIEW tag"><br><sub><b>View Assist</b>: V-Log L shown as Rec.709</sub></td>
+  </tr>
+</table>
+
+In the first screen the picture has no film look applied. View Assist uses only the tone curve and saturation of its
+LUT, so on screen the colours differ a little from the same LUT applied when grading.
+
 More screens: [docs/features.md](docs/features.md), [docs/images/screens](docs/images/screens) and
 [docs/images/screens/g80](docs/images/screens/g80).
 
