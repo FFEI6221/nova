@@ -23,7 +23,10 @@ PPM = 'out/sim/readme' + ('_g80' if G80 else ''); os.makedirs(PPM, exist_ok=True
 SRC = ('host/sim.c host/nm_mock.c src/gfx.c src/menu.c src/pages.c src/feat.c src/looks.c src/assets.c src/lut3d.c src/cube.c '
        'src/opengate.c src/ui.c src/can.c src/filmdb.c src/lutc.c src/g9menu.c src/s9menu.c src/i18n.c').split()
 WSL = [] if shutil.which('cc') else ['wsl', '-e']      # Windows: build and run in WSL (same folder through /mnt)
-if WSL: os.environ['WSLENV'] = ':'.join(v + '/p' for v in ('NOVALUTS', 'NOVALANG', 'CAMFONT') if v in os.environ)
+if G80 and 'HUDBG' not in os.environ:  # the live view behind the tag-column scenes: the open gate guide's test scene, 4:3
+    os.environ['HUDBG'] = os.path.abspath('out/sim/hud_bg.ppm')
+    Image.open('../site/assets/g80-open-gate/full.jpg').convert('RGB').resize((640, 480), Image.LANCZOS).save(os.environ['HUDBG'])
+if WSL: os.environ['WSLENV'] = ':'.join(v + '/p' for v in ('NOVALUTS', 'NOVALANG', 'CAMFONT', 'HUDBG') if v in os.environ)
 SIM = 'host/sim_g80' if G80 else 'host/sim'
 FLAGS = ['-DCUBE_HOST']
 if G80:
@@ -93,6 +96,12 @@ G80_SHOTS = [
     ('s9-mymenu',       S9 + MY + 'Z5,0,0,2'),
     ('s9-nova',         S9 + 'Z4,0,0,2'),
     ('de-video',        'Zl3 b20 M1 T1'),
+    # menu closed: the tag column over a still (sim.c J<n>; the picture itself is not processed by the look)
+    ('hud-all',         'H b3 J1 b4'),
+    ('hud-vlog-view',   'H b3 J2 b4'),
+    ('hud-smooth-iso',  'H b3 J3 b4'),
+    ('hud-rack',        'H b3 J4 b4'),
+    ('hud-minimal',     'H b3 J5 b4'),
 ]
 if G80: SHOTS, CHIP = G80_SHOTS, (264, 40, 456, 84)                # the G80 chip sits at the top centre
 

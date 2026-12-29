@@ -38,7 +38,8 @@ int p_playback(void) { return 0; }
 int p_shoot_lv(void) { return 1; }
 int p_stale_own(u32 a) { (void)a; return 0; }
 int sg_ec_rev, sg_ec_wheel, sg_menu_on;
-int sg_hud(int *iso, int *ec, int *lim) { (void)iso; (void)ec; (void)lim; return 0; }
+extern int sim_sg_md, sim_sg_iso, sim_sg_ec;                        /* sim.c scene J3: the Smooth ISO readout */
+int sg_hud(int *iso, int *ec, int *lim) { *iso = sim_sg_iso; *ec = sim_sg_ec; *lim = 0; return sim_sg_md; }
 void sg_poll(void) { }
 void sg_set_aspeed(int n) { (void)n; }
 void sg_set_ecmax(i32 ev) { (void)ev; }

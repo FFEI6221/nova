@@ -124,9 +124,75 @@ static void hline(int x0, int x1, int y, int t, u32 c) { for (int j = 0; j < t; 
 #include "../src/hud.h"
 static hud_stats sim_hs; int hud_installed(void) { return 1; }
 const hud_stats *hud_get_stats(void) { sim_hs.presents++; return &sim_hs; }
+#ifdef NOVA_G80
+/* 29 Dec 2026: tag-column scenes for the README (script J<n>, 0 = off). $HUDBG = a 640x480 binary PPM shown as the 4:3 live
+ * view (the camera's own icons are not drawn). The column is drawn by feat_draw_tags with ovl.c's row order and its sprite fit
+ * rule (VIEW, then RACK, go when rows x 24 x width > 340 x 96); LOOK / LUT come from cfg like on the camera, the rows the
+ * simulator cannot run (open gate, shutter angle, exposure offset, rack focus, View Assist) are fixed per scene. */
+int sim_scene, sim_sg_md, sim_sg_iso, sim_sg_ec;
+int feat_tag_rows(char *b); void feat_draw_tags(int w, const char *b, int hol);
+static const char *sc_gate, *sc_sync, *sc_expo, *sc_rack; static int sc_angl, sc_view;
+static u32 *hbg, colbuf[340 * 7 * 24];
+static void bg_load(void)
+{
+    const char *f = getenv("HUDBG"); FILE *fp; char m[3]; int w, h, mx;
+    if (hbg || !f || !(fp = fopen(f, "rb"))) return;
+    if (fscanf(fp, "%2s %d %d %d", m, &w, &h, &mx) != 4 || w != 640 || h != 480) { fclose(fp); return; }
+    fgetc(fp); hbg = malloc(640 * 480 * 4);
+    for (int i = 0; i < 640 * 480; i++) { int r = fgetc(fp), g = fgetc(fp), b = fgetc(fp); hbg[i] = RGB(r, g, b); }
+    fclose(fp);
+}
+static int lut_find(const char *s) { for (int i = 0; i < n_luts; i++) if (strstr(lut_name[i], s)) return i + 1; return 0; }
+static int look_find(const char *s) { for (int i = 1; i <= look_count(); i++) if (!strcmp(look_get(i)->name, s)) return i; return 0; }
+static void scene_set(int n)
+{
+    sim_scene = n; sc_gate = sc_sync = sc_expo = sc_rack = 0; sc_angl = sc_view = 0; sim_sg_md = 0; cfg.look = 0; cfg.lut = 0;
+    if (n == 1) { cfg.look = look_find("Portrait 400"); cfg.lut = lut_find("Teal"); sc_gate = "4:3 2.3K"; sc_sync = "180\xc2\xb0"; sc_angl = 1; sc_expo = "+1/3 EV"; }
+    if (n == 2) { cfg.look = look_find("V-Log L"); cfg.lut = lut_find("V-Log L V-Gamut"); sc_view = lut_find("709"); }
+    if (n == 3) { cfg.look = look_find("Portrait 400"); sim_sg_md = 1; sim_sg_iso = 1250; sim_sg_ec = 0; }
+    if (n == 4) { cfg.look = look_find("Cine 500T"); sc_rack = "A>B 2s"; }
+    if (n == 5) { cfg.look = look_find("Portrait 400"); }
+}
+static void blitc(const u32 *s, int x, int y, int w, int h)           /* alpha blend: the tag text is anti-aliased */
+{
+    for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) { u32 c = s[j * w + i], a = c >> 24, *d = &bb[(y + j) * SCR_W + x + i]; if (!a) continue;
+        u32 r = (((c >> 16) & 255) * a + ((*d >> 16) & 255) * (255 - a)) / 255, g = (((c >> 8) & 255) * a + ((*d >> 8) & 255) * (255 - a)) / 255,
+            b = ((c & 255) * a + (*d & 255) * (255 - a)) / 255; *d = 0xff000000u | r << 16 | g << 8 | b; }
+}
+static void scene_draw(void)
+{
+    if (!sim_scene) return; bg_load();
+    for (int y = 0; y < SCR_H; y++) for (int x = 0; x < SCR_W; x++) { u32 *d = &bb[y * SCR_W + x]; if (*d >> 24) continue;
+        *d = hbg && x >= 40 && x < 680 ? hbg[y * 640 + x - 40] : 0xff000000u; }
+    char c[200], *p = c; int hol = 0, rows = 0, cw = 0; char *rkp = 0, *vwp = 0;
+    feat_tag_rows(p); while (*p) p++; *p++ = '\x01'; *p = 0;
+    if (sc_gate) { p = s_cat(p, sc_gate); }
+    *p++ = '\x01'; *p = 0;
+    if (sc_sync) { p = s_cat(p, sc_sync); if (sc_angl) hol |= 16; }
+    if (sc_expo) { *p++ = '\x01'; *p = 0; p = s_cat(p, sc_expo); }
+    if (sc_rack) { rkp = p; int sep = 0; for (const char *q = c; q < p; q++) if (*q == '\x01') sep++; while (sep < 5) { *p++ = '\x01'; sep++; } *p = 0; p = s_cat(p, sc_rack); }
+    if (sc_view > 0) { vwp = p; int sep = 0; for (const char *q = c; q < p; q++) if (*q == '\x01') sep++; while (sep < 6) { *p++ = '\x01'; sep++; } *p = 0; p = s_cat(p, lut_name[sc_view - 1]); }
+    *p = 0;
+    for (const char *r = c; ; ) { const char *e0 = r; while (*r && *r != '\x01') r++;
+        if (r > e0) { char nm[64]; int n = (int)(r - e0) < 63 ? (int)(r - e0) : 63; memcpy(nm, e0, n); nm[n] = 0; rows++; int a = g_text_w(&F_MD, nm); if (a > cw) cw = a; }
+        if (!*r) break; r++; }
+    { static const char *const tg[8] = { "LOOK", "LUT", "GATE", "SYNC", "ANGL", "EXPO", "RACK", "VIEW" }; int tw = 0; for (int i = 0; i < 8; i++) { int a = g_text_w(&F_SM, tg[i]); if (a > tw) tw = a; } cw += tw + 12 + 6 + 6; }
+    cw = (cw + 3) & ~3; if (cw > 340) cw = 340;
+    if (vwp && rows * 24 * cw > 340 * 96) { *vwp = 0; rows--; printf("scene %d: VIEW row dropped (sprite)\n", sim_scene); }
+    if (rkp && rows * 24 * cw > 340 * 96) { *rkp = 0; rows--; printf("scene %d: RACK row dropped (sprite)\n", sim_scene); }
+    printf("scene %d: %d rows, %d px wide, %d px (camera sprite 32640)\n", sim_scene, rows, cw, rows * 24 * cw);
+    if (rows) { int h = rows * 24; g_target(colbuf, 0, 0, cw, h, cw); g_clear(0); g_clip(0, 0, cw, h); feat_draw_tags(cw, c, hol); g_noclip(); blitc(colbuf, 8, 8, cw, h); }
+}
+#endif
 static void hud_preview(void)
 {
+#ifdef NOVA_G80
+    scene_draw();
+#endif
     char t[80]; int k = feat_chip_text(t);
+#ifdef NOVA_G80
+    if ((k & 0xff) == 8) { g_target(spr, 0, 0, 220, 44, 220); feat_draw_chip(220, 44, t, k); blitc(spr, 324, 376, 220, 44); k = 0; }   /* EV readout: ovl.c EV_X / EV_Y */
+#endif
     int bx = ((k & 0xff) == 5 || (k & 0xff) == 6) ? 272 : 208, by = bx == 272 ? 48 : 120;   /* b19: start-up chip at top centre */
     if (k) { g_target(spr, 0, 0, 176, 28, 176); feat_draw_chip(176, 28, t, k); blit(bx, by, 176, 28); }   /* the camera's chip slot: 176 x 28 */
     int a, b, kind = feat_guide_lines(40, 0, 680, 480, &a, &b); u32 c = feat_guide_colour();
@@ -182,6 +248,9 @@ int main(int argc, char **argv)
         if (t[0] == 'r' && t[1]) { nm_mock_recording = atoi(t + 1); continue; }
         if (t[0] == 'G') { int a, b2, c; if (sscanf(t + 1, "%d,%d,%d", &a, &b2, &c) == 3) nm_mock_set_state(a, b2, c); continue; }
         if (t[0] == 'W') { feat_save(); continue; }
+#ifdef NOVA_G80
+        if (t[0] == 'J') { scene_set(atoi(t + 1)); continue; }
+#endif
         if (t[0] == 'Q') { for (int i = 0; i < 120 && (i < 2 || menu_animating()); i++) { now_ms += 33; menu_tick(now_ms); frame(); } continue; }
         if (t[0] == '%') { int n = atoi(t + 1); clock_t c0 = clock(); for (int i = 0; i < n; i++) { menu_tick(now_ms); frame(); } double ms = (double)(clock() - c0) * 1000.0 / CLOCKS_PER_SEC / n; printf("bench %s: %.3f ms/frame\n", t + 1, ms); continue; }
         if (t[0] == 'd') { int x0, y0, x1, y1, ms = 250; if (sscanf(t + 1, "%d,%d,%d,%d,%d", &x0, &y0, &x1, &y1, &ms) < 4) continue; int n = ms / 16 + 1;
