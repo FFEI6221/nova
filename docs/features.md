@@ -61,7 +61,8 @@ camera's own. **Colour mixer:** saturation and hue for eight colour bands.
 
 Like the Real-Time LUTs of newer Lumix cameras (called **Live LUT** in NOVA's menu):
 
-- **300+ built-in LUTs** (film stocks, looks, false colour) plus two built-in V-Log LUTs.
+- **300+ built-in LUTs** (film stocks, looks, false colour) plus the two V-Log L colour tables. Picking one of
+  those loads the matching V-Log L film, so the V-Log curve and its colour table always go on together.
 - **Your own LUTs:** standard `.cube` files (2 to 65 points) from a `LUTS` folder on the card, converted by the camera.
 - **Base:** *Camera style* (the LUT goes on top of your Photo Style or film) or *V-Log L* (for LUTs made for V-Log).
 - **Opacity** 0–100 %, and a **preview** of the colour chart through the whole chain.
@@ -83,6 +84,8 @@ NOVA never changes or deletes files in this folder.
 ## V-Log L, Cinelike and L.Monochrome D
 
 - **V-Log L** – the real V-Log L curve with its V-Gamut LUT, and **V-Log L (709 colour)**. Expose about −1⅔ EV.
+  Strength does not apply: V-Log L always uses the full curve. The Photo Style does not change the V-Log tone. For a
+  clean V-Log picture use Natural with its adjustments at 0.
 - **Cinelike D / V in Photo Style** – the camera's two hidden styles appear in its own Photo Style menu with their
   names and icons.
 - **L.Monochrome D in Photo Style** – the camera's L.Monochrome gets Panasonic's L.Monochrome D curve

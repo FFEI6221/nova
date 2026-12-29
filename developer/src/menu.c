@@ -511,6 +511,18 @@ static void activate(item *it, int from_touch_x)
     default: break;
     }
 }
+#ifdef NOVA_G80
+static int vl_pend;                                       /* V-Log L film waiting for the confirm */
+static void vl_load(item *it) { (void)it; if (vl_pend) { feat_load_vlog_film(vl_pend); lp_idx = -2; menu_toast("V-Log L loaded: curve and colour", 1600); } vl_pend = 0; }
+static item vl_confirm = { "Load the V-Log L film", IT_ACTION, 0, IC_LAYERS, 0, 0, 0, 0, 0, 0, 0, vl_load, 0, "V-Log L needs its own curve. This replaces the film that is loaded now.", 0 };
+int menu_lut_vlog(int idx)                               /* a built-in V-Log table picked: load its film (ask first if it replaces one); 1 = handled */
+{
+    int lk = feat_lut_vlog_film(idx + 1); if (!lk) return 0;
+    vl_pend = lk;
+    if (feat_lut_vlog_asks(idx + 1)) { confirm = &vl_confirm; conf_focus = 1; } else vl_load(0);
+    return 1;
+}
+#endif
 static void lut_set(int idx) { feat_lut_select(idx < 0 ? 0 : idx + 1); lp_idx = -2; menu_toast(cfg.lut ? lut_name[cfg.lut - 1] : "Live LUT off", 1200); }
 static void lut_activate(int r, int dx)
 {
@@ -524,6 +536,9 @@ static void lut_activate(int r, int dx)
     case LR_LUT:
 #ifdef NOVA_G80
         if (va_pick) { va_pick = 0; va_lut = va_last = lr_val[r] + 1; va_changed(); menu_toast("View Assist LUT set: shows when the menu closes", 1800); break; }
+#endif
+#ifdef NOVA_G80
+        if (cfg.lut != lr_val[r] + 1 && menu_lut_vlog(lr_val[r])) break;   /* V-Log table: its film instead */
 #endif
         lut_set(cfg.lut == lr_val[r] + 1 ? -1 : lr_val[r]); break;
 #ifdef NOVA_G80
@@ -679,7 +694,15 @@ static void key_peek(u32 k)
         if (va_lut) { va_last = va_lut; va_lut = 0; } else va_lut = va_last; va_pick = 0; va_changed();
         return; }
 #endif
+#ifdef NOVA_G80
+    if (s == SC_LUT) { int d = k & K_LEFT ? -1 : k & (K_RIGHT | K_DIAL) ? 1 : 0;
+        if (d) { list_move(d, 0);
+                 for (int g = 0; g < 3 && lr_kind[L.sel] == LR_LUT && feat_lut_vlog_film(lr_val[L.sel] + 1); g++) list_move(d, 0);   /* stepping passes the V-Log tables: they load a film (SET in the list) */
+                 if (lr_kind[L.sel] == LR_LUT && !feat_lut_vlog_film(lr_val[L.sel] + 1)) lut_set(lr_val[L.sel]); }
+        return; }
+#else
     if (s == SC_LUT) { int d = k & K_LEFT ? -1 : k & (K_RIGHT | K_DIAL) ? 1 : 0; if (d) { list_move(d, 0); if (lr_kind[L.sel] == LR_LUT) lut_set(lr_val[L.sel]); } return; }
+#endif
     if (s == SC_PAGE) { item *it = vr[L.sel].it; if (k & K_UP) list_move(-1, 1); if (k & K_DOWN) list_move(1, 1); if (k & K_LEFT) change(it, -1); if (k & (K_RIGHT | K_DIAL)) change(it, 1); }
 }
 void menu_key(u32 k, u32 held)
@@ -1180,9 +1203,9 @@ static void film_card(int focus_card, int focus_ft, int pid)
         upper(b, film_brand(cfg.look), sizeof b);
         g_textb_cfit(&F_XS, cx, y, b, C_ACCENT, 48, HC_W - 20);
         g_textb_cfit(&F_LG, cx, y + 28, film_name(cfg.look), C_TEXT, 0, HC_W - 20);
-        int n = 20, fw = 6, gap = 2, sw = n * (fw + gap) - gap, sx = cx - sw / 2, sy = y + by, lit = (cfg.look_strength + 4) / 5;
+        int n = 20, fw = 6, gap = 2, sw = n * (fw + gap) - gap, sx = cx - sw / 2, sy = y + by, lit = (feat_look_strength(cfg.look) + 4) / 5;
         for (int i = 0; i < n; i++) g_fill(sx + i * (fw + gap), sy, fw, 10, i < lit - 1 ? C_ACCENT2 : i == lit - 1 ? C_ACCENT : ui_gray(30));
-        b[0] = 0; fmt_int(t, cfg.look_strength); s_cat(b, t); s_cat(b, tr("%  ·  LUT ")); s_cat(b, tr(cfg.lut ? "On" : "Off"));
+        b[0] = 0; fmt_int(t, feat_look_strength(cfg.look)); s_cat(b, t); s_cat(b, tr("%  ·  LUT ")); s_cat(b, tr(cfg.lut ? "On" : "Off"));
         g_textb_c(&F_SM, cx, sy + ty, b, C_TEXT2, 0);
     }
     if (focus_card) g_rframe(HC_X - 3, HC_Y - 3, HC_W + 6, ch + 3, 20, 2, C_ACCENT);

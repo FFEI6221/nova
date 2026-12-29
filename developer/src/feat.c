@@ -97,13 +97,18 @@ static int tune(int y)
     return lo + (((hi - lo) * y) >> 14);
 }
 static int lutfilm_active(void); int feat_film_curve_y(const u8 *tab, int s, int x); static u8 film_tab[2187] FAR;
+/* Strength of a look. V-Log L looks are an encoding, not a grade: always the full curve (a blend with the Photo Style's own
+ * curve is neither V-Log nor the style, and a V-Log LUT in post then gives wrong tones) */
+#ifdef NOVA_G80                                  /* GX80: no room left below the journal (gx80-release-drift); feat.h maps it to Strength */
+int feat_look_strength(int lk) { return feat_vlog_companion(lk) >= 0 ? 100 : cfg.look_strength; }
+#endif
 int look_curve_y(int look, int x)
 {
     knots k; u8 tmp[42];
     if (look < 0) { rec_decode(rec_standard, &k); return knots_at(&k, x); }           /* -1: untouched camera curve */
     if (look > 0 && look == cfg.look && lutfilm_active()) return feat_film_curve_y(film_tab, cfg.look_strength, x);   /* LUT film: from its table */
     g_tune = tone_active();
-    if (look == 0) rec_blend(rec_standard, rec_standard, 0, tmp); else rec_blend(rec_standard, look_get(look)->rec, cfg.look_strength, tmp);
+    if (look == 0) rec_blend(rec_standard, rec_standard, 0, tmp); else rec_blend(rec_standard, look_get(look)->rec, feat_look_strength(look), tmp);
     g_tune = 0; rec_decode(tmp, &k);
     return knots_at(&k, x);
 }
@@ -151,7 +156,7 @@ void feat_apply_look(void)
     const look *LK = have_look ? look_get(cfg.look) : 0;
     int lutfilm = LK && cfg.look <= n_looks && LK->lut >= 0;               /* build 2: base + LUT film */
     const u8 *lrec = vb ? vlog_rec : have_look ? LK->rec : 0;
-    int lstr = vb || lutfilm ? 100 : cfg.look_strength;                     /* a V-Log-base LUT brings its own curve; a LUT film's base is exact, Strength goes to its LUT */
+    int lstr = vb || lutfilm ? 100 : feat_look_strength(cfg.look);                     /* a V-Log-base LUT brings its own curve; a LUT film's base is exact, Strength goes to its LUT */
     if (lrec || tone_active()) {                                    /* tone: look blended over each row's own curve, then the tuner */
         g_tune = tone_active();
         for (int s = 0; s < LOOK_STYLES; s++) {
@@ -1167,6 +1172,23 @@ int feat_vlog_companion(int lk)
     return -1;
 }
 static int auto_look, auto_lut, lut_before;
+#ifdef NOVA_G80                                  /* GX80: no room left below the journal (gx80-release-drift) */
+/* 29 Dec (owner, issue: V-Log L curve report): the two built-in V-Log tables are only the colour half of the V-Log L films.
+ * Picked alone in the Live LUT list they sat on the Photo Style curve (Natural + lift, not V-Log). Picking one now loads its
+ * film, curve and table together (the menus ask first when another film would be replaced). */
+int feat_lut_vlog_film(int lut1)                 /* the film to load instead of built-in V-Log table lut1 (1-based); 0 = select as usual */
+{
+    int k = lut1 - 1 - n_pack_luts; if (lut1 <= 0 || k < 0 || k >= N_VLOG_LUTS) return 0;
+    for (int i = 0; i < n_looks; i++) if (feat_vlog_companion(i + 1) == k) return cfg.look == i + 1 ? 0 : i + 1;
+    return 0;
+}
+int feat_lut_vlog_asks(int lut1) { return feat_lut_vlog_film(lut1) && cfg.look > 0 && feat_vlog_companion(cfg.look) < 0; }   /* another film is loaded */
+void feat_load_vlog_film(int lk)
+{
+    int k = cfg.lut - 1 - n_pack_luts; if (cfg.lut > 0 && k >= 0 && k < N_VLOG_LUTS) cfg.lut = 0;   /* a V-Log table alone (before): not the LUT to restore later */
+    feat_film_loading(); cfg.look = lk; feat_apply_look();     /* companion_lut() puts the film's table in the Live LUT */
+}
+#endif
 static void companion_lut(void)
 {
     int comp = feat_vlog_companion(cfg.look);
@@ -1198,7 +1220,7 @@ void feat_apply_engine(void)
     p->texture = (u8)(want_tex ? cfg.texture : 0);
     p->wb_on = (u8)want_wb; p->wb_r = (short)(100 + 2 * ab - gm); p->wb_g = (short)(100 + gm); p->wb_b = (short)(100 - 2 * ab - gm);
     p->sat = 100 + cfg.look_sat;
-    if (want_tone) { g_tune = tone_active(); rec_blend(rec_standard, have_look ? look_get(cfg.look)->rec : rec_standard, have_look ? cfg.look_strength : 0, p->rec); g_tune = 0; }
+    if (want_tone) { g_tune = tone_active(); rec_blend(rec_standard, have_look ? look_get(cfg.look)->rec : rec_standard, have_look ? feat_look_strength(cfg.look) : 0, p->rec); g_tune = 0; }
     if (want_film) {                                                      /* film at its strength, then the user's camera-style LUT at its opacity on top */
         lut9_strength(film_tab, comp_tab, cfg.look_strength);
         if (want_lut) { lut_blend(lut_tab, lut_mix, ui_lut_strength, 0); lut9_compose(comp_tab, lut_mix, comp_tab); }

@@ -53,7 +53,15 @@ void feat_draw_chip(int w, int h, const char *text, int kind);
 u32  feat_guide_colour(void); int feat_guide_lines(int x0, int y0, int x1, int y1, int *a, int *b);
 void feat_note(const char *msg, u32 ms);      /* a message while the menu is closed (shown in the chip) */
 int  feat_lut_table(int idx, u8 *dst);        /* 9x9x9 table of LUT idx (pack, built-in, .GX3, .cube); 1 = ok */
-int  feat_vlog_companion(int look);           /* built-in LUT a V-Log film loads with it (-1 = none) */
+#ifdef NOVA_G80
+int  feat_look_strength(int look);           /* Strength in effect for a look: 100 for V-Log L looks, else cfg.look_strength */
+#else
+#define feat_look_strength(look) ((void)(look), cfg.look_strength)
+#endif
+int  feat_vlog_companion(int look);
+int  feat_lut_vlog_film(int lut1);            /* built-in V-Log table -> the V-Log L film to load instead (0 = select as usual) */
+int  feat_lut_vlog_asks(int lut1);            /* 1 = loading that film replaces another film: ask first */
+void feat_load_vlog_film(int look);           /* built-in LUT a V-Log film loads with it (-1 = none) */
 /* Real Time LUT model: LUT + base + opacity (feat.c) */
 void feat_lut_select(int lut1);               /* 1-based, 0 = off; applies the base rules */
 int  feat_lut_base(int idx); int feat_lut_is_card(int idx); void feat_lut_set_base(int idx, int vlog);

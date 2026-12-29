@@ -963,6 +963,10 @@ static void nova_task(u32 exinf)
             static int first_done;
             if (!was_open) first_done = 0;
             if (disp_installed() && !disp_front() && disp_own()) { hash_valid = 0; dirty = 1; }   /* re-own (handed back by the dead-man / open refused) */
+#ifdef NOVA_G80
+            { static int evf_seen = -1; int ev = p_peek8(0x01f5d0c8u + 0x24) != 0;     /* issue #5: LCD <-> EVF with the menu open: draw for the new */
+              if (ev != evf_seen) { if (evf_seen >= 0) dirty = 1; evf_seen = ev; } }  /* screen at once (it showed the other screen's frame up to 1 s) */
+#endif
             if (dirty || menu_animating() || now - last_draw >= 1000u) {
                 if (now - last_draw >= 1000u) hash_valid = 0;
                 { extern void step_max(int, u32); u32 tr = sys_ticks(); menu_tick(now); render(); step_max(0, tr); } last_draw = now; dirty = 0; S.last_draw_ms = sys_ticks() - now;

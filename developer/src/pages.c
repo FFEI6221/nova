@@ -79,7 +79,7 @@ static void curve_panel(const page *p, int sel, int x, int y, int w, int h)
         const look *L = look_get(lk); char b[40]; b[0] = 0;
         yy += 19 * wrap(L->desc, x + 16, yy, w - 32, T.dim) + 8;
         g_text(&F_SMALL, x + 16, yy, L->group < N_LOOK_GROUPS ? look_groups[L->group] : "My looks", T.text);
-        b[0] = 0; s_cat(b, "Mix "); fmt_int(b + 4, cfg.look_strength); s_cat(b, "%"); g_text_r(&F_SMALL, x + w - 16, yy, b, T.text);
+        b[0] = 0; s_cat(b, "Mix "); fmt_int(b + 4, feat_look_strength(lk)); s_cat(b, "%"); g_text_r(&F_SMALL, x + w - 16, yy, b, T.text);
     } else wrap("The camera's own curve for the selected Photo Style.", x + 16, yy, w - 32, T.dim);
 }
 /* ---- browsers: looks and Live LUTs grouped by category; item.min carries the index ---- */
@@ -97,7 +97,11 @@ static void pick_look(item *it)
     if ((it->flags & FL_NA) && cfg.look != it->min) { menu_toast("Not on this card: use Tools > Keep NOVA for swap/format, or copy NOVALUTS.BIN", 3500); return; }   /* 20 Dec: card keeper mini pack */
     cfg.look = cfg.look == it->min ? 0 : it->min; feat_apply_look(); menu_toast(cfg.look ? look_get(cfg.look)->name : "Look off", 1200);
 }
-static void pick_lut(item *it) { feat_lut_select(cfg.lut == it->min ? 0 : it->min); menu_toast(cfg.lut ? lut_name[cfg.lut - 1] : (it->min ? "Could not load LUT" : "LUT off"), 1200); }
+static void pick_lut(item *it) {
+#ifdef NOVA_G80
+    extern int menu_lut_vlog(int idx); if (it->min && cfg.lut != it->min && menu_lut_vlog(it->min - 1)) return;   /* V-Log table: its film */
+#endif
+    feat_lut_select(cfg.lut == it->min ? 0 : it->min); menu_toast(cfg.lut ? lut_name[cfg.lut - 1] : (it->min ? "Could not load LUT" : "LUT off"), 1200); }
 static void look_side(const page *p, int sel, int x, int y, int w, int h) { preview_look = p->items[sel].min; curve_panel(p, sel, x, y, w, h); preview_look = -1; }
 static const char *inf_cur_look(item *it) { (void)it; return cfg.look ? look_get(cfg.look)->name : "Off"; }
 static const char *inf_cur_lut(item *it) { (void)it; return (cfg.lut > 0 && cfg.lut <= n_luts) ? lut_name[cfg.lut - 1] : (n_luts ? "Off" : "No NOVALUTS.BIN"); }
