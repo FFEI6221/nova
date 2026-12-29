@@ -96,12 +96,13 @@ G80_SHOTS = [
     ('s9-mymenu',       S9 + MY + 'Z5,0,0,2'),
     ('s9-nova',         S9 + 'Z4,0,0,2'),
     ('de-video',        'Zl3 b20 M1 T1'),
-    # menu closed: the tag column over a still (sim.c J<n>; the picture itself is not processed by the look)
-    ('hud-all',         'H b3 J1 b4'),
-    ('hud-vlog-view',   'H b3 J2 b4'),
-    ('hud-smooth-iso',  'H b3 J3 b4'),
-    ('hud-rack',        'H b3 J4 b4'),
-    ('hud-minimal',     'H b3 J5 b4'),
+    # menu closed: the tag column over a still (sim.c J<n>; the picture itself is not processed by the look, no camera
+    # icons). Layout checks only: the README uses real camera grabs over the same still (hud.h SCREEN_GRAB).
+    ('sim-hud-all',         'H b3 J1 b4'),
+    ('sim-hud-vlog-view',   'H b3 J2 b4'),
+    ('sim-hud-smooth-iso',  'H b3 J3 b4'),
+    ('sim-hud-rack',        'H b3 J4 b4'),
+    ('sim-hud-minimal',     'H b3 J5 b4'),
 ]
 if G80: SHOTS, CHIP = G80_SHOTS, (264, 40, 456, 84)                # the G80 chip sits at the top centre
 
