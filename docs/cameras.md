@@ -28,7 +28,7 @@ RIGHT**; G80 family **DISP. + AF/AE LOCK + RIGHT** with the mode dial on **P** a
 
 ## Features per model
 
-The GX80 column describes the NOVA 1.0.0 release. The G80 column describes NOVA 1.0.17-g80-beta; rows marked *next
+The GX80 column describes the NOVA 1.0.0 release. The G80 column describes NOVA 1.0.18-g80-beta; rows marked *next
 release* are built and camera-tested on the G80 but not in a published release yet.
 
 What the words mean:

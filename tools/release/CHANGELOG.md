@@ -7,6 +7,12 @@ loader API level it requires.
 
 ## [Unreleased]
 
+## [1.0.18-g80-beta] - 2026-12-29
+
+Lumix G80 / G85 / G81 / G8 (firmware 1.6; and factory firmware 1.61, experimental). Beta.
+
+Archive: `NOVA-1.0.18-g80-beta.zip`, SHA-256 `f975d4d12c21527ea5631cc99c0397261b6feafe902bb8bc44b282a9ab4b8974`, loader API level `1`
+
 ### Changed
 
 - G80: picking *V-Log L V-Gamut* or *V-Log L lift* in the Live LUT list now loads the matching V-Log L film. Before, the
@@ -18,6 +24,13 @@ loader API level it requires.
 - G80: Strength no longer weakens V-Log L. A V-Log L film always uses the full V-Log curve.
 - G80: the NOVA menu no longer flickers after switching from the viewfinder back to the rear screen. It now redraws
   at once for the new screen.
+
+### Translations
+
+- The S9-style menu values (quality, metering, shutter type, grid lines and others) can now be translated. Simplified
+  and Traditional Chinese have them. Sizes, codes such as AFS or RAW, and Photo Style short names stay as the camera
+  shows them.
+- The new V-Log L texts in all 23 languages (machine-assisted).
 
 ## [1.0.17-g80-beta] - 2026-12-24
 
